@@ -1,0 +1,21 @@
+{
+  "_nota": "N2 dello stile di progetto (docs/plans/2026-10-30-stile-grafico-di-progetto.md): i colori interni delle tabelle (table, data_log, alarm_history, recipe_panel) seguono la luminanza del fondo dell'oggetto. «scuro» = fondo scuro, i letterali di sempre; «chiaro» = fondo chiaro. Li leggono tableInk.ts (web) e tabella.rs (LVGL).",
+  "scuro": {
+    "surface": "#1e293b",
+    "surface2": "#334155",
+    "bg": "#0f172a",
+    "text": "#e2e8f0",
+    "textMuted": "#94a3b8",
+    "textSubtle": "#94a3b8",
+    "text2": "#cbd5e1"
+  },
+  "chiaro": {
+    "surface": "#e2e8f0",
+    "surface2": "#cbd5e1",
+    "bg": "#f1f5f9",
+    "text": "#0f172a",
+    "textMuted": "#475569",
+    "textSubtle": "#475569",
+    "text2": "#334155"
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name    = "hmi-plugin-homeassistant"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace           = true
+tokio-util.workspace      = true
+tokio-tungstenite.workspace = true
+futures-util.workspace    = true
+reqwest.workspace         = true
+serde.workspace           = true
+serde_json.workspace      = true
+tracing.workspace         = true
+anyhow.workspace          = true
+hmi-core = { path = "../hmi-core" }

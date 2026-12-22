@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml-stylesheet type ="text/xsl" href="file://C:/Users/ut1/AppData/Local/Temp/LLSymTab.xsl" version="1.0"?>
+<LLSymbolTable Version="1.5" Name="sws_test2" TargetID="PLX800_1p0" CodeId="0xF7BBC171" DebugMemoId="0x7940982F" MemoId="0x0000BC61" DataRelocation="none" DbRelocation="patch" FunctRelocation="patch" dataAddrMode="byte" codeAddrMode="byte" NoIncrAlloc="false" is64bit="true" isBigEndian="false" taskDiagPassing="false" dataSignature="0xAE33B30E">
+	<Resource Name="PLX800_PLC" Proc="ARM64_pack8"/>
+	<CaseSensitive>false</CaseSensitive>
+	<CompilerOptions FBExtCheck="true"/>
+	<Tasks>
+		<Task Name="FAST" OrigName="Fast" Priority="0" Period="5000">
+			<Prog Name="MAIN" OrigName="main"/>
+		</Task>
+	</Tasks>
+	<GlobalVars>
+		<Var Name="$$STKPOINTER$$" OrigName="$$STKPOINTER$$" Type="LWORD" OrigType="LWORD" Addr="0x7F7571000000" Group="$$COMPILER_INTERNAL_VARS$$"/>
+		<Var Name="$$FRAMEPOINTER$$" OrigName="$$FRAMEPOINTER$$" Type="LWORD" OrigType="LWORD" Addr="0x7F7571000008" Group="$$COMPILER_INTERNAL_VARS$$"/>
+		<Var Name="$$DEBUGID$$" OrigName="$$DEBUGID$$" Type="DWORD" OrigType="DWORD" Addr="0x7F7571000010" Group="$$COMPILER_INTERNAL_VARS$$"/>
+		<Var Name="CNT" OrigName="cnt" Type="INT" OrigType="INT" Addr="0x7F7571000014" Group="Global_vars"/>
+		<Var Name="ARR" OrigName="arr" Type="INT" OrigType="INT" Addr="0x7F7571000040" Group="Global_vars" Dims="10"/>
+		<Const Name="2" OrigName="2" Type="USINT" OrigType="USINT">2</Const>
+		<Const Name="1" OrigName="1" Type="USINT" OrigType="USINT">1</Const>
+		<Var Name="SYSTIMER" OrigName="sysTimer" Type="UDINT" OrigType="UDINT" Addr="0x7F758100B2C8" Group="System_Timers" RelocationRecord="%M60000+0" OnDataBlock="true" DataBlockType="M" DBDataType="D" DataBlockNumber="60000" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSPLCSTATUS" OrigName="sysPLCStatus" Type="PLC_STATUS" OrigType="PLC_Status" Addr="0x7F758100B2C8" Group="Internal_variables" RelocationRecord="%M60000+0" OnDataBlock="true" DataBlockType="M" DBDataType="D" DataBlockNumber="60000" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSPLUGINSDATARO" OrigName="sysPluginsDataRO" Type="BYTE" OrigType="BYTE" Addr="0x7F7581021B6C" Group="Plugins_data_allocation" RelocationRecord="%M100+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="100" DataBlockIndex="0" Access="1" Dims="10000"/>
+		<Var Name="SYSPLUGINSDATARW" OrigName="sysPluginsDataRW" Type="BYTE" OrigType="BYTE" Addr="0x7F758102427C" Group="Plugins_data_allocation" RelocationRecord="%M101+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="101" DataBlockIndex="0" Access="3" Dims="20000"/>
+		<Var Name="SYSUSERDATABLOCK" OrigName="sysUserDataBlock" Type="BYTE" OrigType="BYTE" Addr="0x7F75810177F0" Group="User_data_blocks" RelocationRecord="%M1+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="1" DataBlockIndex="0" Access="3" Dims="20000"/>
+		<Var Name="SYSUSERRETAINDATABLOCK" OrigName="sysUserRetainDataBlock" Type="BYTE" OrigType="BYTE" Addr="0x7F758101C610" Group="User_data_blocks" RelocationRecord="%M2+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="2" DataBlockIndex="0" Access="3" Dims="20000" Retain="true"/>
+		<Var Name="SYSHOURS" OrigName="sysHours" Type="USINT" OrigType="USINT" Addr="0x7F75810177D4" Group="Time_and_date" RelocationRecord="%M60002+8" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60002" DataBlockIndex="8" Access="1"/>
+		<Var Name="SYSMINUTES" OrigName="sysMinutes" Type="USINT" OrigType="USINT" Addr="0x7F75810177D5" Group="Time_and_date" RelocationRecord="%M60002+9" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60002" DataBlockIndex="9" Access="1"/>
+		<Var Name="SYSSECONDS" OrigName="sysSeconds" Type="USINT" OrigType="USINT" Addr="0x7F75810177D6" Group="Time_and_date" RelocationRecord="%M60002+10" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60002" DataBlockIndex="10" Access="1"/>
+		<Var Name="SYSDAY" OrigName="sysDay" Type="USINT" OrigType="USINT" Addr="0x7F75810177D7" Group="Time_and_date" RelocationRecord="%M60002+11" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60002" DataBlockIndex="11" Access="1"/>
+		<Var Name="SYSDAYOFWEEK" OrigName="sysDayOfWeek" Type="USINT" OrigType="USINT" Addr="0x7F75810177D8" Group="Time_and_date" RelocationRecord="%M60002+12" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60002" DataBlockIndex="12" Access="1"/>
+		<Var Name="SYSMONTH" OrigName="sysMonth" Type="USINT" OrigType="USINT" Addr="0x7F75810177D9" Group="Time_and_date" RelocationRecord="%M60002+13" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60002" DataBlockIndex="13" Access="1"/>
+		<Var Name="SYSYEAR" OrigName="sysYear" Type="UINT" OrigType="UINT" Addr="0x7F75810177DA" Group="Time_and_date" RelocationRecord="%M60002+14" OnDataBlock="true" DataBlockType="M" DBDataType="W" DataBlockNumber="60002" DataBlockIndex="14" Access="1"/>
+		<Var Name="SYSDIGITALINPUTS" OrigName="sysDigitalInputs" Type="BOOL" OrigType="BOOL" Addr="0x7F75810177E0" Group="Time_and_date" RelocationRecord="%I0+0" OnDataBlock="true" DataBlockType="I" DBDataType="X" DataBlockNumber="0" DataBlockIndex="0" Access="1" Dims="8"/>
+		<Var Name="SYSDIGITALOUTPUTS" OrigName="sysDigitalOutputs" Type="BOOL" OrigType="BOOL" Addr="0x7F75810177E8" Group="Time_and_date" RelocationRecord="%Q0+0" OnDataBlock="true" DataBlockType="Q" DBDataType="X" DataBlockNumber="0" DataBlockIndex="0" Access="2" Dims="8"/>
+		<Var Name="FS_LASTERROR" OrigName="FS_LastError" Type="DINT" OrigType="DINT" Addr="0xFFFF87700650" Group="Diagnostics" RelocationRecord="%M60311+0" OnDataBlock="true" DataBlockType="M" DBDataType="D" DataBlockNumber="60311" DataBlockIndex="0" Access="1" Range="FS_ERROR"/>
+		<Var Name="SYSCOPMSDOFAILEVENT" OrigName="sysCOPMSDOFailEvent" Type="COPMSDOFAIL" OrigType="COPMSDOFAIL" Addr="0x7F7581001A28" Group="CANOpen_Master" RelocationRecord="%I60036+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60036" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSCOPMNODESTATUSCHANGEDEVENT" OrigName="sysCOPMNodeStatusChangedEvent" Type="COPMNODESTATUSCHANGED" OrigType="COPMNODESTATUSCHANGED" Addr="0x7F7581001A50" Group="CANOpen_Master" RelocationRecord="%I60035+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60035" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSCOPMEMERGENCYEVENT" OrigName="sysCOPMEmergencyEvent" Type="COPMEMERGENCY" OrigType="COPMEMERGENCY" Addr="0x7F7581001A40" Group="CANOpen_Master" RelocationRecord="%I60034+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60034" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSCOPMPDOERREVENT" OrigName="sysCOPMPDOErrEvent" Type="COPMPDOERR" OrigType="COPMPDOERR" Addr="0x7F7581001A5C" Group="CANOpen_Master" RelocationRecord="%I60038+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60038" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSCOPMEVENTID" OrigName="sysCOPMEventID" Type="DINT" OrigType="DINT" Addr="0x7F7581001A24" Group="CANOpen_Master" RelocationRecord="%I60033+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60033" DataBlockIndex="0" Access="1" Range="COPM_EVENT_ID"/>
+		<Var Name="SYSCOPMRESYNCINFO" OrigName="sysCOPMResyncInfo" Type="COPMRESYNC" OrigType="COPMRESYNC" Addr="0x7F7581001A1C" Group="CANOpen_Master" RelocationRecord="%I60032+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60032" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSCOPMMASTERSTATUS" OrigName="sysCOPMMasterStatus" Type="COPMMASTERSTATUS" OrigType="COPMMASTERSTATUS" Addr="0x7F7581001A00" Group="CANOpen_Master" RelocationRecord="%I60031+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60031" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSCOPMNODESTATUS" OrigName="sysCOPMNodeStatus" Type="COPMNODESTATUS" OrigType="COPMNODESTATUS" Addr="0x7F7581000000" Group="CANOpen_Master" RelocationRecord="%I60030+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60030" DataBlockIndex="0" Access="1" Dims="128"/>
+		<Var Name="SYSCOPMSDOSCHEDULINGDIAGNO" OrigName="sysCOPMSDOSchedulingDiagno" Type="COPMSDOSCHEDULINGDIAGNO_SLAVE" OrigType="COPMSDOSCHEDULINGDIAGNO_SLAVE" Addr="0x7F7581001A74" Group="CANOpen_Master" RelocationRecord="%I60039+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60039" DataBlockIndex="0" Access="1" Dims="128"/>
+		<Var Name="SYSCOPMTOGGLEBITERROR" OrigName="sysCOPMToggleBitError" Type="COPMTOGGLEBITERROR" OrigType="COPMTOGGLEBITERROR" Addr="0x7F7581003274" Group="CANOpen_Master" RelocationRecord="%I60042+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60042" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSMBMRTUNODESTATUS" OrigName="sysMbMRtuNodeStatus" Type="MBMNODESTATUS" OrigType="MBMNODESTATUS" Addr="0x7F758100327C" Group="Modbus_RTU_Master" RelocationRecord="%I60010+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60010" DataBlockIndex="0" Access="1" Dims="248"/>
+		<Var Name="SYSMBMRTUNODESTATUS_1" OrigName="sysMbMRtuNodeStatus_1" Type="MBMNODESTATUS" OrigType="MBMNODESTATUS" Addr="0x7F7581003E1C" Group="Modbus_RTU_Master" RelocationRecord="%I60010+2976" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60010" DataBlockIndex="2976" Access="1" Dims="248"/>
+		<Var Name="SYSMBMRTUNODESTATUS_2" OrigName="sysMbMRtuNodeStatus_2" Type="MBMNODESTATUS" OrigType="MBMNODESTATUS" Addr="0x7F75810049BC" Group="Modbus_RTU_Master" RelocationRecord="%I60010+5952" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60010" DataBlockIndex="5952" Access="1" Dims="248"/>
+		<Var Name="SYSMBMRTUNODESTATUS_3" OrigName="sysMbMRtuNodeStatus_3" Type="MBMNODESTATUS" OrigType="MBMNODESTATUS" Addr="0x7F758100555C" Group="Modbus_RTU_Master" RelocationRecord="%I60010+8928" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60010" DataBlockIndex="8928" Access="1" Dims="248"/>
+		<Var Name="SYSMBMTCPNODESTATUS" OrigName="sysMbMTcpNodeStatus" Type="MBMTCPNODESTATUS" OrigType="MBMTCPNODESTATUS" Addr="0x7F75810061AC" Group="Modbus_TCP_Master" RelocationRecord="%I60020+0" OnDataBlock="true" DataBlockType="I" DBDataType="B" DataBlockNumber="60020" DataBlockIndex="0" Access="1" Dims="248"/>
+		<Var Name="SYSALARMCFGOK" OrigName="sysAlarmCfgOk" Type="BOOL" OrigType="BOOL" Addr="0xFFFF876614F0" Group="Global_status" RelocationRecord="%M60040+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60040" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSALARMACTIVE" OrigName="sysAlarmActive" Type="BOOL" OrigType="BOOL" Addr="0xFFFF876614F1" Group="Global_status" RelocationRecord="%M60040+1" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60040" DataBlockIndex="1" Access="1"/>
+		<Var Name="SYSALARMWAITACK" OrigName="sysAlarmWaitAck" Type="BOOL" OrigType="BOOL" Addr="0xFFFF876614F2" Group="Global_status" RelocationRecord="%M60040+2" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60040" DataBlockIndex="2" Access="1"/>
+		<Var Name="SYSALARMCOUNT" OrigName="sysAlarmCount" Type="UINT" OrigType="UINT" Addr="0xFFFF87661528" Group="Counters" RelocationRecord="%M60041+0" OnDataBlock="true" DataBlockType="M" DBDataType="W" DataBlockNumber="60041" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSPLCCONNECTMASTERSTATUS" OrigName="sysPLCConnectMasterStatus" Type="PLCCONNECTMASTERSTATUS" OrigType="PLCCONNECTMASTERSTATUS" Addr="0xFFFF875B0A18" Group="PLCConnectVariables" RelocationRecord="%M60096+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60096" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSPLCCONNECTENDPOINTSSTATUS" OrigName="sysPLCConnectEndpointsStatus" Type="PLCCONNECTENDPOINTSTATUS" OrigType="PLCCONNECTENDPOINTSTATUS" Addr="0xFFFF875B02E8" Group="PLCConnectVariables" RelocationRecord="%M60097+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60097" DataBlockIndex="0" Access="1" Dims="100"/>
+		<Var Name="SYSDATALOGGER_STATUS" OrigName="sysDataLogger_Status" Type="SYSDATALOGGER_STATUSSTRUCT" OrigType="sysDataLogger_StatusStruct" Addr="0xFFFF872A1978" Group="Status" RelocationRecord="%M60095+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60095" DataBlockIndex="0" Access="1" Dims="100"/>
+		<Var Name="SYSMQTTENDPOINTSTATUS" OrigName="sysMQTTEndpointStatus" Type="MQTTENDPOINTSTATUS" OrigType="MQTTEndpointStatus" Addr="0x7F7581009FD0" Group="Variables" RelocationRecord="%M60099+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60099" DataBlockIndex="0" Access="1" Dims="100"/>
+		<Var Name="SYSMQTTENGINESTATUS" OrigName="sysMQTTEngineStatus" Type="MQTTENGINESTATUS" OrigType="MQTTEngineStatus" Addr="0x7F7581009FBC" Group="Variables" RelocationRecord="%M60098+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60098" DataBlockIndex="0" Access="1"/>
+		<Var Name="SYSMQTTLASTJSONSENT" OrigName="sysMQTTLastJsonSent" Type="STRING" OrigType="STRING" Addr="0xFFFF88762CE0" Group="Variables" RelocationRecord="%M60200+0" OnDataBlock="true" DataBlockType="M" DBDataType="B" DataBlockNumber="60200" DataBlockIndex="0" Access="1" length="1024"/>
+		<Var Name="$$POUCBARRAY$$FAST" OrigName="$$POUCBARRAY$$Fast" Type="@$$STRUPOUTCB$$" OrigType="@$$STRUPOUTCB$$" Addr="0x7F7571000200" Dims="2"/>
+		<Const Name="0" OrigName="0" Type="USINT" OrigType="USINT">0</Const>
+		<Var Name="$$CODEBASE$$" OrigName="$$CODEBASE$$" Type="UDINT" OrigType="UDINT" Addr="0x7F7579400000"/>
+		<Var Name="$$CODESTART$$" OrigName="$$CODESTART$$" Type="UDINT" OrigType="UDINT" Addr="0x7F757940009C"/>
+		<Var Name="$$CODESIZE$$" OrigName="$$CODESIZE$$" Type="UDINT" OrigType="UDINT" Addr="0x7F7579401628"/>
+		<Var Name="$$CODEEND$$" OrigName="$$CODEEND$$" Type="UDINT" OrigType="UDINT" Addr="0x7F7579800000"/>
+		<Var Name="$$DATASIZE$$" OrigName="$$DATASIZE$$" Type="UDINT" OrigType="UDINT" Addr="0x7F7571000218"/>
+		<Var Name="$$AUXDATASIZE$$" OrigName="$$AUXDATASIZE$$" Type="UDINT" OrigType="UDINT" Addr="0x0"/>
+		<Var Name="$$BITDATASIZE$$" OrigName="$$BITDATASIZE$$" Type="UDINT" OrigType="UDINT" Addr="0x0"/>
+		<Var Name="$$RITDATASIZE$$" OrigName="$$RITDATASIZE$$" Type="UDINT" OrigType="UDINT" Addr="0x7F7571100000"/>
+	</GlobalVars>
+	<Programs>
+		<Prog Name="MAIN" OrigName="main" SrcType="3" CodeAddr="0x7F7579400CA0" HashCode="813FB528">
+			<Var Name="SWSREAL" OrigName="swsReal" Type="REAL" OrigType="REAL" Addr="0x7F7571000018"/>
+			<Var Name="SWSLREAL" OrigName="swsLReal" Type="LREAL" OrigType="LREAL" Addr="0x7F7571000020"/>
+			<Var Name="SWSBOOL" OrigName="swsBool" Type="BOOL" OrigType="BOOL" Addr="0x7F7571000016"/>
+			<Var Name="SWSDWORD" OrigName="swsDword" Type="DWORD" OrigType="DWORD" Addr="0x7F757100001C"/>
+			<Var Name="SWSSTRING" OrigName="swsString" Type="STRING" OrigType="STRING" Addr="0x7F7571000028" length="20"/>
+			<Var Name="SWSTIME" OrigName="swsTime" Type="TIME" OrigType="TIME" Addr="0x7F7571000054"/>
+			<Var Name="TSTBOOL" OrigName="tstBool" Type="BOOL" OrigType="BOOL" Addr="0x7F7571000017"/>
+			<Var Name="TSTBYTE" OrigName="tstByte" Type="BYTE" OrigType="BYTE" Addr="0x7F757100003D"/>
+			<Var Name="TSTSINT" OrigName="tstSint" Type="SINT" OrigType="SINT" Addr="0x7F7571000058"/>
+			<Var Name="TSTUSINT" OrigName="tstUsint" Type="USINT" OrigType="USINT" Addr="0x7F7571000059"/>
+			<Var Name="TSTINT" OrigName="tstInt" Type="INT" OrigType="INT" Addr="0x7F757100005A"/>
+			<Var Name="TSTUINT" OrigName="tstUint" Type="UINT" OrigType="UINT" Addr="0x7F757100005C"/>
+			<Var Name="TSTWORD" OrigName="tstWord" Type="WORD" OrigType="WORD" Addr="0x7F757100005E"/>
+			<Var Name="TSTDINT" OrigName="tstDint" Type="DINT" OrigType="DINT" Addr="0x7F7571000060"/>
+			<Var Name="TSTUDINT" OrigName="tstUdint" Type="UDINT" OrigType="UDINT" Addr="0x7F7571000064"/>
+			<Var Name="TSTDWORD" OrigName="tstDword" Type="DWORD" OrigType="DWORD" Addr="0x7F7571000068"/>
+			<Var Name="TSTLINT" OrigName="tstLint" Type="LINT" OrigType="LINT" Addr="0x7F7571000070"/>
+			<Var Name="TSTULINT" OrigName="tstUlint" Type="ULINT" OrigType="ULINT" Addr="0x7F7571000078"/>
+			<Var Name="TSTLWORD" OrigName="tstLword" Type="LWORD" OrigType="LWORD" Addr="0x7F7571000080"/>
+			<Var Name="TSTREAL" OrigName="tstReal" Type="REAL" OrigType="REAL" Addr="0x7F757100006C"/>
+			<Var Name="TSTLREAL" OrigName="tstLreal" Type="LREAL" OrigType="LREAL" Addr="0x7F7571000088"/>
+			<Var Name="TSTTIME" OrigName="tstTime" Type="TIME" OrigType="TIME" Addr="0x7F7571000090"/>
+			<Var Name="TSTLTIME" OrigName="tstLtime" Type="LTIME" OrigType="LTIME" Addr="0x7F7571000098"/>
+			<Var Name="TSTDATE" OrigName="tstDate" Type="DATE" OrigType="DATE" Addr="0x7F7571000094"/>
+			<Var Name="TSTLDATE" OrigName="tstLdate" Type="LDATE" OrigType="LDATE" Addr="0x7F75710000A0"/>
+			<Var Name="TSTTOD" OrigName="tstTod" Type="TIME_OF_DAY" OrigType="TIME_OF_DAY" Addr="0x7F75710000A8"/>
+			<Var Name="TSTLTOD" OrigName="tstLtod" Type="LTIME_OF_DAY" OrigType="LTIME_OF_DAY" Addr="0x7F75710000B0"/>
+			<Var Name="TSTDT" OrigName="tstDt" Type="DATE_AND_TIME" OrigType="DATE_AND_TIME" Addr="0x7F75710000AC"/>
+			<Var Name="TSTLDT" OrigName="tstLdt" Type="LDATE_AND_TIME" OrigType="LDATE_AND_TIME" Addr="0x7F75710000B8"/>
+			<Var Name="TSTSTR" OrigName="tstStr" Type="STRING" OrigType="STRING" Addr="0x7F75710000C0" length="20"/>
+			<Var Name="TSTWSTR" OrigName="tstWstr" Type="WSTRING" OrigType="WSTRING" Addr="0x7F75710000D6" length="20"/>
+			<Var Name="TSTM2" OrigName="tstM2" Type="INT" OrigType="INT" Addr="0x7F7571000104" Dims="3,4"/>
+			<Var Name="TSTM3" OrigName="tstM3" Type="REAL" OrigType="REAL" Addr="0x7F7571000120" idxMin0="1" idx0="2" idxMin1="1" idx1="2" idxMin2="1" idx2="3"/>
+			<Var Name="TSTOFF" OrigName="tstOff" Type="DINT" OrigType="DINT" Addr="0x7F7571000150" idxMin0="5" idx0="9"/>
+			<Var Name="TSTST" OrigName="tstSt" Type="SWSOUTER" OrigType="swsOuter" Addr="0x7F7571000164"/>
+			<Var Name="TSTAST" OrigName="tstASt" Type="SWSOUTER" OrigType="swsOuter" Addr="0x7F7571000190" Dims="2"/>
+			<Var Name="TSTCOL" OrigName="tstCol" Type="DINT" OrigType="DINT" Addr="0x7F75710001E8" Range="swsColor"/>
+			<Var Name="TSTTON" OrigName="tstTon" Type="TON" OrigType="TON" Addr="0x7F75710001EC"/>
+			<Var Name="TSTI" OrigName="tstI" Type="INT" OrigType="INT" Addr="0x7F7571000100"/>
+			<Var Name="TSTJ" OrigName="tstJ" Type="INT" OrigType="INT" Addr="0x7F7571000102"/>
+			<Var Name="TSTK" OrigName="tstK" Type="INT" OrigType="INT" Addr="0x7F757100011C"/>
+			<GenVar Name="$$POUCB$$" OrigName="$$POUCB$$" Type="$$STRUPOUTCB$$" OrigType="$$STRUPOUTCB$$" Addr="0x7F7571000210"/>
+			<TmpVar Name="$$TMP0" OrigName="$$TMP0" Type="INT" OrigType="INT" Addr="0x7F757100003E"/>
+		</Prog>
+	</Programs>
+	<FunctionBlocks>
+		<FBlock Name="TON" OrigName="TON" SrcType="0" FrameSize="20" CodeAddr="0x7F7579400BA0" HashCode="09CEF9A4">
+			<VarI Name="IN" OrigName="IN" Type="BOOL" OrigType="BOOL" Addr="0x7[4]" Attribs="relative"/>
+			<VarI Name="PT" OrigName="PT" Type="UDINT" OrigType="UDINT" Addr="0x7[8]" Attribs="relative"/>
+			<VarO Name="Q" OrigName="Q" Type="BOOL" OrigType="BOOL" Addr="0x7[12]" Attribs="relative"/>
+			<VarO Name="ET" OrigName="ET" Type="UDINT" OrigType="UDINT" Addr="0x7[16]" Attribs="relative"/>
+			<Var Name="TIMSTART" OrigName="timStart" Type="UDINT" OrigType="UDINT" Addr="0x7[0]" Attribs="relative"/>
+			<VarExt Name="SYSTIMER" OrigName="sysTimer" Type="UDINT" OrigType="UDINT" Addr="0x7F758100B2C8" Group="System_Timers" RelocationRecord="%M60000+0" OnDataBlock="true" DataBlockType="M" DBDataType="D" DataBlockNumber="60000" DataBlockIndex="0" Access="1"/>
+		</FBlock>
+	</FunctionBlocks>
+	<Functions/>
+	<Methods/>
+	<Structures>
+		<Stru Name="$$STRUPOUTCB$$" OrigName="$$STRUPOUTCB$$" Extends="" Size="8">
+			<Var Name="PHASE" OrigName="phase" Type="UDINT" OrigType="UDINT" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="RESET" OrigName="reset" Type="BOOL" OrigType="BOOL" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="FREEZE" OrigName="freeze" Type="BOOL" OrigType="BOOL" Addr="0x0[5]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMEMERGENCY" OrigName="COPMEMERGENCY" Extends="" Size="16">
+			<Var Name="EVENT_ID" OrigName="event_id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative" Range="COPM_EVENT_ID"/>
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NODE_ID" OrigName="node_id" Type="USINT" OrigType="USINT" Addr="0x0[5]" Attribs="relative"/>
+			<Var Name="EMRGCODE" OrigName="emrgCode" Type="WORD" OrigType="WORD" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="EMRGREG" OrigName="emrgReg" Type="BYTE" OrigType="BYTE" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="EMRGADD1" OrigName="emrgAdd1" Type="BYTE" OrigType="BYTE" Addr="0x0[9]" Attribs="relative"/>
+			<Var Name="EMRGADD2" OrigName="emrgAdd2" Type="BYTE" OrigType="BYTE" Addr="0x0[10]" Attribs="relative"/>
+			<Var Name="EMRGADD3" OrigName="emrgAdd3" Type="BYTE" OrigType="BYTE" Addr="0x0[11]" Attribs="relative"/>
+			<Var Name="EMRGADD4" OrigName="emrgAdd4" Type="BYTE" OrigType="BYTE" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="EMRGADD5" OrigName="emrgAdd5" Type="BYTE" OrigType="BYTE" Addr="0x0[13]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMMASTERSTATUS" OrigName="COPMMASTERSTATUS" Extends="" Size="28">
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="NODE" OrigName="node" Type="USINT" OrigType="USINT" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="NETSTAT" OrigName="netStat" Type="UINT" OrigType="UINT" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="MASTERSTAT" OrigName="masterStat" Type="DINT" OrigType="DINT" Addr="0x0[4]" Attribs="relative" Range="COPM_MST_STATUS"/>
+			<Var Name="INITOK" OrigName="initOk" Type="BOOL" OrigType="BOOL" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="RUNOK" OrigName="runOk" Type="BOOL" OrigType="BOOL" Addr="0x0[9]" Attribs="relative"/>
+			<Var Name="NETCFGEXEC" OrigName="netCfgExec" Type="BOOL" OrigType="BOOL" Addr="0x0[10]" Attribs="relative"/>
+			<Var Name="NETCFGOK" OrigName="netCfgOk" Type="BOOL" OrigType="BOOL" Addr="0x0[11]" Attribs="relative"/>
+			<Var Name="RQBOOT" OrigName="rqBoot" Type="BOOL" OrigType="BOOL" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="RQSTART" OrigName="rqStart" Type="BOOL" OrigType="BOOL" Addr="0x0[13]" Attribs="relative"/>
+			<Var Name="RQSTOP" OrigName="rqStop" Type="BOOL" OrigType="BOOL" Addr="0x0[14]" Attribs="relative"/>
+			<Var Name="RQPRE" OrigName="rqPre" Type="BOOL" OrigType="BOOL" Addr="0x0[15]" Attribs="relative"/>
+			<Var Name="EXCHRX" OrigName="exchRx" Type="BOOL" OrigType="BOOL" Addr="0x0[16]" Attribs="relative"/>
+			<Var Name="EXCHTX" OrigName="exchTx" Type="BOOL" OrigType="BOOL" Addr="0x0[17]" Attribs="relative"/>
+			<Var Name="N_SLAVESCFG" OrigName="n_slavesCfg" Type="UINT" OrigType="UINT" Addr="0x0[18]" Attribs="relative"/>
+			<Var Name="N_PDOTXA" OrigName="n_pdotxa" Type="UINT" OrigType="UINT" Addr="0x0[20]" Attribs="relative"/>
+			<Var Name="N_PDOTXS" OrigName="n_pdotxs" Type="UINT" OrigType="UINT" Addr="0x0[22]" Attribs="relative"/>
+			<Var Name="N_PDORXA" OrigName="n_pdorxa" Type="UINT" OrigType="UINT" Addr="0x0[24]" Attribs="relative"/>
+			<Var Name="N_PDORXS" OrigName="n_pdorxs" Type="UINT" OrigType="UINT" Addr="0x0[26]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMNODESTATUS" OrigName="COPMNODESTATUS" Extends="" Size="52">
+			<Var Name="CFG" OrigName="cfg" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="PRES" OrigName="pres" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="AUTORECOVERYCNT" OrigName="autoRecoveryCnt" Type="UINT" OrigType="UINT" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="NETSTAT" OrigName="netStat" Type="DINT" OrigType="DINT" Addr="0x0[4]" Attribs="relative" Range="COPM_NET_STATUS"/>
+			<Var Name="MISSCNT" OrigName="missCnt" Type="UINT" OrigType="UINT" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="EMRGCODE" OrigName="emrgCode" Type="WORD" OrigType="WORD" Addr="0x0[10]" Attribs="relative"/>
+			<Var Name="EMRGREG" OrigName="emrgReg" Type="BYTE" OrigType="BYTE" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="EMRGADD1" OrigName="emrgAdd1" Type="BYTE" OrigType="BYTE" Addr="0x0[13]" Attribs="relative"/>
+			<Var Name="EMRGADD2" OrigName="emrgAdd2" Type="BYTE" OrigType="BYTE" Addr="0x0[14]" Attribs="relative"/>
+			<Var Name="EMRGADD3" OrigName="emrgAdd3" Type="BYTE" OrigType="BYTE" Addr="0x0[15]" Attribs="relative"/>
+			<Var Name="EMRGADD4" OrigName="emrgAdd4" Type="BYTE" OrigType="BYTE" Addr="0x0[16]" Attribs="relative"/>
+			<Var Name="EMRGADD5" OrigName="emrgAdd5" Type="BYTE" OrigType="BYTE" Addr="0x0[17]" Attribs="relative"/>
+			<Var Name="EMRGCNT" OrigName="emrgCnt" Type="UINT" OrigType="UINT" Addr="0x0[18]" Attribs="relative"/>
+			<Var Name="SYNCPDOMISSCNT" OrigName="syncPdoMissCnt" Type="UINT" OrigType="UINT" Addr="0x0[20]" Attribs="relative"/>
+			<Var Name="SYNCPDOMISSLAST" OrigName="syncPdoMissLast" Type="WORD" OrigType="WORD" Addr="0x0[22]" Attribs="relative"/>
+			<Var Name="BOOTERR" OrigName="bootErr" Type="DINT" OrigType="DINT" Addr="0x0[24]" Attribs="relative" Range="COPM_BOOT_ERR"/>
+			<Var Name="TOGGLEBITERRCNT" OrigName="toggleBitErrCnt" Type="USINT" OrigType="USINT" Addr="0x0[28]" Attribs="relative"/>
+			<Var Name="MANDATORY" OrigName="mandatory" Type="BOOL" OrigType="BOOL" Addr="0x0[29]" Attribs="relative"/>
+			<Var Name="ASSIGNED" OrigName="assigned" Type="BOOL" OrigType="BOOL" Addr="0x0[30]" Attribs="relative"/>
+			<Var Name="IDENTITYOBJMASK" OrigName="identityObjMask" Type="BYTE" OrigType="BYTE" Addr="0x0[31]" Attribs="relative"/>
+			<Var Name="DEVICEID" OrigName="deviceId" Type="DWORD" OrigType="DWORD" Addr="0x0[32]" Attribs="relative"/>
+			<Var Name="VENDORID" OrigName="vendorId" Type="DWORD" OrigType="DWORD" Addr="0x0[36]" Attribs="relative"/>
+			<Var Name="PRODUCTCODE" OrigName="productCode" Type="DWORD" OrigType="DWORD" Addr="0x0[40]" Attribs="relative"/>
+			<Var Name="REVISIONNUMBER" OrigName="revisionNumber" Type="DWORD" OrigType="DWORD" Addr="0x0[44]" Attribs="relative"/>
+			<Var Name="SERIALNUMBER" OrigName="serialNumber" Type="DWORD" OrigType="DWORD" Addr="0x0[48]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMNODESTATUSCHANGED" OrigName="COPMNODESTATUSCHANGED" Extends="" Size="12">
+			<Var Name="EVENT_ID" OrigName="event_id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative" Range="COPM_EVENT_ID"/>
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NODE_ID" OrigName="node_id" Type="USINT" OrigType="USINT" Addr="0x0[5]" Attribs="relative"/>
+			<Var Name="NETSTAT_FROM" OrigName="netStat_from" Type="UINT" OrigType="UINT" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="NETSTAT_TO" OrigName="netStat_to" Type="UINT" OrigType="UINT" Addr="0x0[8]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMPDOERR" OrigName="COPMPDOERR" Extends="" Size="24">
+			<Var Name="EVENT_ID" OrigName="event_id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative" Range="COPM_EVENT_ID"/>
+			<Var Name="ERROR" OrigName="error" Type="DINT" OrigType="DINT" Addr="0x0[4]" Attribs="relative" Range="COPM_EVENT_PDO_ERROR_DESCR"/>
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="NODE_ID" OrigName="node_id" Type="USINT" OrigType="USINT" Addr="0x0[9]" Attribs="relative"/>
+			<Var Name="COBID" OrigName="cobid" Type="WORD" OrigType="WORD" Addr="0x0[10]" Attribs="relative"/>
+			<Var Name="LEN" OrigName="len" Type="USINT" OrigType="USINT" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="RTR" OrigName="rtr" Type="BOOL" OrigType="BOOL" Addr="0x0[13]" Attribs="relative"/>
+			<Var Name="DATA" OrigName="data" Type="BYTE" OrigType="BYTE" Addr="0x0[14]" Attribs="relative" Dims="8"/>
+		</Stru>
+		<Stru Name="COPMRESYNC" OrigName="COPMRESYNC" Extends="" Size="8">
+			<Var Name="EVENT_ID" OrigName="event_id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative" Range="COPM_EVENT_ID"/>
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NODE_ID" OrigName="node_id" Type="USINT" OrigType="USINT" Addr="0x0[5]" Attribs="relative"/>
+			<Var Name="IS_MASTER" OrigName="is_master" Type="BOOL" OrigType="BOOL" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="READY_TO_START" OrigName="ready_to_start" Type="BOOL" OrigType="BOOL" Addr="0x0[7]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMSDOFAIL" OrigName="COPMSDOFAIL" Extends="" Size="24">
+			<Var Name="EVENT_ID" OrigName="event_id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative" Range="COPM_EVENT_ID"/>
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NODE_ID" OrigName="node_id" Type="USINT" OrigType="USINT" Addr="0x0[5]" Attribs="relative"/>
+			<Var Name="RW" OrigName="rw" Type="USINT" OrigType="USINT" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="OBJ_LEN" OrigName="obj_len" Type="USINT" OrigType="USINT" Addr="0x0[7]" Attribs="relative"/>
+			<Var Name="OBJ_INDEX" OrigName="obj_index" Type="WORD" OrigType="WORD" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="OBJ_SUBINDEX" OrigName="obj_subindex" Type="USINT" OrigType="USINT" Addr="0x0[10]" Attribs="relative"/>
+			<Var Name="ERROR_CODE" OrigName="error_code" Type="BYTE" OrigType="BYTE" Addr="0x0[11]" Attribs="relative"/>
+			<Var Name="ABORT_CODE" OrigName="abort_code" Type="DWORD" OrigType="DWORD" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="DATA" OrigName="data" Type="DWORD" OrigType="DWORD" Addr="0x0[16]" Attribs="relative"/>
+			<Var Name="DATA_EXPECTED" OrigName="data_expected" Type="DWORD" OrigType="DWORD" Addr="0x0[20]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMSDOSCHEDULINGDIAGNO" OrigName="COPMSDOSCHEDULINGDIAGNO" Extends="" Size="24">
+			<Var Name="INDEX" OrigName="index" Type="WORD" OrigType="WORD" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="SUBINDEX" OrigName="subIndex" Type="BYTE" OrigType="BYTE" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="LEN" OrigName="len" Type="USINT" OrigType="USINT" Addr="0x0[3]" Attribs="relative"/>
+			<Var Name="VALUE" OrigName="value" Type="UDINT" OrigType="UDINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="TIMESTAMP" OrigName="timestamp" Type="UDINT" OrigType="UDINT" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="DIRWRITE" OrigName="dirWrite" Type="BOOL" OrigType="BOOL" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="_RESERVED" OrigName="_reserved" Type="USINT" OrigType="USINT" Addr="0x0[13]" Attribs="relative"/>
+			<Var Name="COUNT" OrigName="count" Type="UINT" OrigType="UINT" Addr="0x0[14]" Attribs="relative"/>
+			<Var Name="RIS" OrigName="ris" Type="DINT" OrigType="DINT" Addr="0x0[16]" Attribs="relative" Range="COPM_ESI_VALUE"/>
+			<Var Name="ABORTCODE" OrigName="abortCode" Type="DWORD" OrigType="DWORD" Addr="0x0[20]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMTOGGLEBITERROR" OrigName="COPMTOGGLEBITERROR" Extends="" Size="8">
+			<Var Name="EVENT_ID" OrigName="event_id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative" Range="COPM_EVENT_ID"/>
+			<Var Name="CAN_CHN" OrigName="can_chn" Type="USINT" OrigType="USINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NODE_ID" OrigName="node_id" Type="USINT" OrigType="USINT" Addr="0x0[5]" Attribs="relative"/>
+			<Var Name="EXPECTED_VALUE" OrigName="expected_value" Type="BYTE" OrigType="BYTE" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="RECEIVED_VALUE" OrigName="received_value" Type="BYTE" OrigType="BYTE" Addr="0x0[7]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="MBMNODESTATUS" OrigName="MBMNODESTATUS" Extends="" Size="12">
+			<Var Name="CFG" OrigName="cfg" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="PRES" OrigName="pres" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="ACTIVE" OrigName="active" Type="BOOL" OrigType="BOOL" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="MISS" OrigName="miss" Type="BOOL" OrigType="BOOL" Addr="0x0[3]" Attribs="relative"/>
+			<Var Name="ADDRESS" OrigName="address" Type="UINT" OrigType="UINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="MISSCNT" OrigName="missCnt" Type="UINT" OrigType="UINT" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="STATE" OrigName="state" Type="INT" OrigType="INT" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="NETSTAT" OrigName="netStat" Type="UINT" OrigType="UINT" Addr="0x0[10]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="MBMTCPNODESTATUS" OrigName="MBMTCPNODESTATUS" Extends="" Size="32">
+			<Var Name="CFG" OrigName="cfg" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="PRES" OrigName="pres" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="ACTIVE" OrigName="active" Type="BOOL" OrigType="BOOL" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="MISS" OrigName="miss" Type="BOOL" OrigType="BOOL" Addr="0x0[3]" Attribs="relative"/>
+			<Var Name="IP" OrigName="ip" Type="STRING" OrigType="STRING" Addr="0x0[4]" Attribs="relative" length="19"/>
+			<Var Name="ADDRESS" OrigName="address" Type="UINT" OrigType="UINT" Addr="0x0[24]" Attribs="relative"/>
+			<Var Name="MISSCNT" OrigName="missCnt" Type="UINT" OrigType="UINT" Addr="0x0[26]" Attribs="relative"/>
+			<Var Name="STATE" OrigName="state" Type="INT" OrigType="INT" Addr="0x0[28]" Attribs="relative"/>
+			<Var Name="NETSTAT" OrigName="netStat" Type="UINT" OrigType="UINT" Addr="0x0[30]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="MQTTENDPOINTSTATUS" OrigName="MQTTEndpointStatus" Extends="" Size="36">
+			<Var Name="CONFIGURED" OrigName="configured" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="ACTIVE" OrigName="active" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="RUNNING" OrigName="running" Type="BOOL" OrigType="BOOL" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="HANDLE" OrigName="handle" Type="INT" OrigType="INT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="CONNECTIONSTATE" OrigName="connectionState" Type="DINT" OrigType="DINT" Addr="0x0[8]" Attribs="relative" Range="MQTT_Error"/>
+			<Var Name="LASTERRORPUBLISH" OrigName="lastErrorPublish" Type="DINT" OrigType="DINT" Addr="0x0[12]" Attribs="relative" Range="MQTT_Error"/>
+			<Var Name="LASTERRORSUBSCRIBE" OrigName="lastErrorSubscribe" Type="DINT" OrigType="DINT" Addr="0x0[16]" Attribs="relative" Range="MQTT_Error"/>
+			<Var Name="NUMPUBLISHITEMS" OrigName="numPublishItems" Type="UDINT" OrigType="UDINT" Addr="0x0[20]" Attribs="relative"/>
+			<Var Name="NUMSUBSCRIBEITEMS" OrigName="numSubscribeItems" Type="UDINT" OrigType="UDINT" Addr="0x0[24]" Attribs="relative"/>
+			<Var Name="ERRORPUBLISHIDX" OrigName="errorPublishIdx" Type="UDINT" OrigType="UDINT" Addr="0x0[28]" Attribs="relative"/>
+			<Var Name="ERRORSUBSCRIBEIDX" OrigName="errorSubscribeIdx" Type="UDINT" OrigType="UDINT" Addr="0x0[32]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="MQTTENGINESTATUS" OrigName="MQTTEngineStatus" Extends="" Size="20">
+			<Var Name="CONFIGURED" OrigName="configured" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="NETWORK_OK" OrigName="network_ok" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="NUMCONFIGUREDENDPOINTS" OrigName="numConfiguredEndpoints" Type="UDINT" OrigType="UDINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NUMACTIVEENDPOINTS" OrigName="numActiveEndpoints" Type="UDINT" OrigType="UDINT" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="NUMRUNNINGENDPOINTS" OrigName="numRunningEndpoints" Type="UDINT" OrigType="UDINT" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="ERRORCODE" OrigName="ErrorCode" Type="DINT" OrigType="DINT" Addr="0x0[16]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="PLCCONNECTENDPOINTSTATUS" OrigName="PLCCONNECTENDPOINTSTATUS" Extends="" Size="12">
+			<Var Name="CONFIGURED" OrigName="configured" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="_SPARE0" OrigName="_spare0" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="_SPARE1" OrigName="_spare1" Type="BOOL" OrigType="BOOL" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="_SPARE2" OrigName="_spare2" Type="BOOL" OrigType="BOOL" Addr="0x0[3]" Attribs="relative"/>
+			<Var Name="NUMINPUTVARS" OrigName="numInputVars" Type="UINT" OrigType="UINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="NUMOUTPUTVARS" OrigName="numOutputVars" Type="UINT" OrigType="UINT" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="ERROR" OrigName="error" Type="DINT" OrigType="DINT" Addr="0x0[8]" Attribs="relative" Range="PLCCONNECTERROR"/>
+		</Stru>
+		<Stru Name="PLCCONNECTMASTERSTATUS" OrigName="PLCCONNECTMASTERSTATUS" Extends="" Size="12">
+			<Var Name="CONFIGURED" OrigName="configured" Type="BOOL" OrigType="BOOL" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="NETWORK_OK" OrigName="network_ok" Type="BOOL" OrigType="BOOL" Addr="0x0[1]" Attribs="relative"/>
+			<Var Name="NUMCONFIGUREDENDPOINTS" OrigName="numConfiguredEndpoints" Type="UINT" OrigType="UINT" Addr="0x0[2]" Attribs="relative"/>
+			<Var Name="NUMRUNNINGENDPOINTS" OrigName="numRunningEndpoints" Type="UINT" OrigType="UINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="_SPARE" OrigName="_spare" Type="UINT" OrigType="UINT" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="ERROR" OrigName="error" Type="DINT" OrigType="DINT" Addr="0x0[8]" Attribs="relative" Range="PLCCONNECTERROR"/>
+		</Stru>
+		<Stru Name="PLC_STATUS" OrigName="PLC_Status" Extends="" Size="20">
+			<Var Name="SYSTEMTIME" OrigName="systemTime" Type="UDINT" OrigType="UDINT" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="IOCYCLETIME" OrigName="IOCycleTime" Type="UDINT" OrigType="UDINT" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="IOCYCLEDURATION" OrigName="IOCycleDuration" Type="UDINT" OrigType="UDINT" Addr="0x0[8]" Attribs="relative"/>
+			<Var Name="IOOVRTRESHOLD" OrigName="IOOvrTreshold" Type="UDINT" OrigType="UDINT" Addr="0x0[12]" Attribs="relative"/>
+			<Var Name="IOREALPERIOD" OrigName="IORealPeriod" Type="UDINT" OrigType="UDINT" Addr="0x0[16]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="SWSINNER" OrigName="swsInner" Extends="" Size="8">
+			<Var Name="A" OrigName="a" Type="INT" OrigType="INT" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="B" OrigName="b" Type="REAL" OrigType="REAL" Addr="0x0[4]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="SYSDATALOGGER_STATUSSTRUCT" OrigName="sysDataLogger_StatusStruct" Extends="" Size="8">
+			<Var Name="INDEX" OrigName="Index" Type="UDINT" OrigType="UDINT" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="ENABLED" OrigName="Enabled" Type="BOOL" OrigType="BOOL" Addr="0x0[4]" Attribs="relative"/>
+			<Var Name="RUNNING" OrigName="Running" Type="BOOL" OrigType="BOOL" Addr="0x0[5]" Attribs="relative"/>
+			<Var Name="INERROR" OrigName="InError" Type="BOOL" OrigType="BOOL" Addr="0x0[6]" Attribs="relative"/>
+			<Var Name="ERRORCODE" OrigName="ErrorCode" Type="USINT" OrigType="USINT" Addr="0x0[7]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="COPMSDOSCHEDULINGDIAGNO_SLAVE" OrigName="COPMSDOSCHEDULINGDIAGNO_SLAVE" Extends="" Size="48">
+			<Var Name="LASTSDO_OK" OrigName="lastSDO_OK" Type="COPMSDOSCHEDULINGDIAGNO" OrigType="COPMSDOSCHEDULINGDIAGNO" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="LASTSDO_ERR" OrigName="lastSDO_ERR" Type="COPMSDOSCHEDULINGDIAGNO" OrigType="COPMSDOSCHEDULINGDIAGNO" Addr="0x0[24]" Attribs="relative"/>
+		</Stru>
+		<Stru Name="SWSOUTER" OrigName="swsOuter" Extends="" Size="44">
+			<Var Name="ID" OrigName="id" Type="DINT" OrigType="DINT" Addr="0x0[0]" Attribs="relative"/>
+			<Var Name="NAME" OrigName="name" Type="STRING" OrigType="STRING" Addr="0x0[4]" Attribs="relative" length="16"/>
+			<Var Name="INNER" OrigName="inner" Type="SWSINNER" OrigType="swsInner" Addr="0x0[24]" Attribs="relative"/>
+			<Var Name="VALS" OrigName="vals" Type="INT" OrigType="INT" Addr="0x0[32]" Attribs="relative" Dims="4"/>
+			<Var Name="COLOR" OrigName="color" Type="DINT" OrigType="DINT" Addr="0x0[40]" Attribs="relative" Range="swsColor"/>
+		</Stru>
+	</Structures>
+	<Enums>
+		<Enum Name="SWSCOLOR" OrigName="swsColor" baseType="DINT">
+			<Var Name="RED" OrigName="RED" Value="0"/>
+			<Var Name="GREEN" OrigName="GREEN" Value="1"/>
+			<Var Name="BLUE" OrigName="BLUE" Value="2"/>
+		</Enum>
+		<Enum Name="FS_OPENMODE" OrigName="FS_OpenMode" baseType="DINT">
+			<Var Name="FM_RT" OrigName="FM_RT" Value="0"/>
+			<Var Name="FM_WT" OrigName="FM_WT" Value="1"/>
+			<Var Name="FM_AT" OrigName="FM_AT" Value="2"/>
+			<Var Name="FM_RB" OrigName="FM_RB" Value="3"/>
+			<Var Name="FM_WB" OrigName="FM_WB" Value="4"/>
+			<Var Name="FM_AB" OrigName="FM_AB" Value="5"/>
+			<Var Name="FM_RUT" OrigName="FM_RUT" Value="6"/>
+			<Var Name="FM_WUT" OrigName="FM_WUT" Value="7"/>
+			<Var Name="FM_AUT" OrigName="FM_AUT" Value="8"/>
+			<Var Name="FM_RUB" OrigName="FM_RUB" Value="9"/>
+			<Var Name="FM_WUB" OrigName="FM_WUB" Value="10"/>
+			<Var Name="FM_AUB" OrigName="FM_AUB" Value="11"/>
+		</Enum>
+		<Enum Name="FS_SEEKMODE" OrigName="FS_SeekMode" baseType="DINT">
+			<Var Name="SEEK_SET" OrigName="SEEK_SET" Value="0"/>
+			<Var Name="SEEK_CUR" OrigName="SEEK_CUR" Value="1"/>
+			<Var Name="SEEK_END" OrigName="SEEK_END" Value="2"/>
+		</Enum>
+		<Enum Name="FS_ERROR" OrigName="FS_ERROR" baseType="DINT">
+			<Var Name="FS_NOT_IMPL_OR_NOT_SUPP" OrigName="FS_NOT_IMPL_OR_NOT_SUPP" Value="-100"/>
+			<Var Name="FS_REALTIME_NOT_ALLOWED" OrigName="FS_REALTIME_NOT_ALLOWED" Value="-1"/>
+			<Var Name="FS_NOT_MOUNTED" OrigName="FS_NOT_MOUNTED" Value="-2"/>
+			<Var Name="FS_NOERR" OrigName="FS_NOERR" Value="0"/>
+			<Var Name="EPERM" OrigName="EPERM" Value="1"/>
+			<Var Name="ENOENT" OrigName="ENOENT" Value="2"/>
+			<Var Name="ESRCH" OrigName="ESRCH" Value="3"/>
+			<Var Name="EINTR" OrigName="EINTR" Value="4"/>
+			<Var Name="EIO" OrigName="EIO" Value="5"/>
+			<Var Name="ENXIO" OrigName="ENXIO" Value="6"/>
+			<Var Name="E2BIG" OrigName="E2BIG" Value="7"/>
+			<Var Name="ENOEXEC" OrigName="ENOEXEC" Value="8"/>
+			<Var Name="EBADF" OrigName="EBADF" Value="9"/>
+			<Var Name="ECHILD" OrigName="ECHILD" Value="10"/>
+			<Var Name="EAGAIN" OrigName="EAGAIN" Value="11"/>
+			<Var Name="ENOMEM" OrigName="ENOMEM" Value="12"/>
+			<Var Name="EACCES" OrigName="EACCES" Value="13"/>
+			<Var Name="EFAULT" OrigName="EFAULT" Value="14"/>
+			<Var Name="ENOTBLK" OrigName="ENOTBLK" Value="15"/>
+			<Var Name="EBUSY" OrigName="EBUSY" Value="16"/>
+			<Var Name="EEXIST" OrigName="EEXIST" Value="17"/>
+			<Var Name="EXDEV" OrigName="EXDEV" Value="18"/>
+			<Var Name="ENODEV" OrigName="ENODEV" Value="19"/>
+			<Var Name="ENOTDIR" OrigName="ENOTDIR" Value="20"/>
+			<Var Name="EISDIR" OrigName="EISDIR" Value="21"/>
+			<Var Name="EINVAL" OrigName="EINVAL" Value="22"/>
+			<Var Name="ENFILE" OrigName="ENFILE" Value="23"/>
+			<Var Name="EMFILE" OrigName="EMFILE" Value="24"/>
+			<Var Name="ENOTTY" OrigName="ENOTTY" Value="25"/>
+			<Var Name="ETXTBSY" OrigName="ETXTBSY" Value="26"/>
+			<Var Name="EFBIG" OrigName="EFBIG" Value="27"/>
+			<Var Name="ENOSPC" OrigName="ENOSPC" Value="28"/>
+			<Var Name="ESPIPE" OrigName="ESPIPE" Value="29"/>
+			<Var Name="EROFS" OrigName="EROFS" Value="30"/>
+			<Var Name="EMLINK" OrigName="EMLINK" Value="31"/>
+			<Var Name="EPIPE" OrigName="EPIPE" Value="32"/>
+			<Var Name="EDOM" OrigName="EDOM" Value="33"/>
+			<Var Name="ERANGE" OrigName="ERANGE" Value="34"/>
+			<Var Name="EDEADLK" OrigName="EDEADLK" Value="35"/>
+			<Var Name="ENAMETOOLONG" OrigName="ENAMETOOLONG" Value="36"/>
+			<Var Name="ENOLCK" OrigName="ENOLCK" Value="37"/>
+			<Var Name="ENOSYS" OrigName="ENOSYS" Value="38"/>
+			<Var Name="ENOTEMPTY" OrigName="ENOTEMPTY" Value="39"/>
+			<Var Name="ELOOP" OrigName="ELOOP" Value="40"/>
+			<Var Name="ENOMSG" OrigName="ENOMSG" Value="42"/>
+			<Var Name="EIDRM" OrigName="EIDRM" Value="43"/>
+			<Var Name="ECHRNG" OrigName="ECHRNG" Value="44"/>
+			<Var Name="EL2NSYNC" OrigName="EL2NSYNC" Value="45"/>
+			<Var Name="EL3HLT" OrigName="EL3HLT" Value="46"/>
+			<Var Name="EL3RST" OrigName="EL3RST" Value="47"/>
+			<Var Name="ELNRNG" OrigName="ELNRNG" Value="48"/>
+			<Var Name="EUNATCH" OrigName="EUNATCH" Value="49"/>
+			<Var Name="ENOCSI" OrigName="ENOCSI" Value="50"/>
+			<Var Name="EL2HLT" OrigName="EL2HLT" Value="51"/>
+			<Var Name="EBADE" OrigName="EBADE" Value="52"/>
+			<Var Name="EBADR" OrigName="EBADR" Value="53"/>
+			<Var Name="EXFULL" OrigName="EXFULL" Value="54"/>
+			<Var Name="ENOANO" OrigName="ENOANO" Value="55"/>
+			<Var Name="EBADRQC" OrigName="EBADRQC" Value="56"/>
+			<Var Name="EBADSLT" OrigName="EBADSLT" Value="57"/>
+			<Var Name="EBFONT" OrigName="EBFONT" Value="59"/>
+			<Var Name="ENOSTR" OrigName="ENOSTR" Value="60"/>
+			<Var Name="ENODATA" OrigName="ENODATA" Value="61"/>
+			<Var Name="ETIME" OrigName="ETIME" Value="62"/>
+			<Var Name="ENOSR" OrigName="ENOSR" Value="63"/>
+			<Var Name="ENONET" OrigName="ENONET" Value="64"/>
+			<Var Name="ENOPKG" OrigName="ENOPKG" Value="65"/>
+			<Var Name="EREMOTE" OrigName="EREMOTE" Value="66"/>
+			<Var Name="ENOLINK" OrigName="ENOLINK" Value="67"/>
+			<Var Name="EADV" OrigName="EADV" Value="68"/>
+			<Var Name="ESRMNT" OrigName="ESRMNT" Value="69"/>
+			<Var Name="ECOMM" OrigName="ECOMM" Value="70"/>
+			<Var Name="EPROTO" OrigName="EPROTO" Value="71"/>
+			<Var Name="EMULTIHOP" OrigName="EMULTIHOP" Value="72"/>
+			<Var Name="EDOTDOT" OrigName="EDOTDOT" Value="73"/>
+			<Var Name="EBADMSG" OrigName="EBADMSG" Value="74"/>
+			<Var Name="EOVERFLOW" OrigName="EOVERFLOW" Value="75"/>
+			<Var Name="ENOTUNIQ" OrigName="ENOTUNIQ" Value="76"/>
+			<Var Name="EBADFD" OrigName="EBADFD" Value="77"/>
+			<Var Name="EREMCHG" OrigName="EREMCHG" Value="78"/>
+			<Var Name="ELIBACC" OrigName="ELIBACC" Value="79"/>
+			<Var Name="ELIBBAD" OrigName="ELIBBAD" Value="80"/>
+			<Var Name="ELIBSCN" OrigName="ELIBSCN" Value="81"/>
+			<Var Name="ELIBMAX" OrigName="ELIBMAX" Value="82"/>
+			<Var Name="ELIBEXEC" OrigName="ELIBEXEC" Value="83"/>
+			<Var Name="EILSEQ" OrigName="EILSEQ" Value="84"/>
+			<Var Name="ERESTART" OrigName="ERESTART" Value="85"/>
+			<Var Name="ESTRPIPE" OrigName="ESTRPIPE" Value="86"/>
+			<Var Name="EUSERS" OrigName="EUSERS" Value="87"/>
+			<Var Name="ENOTSOCK" OrigName="ENOTSOCK" Value="88"/>
+			<Var Name="EDESTADDRREQ" OrigName="EDESTADDRREQ" Value="89"/>
+			<Var Name="EMSGSIZE" OrigName="EMSGSIZE" Value="90"/>
+			<Var Name="EPROTOTYPE" OrigName="EPROTOTYPE" Value="91"/>
+			<Var Name="ENOPROTOOPT" OrigName="ENOPROTOOPT" Value="92"/>
+			<Var Name="EPROTONOSUPPORT" OrigName="EPROTONOSUPPORT" Value="93"/>
+			<Var Name="ESOCKTNOSUPPORT" OrigName="ESOCKTNOSUPPORT" Value="94"/>
+			<Var Name="EOPNOTSUPP" OrigName="EOPNOTSUPP" Value="95"/>
+			<Var Name="EPFNOSUPPORT" OrigName="EPFNOSUPPORT" Value="96"/>
+			<Var Name="EAFNOSUPPORT" OrigName="EAFNOSUPPORT" Value="97"/>
+			<Var Name="EADDRINUSE" OrigName="EADDRINUSE" Value="98"/>
+			<Var Name="EADDRNOTAVAIL" OrigName="EADDRNOTAVAIL" Value="99"/>
+			<Var Name="ENETDOWN" OrigName="ENETDOWN" Value="100"/>
+			<Var Name="ENETUNREACH" OrigName="ENETUNREACH" Value="101"/>
+			<Var Name="ENETRESET" OrigName="ENETRESET" Value="102"/>
+			<Var Name="ECONNABORTED" OrigName="ECONNABORTED" Value="103"/>
+			<Var Name="ECONNRESET" OrigName="ECONNRESET" Value="104"/>
+			<Var Name="ENOBUFS" OrigName="ENOBUFS" Value="105"/>
+			<Var Name="EISCONN" OrigName="EISCONN" Value="106"/>
+			<Var Name="ENOTCONN" OrigName="ENOTCONN" Value="107"/>
+			<Var Name="ESHUTDOWN" OrigName="ESHUTDOWN" Value="108"/>
+			<Var Name="ETOOMANYREFS" OrigName="ETOOMANYREFS" Value="109"/>
+			<Var Name="ETIMEDOUT" OrigName="ETIMEDOUT" Value="110"/>
+			<Var Name="ECONNREFUSED" OrigName="ECONNREFUSED" Value="111"/>
+			<Var Name="EHOSTDOWN" OrigName="EHOSTDOWN" Value="112"/>
+			<Var Name="EHOSTUNREACH" OrigName="EHOSTUNREACH" Value="113"/>
+			<Var Name="EALREADY" OrigName="EALREADY" Value="114"/>
+			<Var Name="EINPROGRESS" OrigName="EINPROGRESS" Value="115"/>
+			<Var Name="ESTALE" OrigName="ESTALE" Value="116"/>
+			<Var Name="EUCLEAN" OrigName="EUCLEAN" Value="117"/>
+			<Var Name="ENOTNAM" OrigName="ENOTNAM" Value="118"/>
+			<Var Name="ENAVAIL" OrigName="ENAVAIL" Value="119"/>
+			<Var Name="EISNAM" OrigName="EISNAM" Value="120"/>
+			<Var Name="EREMOTEIO" OrigName="EREMOTEIO" Value="121"/>
+			<Var Name="EDQUOT" OrigName="EDQUOT" Value="122"/>
+			<Var Name="ENOMEDIUM" OrigName="ENOMEDIUM" Value="123"/>
+			<Var Name="EMEDIUMTYPE" OrigName="EMEDIUMTYPE" Value="124"/>
+			<Var Name="ECANCELED" OrigName="ECANCELED" Value="125"/>
+			<Var Name="ENOKEY" OrigName="ENOKEY" Value="126"/>
+			<Var Name="EKEYEXPIRED" OrigName="EKEYEXPIRED" Value="127"/>
+			<Var Name="EKEYREVOKED" OrigName="EKEYREVOKED" Value="128"/>
+			<Var Name="EKEYREJECTED" OrigName="EKEYREJECTED" Value="129"/>
+			<Var Name="EOWNERDEAD" OrigName="EOWNERDEAD" Value="130"/>
+			<Var Name="ENOTRECOVERABLE" OrigName="ENOTRECOVERABLE" Value="131"/>
+			<Var Name="ERFKILL" OrigName="ERFKILL" Value="132"/>
+			<Var Name="EHWPOISON" OrigName="EHWPOISON" Value="133"/>
+		</Enum>
+		<Enum Name="COPM_CMD" OrigName="COPM_CMD" baseType="DINT">
+			<Var Name="NMT_START_CS" OrigName="NMT_START_CS" Value="1"/>
+			<Var Name="NMT_STOP_CS" OrigName="NMT_STOP_CS" Value="2"/>
+			<Var Name="NMT_PRE_OP_CS" OrigName="NMT_PRE_OP_CS" Value="128"/>
+			<Var Name="NMT_RESET_ND_CS" OrigName="NMT_RESET_ND_CS" Value="129"/>
+			<Var Name="NMT_RESET_COM_CS" OrigName="NMT_RESET_COM_CS" Value="130"/>
+		</Enum>
+		<Enum Name="COPM_ESI_VALUE" OrigName="COPM_ESI_VALUE" baseType="DINT">
+			<Var Name="COPM_E_OK" OrigName="COPM_E_OK" Value="0"/>
+			<Var Name="COPM_E_GENERIC" OrigName="COPM_E_GENERIC" Value="-200"/>
+			<Var Name="COPM_E_NODE" OrigName="COPM_E_NODE" Value="-201"/>
+			<Var Name="COPM_E_NOTALLOWEDINTIMEDTASK" OrigName="COPM_E_NOTALLOWEDINTIMEDTASK" Value="-212"/>
+		</Enum>
+		<Enum Name="COPM_EVENT_ID" OrigName="COPM_EVENT_ID" baseType="DINT">
+			<Var Name="COPM_EVENT_MASTER_RESYNC" OrigName="COPM_EVENT_MASTER_RESYNC" Value="0"/>
+			<Var Name="COPM_EVENT_SLAVE_RESYNC" OrigName="COPM_EVENT_SLAVE_RESYNC" Value="1"/>
+			<Var Name="COPM_EVENT_EMERGENCY" OrigName="COPM_EVENT_EMERGENCY" Value="2"/>
+			<Var Name="COPM_EVENT_NODE_STATUS_CHANGED" OrigName="COPM_EVENT_NODE_STATUS_CHANGED" Value="3"/>
+			<Var Name="COPM_EVENT_SDO_FAIL" OrigName="COPM_EVENT_SDO_FAIL" Value="4"/>
+			<Var Name="COPM_EVENT_PDO_ERROR" OrigName="COPM_EVENT_PDO_ERROR" Value="5"/>
+			<Var Name="COPM_EVENT_TOGGLE_BIT_ERROR" OrigName="COPM_EVENT_TOGGLE_BIT_ERROR" Value="6"/>
+		</Enum>
+		<Enum Name="COPM_EVENT_PDO_ERROR_DESCR" OrigName="COPM_EVENT_PDO_ERROR_DESCR" baseType="DINT">
+			<Var Name="COPM_EVENT_PDO_ERROR_DESCR_NONE" OrigName="COPM_EVENT_PDO_ERROR_DESCR_NONE" Value="0"/>
+			<Var Name="COPM_EVENT_PDO_ERROR_DESCR_PDO_RX_CAN_LEN_LT_PDO_CFG" OrigName="COPM_EVENT_PDO_ERROR_DESCR_PDO_RX_CAN_LEN_LT_PDO_CFG" Value="1"/>
+		</Enum>
+		<Enum Name="COPM_BOOT_ERR" OrigName="COPM_BOOT_ERR" baseType="DINT">
+			<Var Name="COPM_BOOT_OK" OrigName="COPM_BOOT_OK" Value="0"/>
+			<Var Name="COPM_BOOT_ERR_A_SLAVE_NOT_FOUND" OrigName="COPM_BOOT_ERR_A_SLAVE_NOT_FOUND" Value="1"/>
+			<Var Name="COPM_BOOT_ERR_B_DEVICETYPE_NO_RESPONSE" OrigName="COPM_BOOT_ERR_B_DEVICETYPE_NO_RESPONSE" Value="2"/>
+			<Var Name="COPM_BOOT_ERR_C_DEVICETYPE_MISMATCH" OrigName="COPM_BOOT_ERR_C_DEVICETYPE_MISMATCH" Value="3"/>
+			<Var Name="COPM_BOOT_ERR_D_VENDORID_MISMATCH" OrigName="COPM_BOOT_ERR_D_VENDORID_MISMATCH" Value="4"/>
+			<Var Name="COPM_BOOT_ERR_E_SLAVE_HB_STATE_NOT_RECEIVED" OrigName="COPM_BOOT_ERR_E_SLAVE_HB_STATE_NOT_RECEIVED" Value="5"/>
+			<Var Name="COPM_BOOT_ERR_F_SLAVE_NMT_STATE_NOT_RECEIVED" OrigName="COPM_BOOT_ERR_F_SLAVE_NMT_STATE_NOT_RECEIVED" Value="6"/>
+			<Var Name="COPM_BOOT_ERR_G_DATETIME_NOT_CONFIGURED" OrigName="COPM_BOOT_ERR_G_DATETIME_NOT_CONFIGURED" Value="7"/>
+			<Var Name="COPM_BOOT_ERR_H_DATETIME_NOT_MATCH_UPD_NOT_ALLOWED" OrigName="COPM_BOOT_ERR_H_DATETIME_NOT_MATCH_UPD_NOT_ALLOWED" Value="8"/>
+			<Var Name="COPM_BOOT_ERR_I_DATETIME_NOT_MATCH_UPD_FAILED" OrigName="COPM_BOOT_ERR_I_DATETIME_NOT_MATCH_UPD_FAILED" Value="9"/>
+			<Var Name="COPM_BOOT_ERR_J_AUTO_CFG_DOWNLOAD_FAILED" OrigName="COPM_BOOT_ERR_J_AUTO_CFG_DOWNLOAD_FAILED" Value="10"/>
+			<Var Name="COPM_BOOT_ERR_K_SLAVE_STATE_NOT_RECEIVED_ERR_CTRL" OrigName="COPM_BOOT_ERR_K_SLAVE_STATE_NOT_RECEIVED_ERR_CTRL" Value="11"/>
+			<Var Name="COPM_BOOT_ERR_L_SLAVE_NOT_OPERATIONAL" OrigName="COPM_BOOT_ERR_L_SLAVE_NOT_OPERATIONAL" Value="12"/>
+			<Var Name="COPM_BOOT_ERR_M_PRODUCTCODE_MISMATCH" OrigName="COPM_BOOT_ERR_M_PRODUCTCODE_MISMATCH" Value="13"/>
+			<Var Name="COPM_BOOT_ERR_N_REVNUM_MISMATCH" OrigName="COPM_BOOT_ERR_N_REVNUM_MISMATCH" Value="14"/>
+			<Var Name="COPM_BOOT_ERR_O_SERIALNUM_MISMATCH" OrigName="COPM_BOOT_ERR_O_SERIALNUM_MISMATCH" Value="15"/>
+			<Var Name="COPM_BOOT_ERR_P_SKIPPED_BY_USER" OrigName="COPM_BOOT_ERR_P_SKIPPED_BY_USER" Value="16"/>
+		</Enum>
+		<Enum Name="COPM_NET_STATUS" OrigName="COPM_NET_STATUS" baseType="DINT">
+			<Var Name="COPM_NET_ST_UNKOWN" OrigName="COPM_NET_ST_UNKOWN" Value="0"/>
+			<Var Name="COPM_NET_ST_MISSING" OrigName="COPM_NET_ST_MISSING" Value="1"/>
+			<Var Name="COPM_NET_ST_STOPPED" OrigName="COPM_NET_ST_STOPPED" Value="4"/>
+			<Var Name="COPM_NET_ST_OPERATIONAL" OrigName="COPM_NET_ST_OPERATIONAL" Value="5"/>
+			<Var Name="COPM_NET_ST_RESET" OrigName="COPM_NET_ST_RESET" Value="6"/>
+			<Var Name="COPM_NET_ST_RESET_COMM" OrigName="COPM_NET_ST_RESET_COMM" Value="7"/>
+			<Var Name="COPM_NET_ST_PRE_OPERATIONAL" OrigName="COPM_NET_ST_PRE_OPERATIONAL" Value="127"/>
+		</Enum>
+		<Enum Name="COPM_MST_STATUS" OrigName="COPM_MST_STATUS" baseType="DINT">
+			<Var Name="COPM_MST_ST_UNKNOWN" OrigName="COPM_MST_ST_UNKNOWN" Value="0"/>
+			<Var Name="COPM_MST_ST_NOT_INITIALIZED" OrigName="COPM_MST_ST_NOT_INITIALIZED" Value="1"/>
+			<Var Name="COPM_MST_ST_RESET" OrigName="COPM_MST_ST_RESET" Value="2"/>
+			<Var Name="COPM_MST_ST_BOOTING_NETWORK" OrigName="COPM_MST_ST_BOOTING_NETWORK" Value="3"/>
+			<Var Name="COPM_MST_ST_BOOTUP_ERROR" OrigName="COPM_MST_ST_BOOTUP_ERROR" Value="4"/>
+			<Var Name="COPM_MST_ST_STOPPED" OrigName="COPM_MST_ST_STOPPED" Value="5"/>
+			<Var Name="COPM_MST_ST_PRE_OPERATIONAL" OrigName="COPM_MST_ST_PRE_OPERATIONAL" Value="6"/>
+			<Var Name="COPM_MST_ST_OPERATIONAL" OrigName="COPM_MST_ST_OPERATIONAL" Value="7"/>
+		</Enum>
+		<Enum Name="MB_RTU_NETWORK_ID" OrigName="MB_RTU_NETWORK_ID" baseType="DINT">
+			<Var Name="MB_RTU_NETWORK_0" OrigName="MB_RTU_NETWORK_0" Value="0"/>
+			<Var Name="MB_RTU_NETWORK_1" OrigName="MB_RTU_NETWORK_1" Value="1"/>
+			<Var Name="MB_RTU_NETWORK_2" OrigName="MB_RTU_NETWORK_2" Value="2"/>
+			<Var Name="MB_RTU_NETWORK_3" OrigName="MB_RTU_NETWORK_3" Value="3"/>
+			<Var Name="MB_RTU_NETWORKS" OrigName="MB_RTU_NETWORKS" Value="4"/>
+		</Enum>
+		<Enum Name="MB_DATA_TYPE" OrigName="MB_DATA_TYPE" baseType="DINT">
+			<Var Name="DATA_T_SINT" OrigName="DATA_T_SINT" Value="0"/>
+			<Var Name="DATA_T_USINT" OrigName="DATA_T_USINT" Value="1"/>
+			<Var Name="DATA_T_BYTE" OrigName="DATA_T_BYTE" Value="2"/>
+			<Var Name="DATA_T_INT" OrigName="DATA_T_INT" Value="3"/>
+			<Var Name="DATA_T_UINT" OrigName="DATA_T_UINT" Value="4"/>
+			<Var Name="DATA_T_WORD" OrigName="DATA_T_WORD" Value="5"/>
+			<Var Name="DATA_T_DINT" OrigName="DATA_T_DINT" Value="6"/>
+			<Var Name="DATA_T_UDINT" OrigName="DATA_T_UDINT" Value="7"/>
+			<Var Name="DATA_T_DWORD" OrigName="DATA_T_DWORD" Value="8"/>
+			<Var Name="DATA_T_REAL" OrigName="DATA_T_REAL" Value="9"/>
+			<Var Name="DATA_T_BOOL" OrigName="DATA_T_BOOL" Value="10"/>
+		</Enum>
+		<Enum Name="MB_ESI_VALUE" OrigName="MB_ESI_VALUE" baseType="DINT">
+			<Var Name="MB_E_OK" OrigName="MB_E_OK" Value="0"/>
+			<Var Name="MB_E_SYS" OrigName="MB_E_SYS" Value="-300"/>
+			<Var Name="MB_E_NODE" OrigName="MB_E_NODE" Value="-301"/>
+			<Var Name="MB_E_NODEEXIST" OrigName="MB_E_NODEEXIST" Value="-302"/>
+			<Var Name="MB_E_NODENOTEXIST" OrigName="MB_E_NODENOTEXIST" Value="-303"/>
+			<Var Name="MB_E_ADDR" OrigName="MB_E_ADDR" Value="-304"/>
+			<Var Name="MB_E_ADDREXIST" OrigName="MB_E_ADDREXIST" Value="-305"/>
+			<Var Name="MB_E_IMGBLOCKINV" OrigName="MB_E_IMGBLOCKINV" Value="-306"/>
+			<Var Name="MB_E_IMGTYPEINV" OrigName="MB_E_IMGTYPEINV" Value="-307"/>
+			<Var Name="MB_E_IMGSIZEINV" OrigName="MB_E_IMGSIZEINV" Value="-308"/>
+			<Var Name="MB_E_IMGADDRINV" OrigName="MB_E_IMGADDRINV" Value="-309"/>
+			<Var Name="MB_E_IMGOVR" OrigName="MB_E_IMGOVR" Value="-310"/>
+			<Var Name="MB_E_DATATYPE" OrigName="MB_E_DATATYPE" Value="-311"/>
+			<Var Name="MB_E_IMGBLOCKNOTFOUND" OrigName="MB_E_IMGBLOCKNOTFOUND" Value="-312"/>
+			<Var Name="MB_E_PLCBLOCKNOTFOUND" OrigName="MB_E_PLCBLOCKNOTFOUND" Value="-313"/>
+			<Var Name="MB_E_IMGBROADCAST" OrigName="MB_E_IMGBROADCAST" Value="-314"/>
+			<Var Name="MB_E_IMGONESHOTINV" OrigName="MB_E_IMGONESHOTINV" Value="-315"/>
+			<Var Name="MB_E_PARAMDBVALINV" OrigName="MB_E_PARAMDBVALINV" Value="-316"/>
+			<Var Name="MB_E_STOPPED" OrigName="MB_E_STOPPED" Value="-317"/>
+			<Var Name="MB_E_PROTOCOL" OrigName="MB_E_PROTOCOL" Value="-320"/>
+			<Var Name="MB_E_IDE" OrigName="MB_E_IDE" Value="-321"/>
+			<Var Name="MB_E_ILLEGALFUNCTION" OrigName="MB_E_ILLEGALFUNCTION" Value="-322"/>
+			<Var Name="MB_E_ILLEGALDATAADDR" OrigName="MB_E_ILLEGALDATAADDR" Value="-323"/>
+			<Var Name="MB_E_ILLEGALDATAVALUE" OrigName="MB_E_ILLEGALDATAVALUE" Value="-324"/>
+			<Var Name="MB_E_SLAVEDEVICEFAILURE" OrigName="MB_E_SLAVEDEVICEFAILURE" Value="-325"/>
+			<Var Name="MB_E_ACKNOWLEDGE" OrigName="MB_E_ACKNOWLEDGE" Value="-326"/>
+			<Var Name="MB_E_SLAVEDEVICEBUSY" OrigName="MB_E_SLAVEDEVICEBUSY" Value="-327"/>
+			<Var Name="MB_E_MEMORYPARITYERROR" OrigName="MB_E_MEMORYPARITYERROR" Value="-328"/>
+			<Var Name="MB_E_GATEWAYPATHUNAV" OrigName="MB_E_GATEWAYPATHUNAV" Value="-329"/>
+			<Var Name="MB_E_GATEWAYDEVICEFAILED" OrigName="MB_E_GATEWAYDEVICEFAILED" Value="-330"/>
+			<Var Name="MB_E_TIMEOUT" OrigName="MB_E_TIMEOUT" Value="-331"/>
+			<Var Name="MB_E_ILLEGALDATAPROTOCOL" OrigName="MB_E_ILLEGALDATAPROTOCOL" Value="-332"/>
+			<Var Name="MB_E_COMMUNICATION" OrigName="MB_E_COMMUNICATION" Value="-333"/>
+			<Var Name="MB_E_SWITCHEDOFF" OrigName="MB_E_SWITCHEDOFF" Value="-335"/>
+			<Var Name="MB_E_NOTALLOWEDINTIMEDTASK" OrigName="MB_E_NOTALLOWEDINTIMEDTASK" Value="-336"/>
+			<Var Name="MB_E_NEGATIVEACKNOWLEDGE" OrigName="MB_E_NEGATIVEACKNOWLEDGE" Value="-337"/>
+			<Var Name="MB_E_CHECKSUM" OrigName="MB_E_CHECKSUM" Value="-338"/>
+			<Var Name="MB_E_NETWORK" OrigName="MB_E_NETWORK" Value="-339"/>
+			<Var Name="MB_E_CMDBUFFERSIZEERROR" OrigName="MB_E_CMDBUFFERSIZEERROR" Value="-340"/>
+			<Var Name="MB_E_CMDBUFFERERROR" OrigName="MB_E_CMDBUFFERERROR" Value="-341"/>
+			<Var Name="MB_E_CMDBUFFERTOOSMALL" OrigName="MB_E_CMDBUFFERTOOSMALL" Value="-342"/>
+			<Var Name="MB_E_CMDSAMEBUFFER" OrigName="MB_E_CMDSAMEBUFFER" Value="-343"/>
+			<Var Name="MB_E_CMDPARAMERROR" OrigName="MB_E_CMDPARAMERROR" Value="-344"/>
+			<Var Name="MB_E_NOCONNSLOTAVAILABLE" OrigName="MB_E_NOCONNSLOTAVAILABLE" Value="-345"/>
+			<Var Name="MB_E_NOCONNSYSTEMBUSY" OrigName="MB_E_NOCONNSYSTEMBUSY" Value="-346"/>
+			<Var Name="MB_E_REQUESTMISMATCH" OrigName="MB_E_REQUESTMISMATCH" Value="-347"/>
+		</Enum>
+		<Enum Name="MB_ASYNC_RQ_STATUS" OrigName="MB_ASYNC_RQ_STATUS" baseType="DINT">
+			<Var Name="MB_ASYNC_RQ_UNKNOWN" OrigName="MB_ASYNC_RQ_UNKNOWN" Value="0"/>
+			<Var Name="MB_ASYNC_RQ_ERROR" OrigName="MB_ASYNC_RQ_ERROR" Value="1"/>
+			<Var Name="MB_ASYNC_RQ_SET" OrigName="MB_ASYNC_RQ_SET" Value="2"/>
+			<Var Name="MB_ASYNC_RQ_BUSY" OrigName="MB_ASYNC_RQ_BUSY" Value="3"/>
+			<Var Name="MB_ASYNC_RQ_DONE" OrigName="MB_ASYNC_RQ_DONE" Value="4"/>
+			<Var Name="MB_ASYNC_RQ_MISMATCH" OrigName="MB_ASYNC_RQ_MISMATCH" Value="5"/>
+		</Enum>
+		<Enum Name="MB_COMPORT_SETTING_DATABITS_ENUM" OrigName="MB_COMPORT_SETTING_DATABITS_ENUM" baseType="DINT">
+			<Var Name="MB_COMPORT_SETTING_DATABITS_7" OrigName="MB_COMPORT_SETTING_DATABITS_7" Value="7"/>
+			<Var Name="MB_COMPORT_SETTING_DATABITS_8" OrigName="MB_COMPORT_SETTING_DATABITS_8" Value="8"/>
+			<Var Name="MB_COMPORT_SETTING_DATABITS_UNKNOWN" OrigName="MB_COMPORT_SETTING_DATABITS_UNKNOWN" Value="255"/>
+		</Enum>
+		<Enum Name="MB_COMPORT_SETTING_PARITY_ENUM" OrigName="MB_COMPORT_SETTING_PARITY_ENUM" baseType="DINT">
+			<Var Name="MB_COMPORT_SETTING_PARITY_NONE" OrigName="MB_COMPORT_SETTING_PARITY_NONE" Value="0"/>
+			<Var Name="MB_COMPORT_SETTING_PARITY_ODD" OrigName="MB_COMPORT_SETTING_PARITY_ODD" Value="1"/>
+			<Var Name="MB_COMPORT_SETTING_PARITY_EVEN" OrigName="MB_COMPORT_SETTING_PARITY_EVEN" Value="2"/>
+			<Var Name="MB_COMPORT_SETTING_PARITY_UNKNOWN" OrigName="MB_COMPORT_SETTING_PARITY_UNKNOWN" Value="255"/>
+		</Enum>
+		<Enum Name="MB_COMPORT_SETTING_RIS_ENUM" OrigName="MB_COMPORT_SETTING_RIS_ENUM" baseType="DINT">
+			<Var Name="MB_COMPORT_SETTING_RIS_OK" OrigName="MB_COMPORT_SETTING_RIS_OK" Value="0"/>
+			<Var Name="MB_COMPORT_SETTING_ERR_INVALID_NETID" OrigName="MB_COMPORT_SETTING_ERR_INVALID_NETID" Value="1"/>
+			<Var Name="MB_COMPORT_SETTING_ERR_NO_MODBUS" OrigName="MB_COMPORT_SETTING_ERR_NO_MODBUS" Value="2"/>
+			<Var Name="MB_COMPORT_SETTING_ERR_PARAM_PARITY" OrigName="MB_COMPORT_SETTING_ERR_PARAM_PARITY" Value="3"/>
+			<Var Name="MB_COMPORT_SETTING_ERR_PARAM_DATABITS" OrigName="MB_COMPORT_SETTING_ERR_PARAM_DATABITS" Value="4"/>
+			<Var Name="MB_COMPORT_SETTING_ERR_PARAM_STOPBITS" OrigName="MB_COMPORT_SETTING_ERR_PARAM_STOPBITS" Value="5"/>
+			<Var Name="MB_COMPORT_SETTING_ERR_REQUEST_ALREADY_SET" OrigName="MB_COMPORT_SETTING_ERR_REQUEST_ALREADY_SET" Value="6"/>
+		</Enum>
+		<Enum Name="MB_COMPORT_SETTING_STOPBITS_ENUM" OrigName="MB_COMPORT_SETTING_STOPBITS_ENUM" baseType="DINT">
+			<Var Name="MB_COMPORT_SETTING_STOPBITS_1" OrigName="MB_COMPORT_SETTING_STOPBITS_1" Value="1"/>
+			<Var Name="MB_COMPORT_SETTING_STOPBITS_2" OrigName="MB_COMPORT_SETTING_STOPBITS_2" Value="2"/>
+			<Var Name="MB_COMPORT_SETTING_STOPBITS_UNKNOWN" OrigName="MB_COMPORT_SETTING_STOPBITS_UNKNOWN" Value="255"/>
+		</Enum>
+		<Enum Name="MBTCP_ASYNC_RQ_STATUS" OrigName="MBTCP_ASYNC_RQ_STATUS" baseType="DINT">
+			<Var Name="MBTCP_ASYNC_RQ_UNKNOWN" OrigName="MBTCP_ASYNC_RQ_UNKNOWN" Value="0"/>
+			<Var Name="MBTCP_ASYNC_RQ_ERROR" OrigName="MBTCP_ASYNC_RQ_ERROR" Value="1"/>
+			<Var Name="MBTCP_ASYNC_RQ_SET" OrigName="MBTCP_ASYNC_RQ_SET" Value="2"/>
+			<Var Name="MBTCP_ASYNC_RQ_BUSY" OrigName="MBTCP_ASYNC_RQ_BUSY" Value="3"/>
+			<Var Name="MBTCP_ASYNC_RQ_DONE" OrigName="MBTCP_ASYNC_RQ_DONE" Value="4"/>
+			<Var Name="MBTCP_ASYNC_RQ_MISMATCH" OrigName="MBTCP_ASYNC_RQ_MISMATCH" Value="5"/>
+		</Enum>
+		<Enum Name="MBTCP_DATA_TYPE" OrigName="MBTCP_DATA_TYPE" baseType="DINT">
+			<Var Name="MBTCP_DATA_T_SINT" OrigName="MBTCP_DATA_T_SINT" Value="0"/>
+			<Var Name="MBTCP_DATA_T_USINT" OrigName="MBTCP_DATA_T_USINT" Value="1"/>
+			<Var Name="MBTCP_DATA_T_BYTE" OrigName="MBTCP_DATA_T_BYTE" Value="2"/>
+			<Var Name="MBTCP_DATA_T_INT" OrigName="MBTCP_DATA_T_INT" Value="3"/>
+			<Var Name="MBTCP_DATA_T_UINT" OrigName="MBTCP_DATA_T_UINT" Value="4"/>
+			<Var Name="MBTCP_DATA_T_WORD" OrigName="MBTCP_DATA_T_WORD" Value="5"/>
+			<Var Name="MBTCP_DATA_T_DINT" OrigName="MBTCP_DATA_T_DINT" Value="6"/>
+			<Var Name="MBTCP_DATA_T_UDINT" OrigName="MBTCP_DATA_T_UDINT" Value="7"/>
+			<Var Name="MBTCP_DATA_T_DWORD" OrigName="MBTCP_DATA_T_DWORD" Value="8"/>
+			<Var Name="MBTCP_DATA_T_REAL" OrigName="MBTCP_DATA_T_REAL" Value="9"/>
+			<Var Name="MBTCP_DATA_T_BOOL" OrigName="MBTCP_DATA_T_BOOL" Value="10"/>
+		</Enum>
+		<Enum Name="MBTCP_ESI_VALUE" OrigName="MBTCP_ESI_VALUE" baseType="DINT">
+			<Var Name="MBTCP_E_OK" OrigName="MBTCP_E_OK" Value="0"/>
+			<Var Name="MBTCP_E_SYS" OrigName="MBTCP_E_SYS" Value="-300"/>
+			<Var Name="MBTCP_E_NODE" OrigName="MBTCP_E_NODE" Value="-301"/>
+			<Var Name="MBTCP_E_NODEEXIST" OrigName="MBTCP_E_NODEEXIST" Value="-302"/>
+			<Var Name="MBTCP_E_NODENOTEXIST" OrigName="MBTCP_E_NODENOTEXIST" Value="-303"/>
+			<Var Name="MBTCP_E_ADDR" OrigName="MBTCP_E_ADDR" Value="-304"/>
+			<Var Name="MBTCP_E_ADDREXIST" OrigName="MBTCP_E_ADDREXIST" Value="-305"/>
+			<Var Name="MBTCP_E_IMGBLOCKINV" OrigName="MBTCP_E_IMGBLOCKINV" Value="-306"/>
+			<Var Name="MBTCP_E_IMGTYPEINV" OrigName="MBTCP_E_IMGTYPEINV" Value="-307"/>
+			<Var Name="MBTCP_E_IMGSIZEINV" OrigName="MBTCP_E_IMGSIZEINV" Value="-308"/>
+			<Var Name="MBTCP_E_IMGADDRINV" OrigName="MBTCP_E_IMGADDRINV" Value="-309"/>
+			<Var Name="MBTCP_E_IMGOVR" OrigName="MBTCP_E_IMGOVR" Value="-310"/>
+			<Var Name="MBTCP_E_DATATYPE" OrigName="MBTCP_E_DATATYPE" Value="-311"/>
+			<Var Name="MBTCP_E_IMGBLOCKNOTFOUND" OrigName="MBTCP_E_IMGBLOCKNOTFOUND" Value="-312"/>
+			<Var Name="MBTCP_E_PLCBLOCKNOTFOUND" OrigName="MBTCP_E_PLCBLOCKNOTFOUND" Value="-313"/>
+			<Var Name="MBTCP_E_IMGBROADCAST" OrigName="MBTCP_E_IMGBROADCAST" Value="-314"/>
+			<Var Name="MBTCP_E_IMGONESHOTINV" OrigName="MBTCP_E_IMGONESHOTINV" Value="-315"/>
+			<Var Name="MBTCP_E_PARAMDBVALINV" OrigName="MBTCP_E_PARAMDBVALINV" Value="-316"/>
+			<Var Name="MBTCP_E_STOPPED" OrigName="MBTCP_E_STOPPED" Value="-317"/>
+			<Var Name="MBTCP_E_PROTOCOL" OrigName="MBTCP_E_PROTOCOL" Value="-320"/>
+			<Var Name="MBTCP_E_IDE" OrigName="MBTCP_E_IDE" Value="-321"/>
+			<Var Name="MBTCP_E_ILLEGALFUNCTION" OrigName="MBTCP_E_ILLEGALFUNCTION" Value="-322"/>
+			<Var Name="MBTCP_E_ILLEGALDATAADDR" OrigName="MBTCP_E_ILLEGALDATAADDR" Value="-323"/>
+			<Var Name="MBTCP_E_ILLEGALDATAVALUE" OrigName="MBTCP_E_ILLEGALDATAVALUE" Value="-324"/>
+			<Var Name="MBTCP_E_SLAVEDEVICEFAILURE" OrigName="MBTCP_E_SLAVEDEVICEFAILURE" Value="-325"/>
+			<Var Name="MBTCP_E_ACKNOWLEDGE" OrigName="MBTCP_E_ACKNOWLEDGE" Value="-326"/>
+			<Var Name="MBTCP_E_SLAVEDEVICEBUSY" OrigName="MBTCP_E_SLAVEDEVICEBUSY" Value="-327"/>
+			<Var Name="MBTCP_E_MEMORYPARITYERROR" OrigName="MBTCP_E_MEMORYPARITYERROR" Value="-328"/>
+			<Var Name="MBTCP_E_GATEWAYPATHUNAV" OrigName="MBTCP_E_GATEWAYPATHUNAV" Value="-329"/>
+			<Var Name="MBTCP_E_GATEWAYDEVICEFAILED" OrigName="MBTCP_E_GATEWAYDEVICEFAILED" Value="-330"/>
+			<Var Name="MBTCP_E_TIMEOUT" OrigName="MBTCP_E_TIMEOUT" Value="-331"/>
+			<Var Name="MBTCP_E_ILLEGALDATAPROTOCOL" OrigName="MBTCP_E_ILLEGALDATAPROTOCOL" Value="-332"/>
+			<Var Name="MBTCP_E_COMMUNICATION" OrigName="MBTCP_E_COMMUNICATION" Value="-333"/>
+			<Var Name="MBTCP_E_CONNECTION" OrigName="MBTCP_E_CONNECTION" Value="-334"/>
+			<Var Name="MBTCP_E_SWITCHEDOFF" OrigName="MBTCP_E_SWITCHEDOFF" Value="-335"/>
+			<Var Name="MBTCP_E_NOTALLOWEDINTIMEDTASK" OrigName="MBTCP_E_NOTALLOWEDINTIMEDTASK" Value="-336"/>
+			<Var Name="MBTCP_E_NEGATIVEACKNOWLEDGE" OrigName="MBTCP_E_NEGATIVEACKNOWLEDGE" Value="-337"/>
+			<Var Name="MBTCP_E_CHECKSUM" OrigName="MBTCP_E_CHECKSUM" Value="-338"/>
+			<Var Name="MBTCP_E_NETWORK" OrigName="MBTCP_E_NETWORK" Value="-339"/>
+			<Var Name="MBTCP_E_CMDBUFFERSIZEERROR" OrigName="MBTCP_E_CMDBUFFERSIZEERROR" Value="-340"/>
+			<Var Name="MBTCP_E_CMDBUFFERERROR" OrigName="MBTCP_E_CMDBUFFERERROR" Value="-341"/>
+			<Var Name="MBTCP_E_CMDBUFFERTOOSMALL" OrigName="MBTCP_E_CMDBUFFERTOOSMALL" Value="-342"/>
+			<Var Name="MBTCP_E_CMDSAMEBUFFER" OrigName="MBTCP_E_CMDSAMEBUFFER" Value="-343"/>
+			<Var Name="MBTCP_E_CMDPARAMERROR" OrigName="MBTCP_E_CMDPARAMERROR" Value="-344"/>
+			<Var Name="MBTCP_E_NOCONNSLOTAVAILABLE" OrigName="MBTCP_E_NOCONNSLOTAVAILABLE" Value="-345"/>
+			<Var Name="MBTCP_E_NOCONNSYSTEMBUSY" OrigName="MBTCP_E_NOCONNSYSTEMBUSY" Value="-346"/>
+			<Var Name="MBTCP_E_REQUESTMISMATCH" OrigName="MBTCP_E_REQUESTMISMATCH" Value="-347"/>
+		</Enum>
+		<Enum Name="MBTCP_CONNECTION_RQ_STATUS" OrigName="MBTCP_CONNECTION_RQ_STATUS" baseType="DINT">
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_IDLE" OrigName="MBTCP_CONNECTION_RQ_STATUS_IDLE" Value="0"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_START" OrigName="MBTCP_CONNECTION_RQ_STATUS_START" Value="1"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_IN_PROGRESS" OrigName="MBTCP_CONNECTION_RQ_STATUS_IN_PROGRESS" Value="2"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CONNECTED" OrigName="MBTCP_CONNECTION_RQ_STATUS_CONNECTED" Value="3"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CANNOT_CONNECT" OrigName="MBTCP_CONNECTION_RQ_STATUS_CANNOT_CONNECT" Value="4"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_NODE" OrigName="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_NODE" Value="5"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_NODE_NOT_EXISTS" OrigName="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_NODE_NOT_EXISTS" Value="6"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_INVALID_STATUS" OrigName="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_INVALID_STATUS" Value="7"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_MASTER_NOT_RUNNING" OrigName="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_MASTER_NOT_RUNNING" Value="8"/>
+			<Var Name="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_MISMATCH" OrigName="MBTCP_CONNECTION_RQ_STATUS_CMD_ERROR_MISMATCH" Value="9"/>
+		</Enum>
+		<Enum Name="MBTCP_DISCONNECTION_RQ_STATUS" OrigName="MBTCP_DISCONNECTION_RQ_STATUS" baseType="DINT">
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_IDLE" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_IDLE" Value="0"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_START" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_START" Value="1"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_IN_PROGRESS" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_IN_PROGRESS" Value="2"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_DISCONNECTED" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_DISCONNECTED" Value="3"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_CANNOT_DISCONNECT" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_CANNOT_DISCONNECT" Value="4"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_NODE" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_NODE" Value="5"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_NODE_NOT_EXISTS" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_NODE_NOT_EXISTS" Value="6"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_INVALID_STATUS" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_INVALID_STATUS" Value="7"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_MASTER_NOT_RUNNING" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_MASTER_NOT_RUNNING" Value="8"/>
+			<Var Name="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_MISMATCH" OrigName="MBTCP_DISCONNECTION_RQ_STATUS_CMD_ERROR_MISMATCH" Value="9"/>
+		</Enum>
+		<Enum Name="ALARM_ACK_TYPE" OrigName="ALARM_ACK_TYPE" baseType="DINT">
+			<Var Name="ACK_MANUAL" OrigName="ACK_MANUAL" Value="1"/>
+			<Var Name="ACK_AUTO" OrigName="ACK_AUTO" Value="2"/>
+		</Enum>
+		<Enum Name="ALARM_LOG_EVENT" OrigName="ALARM_LOG_EVENT" baseType="DINT">
+			<Var Name="LOG_EVENT_ACTIVATION" OrigName="LOG_EVENT_ACTIVATION" Value="1"/>
+			<Var Name="LOG_EVENT_DEACTIVATION" OrigName="LOG_EVENT_DEACTIVATION" Value="2"/>
+			<Var Name="LOG_EVENT_ACK" OrigName="LOG_EVENT_ACK" Value="3"/>
+			<Var Name="LOG_EVENT_ACK_ATTEMPT" OrigName="LOG_EVENT_ACK_ATTEMPT" Value="4"/>
+		</Enum>
+		<Enum Name="RECIPE_DATA_TYPE" OrigName="RECIPE_DATA_TYPE" baseType="DINT">
+			<Var Name="RECUNDEFINED" OrigName="recUndefined" Value="19"/>
+			<Var Name="RECBOOL" OrigName="recBool" Value="1"/>
+			<Var Name="RECSINT" OrigName="recSInt" Value="2"/>
+			<Var Name="RECINT" OrigName="recInt" Value="5"/>
+			<Var Name="RECDINT" OrigName="recDInt" Value="9"/>
+			<Var Name="RECLINT" OrigName="recLInt" Value="12"/>
+			<Var Name="RECUSINT" OrigName="recUSInt" Value="3"/>
+			<Var Name="RECUINT" OrigName="recUInt" Value="6"/>
+			<Var Name="RECUDINT" OrigName="recUDInt" Value="10"/>
+			<Var Name="RECULINT" OrigName="recULInt" Value="13"/>
+			<Var Name="RECREAL" OrigName="recReal" Value="15"/>
+			<Var Name="RECLREAL" OrigName="recLReal" Value="16"/>
+			<Var Name="RECBYTE" OrigName="recByte" Value="4"/>
+			<Var Name="RECWORD" OrigName="recWord" Value="7"/>
+			<Var Name="RECDWORD" OrigName="recDWord" Value="11"/>
+			<Var Name="RECLWORD" OrigName="recLWord" Value="14"/>
+			<Var Name="RECSTRING" OrigName="recString" Value="17"/>
+			<Var Name="RECWSTRING" OrigName="recWString" Value="22"/>
+		</Enum>
+		<Enum Name="RECIPE_RESULT" OrigName="RECIPE_RESULT" baseType="DINT">
+			<Var Name="RECIPE_OK" OrigName="RECIPE_OK" Value="0"/>
+			<Var Name="RECIPE_INPROGRESS" OrigName="RECIPE_INPROGRESS" Value="1"/>
+			<Var Name="RECIPE_ERROR_IO" OrigName="RECIPE_ERROR_IO" Value="2"/>
+			<Var Name="RECIPE_ERROR_PARAMS" OrigName="RECIPE_ERROR_PARAMS" Value="3"/>
+			<Var Name="RECIPE_ERROR_NOFILE" OrigName="RECIPE_ERROR_NOFILE" Value="4"/>
+			<Var Name="RECIPE_ERROR_INVALIDTASK" OrigName="RECIPE_ERROR_INVALIDTASK" Value="5"/>
+		</Enum>
+		<Enum Name="PLCCONNECTERROR" OrigName="PLCCONNECTERROR" baseType="DINT">
+			<Var Name="SR_DATA_EXCHANGE_GENERIC" OrigName="sr_DATA_EXCHANGE_GENERIC" Value="-743"/>
+			<Var Name="SR_OUTPUT_ACCESS_MISMATCH" OrigName="sr_OUTPUT_ACCESS_MISMATCH" Value="-742"/>
+			<Var Name="SR_NO_OUTPUT_TAGACCESS" OrigName="sr_NO_OUTPUT_TAGACCESS" Value="-741"/>
+			<Var Name="SR_OUTPUT_SIZE_MISMATCH" OrigName="sr_OUTPUT_SIZE_MISMATCH" Value="-740"/>
+			<Var Name="SR_NO_OUTPUT_TAGSIZE" OrigName="sr_NO_OUTPUT_TAGSIZE" Value="-739"/>
+			<Var Name="SR_OUTPUT_TYPE_MISMATCH" OrigName="sr_OUTPUT_TYPE_MISMATCH" Value="-738"/>
+			<Var Name="SR_NO_OUTPUT_TAGTYPE" OrigName="sr_NO_OUTPUT_TAGTYPE" Value="-737"/>
+			<Var Name="SR_NO_OUTPUT_TAG" OrigName="sr_NO_OUTPUT_TAG" Value="-736"/>
+			<Var Name="SR_INPUT_SIZE_MISMATCH" OrigName="sr_INPUT_SIZE_MISMATCH" Value="-735"/>
+			<Var Name="SR_NO_INPUT_TAGSIZE" OrigName="sr_NO_INPUT_TAGSIZE" Value="-734"/>
+			<Var Name="SR_INPUT_TYPE_MISMATCH" OrigName="sr_INPUT_TYPE_MISMATCH" Value="-733"/>
+			<Var Name="SR_NO_INPUT_TAGTYPE" OrigName="sr_NO_INPUT_TAGTYPE" Value="-732"/>
+			<Var Name="SR_NO_INPUT_TAG" OrigName="sr_NO_INPUT_TAG" Value="-731"/>
+			<Var Name="SR_NO_CONNECTION" OrigName="sr_NO_CONNECTION" Value="-730"/>
+			<Var Name="SR_CFG_WRONG_ENDPOINT" OrigName="sr_CFG_WRONG_ENDPOINT" Value="-719"/>
+			<Var Name="SR_CFG_NO_SYMSIZE" OrigName="sr_CFG_NO_SYMSIZE" Value="-718"/>
+			<Var Name="SR_CFG_NO_SYMTYPE" OrigName="sr_CFG_NO_SYMTYPE" Value="-717"/>
+			<Var Name="SR_CFG_NO_SYMADDRESS" OrigName="sr_CFG_NO_SYMADDRESS" Value="-716"/>
+			<Var Name="SR_CFG_NO_SYMLOCAL" OrigName="sr_CFG_NO_SYMLOCAL" Value="-715"/>
+			<Var Name="SR_CFG_NO_LOCAL" OrigName="sr_CFG_NO_LOCAL" Value="-714"/>
+			<Var Name="SR_CFG_NO_REMOTE" OrigName="sr_CFG_NO_REMOTE" Value="-713"/>
+			<Var Name="SR_CFG_NO_PLC_AREA" OrigName="sr_CFG_NO_PLC_AREA" Value="-712"/>
+			<Var Name="SR_CFG_WRONG_PARAMS" OrigName="sr_CFG_WRONG_PARAMS" Value="-711"/>
+			<Var Name="SR_CFG_NO_PARAMS" OrigName="sr_CFG_NO_PARAMS" Value="-710"/>
+			<Var Name="SR_CFG_WRONG_PROTO" OrigName="sr_CFG_WRONG_PROTO" Value="-709"/>
+			<Var Name="SR_CFG_NO_PROTO" OrigName="sr_CFG_NO_PROTO" Value="-708"/>
+			<Var Name="SR_CFG_NO_NAME" OrigName="sr_CFG_NO_NAME" Value="-707"/>
+			<Var Name="SR_CFG_GET_SYM_API" OrigName="sr_CFG_GET_SYM_API" Value="-706"/>
+			<Var Name="SR_CFG_ALLOC" OrigName="sr_CFG_ALLOC" Value="-705"/>
+			<Var Name="SR_CFG_VERSION" OrigName="sr_CFG_VERSION" Value="-704"/>
+			<Var Name="SR_CFG_EMPTY" OrigName="sr_CFG_EMPTY" Value="-703"/>
+			<Var Name="SR_CFG_FILE" OrigName="sr_CFG_FILE" Value="-702"/>
+			<Var Name="SR_OUT_OF_MEMORY" OrigName="sr_OUT_OF_MEMORY" Value="-701"/>
+			<Var Name="SR_OK" OrigName="sr_OK" Value="0"/>
+		</Enum>
+		<Enum Name="MQTT_DATATYPE" OrigName="MQTT_DataType" baseType="DINT">
+			<Var Name="MQTTDT_BOOL" OrigName="MQTTDT_BOOL" Value="0"/>
+			<Var Name="MQTTDT_SINT" OrigName="MQTTDT_SINT" Value="1"/>
+			<Var Name="MQTTDT_USINT" OrigName="MQTTDT_USINT" Value="2"/>
+			<Var Name="MQTTDT_INT" OrigName="MQTTDT_INT" Value="3"/>
+			<Var Name="MQTTDT_UINT" OrigName="MQTTDT_UINT" Value="4"/>
+			<Var Name="MQTTDT_DINT" OrigName="MQTTDT_DINT" Value="5"/>
+			<Var Name="MQTTDT_UDINT" OrigName="MQTTDT_UDINT" Value="6"/>
+			<Var Name="MQTTDT_LINT" OrigName="MQTTDT_LINT" Value="7"/>
+			<Var Name="MQTTDT_ULINT" OrigName="MQTTDT_ULINT" Value="8"/>
+			<Var Name="MQTTDT_REAL" OrigName="MQTTDT_REAL" Value="9"/>
+			<Var Name="MQTTDT_LREAL" OrigName="MQTTDT_LREAL" Value="10"/>
+			<Var Name="MQTTDT_STRING" OrigName="MQTTDT_STRING" Value="11"/>
+			<Var Name="MQTTDT_RAW" OrigName="MQTTDT_RAW" Value="12"/>
+		</Enum>
+		<Enum Name="MQTT_ERROR" OrigName="MQTT_Error" baseType="DINT">
+			<Var Name="MQTTE_OK" OrigName="MQTTE_Ok" Value="0"/>
+			<Var Name="MQTTE_CONNECTIONERROR" OrigName="MQTTE_ConnectionError" Value="1"/>
+			<Var Name="MQTTE_INVALIDPAR" OrigName="MQTTE_InvalidPar" Value="2"/>
+			<Var Name="MQTTE_CONNECTIONCLOSED" OrigName="MQTTE_ConnectionClosed" Value="3"/>
+			<Var Name="MQTTE_CONNECTIONOPENING" OrigName="MQTTE_ConnectionOpening" Value="4"/>
+			<Var Name="MQTTE_CONNECTIONCLOSING" OrigName="MQTTE_ConnectionClosing" Value="5"/>
+			<Var Name="MQTTE_PINGRESOURCESBUSY" OrigName="MQTTE_PingResourcesBusy" Value="6"/>
+			<Var Name="MQTTE_PUBLISHRESOURCESBUSY" OrigName="MQTTE_PublishResourcesBusy" Value="7"/>
+			<Var Name="MQTTE_SUBSCRIBERESOURCESBUSY" OrigName="MQTTE_SubscribeResourcesBusy" Value="8"/>
+			<Var Name="MQTTE_INVALIDTOPIC" OrigName="MQTTE_InvalidTopic" Value="9"/>
+			<Var Name="MQTTE_TLSERROR" OrigName="MQTTE_TlsError" Value="10"/>
+			<Var Name="MQTTE_MSGTIMEOUT" OrigName="MQTTE_MsgTimeout" Value="11"/>
+			<Var Name="MQTTE_CONNECTIONFAILED" OrigName="MQTTE_ConnectionFailed" Value="12"/>
+		</Enum>
+	</Enums>
+	<Interfaces/>
+	<Labels/>
+	<DataBlocks>
+		<DBlock Imgc="0" Type="I" DbId="60030" Addr="0x7F7581000000" NEl="6656" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60031" Addr="0x7F7581001A00" NEl="28" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60032" Addr="0x7F7581001A1C" NEl="1" DataSize="8" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60033" Addr="0x7F7581001A24" NEl="1" DataSize="4" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60036" Addr="0x7F7581001A28" NEl="1" DataSize="24" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60034" Addr="0x7F7581001A40" NEl="1" DataSize="16" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60035" Addr="0x7F7581001A50" NEl="1" DataSize="12" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60038" Addr="0x7F7581001A5C" NEl="1" DataSize="24" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60039" Addr="0x7F7581001A74" NEl="6144" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60042" Addr="0x7F7581003274" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60010" Addr="0x7F758100327C" NEl="11904" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60011" Addr="0x7F75810060FC" NEl="64" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60012" Addr="0x7F758100613C" NEl="112" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60020" Addr="0x7F75810061AC" NEl="7936" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60021" Addr="0x7F75810080AC" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60300" Addr="0xFFFF877B0D38" NEl="2" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60301" Addr="0xFFFF877B0D3A" NEl="1" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60302" Addr="0xFFFF877B0D3C" NEl="2" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60303" Addr="0xFFFF877B0D3E" NEl="1" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60304" Addr="0xFFFF877B0D44" NEl="24" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="60305" Addr="0xFFFF877B0D40" NEl="2" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60306" Addr="0xFFFF877B0D42" NEl="1" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60311" Addr="0xFFFF87700650" NEl="1" DataSize="4" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60040" Addr="0xFFFF876614F0" NEl="3" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60041" Addr="0xFFFF87661528" NEl="1" DataSize="2" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60020" Addr="0x7F75810080B4" NEl="7936" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60021" Addr="0x7F7581009FB4" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60096" Addr="0xFFFF875B0A18" NEl="1" DataSize="12" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60097" Addr="0xFFFF875B02E8" NEl="100" DataSize="12" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60098" Addr="0x7F7581009FBC" NEl="1" DataSize="20" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60099" Addr="0x7F7581009FD0" NEl="100" DataSize="36" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60200" Addr="0xFFFF88762CE0" NEl="1" DataSize="1025" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60095" Addr="0xFFFF872A1978" NEl="800" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60080" Addr="0x7F758100ADE0" NEl="92" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="I" DbId="60081" Addr="0x7F758100AE3C" NEl="48" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60089" Addr="0x7F758100AE6C" NEl="360" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60492" Addr="0x7F758100AFD4" NEl="72" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60494" Addr="0x7F758100B01C" NEl="6" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60495" Addr="0x7F758100B024" NEl="48" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="I" DbId="60480" Addr="0x7F758100B054" NEl="92" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="I" DbId="60481" Addr="0x7F758100B0B0" NEl="48" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60489" Addr="0x7F758100B0E0" NEl="360" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60493" Addr="0x7F758100B248" NEl="72" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60496" Addr="0x7F758100B290" NEl="6" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="60497" Addr="0x7F758100B298" NEl="48" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="60082" Addr="0xFFFF871DC950" NEl="4" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60084" Addr="0xFFFF871DC954" NEl="12" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60083" Addr="0xFFFF871DC960" NEl="20" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60085" Addr="0xFFFF871DC974" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60088" Addr="0xFFFF871DC97C" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60086" Addr="0xFFFF871DC984" NEl="4" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60087" Addr="0xFFFF871DC988" NEl="4" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60482" Addr="0xFFFF871E7940" NEl="4" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60484" Addr="0xFFFF871E7944" NEl="12" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60483" Addr="0xFFFF871E7950" NEl="20" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60485" Addr="0xFFFF871E7964" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60488" Addr="0xFFFF871E796C" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60486" Addr="0xFFFF871E7974" NEl="4" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60487" Addr="0xFFFF871E7978" NEl="4" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60103" Addr="0xFFFF871DC9B0" NEl="1" DataSize="4" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60104" Addr="0xFFFF871DC9A0" NEl="1" DataSize="32000" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="60490" Addr="0xFFFF871E79A0" NEl="1" DataSize="4" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60491" Addr="0xFFFF871E7990" NEl="1" DataSize="32000" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="60000" Addr="0x7F758100B2C8" NEl="36" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60001" Addr="0x7F758100B2EC" NEl="100" DataSize="504" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60002" Addr="0x7F75810177CC" NEl="16" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60101" Addr="0xAAAAADAD1BEC" NEl="1" DataSize="4" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60102" Addr="0xAAAAADAD1BE4" NEl="1" DataSize="4" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="60008" Addr="0x7F75810177DC" NEl="1" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="I" DbId="0" Addr="0x7F75810177E0" NEl="8" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="O" DbId="0" Addr="0x7F75810177E8" NEl="8" DataSize="1" RW="W"/>
+		<DBlock Imgc="0" Type="M" DbId="1" Addr="0x7F75810177F0" NEl="20000" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="2" Addr="0x7F758101C610" NEl="20000" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="3" Addr="0x7F7581021430" NEl="400" DataSize="4" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="4" Addr="0x7F7581021A70" NEl="250" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="100" Addr="0x7F7581021B6C" NEl="10000" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="101" Addr="0x7F758102427C" NEl="20000" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65000" Addr="0xFFFF885609D8" NEl="184" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65001" Addr="0xFFFF88560BE0" NEl="314" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65002" Addr="0xFFFF88560910" NEl="200" DataSize="1" RW="W"/>
+		<DBlock Imgc="0" Type="M" DbId="65003" Addr="0xFFFF88560868" NEl="16" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65004" Addr="0xAAAAC9FCD080" NEl="77" DataSize="20" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65005" Addr="0xAAAAC9FCD690" NEl="321" DataSize="40" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65006" Addr="0xAAAAC9FD0D00" NEl="9" DataSize="44" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65007" Addr="0x7F7579000000" NEl="4194304" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65008" Addr="0x7F7579400000" NEl="4194304" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65009" Addr="0x7F7571000000" NEl="1048576" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65010" Addr="0x7F7571100000" NEl="4096" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65013" Addr="0x7F7579800000" NEl="262144" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65014" Addr="0x0" NEl="0" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65015" Addr="0xAAAAC9D93B50" NEl="9" DataSize="20" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65016" Addr="0x0" NEl="0" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65021" Addr="0xFFFF88560B58" NEl="32" DataSize="1" RW="R"/>
+		<DBlock Imgc="0" Type="M" DbId="65020" Addr="0xFFFF88563F60" NEl="16384" DataSize="1" RW="RW"/>
+		<DBlock Imgc="0" Type="M" DbId="65019" Addr="0xFFFF88560D58" NEl="100" DataSize="128" RW="R"/>
+	</DataBlocks>
+	<VirtualTables/>
+	<UnspecAddrs/>
+</LLSymbolTable>

@@ -1,0 +1,334 @@
+{
+  "id": "pixsys/mcm260x-3ad",
+  "versione": 2,
+  "marca": "Pixsys",
+  "modello": "MCM260X-3AD",
+  "famiglia": "Moduli I/O MCM260X",
+  "descrizione": {
+    "it": "Modulo I/O remoto Modbus RTU / CANopen: 8 ingressi e 8 uscite digitali PNP, 3 encoder/contatori",
+    "en": "Remote I/O module Modbus RTU / CANopen: 8 PNP digital inputs and 8 outputs, 3 encoders/counters"
+  },
+  "immagine": "mcm260x-3ad.jpg",
+  "modbus": {
+    "trasporto": "rtu",
+    "ordine": "abcd",
+    "timeout_ms": 1000,
+    "seriale": {
+      "baud_rate": 19200,
+      "parity": "N",
+      "data_bits": 8,
+      "stop_bits": 1
+    },
+    "setup_ritardato": {
+      "da": 2001,
+      "a": 2100,
+      "scostamento": 2000
+    }
+  },
+  "includi": [
+    "pixsys/_mcm260x"
+  ],
+  "registri": [
+    {
+      "nome": "compatibilita_mcm260",
+      "indirizzo": 3,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Modalità compatibilità con la vecchia serie MCM260: 1 attiva, 0 no",
+        "en": "Compatibility mode with the old MCM260 series: 1 on, 0 off"
+      },
+      "valori": {
+        "1": {
+          "it": "attiva",
+          "en": "on"
+        },
+        "0": {
+          "it": "no",
+          "en": "off"
+        }
+      }
+    },
+    {
+      "nome": "ingressi_digitali",
+      "indirizzo": 1000,
+      "accesso": "r",
+      "gruppo": "ingressi",
+      "descrizione": {
+        "it": "Stato degli ingressi digitali 1-8",
+        "en": "Digital inputs 1-8 status"
+      },
+      "bit": [
+        {
+          "bit": 0,
+          "nome": "di1",
+          "descrizione": {
+            "it": "Ingresso digitale 1",
+            "en": "Digital input 1"
+          }
+        },
+        {
+          "bit": 1,
+          "nome": "di2",
+          "descrizione": {
+            "it": "Ingresso digitale 2",
+            "en": "Digital input 2"
+          }
+        },
+        {
+          "bit": 2,
+          "nome": "di3",
+          "descrizione": {
+            "it": "Ingresso digitale 3",
+            "en": "Digital input 3"
+          }
+        },
+        {
+          "bit": 3,
+          "nome": "di4",
+          "descrizione": {
+            "it": "Ingresso digitale 4",
+            "en": "Digital input 4"
+          }
+        },
+        {
+          "bit": 4,
+          "nome": "di5",
+          "descrizione": {
+            "it": "Ingresso digitale 5",
+            "en": "Digital input 5"
+          }
+        },
+        {
+          "bit": 5,
+          "nome": "di6",
+          "descrizione": {
+            "it": "Ingresso digitale 6",
+            "en": "Digital input 6"
+          }
+        },
+        {
+          "bit": 6,
+          "nome": "di7",
+          "descrizione": {
+            "it": "Ingresso digitale 7",
+            "en": "Digital input 7"
+          }
+        },
+        {
+          "bit": 7,
+          "nome": "di8",
+          "descrizione": {
+            "it": "Ingresso digitale 8",
+            "en": "Digital input 8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "uscite_digitali",
+      "indirizzo": 1100,
+      "accesso": "rw",
+      "gruppo": "uscite",
+      "descrizione": {
+        "it": "Stato delle uscite digitali 1-8 (default 0)",
+        "en": "Digital outputs 1-8 status (default 0)"
+      },
+      "bit": [
+        {
+          "bit": 0,
+          "nome": "do1",
+          "descrizione": {
+            "it": "Uscita digitale 1",
+            "en": "Digital output 1"
+          }
+        },
+        {
+          "bit": 1,
+          "nome": "do2",
+          "descrizione": {
+            "it": "Uscita digitale 2",
+            "en": "Digital output 2"
+          }
+        },
+        {
+          "bit": 2,
+          "nome": "do3",
+          "descrizione": {
+            "it": "Uscita digitale 3",
+            "en": "Digital output 3"
+          }
+        },
+        {
+          "bit": 3,
+          "nome": "do4",
+          "descrizione": {
+            "it": "Uscita digitale 4",
+            "en": "Digital output 4"
+          }
+        },
+        {
+          "bit": 4,
+          "nome": "do5",
+          "descrizione": {
+            "it": "Uscita digitale 5",
+            "en": "Digital output 5"
+          }
+        },
+        {
+          "bit": 5,
+          "nome": "do6",
+          "descrizione": {
+            "it": "Uscita digitale 6",
+            "en": "Digital output 6"
+          }
+        },
+        {
+          "bit": 6,
+          "nome": "do7",
+          "descrizione": {
+            "it": "Uscita digitale 7",
+            "en": "Digital output 7"
+          }
+        },
+        {
+          "bit": 7,
+          "nome": "do8",
+          "descrizione": {
+            "it": "Uscita digitale 8",
+            "en": "Digital output 8"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "enc1_conteggi",
+      "indirizzo": 1003,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi encoder/contatore 1 (32 bit, word alta prima)",
+        "en": "Encoder/counter 1 counts (32 bit, high word first)"
+      }
+    },
+    {
+      "nome": "enc2_conteggi",
+      "indirizzo": 1005,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi encoder/contatore 2 (32 bit, word alta prima)",
+        "en": "Encoder/counter 2 counts (32 bit, high word first)"
+      }
+    },
+    {
+      "nome": "enc3_conteggi",
+      "indirizzo": 1007,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi encoder/contatore 3 (32 bit, word alta prima)",
+        "en": "Encoder/counter 3 counts (32 bit, high word first)"
+      }
+    },
+    {
+      "nome": "enc1_conteggi_1s",
+      "indirizzo": 1009,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi dell'encoder 1 in 1 s",
+        "en": "Encoder 1 counts in 1 s"
+      }
+    },
+    {
+      "nome": "enc2_conteggi_1s",
+      "indirizzo": 1011,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi dell'encoder 2 in 1 s",
+        "en": "Encoder 2 counts in 1 s"
+      }
+    },
+    {
+      "nome": "enc3_conteggi_1s",
+      "indirizzo": 1013,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi dell'encoder 3 in 1 s",
+        "en": "Encoder 3 counts in 1 s"
+      }
+    },
+    {
+      "nome": "enc1_conteggi_100ms",
+      "indirizzo": 1015,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi dell'encoder 1 in 100 ms",
+        "en": "Encoder 1 counts in 100 ms"
+      }
+    },
+    {
+      "nome": "enc2_conteggi_100ms",
+      "indirizzo": 1017,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi dell'encoder 2 in 100 ms",
+        "en": "Encoder 2 counts in 100 ms"
+      }
+    },
+    {
+      "nome": "enc3_conteggi_100ms",
+      "indirizzo": 1019,
+      "formato": "i32",
+      "accesso": "r",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Conteggi dell'encoder 3 in 100 ms",
+        "en": "Encoder 3 counts in 100 ms"
+      }
+    },
+    {
+      "nome": "enc1_comando",
+      "indirizzo": 1101,
+      "accesso": "rw",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Comandi encoder 1: bit 0 carica il preset, bit 1 carica il preset al prossimo impulso Z (tornano a 0 da soli)",
+        "en": "Encoder 1 commands: bit 0 loads the preset, bit 1 loads it at the next Z pulse (reset by themselves)"
+      }
+    },
+    {
+      "nome": "enc2_comando",
+      "indirizzo": 1102,
+      "accesso": "rw",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Comandi encoder 2: bit 0 carica il preset, bit 1 carica il preset al prossimo impulso Z (tornano a 0 da soli)",
+        "en": "Encoder 2 commands: bit 0 loads the preset, bit 1 loads it at the next Z pulse (reset by themselves)"
+      }
+    },
+    {
+      "nome": "enc3_comando",
+      "indirizzo": 1103,
+      "accesso": "rw",
+      "gruppo": "encoder",
+      "descrizione": {
+        "it": "Comandi encoder 3: bit 0 carica il preset, bit 1 carica il preset al prossimo impulso Z (tornano a 0 da soli)",
+        "en": "Encoder 3 commands: bit 0 loads the preset, bit 1 loads it at the next Z pulse (reset by themselves)"
+      }
+    }
+  ]
+}

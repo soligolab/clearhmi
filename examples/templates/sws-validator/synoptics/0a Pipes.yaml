@@ -1,0 +1,54 @@
+# Group page: the pipe checks. The validator itself is described here,
+# because this is the home page. The sub-pages are the children of this
+# page in `page_tree`.
+id: v_pipes
+name: '{{t0900}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: v_pipes_text1
+  type: text
+  x: 20.0
+  y: 70.0
+  width: 1240.0
+  height: 110.0
+  text_wrap: true
+  text_valign: top
+  text: '{{t0901}}'
+  font_size: 18.0
+  color: '#e2e8f0'
+- id: v_pipes_text2
+  type: text
+  x: 20.0
+  y: 192.0
+  width: 1240.0
+  height: 60.0
+  text_wrap: true
+  text_valign: top
+  text: '{{t0902}}'
+  font_size: 16.0
+  color: '#e2e8f0'
+- id: v_pipes_pages
+  type: page_navigator
+  x: 20.0
+  y: 272.0
+  width: 520.0
+  height: 224.0
+  nav_orientation: vertical
+  nav_source: children_of_current
+  nav_fill: true
+  nav_gap: 8.0
+  font_size: 18.0
+  fill: '#334155'
+  stroke: '#475569'
+  color: '#e2e8f0'
+  nav_active_fill: '#2563eb'
+  nav_active_color: '#ffffff'
+- id: v_pipes_lang
+  type: lang_selector
+  x: 1070.0
+  y: 690.0
+  width: 190.0
+  height: 36.0
+  font_size: 13

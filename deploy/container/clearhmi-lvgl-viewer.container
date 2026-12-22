@@ -1,0 +1,142 @@
+# Quadlet unit per il viewer LVGL in container podman (rootless).
+#
+# Installato da `install-container.sh` in
+#   ~/.config/containers/systemd/clearhmi-lvgl-viewer.container
+# da cui systemd genera `clearhmi-lvgl-viewer.service`.
+#
+# NON si avvia da sé: manca di proposito `[Install] WantedBy=`.
+#
+# Lo decide il runtime (Q25; dal 29-09-2026 via bus utente, `display_target.rs`),
+# secondo il motore che il progetto vuole a schermo.
+# Se questa unit si avviasse per conto suo, al boot si ritroverebbero il
+# browser e il viewer accesi insieme, sovrapposti sullo stesso schermo: è
+# esattamente com'era prima che questo meccanismo esistesse.
+#
+# Comandi (come utente, senza sudo):
+#   systemctl --user status  clearhmi-lvgl-viewer
+#   journalctl --user -u clearhmi-lvgl-viewer -f
+
+[Unit]
+# La versione del quadlet: vedi il commento gemello in clearhmi-runtime.container.
+Description=ClearHMI viewer LVGL (container podman) [quadlet 11]
+# Il runtime deve esserci: il viewer legge da lui pagine, tag e allarmi. Non
+# `Requires=`, perché un viewer che aspetta è meglio di un viewer che non parte:
+# il runtime può tardare qualche secondo dopo un riavvio.
+After=clearhmi-runtime.service
+Wants=clearhmi-runtime.service
+
+[Container]
+Image=ghcr.io/soligolab/clearhmi-runtime:latest-arm64
+ContainerName=clearhmi-lvgl-viewer
+# Stessa immagine del runtime: si aggiorna con lui. Se il viewer è fermo (il
+# progetto è in modalità web) la prossima volta parte già con l'immagine nuova,
+# perché il tag è lo stesso. L'installer la commenta per un'immagine da archivio.
+AutoUpdate=registry
+Entrypoint=clearhmi-lvgl-viewer
+
+# ── Niente controllo di salute su questo container (22-10-2026) ──────────────
+#
+# Quello ereditato dall'immagine misurava la cosa sbagliata. Con `Network=host`
+# il suo `curl http://localhost:7443/health` finisce sul **runtime**: diceva
+# come sta il runtime sotto il nome del viewer, e del viewer non diceva niente.
+#
+# E nessuno lo leggeva: questa unit non ha `Notify=` (quello ce l'ha il
+# runtime, dove serve davvero all'aggiornamento) né `HealthOnFailure=`, e
+# riparte comunque con `Restart=always`. In cambio costava **metà** del rumore
+# nel journal del pannello: due eventi ogni 30 secondi, ognuno con tutte le
+# etichette del container dentro.
+#
+# Provato il 22-10-2026 su podman 4.3.1: `--health-cmd=none` disattiva quello
+# dell'immagine (`Healthcheck.Test` diventa `["NONE"]`).
+#
+# Per riaccenderlo basta togliere questa riga.
+HealthCmd=none
+
+# ── Le etichette delle Novità non entrano nel container (22-10-2026) ─────────
+#
+# L'immagine porta 5 872 byte di etichette, e le tre grosse sono testo:
+# `novita.it`, `novita.en` e `changelog` da sole fanno 4 717 byte. Podman
+# scrive **tutte** le etichette del container dentro ogni evento che manda al
+# journal, e il controllo di salute ne produce due ogni 30 secondi
+# (`health_status` e `exec_died`). Misurato su una finestra vera: 29 664 byte
+# di journal per ciclo con le etichette, 8 652 senza — il **71 % in meno**.
+# Sul pannello del maintainer il journal era saturato dai messaggi di
+# aggiornamento al punto da non poterci più leggere altro.
+#
+# Svuotarle qui non toglie niente a nessuno: il controllo degli aggiornamenti
+# legge le etichette dal **registry**, dal config blob del manifest, non dal
+# container che gira (`aggiornamento.rs`, fn `etichette`) — e in tutto il
+# codice Rust non c'è una sola lettura di `podman inspect`.
+#
+# Si svuotano **per nome**, mai con un carattere jolly: `net.soligo.sws.progetto`
+# è l'etichetta con cui il gateway ritrova i container dei suoi progetti, e
+# quella va letta davvero (`gateway/podman.rs`).
+#
+# Provato il 22-10-2026 su podman 4.3.1: `--label chiave=` lascia la chiave e
+# svuota il valore, e non tocca le etichette vicine.
+Label=net.soligo.hmi.novita.it=
+Label=net.soligo.hmi.novita.en=
+Label=net.soligo.hmi.compat.it=
+Label=net.soligo.hmi.compat.en=
+Label=net.soligo.sws.novita.it=
+Label=net.soligo.sws.novita.en=
+Label=net.soligo.sws.compat.it=
+Label=net.soligo.sws.compat.en=
+Label=net.soligo.sws.changelog=
+Label=net.soligo.sws.compat=
+
+# Nessun `--page`: si parte dalla home page dichiarata dal progetto, e in
+# mancanza dalla prima pagina in elenco.
+#
+# Un nome di pagina cablato qui sarebbe un difetto in attesa: al primo progetto
+# diverso punterebbe a una pagina che non esiste, il viewer non partirebbe, e
+# il nome sbagliato non comparirebbe da nessuna parte se non dentro questa
+# riga. È quello che è successo davvero sul WP630, con `--page "Grafici e
+# tabelle"` scritto a mano.
+Exec=--base-url http://127.0.0.1:7443
+
+# Rete host: il viewer parla col runtime su 127.0.0.1.
+Network=host
+# L'IPC condiviso serve alla memoria condivisa di X11/XWayland: senza, SDL2
+# ripiega su un trasferimento immagine molto più lento.
+PodmanArgs=--ipc=host --userns=keep-id
+
+# Lo schermo del pannello: XWayland su Weston. Il socket X11 e la runtime dir
+# dell'utente vanno montati, altrimenti il viewer non trova nessun display.
+Volume=/tmp/.X11-unix:/tmp/.X11-unix
+Volume=/run/user/1000:/run/user/1000
+# Quel che il viewer deve ricordare fra un riavvio e l'altro: l'esito
+# dell'aggiornamento già chiuso, la versione ignorata, la sessione. Senza
+# questo volume finiva nel filesystem effimero del container, e **ogni deploy
+# di progetto riavvia il viewer**: il 02-10-2026 il riquadro «Aggiornamento
+# completato», chiuso la mattina, ricompariva a ogni deploy, e «Ignora questa
+# versione» non sopravviveva a niente. `install-container.sh` riscrive il
+# prefisso `/data/user/hmi/` quando i dati stanno altrove, come per il runtime.
+Volume=/data/user/hmi/viewer:/var/hmi/viewer
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+# x11 e non wayland: il percorso Wayland nativo va in SIGSEGV su questo
+# hardware (docs/OPEN_QUESTIONS.md Q14). XWayland regge.
+Environment=SDL_VIDEODRIVER=x11
+# Dichiarata, non dedotta da HOME: dentro l'immagine HOME è /home/ubuntu, che
+# è un dettaglio dell'immagine e non una scelta di nessuno.
+Environment=SWS_VIEWER_DATA=/var/hmi/viewer
+
+# The panel's time zone (03-12-2026, plan
+# docs/plans/2026-12-01-datetime-in-ora-locale-nei-widget.md): the times the
+# viewer draws (trend axes, tables, alarms, clock, `{value:datetime}`) come
+# from the libc, and without this line the container is in UTC. The runtime's
+# quadlet has had it since 28-09-2026.
+Timezone=local
+
+[Service]
+# `always` dal 02-10-2026 (era `on-failure` dalla nascita). Il motivo di prima —
+# «quando lo si ferma perché il progetto è passato al web non deve ripartire» —
+# non regge: un arresto CHIESTO (`StopUnit` dal runtime, `systemctl stop`)
+# systemd non lo fa ripartire mai, con nessun `Restart=`. Con `on-failure`
+# invece un'uscita pulita del viewer lasciava il pannello senza schermo: visto
+# sul WP630 il 01-10-2026, dopo «Aggiorna ora».
+Restart=always
+# Margine per il caso in cui Weston o il runtime non siano ancora pronti al
+# boot: il viewer esce, riprova, e alla terza o quarta trova tutto in piedi.
+RestartSec=5

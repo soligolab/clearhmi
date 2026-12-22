@@ -1,0 +1,24 @@
+[Unit]
+Description=SWS LVGL Viewer
+After=clearhmi-runtime.service graphical.target
+Requires=clearhmi-runtime.service
+
+[Service]
+Type=simple
+# `user`, not `pixsys`: that account is privileged and only for tests
+# (rule of 08-09-2026); `user` has the screen (CRA D19, 18-11-2026).
+User=user
+# Niente WAYLAND_DISPLAY: il viewer passa da XWayland (SDL_VIDEODRIVER=x11,
+# impostato dal launch script) perché il backend Wayland nativo di SDL2 fa
+# SIGSEGV su questo hardware — misurato il 2026-08-24. Qui c'era
+# `WAYLAND_DISPLAY=wayland-0` cablato, ed era sbagliato due volte: quel
+# backend non si usa più, e comunque il socket reale è `wayland-1` sia sul
+# TC620 sia sul WP630. Un nome fisso non va mai assunto: si legge da
+# /run/user/<uid>/wayland-*.
+Environment=DISPLAY=:0
+ExecStartPre=/bin/sleep 2
+ExecStart=/data/user/hmi/clearhmi-lvgl-viewer-launch.sh
+Restart=on-failure
+
+[Install]
+WantedBy=graphical.target

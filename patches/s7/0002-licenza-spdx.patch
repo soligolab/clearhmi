@@ -1,0 +1,16 @@
+# Il crate dichiara solo license-file: cargo metadata, lo SBOM e il fascicolo degli avvisi
+# (scripts/licenze_terze_parti.py) non vedono la licenza. Il testo in LICENSE.md è BSD-3-Clause.
+# Applicare con: git apply patches/s7/0002-*.patch
+--- a/runtime/crates/hmi-plugin-s7/vendor/s7-0.1.9/Cargo.toml
++++ b/runtime/crates/hmi-plugin-s7/vendor/s7-0.1.9/Cargo.toml
+@@ -18,7 +18,9 @@ authors = ["Petar Dambovaliev <petar.atanasov.1987@gmail.com>"]
+ description = "A simple library that can be used to communicate with Siemens S7 family PLC devices"
+ readme = "README.md"
+ keywords = ["siemens", "s7", "plc", "simatic"]
+-license-file = "LICENSE.md"
++# SWS (17-12-2026): SPDX licence, so cargo metadata and the notices see it
++# (patches/s7/0002-licenza-spdx.patch). The text stays in LICENSE.md.
++license = "BSD-3-Clause"
+ repository = "https://github.com/petar-dambovaliev/s7"
+ [dependencies.byteorder]
+ version = "1.3.2"

@@ -1,0 +1,155 @@
+id: tc620_cpu
+name: '{{t0001}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+# I tre carichi medi sono istanze del faceplate «carico» (R8): etichetta,
+# valore e andamento degli ultimi 10 minuti.
+objects:
+- id: g_cpu
+  type: gauge
+  x: 20.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.cpu_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0013}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: bar_t
+  type: text
+  x: 330.0
+  y: 100.0
+  width: 600.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0014}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: bar_core
+  type: bar_chart
+  x: 330.0
+  y: 124.0
+  width: 600.0
+  height: 190.0
+  bar_series:
+  - tag: tc620.core_pct[0]
+    label: '{{t0015}}'
+    color: '#38bdf8'
+    min: 0.0
+    max: 100.0
+  - tag: tc620.core_pct[1]
+    label: '{{t0016}}'
+    color: '#22c55e'
+    min: 0.0
+    max: 100.0
+  - tag: tc620.core_pct[2]
+    label: '{{t0017}}'
+    color: '#f59e0b'
+    min: 0.0
+    max: 100.0
+  - tag: tc620.core_pct[3]
+    label: '{{t0018}}'
+    color: '#a78bfa'
+    min: 0.0
+    max: 100.0
+  - tag: tc620.core_pct[4]
+    label: '{{t0019}}'
+    color: '#f472b6'
+    min: 0.0
+    max: 100.0
+  - tag: tc620.core_pct[5]
+    label: '{{t0020}}'
+    color: '#2dd4bf'
+    min: 0.0
+    max: 100.0
+  warn_high: 70.0
+  alarm_high: 90.0
+  bar_show_thresholds: true
+  font_size: 10
+  bar_gap: 0.2
+  decimals: 1
+- id: load_0
+  type: faceplate
+  faceplate_id: carico
+  faceplate_params:
+    etichetta: '{{t0021}}'
+    tag: tc620.carico_1m
+    colore: '#38bdf8'
+  x: 960.0
+  y: 104.0
+  width: 300.0
+  height: 56.0
+- id: load_1
+  type: faceplate
+  faceplate_id: carico
+  faceplate_params:
+    etichetta: '{{t0022}}'
+    tag: tc620.carico_5m
+    colore: '#22c55e'
+  x: 960.0
+  y: 174.0
+  width: 300.0
+  height: 56.0
+- id: load_2
+  type: faceplate
+  faceplate_id: carico
+  faceplate_params:
+    etichetta: '{{t0023}}'
+    tag: tc620.carico_15m
+    colore: '#f59e0b'
+  x: 960.0
+  y: 244.0
+  width: 300.0
+  height: 56.0
+- id: tr_t
+  type: text
+  x: 20.0
+  y: 332.0
+  width: 1240.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0024}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr_core
+  type: trend
+  x: 20.0
+  y: 356.0
+  width: 1240.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.core_pct[0]
+    label: '{{t0025}}'
+    color: '#38bdf8'
+  - tag: tc620.core_pct[1]
+    label: '{{t0026}}'
+    color: '#22c55e'
+  - tag: tc620.core_pct[2]
+    label: '{{t0027}}'
+    color: '#f59e0b'
+  - tag: tc620.core_pct[3]
+    label: '{{t0028}}'
+    color: '#a78bfa'
+  - tag: tc620.core_pct[4]
+    label: '{{t0029}}'
+    color: '#f472b6'
+  - tag: tc620.core_pct[5]
+    label: '{{t0030}}'
+    color: '#2dd4bf'
+  - tag: tc620.cpu_pct
+    label: '{{t0031}}'
+    color: '#e2e8f0'
+  font_size: 10

@@ -1,0 +1,11 @@
+id: enip-demo
+label:
+  en: EtherNet/IP (Allen-Bradley) Demo
+  it: EtherNet/IP (Allen-Bradley) Demo
+description:
+  en: 'Start template for an Allen-Bradley ControlLogix/CompactLogix PLC through EtherNet/IP CIP (port 44818). It reads symbolic
+    tags: pump speed (REAL), valve state (BOOL), temperature (REAL), cycle counter (DINT). Write-back on speed and valve.
+    Change the IP address in Protocols to point to your PLC.'
+  it: 'Template di partenza per un PLC Allen-Bradley ControlLogix/CompactLogix via EtherNet/IP CIP (porta 44818). Legge tag
+    simbolici: velocità pompa (REAL), stato valvola (BOOL), temperatura (REAL), contatore cicli (DINT). Write-back su velocità
+    e valvola. Modificare l''IP in Protocolli per puntare al proprio PLC.'

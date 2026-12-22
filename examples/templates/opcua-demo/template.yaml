@@ -1,0 +1,9 @@
+id: opcua-demo
+label:
+  en: OPC-UA Demo (BL-005)
+  it: OPC-UA Demo (BL-005)
+description:
+  en: 'Showcase of the OPC-UA client: subscription to 5 nodes of the node-opcua/Prosys simulator with Trend + Gauge + LED
+    + a table of values. It needs an OPC-UA simulator that listens on opc.tcp://localhost:4840 — see SETUP.md.'
+  it: 'Showcase del client OPC-UA: subscription a 5 nodi del simulatore node-opcua/Prosys con Trend + Gauge + LED + tabella
+    valori. Richiede un simulatore OPC-UA in ascolto su opc.tcp://localhost:4840 — vedere SETUP.md.'

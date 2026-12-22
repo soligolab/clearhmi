@@ -1,0 +1,60 @@
+# A pipe with two labels (phase B3 of the plan
+# docs/archive/2026-12-01-assistente-pipe-e-foglie.md), for page 3 «Values»
+# (v_p3). The page shows it four times: no scale, `fit` 1.5x, `stretch`
+# 1.5 x 1.25 and `faceplate_zoom` 0.75 (what «Change resolution» writes).
+# - The first label has a tag and no format: unit and decimals come from the
+#   tag. Its size is the `font_size` of the pipe, its offset the default (10).
+# - The second label has its own format, offset, size and colour.
+# On the web a uniform scale (fit, zoom) is one SVG transform: the labels,
+# their sizes and offsets grow or shrink with the pipe, as the page labels do
+# after «Change resolution» (`scalaPagina`). In stretch, and on LVGL in all
+# three, `stretchChild` / `scala_figlio` multiply size and offset of each
+# label by the smaller factor; the server gives the instance the unit and the
+# decimals of the tags of its children (`child_tag_defaults`). Defects 13 and
+# 14 of the README, fixed on 02-12-2026.
+id: p3_line
+label: Pipe with labels
+width: 240
+height: 64
+params:
+- name: flow
+  type: tag
+  default: p3.flow
+- name: temp
+  type: tag
+  default: p3.temp
+objects:
+- id: frame
+  type: rect
+  x: 0
+  y: 0
+  width: 240
+  height: 64
+  fill: '#1e293b'
+  stroke: '#334155'
+  stroke_width: 1
+  corner_radius: 6
+- id: pipe
+  type: pipe
+  x: 16
+  y: 30
+  width: 208
+  height: 8
+  points:
+  - x: 16
+    y: 34
+  - x: 224
+    y: 34
+  stroke: '#64748b'
+  stroke_width: 8
+  font_size: 12
+  color: '#e2e8f0'
+  pipe_labels:
+  - tag: '{flow}'
+    position: 0.25
+  - tag: '{temp}'
+    format: '{value:.1f} °C'
+    position: 0.75
+    offset: -20
+    font_size: 14
+    color: '#fbbf24'

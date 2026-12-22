@@ -1,0 +1,12 @@
+{
+  "_doc": "Where a pipe label sits (phase B3, 02-12-2026). Read by editor/tests/pipeLabels.test.ts and by hmi-core/src/tubazioni.rs: the web and the LVGL panel place the labels the same way. `position` goes from 0 to 1 along the length of the path; `offset` is the distance from the pipe, upwards (or to the right on a vertical segment).",
+  "cases": [
+    { "name": "middle of a horizontal pipe, above", "points": [[0, 0], [100, 0]], "position": 0.5, "offset": 10, "expect": { "x": 50, "y": -10, "side": "above" } },
+    { "name": "drawn right to left: still above", "points": [[100, 0], [0, 0]], "position": 0.25, "offset": 10, "expect": { "x": 75, "y": -10, "side": "above" } },
+    { "name": "vertical segment: to the right", "points": [[0, 0], [0, 100]], "position": 0.5, "offset": 8, "expect": { "x": 8, "y": 50, "side": "right" } },
+    { "name": "vertical, drawn upwards: still to the right", "points": [[0, 100], [0, 0]], "position": 0.5, "offset": 8, "expect": { "x": 8, "y": 50, "side": "right" } },
+    { "name": "by length, across a corner", "points": [[0, 0], [100, 0], [100, 100]], "position": 0.75, "offset": 0, "expect": { "x": 100, "y": 50, "side": "right" } },
+    { "name": "a negative offset goes to the other side", "points": [[0, 0], [100, 0]], "position": 0.5, "offset": -12, "expect": { "x": 50, "y": 12, "side": "above" } },
+    { "name": "position out of range is held to the ends", "points": [[0, 0], [100, 0]], "position": 2, "offset": 0, "expect": { "x": 100, "y": 0, "side": "above" } }
+  ]
+}

@@ -1,0 +1,114 @@
+id: tc620_temperature
+name: '{{t0040}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: g_t0
+  type: gauge
+  x: 20.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.temperatura_cpu
+  min: 0.0
+  max: 100.0
+  label: '{{t0001}}'
+  unit: °C
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_t1
+  type: gauge
+  x: 335.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.temperatura_gpu
+  min: 0.0
+  max: 100.0
+  label: '{{t0007}}'
+  unit: °C
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_t2
+  type: gauge
+  x: 650.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.temperatura_mule_1
+  min: 0.0
+  max: 100.0
+  label: '{{t0038}}'
+  unit: °C
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_t3
+  type: gauge
+  x: 965.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.temperatura_mule_2
+  min: 0.0
+  max: 100.0
+  label: '{{t0039}}'
+  unit: °C
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: tr_t
+  type: text
+  x: 20.0
+  y: 332.0
+  width: 1240.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0006}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr_temp
+  type: trend
+  x: 20.0
+  y: 356.0
+  width: 1240.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.temperatura_cpu
+    label: '{{t0001}}'
+    color: '#ef4444'
+  - tag: tc620.temperatura_gpu
+    label: '{{t0007}}'
+    color: '#f59e0b'
+  - tag: tc620.temperatura_mule_1
+    label: '{{t0038}}'
+    color: '#facc15'
+  - tag: tc620.temperatura_mule_2
+    label: '{{t0039}}'
+    color: '#f472b6'
+  font_size: 10

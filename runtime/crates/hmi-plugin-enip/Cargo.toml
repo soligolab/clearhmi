@@ -1,0 +1,13 @@
+[package]
+name    = "hmi-plugin-enip"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace      = true
+tracing.workspace    = true
+anyhow.workspace     = true
+tokio-util.workspace = true
+rseip.workspace      = true
+hmi-core = { path = "../hmi-core" }

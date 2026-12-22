@@ -1,0 +1,294 @@
+id: pro_p2
+name: '{{t0045}}'
+background: "#0f172a"
+width: 1280
+height: 800
+
+# Fotovoltaico: il totale in alto, le due stringhe (istanze del faceplate
+# `stringa_fv` sulle istanze pv1 e pv2 del tipo omonimo), l'andamento delle
+# correnti e, in fondo, inverter e autoconsumo.
+#
+# Il nome della pagina, la lingua e l'ora stanno nella testata della cornice,
+# il navigatore nel piede (cornici/navigazione.yaml).
+
+objects:
+
+# ══════════════════════════════════════════════════════════════════════════════
+# POTENZA TOTALE FV
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro2_tot_box
+  type: rect
+  x: 24
+  y: 72
+  width: 1232
+  height: 104
+  fill: '#052e16'
+  stroke: '#22c55e'
+  stroke_width: 1
+  rx: 6
+- id: pro2_tot_lbl
+  type: text
+  x: 40
+  y: 82
+  width: 320
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0049}}'
+  font_size: 14
+  font_weight: bold
+  color: '#22c55e'
+- id: pro2_tot_kw
+  type: text
+  x: 40
+  y: 106
+  width: 320
+  height: 56
+  text_wrap: true
+  text_valign: middle
+  tag: pv.potenza_totale_kw
+  format: '{value:.3f} kW'
+  font_size: 36
+  font_weight: bold
+  color: '#4ade80'
+- id: pro2_tot_prog
+  type: progress_bar
+  x: 380
+  y: 114
+  width: 460
+  height: 24
+  tag: pv.potenza_totale_kw
+  min: 0
+  max: 12
+  show_value: false
+  fill: '#22c55e'
+  bg_color: '#14532d'
+  font_size: 11
+  label_font_size: 11
+- id: pro2_oggi_lbl
+  type: text
+  x: 870
+  y: 82
+  width: 200
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0050}}'
+  font_size: 13
+  text_anchor: middle
+  color: '#16a34a'
+- id: pro2_oggi_val
+  type: text
+  x: 870
+  y: 106
+  width: 200
+  height: 56
+  text_wrap: true
+  text_valign: middle
+  tag: pv.produzione_oggi_kwh
+  format: '{value:.2f} kWh'
+  font_size: 26
+  font_weight: bold
+  text_anchor: middle
+  color: '#86efac'
+- id: pro2_tot_kwh_lbl
+  type: text
+  x: 1070
+  y: 82
+  width: 170
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0051}}'
+  font_size: 13
+  text_anchor: middle
+  color: '#16a34a'
+- id: pro2_tot_kwh
+  type: text
+  x: 1070
+  y: 106
+  width: 170
+  height: 56
+  text_wrap: true
+  text_valign: middle
+  tag: pv.produzione_totale_kwh
+  format: '{value:.0f} kWh'
+  font_size: 22
+  font_weight: bold
+  text_anchor: middle
+  color: '#86efac'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# LE DUE STRINGHE — istanze del faceplate `stringa_fv`
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro2_pv1
+  type: faceplate
+  x: 24
+  y: 188
+  width: 608
+  height: 300
+  faceplate_id: stringa_fv
+  faceplate_params:
+    p: pv1
+    titolo: '{{t0052}}'
+- id: pro2_pv2
+  type: faceplate
+  x: 648
+  y: 188
+  width: 608
+  height: 300
+  faceplate_id: stringa_fv
+  faceplate_params:
+    p: pv2
+    titolo: '{{t0058}}'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TREND CORRENTI STRINGHE — la legenda la disegna il trend
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro2_trend_lbl
+  type: text
+  x: 24
+  y: 498
+  width: 900
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0060}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro2_trend
+  type: trend
+  x: 24
+  y: 522
+  width: 1232
+  height: 140
+  window_s: 3600
+  unit: A
+  trend_tags:
+  - tag: pv1.corrente_a
+    label: '{{t0061}}'
+    color: '#22c55e'
+  - tag: pv2.corrente_a
+    label: '{{t0062}}'
+    color: '#86efac'
+  font_size: 10
+
+# ══════════════════════════════════════════════════════════════════════════════
+# INVERTER TEMPERATURE + ORE GENERAZIONE
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro2_inv_box
+  type: rect
+  x: 24
+  y: 672
+  width: 608
+  height: 54
+  fill: '#1c1917'
+  stroke: '#292524'
+  stroke_width: 1
+  rx: 6
+- id: pro2_inv_int_lbl
+  type: text
+  x: 40
+  y: 676
+  width: 150
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0063}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro2_inv_int
+  type: text
+  x: 190
+  y: 676
+  width: 120
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  tag: inverter.temp_interna
+  format: '{value:.1f}°C'
+  font_size: 18
+  font_weight: bold
+  color: '#f97316'
+- id: pro2_inv_mod_lbl
+  type: text
+  x: 330
+  y: 676
+  width: 150
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0064}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro2_inv_mod
+  type: text
+  x: 480
+  y: 676
+  width: 136
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  tag: inverter.temp_modulo
+  format: '{value:.1f}°C'
+  font_size: 18
+  font_weight: bold
+  color: '#f97316'
+- id: pro2_ore_box
+  type: rect
+  x: 648
+  y: 672
+  width: 608
+  height: 54
+  fill: '#1c1917'
+  stroke: '#292524'
+  stroke_width: 1
+  rx: 6
+- id: pro2_ore_lbl
+  type: text
+  x: 664
+  y: 676
+  width: 150
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0065}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro2_ore_val
+  type: text
+  x: 814
+  y: 676
+  width: 120
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  tag: pv.ore_oggi_min
+  format: '{value:.0f} min'
+  font_size: 18
+  font_weight: bold
+  color: '#fbbf24'
+- id: pro2_auto_lbl
+  type: text
+  x: 954
+  y: 676
+  width: 150
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0066}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro2_auto_val
+  type: text
+  x: 1104
+  y: 676
+  width: 136
+  height: 46
+  text_wrap: true
+  text_valign: middle
+  tag: pv.autoconsumo_pct
+  format: '{value:.1f}%'
+  font_size: 18
+  font_weight: bold
+  color: '#a3e635'

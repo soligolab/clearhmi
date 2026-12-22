@@ -1,0 +1,54 @@
+# A line with a pipe inside, for the page «Pipes: branches» (v_p4).
+#
+# Phase B4 point 4 of the plan docs/archive/2026-12-01-assistente-pipe-e-foglie.md:
+# a pipe on the page starts from the child `pipe` of an instance, with
+# `from_obj_id: <instance>/pipe` and `from_port: at:<t>`. The page has three
+# instances, one per scale mode (`fit`, `stretch`, `faceplate_zoom`), and one
+# branch on each. The pipe has an elbow, so `at:` falls on a horizontal or on
+# the vertical segment.
+#
+# Lengths in the definition: 140 + 30 + 100 = 270 px.
+#   at:0.25 -> (67.5, 14), first horizontal segment
+#   at:0.55 -> (140, 22.5), vertical segment: the branch leaves to the side
+#   at:0.75 -> (172.5, 44), last horizontal segment
+id: p4_line
+label: Line with pipe
+width: 240
+height: 70
+params:
+- name: label
+  type: string
+  required: true
+objects:
+- id: pipe
+  type: pipe
+  x: 0
+  y: 0
+  width: 240
+  height: 44
+  points:
+  - x: 0
+    y: 14
+  - x: 140
+    y: 14
+  - x: 140
+    y: 44
+  - x: 240
+    y: 44
+  pipe_style: metallo
+  stroke: '#475569'
+  stroke_width: 10
+# The label sits under the first horizontal segment, on the left: the branches
+# of the page leave from the vertical and from the last segment, away from it.
+- id: label
+  type: text
+  x: 0
+  y: 50
+  width: 130
+  height: 20
+  text: '{label}'
+  font_size: 11
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#94a3b8'

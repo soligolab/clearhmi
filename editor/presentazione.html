@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearHMI</title>
+  <meta name="description" content="ClearHMI is an open-source SCADA and HMI that runs in the browser: design the pages, connect the PLCs, run the same project on a web viewer or on an embedded panel." />
+  <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+  <!-- The IBM Plex Sans of the IDE. Vite bundles it: the files come from this
+       server, never from a third party, and the page works offline. -->
+  <link rel="stylesheet" href="/src/presentazione/fonts.css" />
+  <style>
+    /* No external file: the page sends nothing to a third party. The colours
+       and the type follow the same tokens as the IDE (canvas tokens,
+       10-12-2026): primary #c2500f, 44 px targets, titles at 28 px. */
+    :root {
+      --bg: #0f172a; --surface: #1e293b; --surface-2: #334155; --border: #475569; --text: #e2e8f0;
+      --text-2: #cbd5e1; --muted: #a3b2c9; --primary: #c2500f; --on-primary: #fff; --link: #fb923c;
+      --logo: #dd5d21; --desk: #0a0f1a; --ok-text: #86efac;
+      --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc; --surface: #ffffff; --surface-2: #cbd5e1; --border: #cbd5e1; --text: #0f172a;
+        --text-2: #334155; --muted: #576475; --primary: #c2500f; --on-primary: #fff; --link: #b34708;
+        --logo: #dd5d21; --desk: #e2e8f0; --ok-text: #15803d;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text); line-height: 1.55;
+      font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--link); }
+    .contenitore { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.alto {
+      position: sticky; top: 0; z-index: 5; background: var(--surface);
+      border-bottom: 1px solid var(--surface-2);
+    }
+    header.alto .contenitore { display: flex; align-items: center; gap: 12px; height: 56px; }
+    .marchio { font-weight: 700; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
+    .marchio i {
+      display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px;
+      background: var(--logo); color: #fff; font-style: normal; font-size: 14px;
+    }
+    .spazio { flex: 1; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box;
+      padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 16px;
+      text-decoration: none; border: 1px solid var(--primary); background: var(--primary); color: var(--on-primary);
+    }
+    .btn.secondario { background: transparent; color: var(--text); border-color: var(--border); }
+    .lingua {
+      background: transparent; color: var(--muted); border: 1px solid var(--surface-2);
+      border-radius: 6px; padding: 5px 12px; min-height: 44px; cursor: pointer; font-size: 14px; font-family: inherit;
+    }
+    /* The opening in two columns (phase 2c): the words on the left, on the
+       right a drawing in HTML and CSS of the editor that sends the page to
+       the panel. No image file: it follows the theme. */
+    .eroe { padding: 64px 0 56px; }
+    .eroe .contenitore { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; }
+    .eroe .parole { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+    .eroe .occhiello { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .eroe h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin: 0; }
+    .eroe p { max-width: 520px; margin: 0; color: var(--text-2); font-size: 18px; }
+    .eroe .azioni { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .disegno { flex: 1 1 380px; min-width: 0; display: flex; align-items: center; gap: 16px; }
+    .disegno .editor { flex: 3; min-width: 0; border: 1px solid var(--surface-2); border-radius: 8px; background: var(--surface); overflow: hidden; }
+    .disegno .barra { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-bottom: 1px solid var(--surface-2); }
+    .disegno .barra i { width: 8px; height: 8px; border-radius: 2px; background: var(--primary); }
+    .disegno .riga { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); }
+    .disegno .corpo { display: flex; height: 150px; }
+    .disegno .albero { width: 22%; border-right: 1px solid var(--surface-2); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .disegno .tavolo { flex: 1; position: relative; background: var(--desk); }
+    .disegno .foglio { position: absolute; inset: 14px 18px; border: 1px dashed var(--border); border-radius: 2px; background: #0b1a2e; }
+    .disegno .schermo { aspect-ratio: 5 / 3; position: relative; border-radius: 3px; background: #0b1a2e; overflow: hidden; }
+    .disegno .pannello { flex: 2; min-width: 0; padding: 10px; border-radius: 10px; background: #1f2937; border: 1px solid #475569; }
+    .disegno .gauge { position: absolute; left: 12%; top: 22%; width: 26%; height: 34%; border-radius: 50%; border: 3px solid #38bdf8; }
+    .disegno .valore { position: absolute; right: 12%; top: 20%; width: 30%; height: 22%; border-radius: 3px; background: #1e293b; border: 1px solid #475569; }
+    .disegno .tubo { position: absolute; left: 10%; right: 10%; bottom: 18%; height: 3px; background: #38bdf8; }
+    .disegno .freccia { flex: none; color: var(--muted); }
+    section { padding: 56px 0; border-top: 1px solid var(--surface-2); }
+    section.eroe { border-top: 0; }
+    section h2 { font-size: 28px; margin: 0 0 8px; }
+    section > .contenitore > p.intro { color: var(--text-2); margin: 0 0 24px; max-width: 720px; }
+    .griglia { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .scheda { background: var(--surface); border: 1px solid var(--surface-2); border-radius: 8px; padding: 18px; }
+    .scheda h3 { margin: 0 0 6px; font-size: 20px; }
+    .scheda p { margin: 0; color: var(--text-2); font-size: 16px; }
+    /* The protocols are names of code: Mono, in chips of 6 px. */
+    .protocolli { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .protocolli li {
+      border: 1px solid var(--surface-2); border-radius: 6px; padding: 8px 14px; font-size: 14px;
+      font-family: var(--mono); background: var(--surface);
+    }
+    .profili { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .profilo { display: flex; flex-direction: column; gap: 12px; }
+    .profilo.scelto { border-color: var(--primary); }
+    .profilo ul { list-style: none; margin: 0; padding: 0; color: var(--text-2); font-size: 16px; }
+    .profilo li { padding: 3px 0; border-top: 1px solid var(--surface-2); }
+    .profilo li:first-child { border-top: 0; }
+    .profilo .spinta { flex: 1; }
+    /* The state of the profile stays above its button. */
+    .stato { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .stato.ora { color: var(--ok-text); }
+    .profilo .btn { width: 100%; font-size: 14px; }
+    .nota { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+    /* Licence and «Ready to try it?» side by side. */
+    .licenze { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .domande { margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .domande h3 { font-size: 16px; }
+    .domande p { font-size: 14px; }
+    /* The link to the third-party notices, under the text of its card. */
+    .domande .avvisi { font-size: 14px; }
+    .chiusura .contenitore { display: flex; flex-wrap: wrap; gap: 32px; }
+    .chiusura .prova { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .chiusura .prova h2, .chiusura .prova p { margin: 0; }
+    .chiusura .prova p { color: var(--text-2); }
+    footer .contenitore { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    footer code { font-family: var(--mono); color: var(--text); }
+    /* «(in Italian; the Italian text prevails)»: only for English visitors,
+       next to the links to the legal texts (17-12-2026). */
+    html[lang="it"] .solo-en { display: none; }
+    footer { padding: 20px 0 32px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--surface-2); background: var(--surface); }
+    @media (max-width: 520px) {
+      .eroe { padding: 44px 0 32px; }
+      .eroe p { font-size: 16px; }
+      header.alto .contenitore { height: auto; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="alto">
+    <div class="contenitore">
+      <div class="marchio"><picture><source srcset="/branding/clearhmi/logo-chiaro.svg" media="(prefers-color-scheme: light)"><img src="/branding/clearhmi/logo.svg" alt="ClearHMI" height="28"></picture></div>
+      <div class="spazio"></div>
+      <button class="lingua" id="lingua" type="button" aria-label="Language">IT / EN</button>
+      <a class="btn" id="accedi" href="/login" data-it="Accedi">Log in</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="eroe">
+      <div class="contenitore">
+        <div class="parole">
+        <div class="occhiello" data-it="SCADA e HMI open source">Open-source SCADA and HMI</div>
+        <h1 data-it="Lo SCADA nel browser, dall'editor al pannello.">SCADA in the browser, from the editor to the panel.</h1>
+        <p data-it="Disegni le pagine, colleghi i PLC, e lo stesso progetto gira nel viewer web e sullo schermo di un pannello industriale.">You design the pages, connect the PLCs, and the same project runs in the web viewer and on the screen of an industrial panel.</p>
+        <div class="azioni">
+          <a class="btn" id="accedi2" href="/login" data-it="Accedi o registrati">Log in or sign up</a>
+          <a class="btn secondario" href="#funzioni" data-it="Cosa fa">What it does</a>
+        </div>
+        </div>
+        <!-- The editor sends the page to the panel: a drawing, not a picture. -->
+        <div class="disegno" aria-hidden="true">
+          <div class="editor">
+            <div class="barra"><i></i><span class="riga" style="width:60px"></span></div>
+            <div class="corpo">
+              <div class="albero"><span class="riga"></span><span class="riga" style="width:70%"></span><span class="riga" style="width:80%"></span></div>
+              <div class="tavolo"><div class="foglio"><span class="gauge"></span><span class="valore"></span><span class="tubo"></span></div></div>
+            </div>
+          </div>
+          <svg class="freccia" width="28" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 8h24M18 2l6 6-6 6"/></svg>
+          <div class="pannello"><div class="schermo"><span class="gauge"></span><span class="valore"></span><span class="tubo"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="funzioni">
+      <div class="contenitore">
+        <h2 data-it="Cosa fa">What it does</h2>
+        <p class="intro" data-it="Un solo strumento per progettare, collegare e far girare un impianto. Non c'è un software di sviluppo separato da installare.">One tool to design, connect and run a plant. There is no separate engineering software to install.</p>
+        <div class="griglia">
+          <div class="scheda">
+            <h3 data-it="Editor visuale">Visual editor</h3>
+            <p data-it="Trascini gli oggetti sulla pagina e li colleghi ai tag. Simboli industriali, tubazioni animate, faceplate riusabili. Quello che vedi nell'editor è quello che gira.">You drag objects onto the page and bind them to tags. Industrial symbols, animated pipes, reusable faceplates. What you see in the editor is what runs.</p>
+          </div>
+          <div class="scheda">
+            <h3 data-it="Web e pannello">Web and panel</h3>
+            <p data-it="Le stesse pagine girano nel browser e sullo schermo LVGL di un pannello ARM, anche senza browser.">The same pages run in the browser and on the LVGL screen of an ARM panel, with no browser at all.</p>
+          </div>
+          <div class="scheda">
+            <h3 data-it="Allarmi e storico">Alarms and history</h3>
+            <p data-it="Allarmi secondo ISA-18.2, notifiche per email e Telegram, trend, storico su disco o su PostgreSQL e report programmati.">Alarms following ISA-18.2, email and Telegram notifications, trends, history on disk or PostgreSQL, and scheduled reports.</p>
+          </div>
+          <div class="scheda">
+            <h3 data-it="Logica e ricette">Logic and recipes</h3>
+            <p data-it="Script Python, tag calcolati, ricette, funzioni lanciate dalle pagine e un assistente IA che aiuta a scrivere il progetto.">Python scripts, derived tags, recipes, functions run from the pages, and an AI assistant that helps to write the project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contenitore">
+        <h2 data-it="Si collega a quello che hai">It connects to what you have</h2>
+        <p class="intro" data-it="Protocolli nativi, senza gateway in più.">Native protocols, with no extra gateways.</p>
+        <ul class="protocolli">
+          <li>Modbus TCP</li><li>Modbus RTU</li><li>OPC-UA</li><li>MQTT / Sparkplug B</li>
+          <li>Siemens S7</li><li>EtherNet/IP</li><li>Home Assistant</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="profili">
+      <div class="contenitore">
+        <h2 data-it="Profili d'uso">Usage profiles</h2>
+        <p class="intro" data-it="Ti registri gratis e passi a un profilo più grande quando ti serve. Le funzioni sono le stesse in tutti i profili: cambia la quantità.">You sign up for free and move to a larger profile when you need it. The features are the same in every profile: only the quantity changes.</p>
+        <div class="griglia profili">
+          <div class="scheda profilo scelto">
+            <h3 data-it="Gratuito">Free</h3>
+            <p data-it="Per provarlo nella tua attività di impresa o professionale.">To try it in your business or professional work.</p>
+            <ul>
+            <li data-it="1 pannello">1 panel</li>
+            <li data-it="3 progetti">3 projects</li>
+            <li data-it="1 GB di spazio">1 GB of space</li>
+            </ul>
+            <div class="spinta"></div>
+            <div class="stato ora" data-it="Disponibile ora">Available now</div>
+            <a class="btn" href="/login?registrati" data-it="Registrati gratis">Sign up for free</a>
+          </div>
+          <div class="scheda profilo">
+            <h3 data-it="Professionale">Professional</h3>
+            <p data-it="Il piccolo integratore, un impianto.">A small integrator, one plant.</p>
+            <ul>
+            <li data-it="Circa 5 pannelli">About 5 panels</li>
+            <li data-it="Circa 10 progetti">About 10 projects</li>
+            <li data-it="Circa 20 GB di spazio">About 20 GB of space</li>
+            </ul>
+            <div class="spinta"></div>
+            <div class="stato" data-it="Prossimamente">Coming soon</div>
+            <a class="btn secondario" href="mailto:info@clearhmi.com?subject=ClearHMI%20Professional%20profile%3A%20notify%20me" data-it="Avvisami">Notify me</a>
+          </div>
+          <div class="scheda profilo">
+            <h3 data-it="Business">Business</h3>
+            <p data-it="Integratori con più impianti.">Integrators with several plants.</p>
+            <ul>
+            <li data-it="Circa 25 pannelli">About 25 panels</li>
+            <li data-it="Progetti illimitati">Unlimited projects</li>
+            <li data-it="Circa 100 GB di spazio">About 100 GB of space</li>
+            </ul>
+            <div class="spinta"></div>
+            <div class="stato" data-it="Prossimamente">Coming soon</div>
+            <a class="btn secondario" href="mailto:info@clearhmi.com?subject=ClearHMI%20Business%20profile%3A%20notify%20me" data-it="Avvisami">Notify me</a>
+          </div>
+          <div class="scheda profilo">
+            <h3 data-it="Enterprise">Enterprise</h3>
+            <p data-it="Installazione propria o dedicata.">Your own installation, or a dedicated one.</p>
+            <ul>
+            <li data-it="Pannelli su contratto">Panels on contract</li>
+            <li data-it="Progetti su contratto">Projects on contract</li>
+            <li data-it="Spazio su contratto">Space on contract</li>
+            </ul>
+            <div class="spinta"></div>
+            <div class="stato" data-it="Su richiesta">On request</div>
+            <a class="btn secondario" href="mailto:info@clearhmi.com?subject=ClearHMI%20Enterprise%20profile" data-it="Contattaci">Contact us</a>
+          </div>
+        </div>
+        <!-- The state of the service, before anyone signs up (17-12-2026).
+             `data-it` only on leaf elements: the script replaces their text.
+             `link-legali`: hidden where the gateway has no legal texts (18-12-2026). -->
+        <p class="nota" id="avviso-sviluppo"><span data-it="Il servizio cloud è in fase di sviluppo e test: gratuito, senza garanzie, non per impianti in produzione; l'account si attiva dopo la nostra approvazione.">The cloud service is under development and testing: free, with no warranties, not for plants in production; the account becomes active after our approval.</span><span class="link-legali"> <a href="/condizioni" data-it="Vedi le condizioni d'uso.">See the terms of use.</a> <span class="solo-en">(in Italian; the Italian text prevails)</span></span></p>
+        <p class="nota" data-it="I valori sono indicativi e possono cambiare. I profili a pagamento non sono ancora in vendita: lascia il tuo interesse con «Avvisami» e ti scriviamo quando sono pronti.">The values are indicative and may change. The paid profiles are not on sale yet: say you are interested with «Notify me» and we will write when they are ready.</p>
+      </div>
+    </section>
+
+    <section id="licenze">
+      <div class="contenitore">
+        <h2 data-it="Due licenze, scegli tu">Two licences, you choose</h2>
+        <p class="intro" data-it="ClearHMI è open source: tutto il codice è pubblico, e puoi usarlo, studiarlo e modificarlo. Lo stesso codice è disponibile con una di due licenze. Sceglie chi lo usa.">ClearHMI is open source: all the code is public, and you can use it, study it and change it. The same code is available under one of two licences. The user chooses.</p>
+        <p class="intro"><a href="https://github.com/soligolab/clearhmi" rel="noreferrer" data-it="Il codice su GitHub">The code on GitHub</a> · <a href="https://github.com/soligolab/clearhmi/blob/main/LICENSING.md" rel="noreferrer" data-it="Le due licenze in dettaglio (LICENSING.md)">The two licences in detail (LICENSING.md)</a></p>
+        <div class="griglia licenze">
+          <div class="scheda profilo">
+            <h3 data-it="Open source — AGPL-3.0">Open source — AGPL-3.0</h3>
+            <p data-it="Per tutti: persone, aziende, scuole, enti. Anche per lavoro, anche facendosi pagare.">For everyone: individuals, companies, schools, public bodies. Also for work, also for a fee.</p>
+            <ul class="spinta">
+              <li data-it="Usi, copi, modifichi e ridistribuisci ClearHMI senza chiedere niente a nessuno">You use, copy, change and redistribute ClearHMI without asking anyone</li>
+              <li data-it="Se distribuisci ClearHMI, anche installato sui pannelli che vendi, dai il sorgente completo con le tue modifiche">If you distribute ClearHMI, also installed on the panels you sell, you give the complete source with your changes</li>
+              <li data-it="Se offri in rete una versione modificata, dai il sorgente delle modifiche a chi la usa">If you offer a changed version over a network, you give the source of your changes to its users</li>
+              <li data-it="Se lo usi sui tuoi impianti senza modificarlo, non hai altri obblighi">If you use it on your own plants without changing it, you have no other obligations</li>
+            </ul>
+            <div class="stato ora" data-it="Gratis">Free</div>
+          </div>
+          <div class="scheda profilo">
+            <h3 data-it="Commerciale">Commercial</h3>
+            <p data-it="Per chi non vuole gli obblighi dell'AGPL: costruttori di pannelli e di macchine, chi mette ClearHMI in un prodotto chiuso.">For those who do not want the obligations of the AGPL: panel and machine builders, and those who put ClearHMI in a closed product.</p>
+            <ul class="spinta">
+              <li data-it="Le tue modifiche e i tuoi driver restano tuoi: non pubblichi il sorgente">Your changes and your drivers stay yours: you do not publish the source</li>
+              <li data-it="Puoi offrire ClearHMI modificato come servizio senza dare il sorgente">You can offer a changed ClearHMI as a service without giving the source</li>
+              <li data-it="Tieni il sorgente completo di ClearHMI, per leggerlo e correggerlo">You keep the complete source of ClearHMI, to read it and fix it</li>
+              <li data-it="Un contratto con condizioni tue: garanzie, assistenza, responsabilità">A contract with your own terms: warranties, support, liability</li>
+            </ul>
+            <div class="stato" data-it="Su richiesta">On request</div>
+            <a class="btn secondario" href="mailto:info@clearhmi.com?subject=Licenza%20commerciale%20SWS" data-it="Contattaci per la licenza commerciale">Contact us about the commercial licence</a>
+          </div>
+        </div>
+        <div class="griglia domande">
+          <div class="scheda">
+            <h3 data-it="E senza la licenza commerciale?">And without the commercial licence?</h3>
+            <p data-it="ClearHMI funziona uguale, con tutte le funzioni. Vale l'AGPL-3.0.">ClearHMI works the same, with all its features. The AGPL-3.0 applies.</p>
+          </div>
+          <div class="scheda">
+            <h3 data-it="E il servizio cloud?">And the cloud service?</h3>
+            <p data-it="Ha i suoi profili d'uso e le sue condizioni. La licenza riguarda il codice, non il servizio.">It has its own usage profiles and its own terms. The licence covers the code, not the service.</p>
+          </div>
+          <div class="scheda">
+            <h3 data-it="Chi contribuisce?">Who contributes?</h3>
+            <p data-it="Firma un accordo di contribuzione (CLA): così ogni contributo si offre con tutte e due le licenze.">Signs a contributor licence agreement (CLA): so every contribution is offered under both licences.</p>
+          </div>
+          <div class="scheda">
+            <h3 data-it="E i componenti di terze parti?">And the third-party components?</h3>
+            <p data-it="Restano con le loro licenze, anche nella copia con licenza commerciale.">They keep their own licences, also in the copy with the commercial licence.</p>
+            <a class="avvisi" href="/THIRD-PARTY-NOTICES.txt" data-it="Leggi le licenze di terze parti">Read the third-party licences</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chiusura">
+      <div class="contenitore">
+        <div class="scheda prova">
+          <h2 data-it="Pronto a provarlo?">Ready to try it?</h2>
+          <p data-it="Accedi con il tuo account, o registrati se non ne hai uno.">Log in with your account, or sign up if you do not have one.</p>
+          <a class="btn" id="accedi3" href="/login" data-it="Accedi o registrati">Log in or sign up</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenitore">
+      <span>ClearHMI</span>
+      <!-- Who offers the service (D.Lgs. 70/2003 art. 7, 17-12-2026). The full
+           postal address stays in the terms of use, section 2. The legal links
+           are hidden where the gateway has no legal texts (18-12-2026). -->
+      <span id="chi"><span data-it="Un progetto di Mauro Soligo (Soligonet)">A project by Mauro Soligo (Soligonet)</span> · Camposampiero (PD) · <a href="mailto:info@clearhmi.com">info@clearhmi.com</a><span class="link-legali"> · <a href="/privacy" data-it="Privacy">Privacy</a> · <a href="/condizioni" data-it="Condizioni d'uso">Terms of use</a> <span class="solo-en">(in Italian; the Italian text prevails)</span></span></span>
+      <span><span data-it="L'indirizzo per accedere:">The address to log in:</span> <a href="/login"><code id="indirizzo">/login</code></a></span>
+      <span><a href="/THIRD-PARTY-NOTICES.txt" data-it="Licenze di terze parti">Third-party licences</a></span>
+    </div>
+  </footer>
+
+  <script src="/presentazione.js"></script>
+</body>
+</html>

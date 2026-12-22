@@ -1,0 +1,75 @@
+id: si_dett_rete
+name: '{{t0055}}'
+objects:
+- id: si_t_24
+  type: text
+  x: 32.4
+  y: 24.3
+  width: 810.0
+  height: 40.5
+  text: '{{t0069}}'
+  font_size: 27.0
+  font_weight: bold
+  text_anchor: start
+  color: '#e2e8f0'
+- id: si_tr_25
+  type: trend
+  x: 32.4
+  y: 81.0
+  width: 1015.2
+  height: 486.0
+  window_s: 3600.0
+  trend_tags:
+  - color: '#06b6d4'
+    label: '{{t0070}}'
+    smooth: true
+    tag: host.net_rx_kbs
+  - color: '#f43f5e'
+    label: '{{t0071}}'
+    smooth: true
+    tag: host.net_tx_kbs
+  font_size: 13.5
+- id: si_k_26
+  type: kpi_tile
+  x: 32.4
+  y: 588.6
+  width: 324.0
+  height: 121.5
+  tag: host.net_rx_kbs
+  label: '{{t0070}}'
+  unit: kB/s
+  decimals: 1
+  font_size: 35.1
+  label_font_size: 14.85
+  unit_font_size: 16.2
+  spark_window_s: 3600.0
+- id: si_k_27
+  type: kpi_tile
+  x: 372.6
+  y: 588.6
+  width: 324.0
+  height: 121.5
+  tag: host.net_tx_kbs
+  label: '{{t0071}}'
+  unit: kB/s
+  decimals: 1
+  font_size: 35.1
+  label_font_size: 14.85
+  unit_font_size: 16.2
+  spark_window_s: 3600.0
+- id: si_b_28
+  type: button
+  x: 858.6
+  y: 726.3
+  width: 189.0
+  height: 59.4
+  label: '{{t0064}}'
+  font_size: 21.6
+  button_action:
+    type: close_popup
+background: '#0f172a'
+background_dark: '#0f172a'
+width: 1080.0
+height: 810.0
+finestra:
+  modale: true

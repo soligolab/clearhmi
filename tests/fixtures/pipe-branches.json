@@ -1,0 +1,11 @@
+{
+  "_doc": "Where a branch joins another pipe (phase B4, 02-12-2026). Read by editor/tests/pipeBranches.test.ts and by hmi-core/src/tubazioni.rs. `t` is the fraction of the length of the main pipe; the exit direction is perpendicular to its segment, towards `verso` (the next point of the branch), or upwards without it.",
+  "cases": [
+    { "name": "middle of a horizontal pipe, branch going down", "percorso": [[0, 0], [100, 0]], "t": 0.5, "verso": [50, 80], "expect": [50, 0, 0, 1] },
+    { "name": "branch going up", "percorso": [[0, 0], [100, 0]], "t": 0.25, "verso": [25, -40], "expect": [25, 0, 0, -1] },
+    { "name": "without verso: upwards", "percorso": [[100, 0], [0, 0]], "t": 0.5, "expect": [50, 0, 0, -1] },
+    { "name": "vertical pipe, branch to the left", "percorso": [[0, 0], [0, 100]], "t": 0.3, "verso": [-50, 30], "expect": [0, 30, -1, 0] },
+    { "name": "across a corner, by length", "percorso": [[0, 0], [100, 0], [100, 100]], "t": 0.75, "verso": [200, 50], "expect": [100, 50, 1, 0] },
+    { "name": "fraction out of range is held to the end", "percorso": [[0, 0], [100, 0]], "t": 3, "verso": [100, 10], "expect": [100, 0, 0, 1] }
+  ]
+}

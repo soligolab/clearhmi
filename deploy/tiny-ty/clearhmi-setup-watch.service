@@ -1,0 +1,24 @@
+[Unit]
+# A touch at power-on opens the Pixsys setup, and then Pixsys launches no
+# external program: without this unit SWS never started on that boot
+# (08-12-2026). It runs hmi-start, which waits for the setup to be left.
+Description=SWS: take over when the Pixsys setup is left (Tiny TY)
+# rc.local decides whether the setup opens, and leaves /tmp/runsetup.
+After=rc-local.service
+ConditionPathExists=/tmp/runsetup
+
+[Service]
+Type=simple
+# rc.local starts the setup in the background: give it the time to appear.
+ExecStartPre=/bin/sleep 10
+ExecStart=/opt/hmi/bin/hmi-start
+# Root, as when Pixsys runs hmi-start: the setup's register is root's, and so is
+# the setup process that it stops. It ends as soon as SWS is up.
+# The PLC wins here too (see clearhmi-runtime.service).
+CPUWeight=20
+Nice=10
+OOMScoreAdjust=600
+MemoryMax=16M
+
+[Install]
+WantedBy=multi-user.target

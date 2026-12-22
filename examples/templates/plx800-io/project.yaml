@@ -1,0 +1,1135 @@
+# The PLX800 demo (09-12-2026): the I/O module (`plx800_io`), the LogicLab PLC (`logiclab`), the
+# system pages of the panel (`host`) and the supplies in V, at 1920x1080. It comes from the cloud
+# project PLX800_Orizzontale (decisions of the maintainer, 30-11-2026 and 09-12-2026).
+meta:
+  name: plx800-io
+  version: 0.2.0
+types:
+- id: core
+  members:
+  - name: cpu0
+    data_type: i32
+    unit: '%'
+    history: true
+  - name: cpu1
+    data_type: i32
+    unit: '%'
+    history: true
+  - name: cpu2
+    data_type: i32
+    unit: '%'
+    history: true
+  - name: cpu3
+    data_type: i32
+    unit: '%'
+    history: true
+  - name: cpu4
+    data_type: i32
+    unit: '%'
+    history: true
+  - name: cpu5
+    data_type: i32
+    unit: '%'
+    history: true
+- id: sws_inner
+  description: LogicLab STRUCT swsInner
+  members:
+  - name: a
+    data_type: i16
+    history: true
+  - name: b
+    data_type: f32
+    history: true
+- id: sws_outer
+  description: LogicLab STRUCT swsOuter
+  members:
+  - name: id
+    data_type: i32
+    history: true
+  - name: name
+    data_type: string
+    history: true
+  - name: inner
+    type_ref: sws_inner
+    history: true
+  - name: vals
+    data_type: i16
+    array:
+    - 4
+    history: true
+  - name: color
+    data_type: i32
+    value_labels:
+      0: RED
+      1: GREEN
+      2: BLUE
+    history: true
+tags:
+- id: io.in0
+  description: Ingresso IN0
+  data_type: bool
+  history: false
+- id: io.in1
+  description: Ingresso IN1
+  data_type: bool
+  history: false
+- id: io.in2
+  description: Ingresso IN2
+  data_type: bool
+  history: false
+- id: io.in3
+  description: Ingresso IN3
+  data_type: bool
+  history: false
+- id: io.in4
+  description: Ingresso IN4
+  data_type: bool
+  history: false
+- id: io.in5
+  description: Ingresso IN5
+  data_type: bool
+  history: false
+- id: io.in6
+  description: Ingresso IN6
+  data_type: bool
+  history: false
+- id: io.in7
+  description: Ingresso IN7
+  data_type: bool
+  history: false
+- id: io.dip1
+  description: DIP1 (ON = true)
+  data_type: bool
+  history: false
+- id: io.dip2
+  description: DIP2 (ON = true)
+  data_type: bool
+  history: false
+- id: io.dip3
+  description: DIP3 (ON = true)
+  data_type: bool
+  history: false
+- id: io.dip4
+  description: DIP4 (ON = true)
+  data_type: bool
+  history: false
+- id: io.dip5
+  description: DIP5 (ON = true)
+  data_type: bool
+  history: false
+- id: io.dip6
+  description: DIP6 (ON = true)
+  data_type: bool
+  history: false
+- id: io.out0
+  description: Uscita OUT0
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out1
+  description: Uscita OUT1
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out2
+  description: Uscita OUT2
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out3
+  description: Uscita OUT3
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out4
+  description: Uscita OUT4
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out5
+  description: Uscita OUT5
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out6
+  description: Uscita OUT6
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.out7
+  description: Uscita OUT7
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.led_a1_green
+  description: LED A1 verde
+  data_type: bool
+  history: false
+  write_min_role: Viewer
+- id: io.board_temp_c
+  description: Temperatura della scheda
+  data_type: f64
+  history: true
+  history_min_interval_ms: 10000
+  unit: °C
+- id: io.supply_main_mv
+  description: Alimentazione principale
+  data_type: u16
+  history: false
+  unit: mV
+- id: io.supply_cpu_mv
+  description: Alimentazione CPU
+  data_type: u16
+  history: false
+  unit: mV
+- id: io.vcap_mv
+  description: Tensione SuperCap
+  data_type: u16
+  history: false
+  unit: mV
+- id: io.supply_sec_mv
+  description: Alimentazione secondaria
+  data_type: u16
+  history: false
+  unit: mV
+- id: io.vcap_switch_mv
+  description: Tensione SuperCap, commutazione
+  data_type: u16
+  history: false
+  unit: mV
+- id: io.supply_main_v
+  description: Alimentazione principale (V)
+  data_type: float
+  history: true
+  history_min_interval_ms: 10000
+  expression: round(tags['io.supply_main_mv'] / 1000, 2)
+  unit: V
+- id: io.supply_cpu_v
+  description: Alimentazione CPU (V)
+  data_type: float
+  history: true
+  history_min_interval_ms: 10000
+  expression: round(tags['io.supply_cpu_mv'] / 1000, 2)
+  unit: V
+- id: io.supply_sec_v
+  description: Alimentazione secondaria (V)
+  data_type: float
+  history: true
+  history_min_interval_ms: 10000
+  expression: round(tags['io.supply_sec_mv'] / 1000, 2)
+  unit: V
+- id: io.vcap_v
+  description: Tensione SuperCap (V)
+  data_type: float
+  history: true
+  history_min_interval_ms: 10000
+  expression: round(tags['io.vcap_mv'] / 1000, 2)
+  unit: V
+- id: io.vcap_switch_v
+  description: Tensione SuperCap, commutazione (V)
+  data_type: float
+  history: true
+  history_min_interval_ms: 10000
+  expression: round(tags['io.vcap_switch_mv'] / 1000, 2)
+  unit: V
+- id: io.fresh
+  description: Immagine del modulo aggiornata
+  data_type: bool
+  history: false
+- id: io.writer_active
+  description: ClearHMI comanda il modulo
+  data_type: bool
+  history: false
+- id: host.cpu_total
+  description: CPU del pannello, uso totale
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: '%'
+- id: host.load_1min
+  description: Carico medio a 1 minuto
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+- id: host.ram_used
+  description: RAM usata
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: '%'
+- id: host.serial_number
+  description: Numero di serie del dispositivo
+  data_type: string
+  history: true
+  history_min_interval_ms: 60000
+- id: host.board
+  description: Modello della scheda
+  data_type: string
+  history: false
+  history_min_interval_ms: 60000
+- id: host.hostname
+  description: Nome di rete del dispositivo
+  data_type: string
+  history: false
+  history_min_interval_ms: 60000
+- id: host.temp_core_5
+  description: Temperatura del core 5
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: °C
+- id: host.temp_core_4
+  description: Temperatura del core 4
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: °C
+- id: host.temp_core_1
+  description: Temperatura del core 1
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: °C
+- id: host.temp_core_2
+  description: Temperatura del core 2
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: °C
+- id: host.temp_core_3
+  description: Temperatura del core 3
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: °C
+- id: host.cpu
+  description: Le CPU del pannello (struttura)
+  data_type: float
+  history: false
+  type_ref: core
+- id: host.load_5min
+  description: Carico medio a 5 minuti
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+- id: host.load_15min
+  description: Carico medio a 15 minuti
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+- id: host.ram_used_mb
+  description: RAM usata
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: MB
+- id: host.ram_total_mb
+  description: RAM totale
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: MB
+- id: host.ram_avail_mb
+  description: RAM disponibile
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: MB
+- id: host.swap
+  description: Swap usato
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: '%'
+- id: host.disk
+  description: Disco usato
+  data_type: float
+  history: true
+  history_min_interval_ms: 60000
+  unit: '%'
+- id: host.disk_free_gb
+  description: Disco libero
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: GB
+- id: host.net_rx_bps
+  description: Rete, ricevuti
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: B/s
+- id: host.net_tx_bps
+  description: Rete, trasmessi
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: B/s
+- id: host.uptime_s
+  description: Tempo dall'avvio
+  data_type: float
+  history: false
+  history_min_interval_ms: 60000
+  unit: s
+- id: host.uptime_h
+  description: Tempo dall'avvio, in ore
+  data_type: float
+  history: false
+  expression: round(tags['host.uptime_s'] / 3600, 1)
+  unit: h
+- id: host.net_rx_kbs
+  description: Rete, ricevuti (kB/s)
+  data_type: float
+  history: true
+  expression: round(tags['host.net_rx_bps'] / 1024, 1)
+  unit: kB/s
+- id: host.net_tx_kbs
+  description: Rete, trasmessi (kB/s)
+  data_type: float
+  history: true
+  expression: round(tags['host.net_tx_bps'] / 1024, 1)
+  unit: kB/s
+- id: plc.sys_timer
+  data_type: u32
+  unit: ms
+  description: LogicLab sysTimer (ms dall'avvio del PLC)
+- id: plc.hours
+  data_type: u8
+  description: LogicLab sysHours
+- id: plc.minutes
+  data_type: u8
+  description: LogicLab sysMinutes
+- id: plc.seconds
+  data_type: u8
+  description: LogicLab sysSeconds
+- id: plc.day
+  data_type: u8
+  description: LogicLab sysDay
+- id: plc.month
+  data_type: u8
+  description: LogicLab sysMonth
+- id: plc.year
+  data_type: u16
+  description: LogicLab sysYear
+- id: plc.dow
+  data_type: u8
+  description: LogicLab sysDayOfWeek
+sources:
+- kind: plx800_io
+  id: io
+  poll_interval_ms: 100
+  writes: true
+  points:
+  - tag: io.in0
+    point: in0
+  - tag: io.in1
+    point: in1
+  - tag: io.in2
+    point: in2
+  - tag: io.in3
+    point: in3
+  - tag: io.in4
+    point: in4
+  - tag: io.in5
+    point: in5
+  - tag: io.in6
+    point: in6
+  - tag: io.in7
+    point: in7
+  - tag: io.dip1
+    point: dip1
+  - tag: io.dip2
+    point: dip2
+  - tag: io.dip3
+    point: dip3
+  - tag: io.dip4
+    point: dip4
+  - tag: io.dip5
+    point: dip5
+  - tag: io.dip6
+    point: dip6
+  - tag: io.out0
+    point: out0
+  - tag: io.out1
+    point: out1
+  - tag: io.out2
+    point: out2
+  - tag: io.out3
+    point: out3
+  - tag: io.out4
+    point: out4
+  - tag: io.out5
+    point: out5
+  - tag: io.out6
+    point: out6
+  - tag: io.out7
+    point: out7
+  - tag: io.led_a1_green
+    point: led_a1_green
+  - tag: io.board_temp_c
+    point: board_temp_c
+  - tag: io.supply_main_mv
+    point: supply_main_mv
+  - tag: io.supply_cpu_mv
+    point: supply_cpu_mv
+  - tag: io.vcap_mv
+    point: vcap_mv
+  - tag: io.supply_sec_mv
+    point: supply_sec_mv
+  - tag: io.vcap_switch_mv
+    point: vcap_switch_mv
+  - tag: io.fresh
+    point: fresh
+  - tag: io.writer_active
+    point: writer_active
+- kind: host
+  id: host-info
+  poll_interval_ms: 2000
+  metrics:
+  - tag: host.cpu_total
+    metric: cpu_pct
+  - tag: host.load_1min
+    metric: load1
+  - tag: host.ram_used
+    metric: mem_used_pct
+  - tag: host.serial_number
+    metric: serial_number
+  - tag: host.hostname
+    metric: hostname
+  - tag: host.board
+    metric: model
+  - tag: host.temp_core_1
+    metric: temp
+    param: cpu-thermal
+  - tag: host.temp_core_2
+    metric: temp
+    param: cpu_thermal/temp1
+  - tag: host.temp_core_3
+    metric: temp
+    param: gpu-thermal
+  - tag: host.temp_core_4
+    metric: temp
+    param: gpu_thermal/temp1
+  - tag: host.temp_core_5
+    metric: temp
+    param: mule/temp1
+  - tag: host.cpu.cpu0
+    metric: cpu_core_pct
+    param: '0'
+  - tag: host.cpu.cpu1
+    metric: cpu_core_pct
+    param: '1'
+  - tag: host.cpu.cpu2
+    metric: cpu_core_pct
+    param: '2'
+  - tag: host.cpu.cpu3
+    metric: cpu_core_pct
+    param: '3'
+  - tag: host.cpu.cpu4
+    metric: cpu_core_pct
+    param: '4'
+  - tag: host.cpu.cpu5
+    metric: cpu_core_pct
+    param: '5'
+  - tag: host.load_5min
+    metric: load5
+  - tag: host.load_15min
+    metric: load15
+  - tag: host.ram_used_mb
+    metric: mem_used_mb
+  - tag: host.ram_total_mb
+    metric: mem_total_mb
+  - tag: host.ram_avail_mb
+    metric: mem_available_mb
+  - tag: host.swap
+    metric: swap_used_pct
+  - tag: host.disk
+    metric: disk_used_pct
+    param: /var/hmi/projects
+  - tag: host.disk_free_gb
+    metric: disk_free_gb
+    param: /var/hmi/projects
+  - tag: host.net_rx_bps
+    metric: net_rx_bps
+    param: ethernet0
+  - tag: host.net_tx_bps
+    metric: net_tx_bps
+    param: ethernet0
+  - tag: host.uptime_s
+    metric: uptime_s
+- kind: logiclab
+  id: plc
+  poll_interval_ms: 100
+  socket: sws-llx-0
+  points:
+  - tag: plc.sys_timer
+    symbol: sysTimer
+  - tag: plc.hours
+    symbol: sysHours
+  - tag: plc.minutes
+    symbol: sysMinutes
+  - tag: plc.seconds
+    symbol: sysSeconds
+  - tag: plc.day
+    symbol: sysDay
+  - tag: plc.month
+    symbol: sysMonth
+  - tag: plc.year
+    symbol: sysYear
+  - tag: plc.dow
+    symbol: sysDayOfWeek
+alarms:
+- id: board_hot
+  tag: io.board_temp_c
+  levels:
+  - condition:
+      kind: above
+      threshold: 70.0
+    severity: Warning
+    message: '{{t0013}}'
+simboli:
+- slug: pixsys
+  w: 100
+  h: 100
+  tipo: project
+  body: body-pump
+  it: Pixsys
+  en: Pixsys
+  ops:
+  - op: parte
+    id: rotor
+    kind: rotor
+    geo:
+      cx: 50
+      cy: 50
+      symmetry: 360
+  - op: image
+    src: pixsys-logo.png
+    geo:
+    - - x
+      - 0.0
+    - - y
+      - 0.0
+    - - width
+      - 302.0
+    - - height
+      - 100.0
+    opacity: 0.15
+    clip:
+      tag: circle
+      geo:
+      - - cx
+        - 50.0
+      - - cy
+        - 50.0
+      - - r
+        - 50.0
+  - op: corpo
+languages:
+  default: it
+  langs:
+  - it
+  - en
+  - es
+  entries:
+  - key: t0001
+    values:
+      en: I/O module
+      es: Módulo de E/S
+      it: Modulo I/O
+  - key: t0002
+    values:
+      en: 'The PLX800 I/O module read from the system shared memory: inputs, DIP switches, commandable outputs and the board
+        state. Outputs are commanded only if no other program (LogicLab, CODESYS, OpenPLC) is already driving the module.'
+      es: 'El módulo de E/S del PLX800 leído de la memoria compartida del sistema: entradas, DIP, salidas mandables y el estado
+        de la tarjeta. Las salidas se mandan solo si ningún otro programa (LogicLab, CODESYS, OpenPLC) controla ya el módulo.'
+      it: 'Il modulo I/O del PLX800 letto dalla memoria condivisa del sistema: ingressi, DIP, uscite comandabili e lo stato
+        della scheda. Le uscite si comandano solo se nessun altro programma (LogicLab, CODESYS, OpenPLC) pilota già il modulo.'
+  - key: t0003
+    values:
+      en: Digital inputs
+      es: Entradas digitales
+      it: Ingressi digitali
+  - key: t0004
+    values:
+      en: DIP switches
+      es: Interruptores DIP
+      it: DIP switch
+  - key: t0005
+    values:
+      en: Digital outputs
+      es: Salidas digitales
+      it: Uscite digitali
+  - key: t0006
+    values:
+      en: Board
+      es: Tarjeta
+      it: Scheda
+  - key: t0007
+    values:
+      en: Board temperature
+      es: Temperatura de la tarjeta
+      it: Temperatura della scheda
+  - key: t0008
+    values:
+      en: Main supply
+      es: Alimentación principal
+      it: Alimentazione principale
+  - key: t0009
+    values:
+      en: CPU supply
+      es: Alimentación CPU
+      it: Alimentazione CPU
+  - key: t0010
+    values:
+      en: SuperCap
+      es: SuperCap
+      it: SuperCap
+  - key: t0011
+    values:
+      en: Image refreshed
+      es: Imagen actualizada
+      it: Immagine aggiornata
+  - key: t0012
+    values:
+      en: A1 LED green
+      es: LED A1 verde
+      it: LED A1 verde
+  - key: t0013
+    values:
+      en: High board temperature
+      es: Temperatura de la tarjeta elevada
+      it: Temperatura della scheda elevata
+  - key: t0014
+    values:
+      en: ClearHMI in control
+      es: ClearHMI manda
+      it: ClearHMI comanda
+  - key: t0015
+    values:
+      en: IN0
+      es: IN0
+      it: IN0
+  - key: t0016
+    values:
+      en: IN1
+      es: IN1
+      it: IN1
+  - key: t0017
+    values:
+      en: IN2
+      es: IN2
+      it: IN2
+  - key: t0018
+    values:
+      en: IN3
+      es: IN3
+      it: IN3
+  - key: t0019
+    values:
+      en: IN4
+      es: IN4
+      it: IN4
+  - key: t0020
+    values:
+      en: IN5
+      es: IN5
+      it: IN5
+  - key: t0021
+    values:
+      en: IN6
+      es: IN6
+      it: IN6
+  - key: t0022
+    values:
+      en: IN7
+      es: IN7
+      it: IN7
+  - key: t0023
+    values:
+      en: DIP1
+      es: DIP1
+      it: DIP1
+  - key: t0024
+    values:
+      en: DIP2
+      es: DIP2
+      it: DIP2
+  - key: t0025
+    values:
+      en: DIP3
+      es: DIP3
+      it: DIP3
+  - key: t0026
+    values:
+      en: DIP4
+      es: DIP4
+      it: DIP4
+  - key: t0027
+    values:
+      en: DIP5
+      es: DIP5
+      it: DIP5
+  - key: t0028
+    values:
+      en: DIP6
+      es: DIP6
+      it: DIP6
+  - key: t0029
+    values:
+      en: OUT0
+      es: OUT0
+      it: OUT0
+  - key: t0030
+    values:
+      en: OUT1
+      es: OUT1
+      it: OUT1
+  - key: t0031
+    values:
+      en: OUT2
+      es: OUT2
+      it: OUT2
+  - key: t0032
+    values:
+      en: OUT3
+      es: OUT3
+      it: OUT3
+  - key: t0033
+    values:
+      en: OUT4
+      es: OUT4
+      it: OUT4
+  - key: t0034
+    values:
+      en: OUT5
+      es: OUT5
+      it: OUT5
+  - key: t0035
+    values:
+      en: OUT6
+      es: OUT6
+      it: OUT6
+  - key: t0036
+    values:
+      en: OUT7
+      es: OUT7
+      it: OUT7
+  - key: t0037
+    values:
+      en: System
+      es: Sistema
+      it: Sistema
+  - key: t0038
+    values:
+      en: Supplies and temperature
+      es: Alimentaciones y temperatura
+      it: Alimentazioni e temperatura
+  - key: t0039
+    values:
+      en: CPU
+      es: CPU
+      it: CPU
+  - key: t0040
+    values:
+      en: RAM
+      es: RAM
+      it: RAM
+  - key: t0041
+    values:
+      en: CPU temperature
+      es: Temperatura CPU
+      it: Temperatura CPU
+  - key: t0042
+    values:
+      en: Data disk
+      es: Disco de datos
+      it: Disco dati
+  - key: t0043
+    values:
+      en: Sensor 2
+      es: Sensor 2
+      it: Sensore 2
+  - key: t0044
+    values:
+      en: Sensor 3
+      es: Sensor 3
+      it: Sensore 3
+  - key: t0045
+    values:
+      en: Sensor 4
+      es: Sensor 4
+      it: Sensore 4
+  - key: t0046
+    values:
+      en: Sensor 5
+      es: Sensor 5
+      it: Sensore 5
+  - key: t0047
+    values:
+      en: Load 1 min
+      es: Carga 1 min
+      it: Carico 1 min
+  - key: t0048
+    values:
+      en: Up for
+      es: Encendido desde
+      it: Acceso da
+  - key: t0049
+    values:
+      en: Network receive
+      es: Red en recepción
+      it: Rete in ricezione
+  - key: t0050
+    values:
+      en: Network transmit
+      es: Red en transmisión
+      it: Rete in trasmissione
+  - key: t0051
+    values:
+      en: Free space
+      es: Espacio libre
+      it: Spazio libero
+  - key: t0052
+    values:
+      en: CPU per core
+      es: CPU por núcleo
+      it: CPU per core
+  - key: t0053
+    values:
+      en: Temperatures
+      es: Temperaturas
+      it: Temperature
+  - key: t0054
+    values:
+      en: Memory and disk
+      es: Memoria y disco
+      it: Memoria e disco
+  - key: t0055
+    values:
+      en: Network
+      es: Red
+      it: Rete
+  - key: t0056
+    values:
+      en: Device and language
+      es: Dispositivo e idioma
+      it: Dispositivo e lingua
+  - key: t0057
+    values:
+      en: 'CPU: usage per core'
+      es: 'CPU: uso por núcleo'
+      it: 'CPU: utilizzo per core'
+  - key: t0058
+    values:
+      en: Core 0
+      es: Núcleo 0
+      it: Core 0
+  - key: t0059
+    values:
+      en: Core 1
+      es: Núcleo 1
+      it: Core 1
+  - key: t0060
+    values:
+      en: Core 2
+      es: Núcleo 2
+      it: Core 2
+  - key: t0061
+    values:
+      en: Core 3
+      es: Núcleo 3
+      it: Core 3
+  - key: t0062
+    values:
+      en: Core 4
+      es: Núcleo 4
+      it: Core 4
+  - key: t0063
+    values:
+      en: Core 5
+      es: Núcleo 5
+      it: Core 5
+  - key: t0064
+    values:
+      en: Close
+      es: Cerrar
+      it: Chiudi
+  - key: t0065
+    values:
+      en: Swap
+      es: Swap
+      it: Swap
+  - key: t0066
+    values:
+      en: RAM used
+      es: RAM usada
+      it: RAM usata
+  - key: t0067
+    values:
+      en: RAM total
+      es: RAM total
+      it: RAM totale
+  - key: t0068
+    values:
+      en: RAM available
+      es: RAM disponible
+      it: RAM disponibile
+  - key: t0069
+    values:
+      en: Network (ethernet0)
+      es: Red (ethernet0)
+      it: Rete (ethernet0)
+  - key: t0070
+    values:
+      en: Receive
+      es: Recepción
+      it: Ricezione
+  - key: t0071
+    values:
+      en: Transmit
+      es: Transmisión
+      it: Trasmissione
+  - key: t0072
+    values:
+      en: Device
+      es: Dispositivo
+      it: Dispositivo
+  - key: t0073
+    values:
+      en: Host name
+      es: Nombre de host
+      it: Nome host
+  - key: t0074
+    values:
+      en: Model
+      es: Modelo
+      it: Modello
+  - key: t0075
+    values:
+      en: Serial number
+      es: Número de serie
+      it: Numero di serie
+  - key: t0076
+    values:
+      en: Load 1 / 5 / 15 min
+      es: Carga 1 / 5 / 15 min
+      it: Carico 1 / 5 / 15 min
+  - key: t0077
+    values:
+      en: Language
+      es: Idioma
+      it: Lingua
+  - key: t0078
+    values:
+      en: English
+      es: English
+      it: English
+  - key: t0079
+    values:
+      en: Español
+      es: Español
+      it: Español
+  - key: t0080
+    values:
+      en: Secondary supply
+      es: Alimentación secundaria
+      it: Alimentazione secondaria
+  - key: t0081
+    values:
+      en: SuperCap, switching
+      es: SuperCap, conmutación
+      it: SuperCap, commutazione
+  - key: t0082
+    values:
+      en: Supplies (V), last hour
+      es: Alimentaciones (V), última hora
+      it: Alimentazioni (V), ultima ora
+  - key: t0083
+    values:
+      en: SuperCap (V), last hour
+      es: SuperCap (V), última hora
+      it: SuperCap (V), ultima ora
+  - key: t0084
+    values:
+      en: Board temperature (°C), last hour
+      es: Temperatura de la placa (°C), última hora
+      it: Temperatura della scheda (°C), ultima ora
+  - key: t0085
+    values:
+      en: LogicLab
+      es: LogicLab
+      it: LogicLab
+  - key: t0089
+    values:
+      it: 'Le variabili del PLC LogicLab dello stesso dispositivo, lette dalla memoria di LLExec con il plugin LLXPlugin_SwsBridge,
+        senza protocolli. Qui le variabili di sistema, che ogni programma ha: per le variabili del tuo programma, nella sorgente
+        «plc» usa «Sfoglia le variabili del PLC».'
+      en: 'The variables of the LogicLab PLC of the same device, read from the memory of LLExec with the plugin LLXPlugin_SwsBridge,
+        without a protocol. Here the system variables, which every program has: for the variables of your program, use «Browse
+        the PLC variables» in the source «plc».'
+      es: 'Las variables del PLC LogicLab del mismo dispositivo, leídas de la memoria de LLExec con el plugin LLXPlugin_SwsBridge,
+        sin protocolos. Aquí las variables de sistema, que todo programa tiene: para las variables de tu programa, en la fuente
+        «plc» usa «Examinar las variables del PLC».'
+  - key: t0090
+    values:
+      it: Orologio del PLC
+      en: PLC clock
+      es: Reloj del PLC
+  - key: t0091
+    values:
+      it: Ore
+      en: Hours
+      es: Horas
+  - key: t0092
+    values:
+      it: Minuti
+      en: Minutes
+      es: Minutos
+  - key: t0093
+    values:
+      it: Secondi
+      en: Seconds
+      es: Segundos
+  - key: t0094
+    values:
+      it: Giorno
+      en: Day
+      es: Día
+  - key: t0095
+    values:
+      it: Mese
+      en: Month
+      es: Mes
+  - key: t0096
+    values:
+      it: Anno
+      en: Year
+      es: Año
+  - key: t0097
+    values:
+      it: Giorno della settimana
+      en: Day of the week
+      es: Día de la semana
+  - key: t0098
+    values:
+      it: Tempo dall'avvio [ms]
+      en: Time since start [ms]
+      es: Tiempo desde el arranque [ms]
+page_layout:
+  size_mode: fixed
+  home_page_id: io_page1
+  hide_viewer_chrome: true
+  default_width: 1920.0
+  default_height: 1080.0
+  page_tree:
+  - id: io_page1
+  - id: io_power
+  - id: si_main
+  - id: plc_page
+  - id: si_dett_cpu
+  - id: si_dett_temp
+  - id: si_dett_mem
+  - id: si_dett_rete
+  - id: si_dett_disp
+  cornice_predefinita: cornice

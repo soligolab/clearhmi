@@ -1,0 +1,117 @@
+# Charts ▸ Trend series menu (15-12-2026, plan docs/plans/2026-12-15-trend-marker-e-menu-tracce.md).
+# A legend too long for its row becomes one button that opens the list of the traces:
+#   o_p32_many  13 traces: the button «Traces 13/13» in place of the legend;
+#   o_p32_few   3 traces: the legend stays a row of names.
+# At full screen (⤢) a marker stays when the finger lifts, and one marker shows the values.
+# The tags p32.s01 … p32.s13 move by themselves from 0 to 100 with different periods, with history.
+# The checks are in README.md, «Charts ▸ Trend series menu».
+id: v_p32
+name: '{{t0032}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p32_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 50.0
+  text: '{{t3200}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: c_p32_many
+  type: text
+  x: 40.0
+  y: 118.0
+  width: 1200.0
+  height: 20.0
+  text: '{{t3201}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#a3b2c9'
+- id: o_p32_many
+  type: trend
+  x: 40.0
+  y: 142.0
+  width: 1200.0
+  height: 300.0
+  window_s: 600.0
+  trend_max_markers: 3
+  trend_tags:
+  - tag: p32.s01
+    label: '{{t3221}}'
+    color: '#f59e0b'
+  - tag: p32.s02
+    label: '{{t3222}}'
+    color: '#22c55e'
+  - tag: p32.s03
+    label: '{{t3223}}'
+    color: '#0ea5e9'
+  - tag: p32.s04
+    label: '{{t3224}}'
+    color: '#ef4444'
+  - tag: p32.s05
+    label: '{{t3225}}'
+    color: '#a855f7'
+  - tag: p32.s06
+    label: '{{t3226}}'
+    color: '#14b8a6'
+  - tag: p32.s07
+    label: '{{t3227}}'
+    color: '#eab308'
+  - tag: p32.s08
+    label: '{{t3228}}'
+    color: '#ec4899'
+  - tag: p32.s09
+    label: '{{t3229}}'
+    color: '#84cc16'
+  - tag: p32.s10
+    label: '{{t3230}}'
+    color: '#6366f1'
+  - tag: p32.s11
+    label: '{{t3231}}'
+    color: '#f97316'
+  - tag: p32.s12
+    label: '{{t3232}}'
+    color: '#06b6d4'
+  - tag: p32.s13
+    label: '{{t3233}}'
+    color: '#d946ef'
+  font_size: 12
+- id: c_p32_few
+  type: text
+  x: 40.0
+  y: 456.0
+  width: 1200.0
+  height: 20.0
+  text: '{{t3202}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#a3b2c9'
+- id: o_p32_few
+  type: trend
+  x: 40.0
+  y: 480.0
+  width: 1200.0
+  height: 240.0
+  window_s: 600.0
+  trend_max_markers: 3
+  trend_tags:
+  - tag: p32.s01
+    label: '{{t3221}}'
+    color: '#f59e0b'
+  - tag: p32.s02
+    label: '{{t3222}}'
+    color: '#22c55e'
+  - tag: p32.s03
+    label: '{{t3223}}'
+    color: '#0ea5e9'
+  font_size: 12

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%PRODUCT_NAME% Admin</title>
+    <style>
+      /* Font emoji servito dal runtime: il Chromium del pannello (Yocto Pixsys)
+         non ne ha nessuno e disegna `[]`. Stesso Noto Emoji monocromo che usa
+         il viewer LVGL, quindi i due motori mostrano gli stessi glifi. Sta in
+         coda a ogni stack `font-family` dell'app: si usa solo per i caratteri
+         che nessun altro font ha (unicode-range limita comunque il download). */
+      @font-face {
+        font-family: "HMI Emoji";
+        src: url("/fonts/NotoEmoji-Regular.ttf") format("truetype");
+        unicode-range: U+2600-27BF, U+2B50, U+1F000-1FAFF;
+        font-display: swap;
+      }
+      /* Brand + theme color tokens. Defaults = ClearHMI dark palette; overridden at
+         boot by applyBranding()/applyAppearance() as inline props on :root (see
+         src/branding, src/theme). Defined here so colors resolve before JS runs
+         (no flash). The [data-theme="light"] block is the no-JS fallback — the
+         runtime writes the same tokens as inline props. Keep in sync with
+         FALLBACK_BRAND and src/theme.ts. */
+      :root {
+        --brand-bg: #0f172a;
+        --brand-surface: #1e293b;
+        --brand-surface-2: #334155;
+        --brand-border: #475569;
+        --brand-text: #e2e8f0;
+        --brand-text-2: #cbd5e1;
+        --brand-text-muted: #a3b2c9;
+        --brand-text-subtle: #8b9bb5;
+        --brand-primary: #EA580C;
+        --brand-primary-hover: #F97316;
+        --brand-on-primary: #0f172a;
+        --brand-danger: #ef4444;
+        --brand-danger-soft: #fca5a5;
+        --brand-danger-bg: #7f1d1d;
+        --brand-on-danger: #0f172a;
+        --brand-success: #22c55e;
+        --brand-success-soft: #4ade80;
+        --brand-success-bg: #166534;
+        --brand-on-success: #0f172a;
+        --brand-warning: #f59e0b;
+        --brand-warning-soft: #facc15;
+        --brand-warning-bg: #78350f;
+        --brand-on-warning: #0f172a;
+      }
+      /* La ricerca globale (26-10-2026): il verde che la stacca dal resto
+         della colonna, che e' tutta grigia e bianca. Non sta fra i token del
+         brand perche' non e' un colore del marchio: e' il colpo d'occhio di
+         un comando, e resta verde anche su un marchio verde. In scuro la
+         coppia si rovescia, perche' il verde chiaro su fondo scuro acceca. */
+      :root {
+        --hmi-cerca-bg: #052e16;
+        --hmi-cerca-bordo: #166534;
+        --hmi-cerca-testo: #86efac;
+        --hmi-cerca-campo: #0b2a17;
+      }
+      :root[data-theme="light"] {
+        --hmi-cerca-bg: #dcfce7;
+        --hmi-cerca-bordo: #86efac;
+        --hmi-cerca-testo: #166534;
+        --hmi-cerca-campo: #ffffff;
+        --brand-bg: #f8fafc;
+        --brand-surface: #ffffff;
+        --brand-surface-2: #f1f5f9;
+        --brand-border: #cbd5e1;
+        --brand-text: #0f172a;
+        --brand-text-2: #334155;
+        --brand-text-muted: #576475;
+        --brand-text-subtle: #6b7890;
+        --brand-on-primary: #0f172a;
+        --brand-danger: #dc2626;
+        --brand-danger-soft: #b91c1c;
+        --brand-danger-bg: #fee2e2;
+        --brand-on-danger: #f8fafc;
+        --brand-success: #15803d;
+        --brand-success-soft: #166534;
+        --brand-success-bg: #dcfce7;
+        --brand-on-success: #f8fafc;
+        --brand-warning: #b45309;
+        --brand-warning-soft: #92400e;
+        --brand-warning-bg: #fef3c7;
+        --brand-on-warning: #f8fafc;
+      }
+      html { background: var(--brand-bg); }
+      /* Reset di layout. Senza `margin: 0` il body conserva gli 8px di default
+         dell'UA: contro una radice `height: 100vh` fanno 816px in 800 e
+         producono una scrollbar del documento SEMPRE, su qualunque schermo —
+         il difetto visto sul pannello WP620. `overflow: hidden` perché
+         viewer e IDE gestiscono lo scorrimento nei propri contenitori. */
+      html, body { height: 100%; margin: 0; overflow: hidden; }
+      /* The controls take the typeface of the page around them (10-12-2026):
+         by default the browser gives buttons, fields and lists its own font,
+         and the IDE typeface (src/ui/fontIde.ts) stopped at their border. */
+      button, input, select, textarea { font-family: inherit; }
+      #root { height: 100%; }
+      /* The bar under the header while a deploy runs (phase 2c, 10-12-2026). */
+      @keyframes hmi-deploy-progress { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+      .hmi-deploy-progress { animation: hmi-deploy-progress 1.2s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .hmi-deploy-progress { animation: none; width: 100% !important; } }
+      /* A header button: surface2 under the pointer (phase 2c). */
+      [data-hdr-btn]:hover:not(:disabled) { background: var(--brand-surface-2, #334155) !important; }
+      [data-hdr-primary]:hover:not(:disabled) { background: var(--brand-primary-hover, #F97316) !important; }
+      /* Niente gesture del browser sul trascinamento (27-10-2026): con
+         `overflow: hidden` ogni trascinamento è overscroll, e Chromium lo
+         legge come «pagina precedente». Il perché per esteso, e il motivo per
+         cui non si passa da un parametro di Chromium, sta in `index.html`,
+         insieme al riquadro del tocco. */
+      html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+      input[type="range"] { touch-action: none; }
+      /* Spinner dei campi numerici: Chromium li disegna minuscoli e solo in
+         hover — bersaglio troppo piccolo col mouse (richiesta 2026-08-23).
+         Sempre visibili e ~2x più larghi. Solo Chromium: Firefox li ignora. */
+      input[type="number"]::-webkit-inner-spin-button {
+        opacity: 1;
+        width: 20px;
+        align-self: stretch;
+        cursor: pointer;
+      }
+    </style>
+    <link rel="stylesheet" href="/fonts/font.css" />
+    <script src="/avvio-tema.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/admin-main.tsx"></script>
+  </body>
+</html>

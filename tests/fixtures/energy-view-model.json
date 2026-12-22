@@ -1,0 +1,1108 @@
+{
+ "_comment": "The pure model of the object «Energy» (energy_view): the same cases for the web (energyViewModel.ts) and for the LVGL panel (hmi-core energy_view_model.rs). Plan docs/plans/2026-12-15-energy-view-lvgl.md, phase E1. The inputs are written by hand. HMI_RIGENERA_ENERGY_VIEW=1 with the vitest energyViewModelFixture writes the expected values again from the web model: look at the diff before the commit. The texts use the language «en» and values under 1000: the panel writes numbers with a point and no grouping (a declared difference).",
+ "shift": [
+  {
+   "period": "day",
+   "at": [
+    2026,
+    12,
+    6
+   ],
+   "n": 0,
+   "out": [
+    2026,
+    12,
+    6
+   ]
+  },
+  {
+   "period": "day",
+   "at": [
+    2026,
+    12,
+    31
+   ],
+   "n": 1,
+   "out": [
+    2027,
+    1,
+    1
+   ]
+  },
+  {
+   "period": "day",
+   "at": [
+    2026,
+    3,
+    1
+   ],
+   "n": -1,
+   "out": [
+    2026,
+    2,
+    28
+   ]
+  },
+  {
+   "period": "day",
+   "at": [
+    2024,
+    2,
+    28
+   ],
+   "n": 1,
+   "out": [
+    2024,
+    2,
+    29
+   ]
+  },
+  {
+   "period": "day",
+   "at": [
+    2024,
+    3,
+    1
+   ],
+   "n": -1,
+   "out": [
+    2024,
+    2,
+    29
+   ]
+  },
+  {
+   "period": "day",
+   "at": [
+    2026,
+    1,
+    1
+   ],
+   "n": -1,
+   "out": [
+    2025,
+    12,
+    31
+   ]
+  },
+  {
+   "period": "month",
+   "at": [
+    2026,
+    1,
+    20
+   ],
+   "n": -1,
+   "out": [
+    2025,
+    12,
+    1
+   ]
+  },
+  {
+   "period": "month",
+   "at": [
+    2026,
+    12,
+    6
+   ],
+   "n": 1,
+   "out": [
+    2027,
+    1,
+    1
+   ]
+  },
+  {
+   "period": "month",
+   "at": [
+    2026,
+    5,
+    31
+   ],
+   "n": 1,
+   "out": [
+    2026,
+    6,
+    1
+   ]
+  },
+  {
+   "period": "month",
+   "at": [
+    2026,
+    3,
+    15
+   ],
+   "n": 0,
+   "out": [
+    2026,
+    3,
+    1
+   ]
+  },
+  {
+   "period": "month",
+   "at": [
+    2026,
+    3,
+    15
+   ],
+   "n": -14,
+   "out": [
+    2025,
+    1,
+    1
+   ]
+  },
+  {
+   "period": "year",
+   "at": [
+    2026,
+    6,
+    1
+   ],
+   "n": 1,
+   "out": [
+    2027,
+    1,
+    1
+   ]
+  },
+  {
+   "period": "year",
+   "at": [
+    2026,
+    12,
+    31
+   ],
+   "n": -1,
+   "out": [
+    2025,
+    1,
+    1
+   ]
+  },
+  {
+   "period": "year",
+   "at": [
+    2026,
+    7,
+    4
+   ],
+   "n": 0,
+   "out": [
+    2026,
+    1,
+    1
+   ]
+  }
+ ],
+ "drillDown": [
+  {
+   "period": "year",
+   "out": "month"
+  },
+  {
+   "period": "month",
+   "out": "day"
+  },
+  {
+   "period": "day",
+   "out": null
+  }
+ ],
+ "bars": [
+  {
+   "name": "children stacked, then «not attributed» when it is more than 0",
+   "series": {
+    "node": "house",
+    "grain": "hour",
+    "buckets": [
+     {
+      "start_ms": 0,
+      "kwh_in": 3
+     },
+     {
+      "start_ms": 3600000,
+      "kwh_in": 1
+     },
+     {
+      "start_ms": 7200000,
+      "kwh_in": 0
+     }
+    ],
+    "children": [
+     {
+      "id": "rack",
+      "name": "Rack",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 2
+       },
+       {
+        "start_ms": 3600000,
+        "kwh_in": 1
+       },
+       {
+        "start_ms": 7200000,
+        "kwh_in": 0
+       }
+      ]
+     },
+     {
+      "id": "hp",
+      "name": "Heat pump",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 0.5
+       },
+       {
+        "start_ms": 3600000,
+        "kwh_in": 0
+       }
+      ]
+     }
+    ],
+    "unattributed": [
+     {
+      "start_ms": 0,
+      "kwh_in": 0.5
+     },
+     {
+      "start_ms": 3600000,
+      "kwh_in": 0
+     },
+     {
+      "start_ms": 7200000,
+      "kwh_in": 0
+     }
+    ]
+   },
+   "previous": null,
+   "unattributed": "Not attributed",
+   "bars": [
+    {
+     "start": 0,
+     "total": 3,
+     "parts": [
+      {
+       "id": "rack",
+       "name": "Rack",
+       "kwh": 2,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "hp",
+       "name": "Heat pump",
+       "kwh": 0.5,
+       "color": "#f59e0b"
+      },
+      {
+       "id": "",
+       "name": "Not attributed",
+       "kwh": 0.5,
+       "color": "#64748b"
+      }
+     ],
+     "previous": null
+    },
+    {
+     "start": 3600000,
+     "total": 1,
+     "parts": [
+      {
+       "id": "rack",
+       "name": "Rack",
+       "kwh": 1,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "hp",
+       "name": "Heat pump",
+       "kwh": 0,
+       "color": "#f59e0b"
+      }
+     ],
+     "previous": null
+    },
+    {
+     "start": 7200000,
+     "total": 0,
+     "parts": [
+      {
+       "id": "rack",
+       "name": "Rack",
+       "kwh": 0,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "hp",
+       "name": "Heat pump",
+       "kwh": 0,
+       "color": "#f59e0b"
+      }
+     ],
+     "previous": null
+    }
+   ],
+   "scaleMax": 3
+  },
+  {
+   "name": "the period before, matched by position",
+   "series": {
+    "node": "house",
+    "grain": "hour",
+    "buckets": [
+     {
+      "start_ms": 0,
+      "kwh_in": 3
+     },
+     {
+      "start_ms": 3600000,
+      "kwh_in": 1
+     },
+     {
+      "start_ms": 7200000,
+      "kwh_in": 0
+     }
+    ],
+    "children": [
+     {
+      "id": "rack",
+      "name": "Rack",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 2
+       },
+       {
+        "start_ms": 3600000,
+        "kwh_in": 1
+       },
+       {
+        "start_ms": 7200000,
+        "kwh_in": 0
+       }
+      ]
+     },
+     {
+      "id": "hp",
+      "name": "Heat pump",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 0.5
+       },
+       {
+        "start_ms": 3600000,
+        "kwh_in": 0
+       }
+      ]
+     }
+    ],
+    "unattributed": [
+     {
+      "start_ms": 0,
+      "kwh_in": 0.5
+     },
+     {
+      "start_ms": 3600000,
+      "kwh_in": 0
+     },
+     {
+      "start_ms": 7200000,
+      "kwh_in": 0
+     }
+    ]
+   },
+   "previous": {
+    "node": "house",
+    "grain": "hour",
+    "buckets": [
+     {
+      "start_ms": -86400000,
+      "kwh_in": 5
+     }
+    ]
+   },
+   "unattributed": "x",
+   "bars": [
+    {
+     "start": 0,
+     "total": 3,
+     "parts": [
+      {
+       "id": "rack",
+       "name": "Rack",
+       "kwh": 2,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "hp",
+       "name": "Heat pump",
+       "kwh": 0.5,
+       "color": "#f59e0b"
+      },
+      {
+       "id": "",
+       "name": "x",
+       "kwh": 0.5,
+       "color": "#64748b"
+      }
+     ],
+     "previous": 5
+    },
+    {
+     "start": 3600000,
+     "total": 1,
+     "parts": [
+      {
+       "id": "rack",
+       "name": "Rack",
+       "kwh": 1,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "hp",
+       "name": "Heat pump",
+       "kwh": 0,
+       "color": "#f59e0b"
+      }
+     ],
+     "previous": null
+    },
+    {
+     "start": 7200000,
+     "total": 0,
+     "parts": [
+      {
+       "id": "rack",
+       "name": "Rack",
+       "kwh": 0,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "hp",
+       "name": "Heat pump",
+       "kwh": 0,
+       "color": "#f59e0b"
+      }
+     ],
+     "previous": null
+    }
+   ],
+   "scaleMax": 5
+  },
+  {
+   "name": "a node without children is one part",
+   "series": {
+    "node": "tv",
+    "grain": "day",
+    "buckets": [
+     {
+      "start_ms": 0,
+      "kwh_in": 0.4
+     },
+     {
+      "start_ms": 86400000,
+      "kwh_in": 0
+     }
+    ]
+   },
+   "previous": null,
+   "unattributed": "x",
+   "bars": [
+    {
+     "start": 0,
+     "total": 0.4,
+     "parts": [
+      {
+       "id": "tv",
+       "name": "tv",
+       "kwh": 0.4,
+       "color": "#38bdf8"
+      }
+     ],
+     "previous": null
+    },
+    {
+     "start": 86400000,
+     "total": 0,
+     "parts": [
+      {
+       "id": "tv",
+       "name": "tv",
+       "kwh": 0,
+       "color": "#38bdf8"
+      }
+     ],
+     "previous": null
+    }
+   ],
+   "scaleMax": 0.4
+  },
+  {
+   "name": "no buckets: no bars, and the scale is 1",
+   "series": {
+    "node": "house",
+    "grain": "day",
+    "buckets": []
+   },
+   "previous": null,
+   "unattributed": "x",
+   "bars": [],
+   "scaleMax": 1
+  },
+  {
+   "name": "nine children: the colours start again",
+   "series": {
+    "node": "house",
+    "grain": "day",
+    "buckets": [
+     {
+      "start_ms": 0,
+      "kwh_in": 9
+     }
+    ],
+    "children": [
+     {
+      "id": "c0",
+      "name": "C0",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c1",
+      "name": "C1",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c2",
+      "name": "C2",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c3",
+      "name": "C3",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c4",
+      "name": "C4",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c5",
+      "name": "C5",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c6",
+      "name": "C6",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c7",
+      "name": "C7",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     },
+     {
+      "id": "c8",
+      "name": "C8",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 1
+       }
+      ]
+     }
+    ]
+   },
+   "previous": null,
+   "unattributed": "x",
+   "bars": [
+    {
+     "start": 0,
+     "total": 9,
+     "parts": [
+      {
+       "id": "c0",
+       "name": "C0",
+       "kwh": 1,
+       "color": "#38bdf8"
+      },
+      {
+       "id": "c1",
+       "name": "C1",
+       "kwh": 1,
+       "color": "#f59e0b"
+      },
+      {
+       "id": "c2",
+       "name": "C2",
+       "kwh": 1,
+       "color": "#22c55e"
+      },
+      {
+       "id": "c3",
+       "name": "C3",
+       "kwh": 1,
+       "color": "#a78bfa"
+      },
+      {
+       "id": "c4",
+       "name": "C4",
+       "kwh": 1,
+       "color": "#f472b6"
+      },
+      {
+       "id": "c5",
+       "name": "C5",
+       "kwh": 1,
+       "color": "#2dd4bf"
+      },
+      {
+       "id": "c6",
+       "name": "C6",
+       "kwh": 1,
+       "color": "#fb923c"
+      },
+      {
+       "id": "c7",
+       "name": "C7",
+       "kwh": 1,
+       "color": "#facc15"
+      },
+      {
+       "id": "c8",
+       "name": "C8",
+       "kwh": 1,
+       "color": "#38bdf8"
+      }
+     ],
+     "previous": null
+    }
+   ],
+   "scaleMax": 9
+  },
+  {
+   "name": "the parts higher than the total give the scale",
+   "series": {
+    "node": "house",
+    "grain": "day",
+    "buckets": [
+     {
+      "start_ms": 0,
+      "kwh_in": 1
+     }
+    ],
+    "children": [
+     {
+      "id": "a",
+      "name": "A",
+      "buckets": [
+       {
+        "start_ms": 0,
+        "kwh_in": 2
+       }
+      ]
+     }
+    ],
+    "unattributed": [
+     {
+      "start_ms": 0,
+      "kwh_in": 0
+     }
+    ]
+   },
+   "previous": null,
+   "unattributed": "x",
+   "bars": [
+    {
+     "start": 0,
+     "total": 1,
+     "parts": [
+      {
+       "id": "a",
+       "name": "A",
+       "kwh": 2,
+       "color": "#38bdf8"
+      }
+     ],
+     "previous": null
+    }
+   ],
+   "scaleMax": 2
+  }
+ ],
+ "breakdown": [
+  {
+   "name": "by energy, «not attributed» last",
+   "input": {
+    "node": "house",
+    "kwh_in": 10,
+    "kwh_out": 0,
+    "covered_s": 0,
+    "children": [
+     {
+      "id": "a",
+      "name": "A",
+      "kwh": 2
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "kwh": 5
+     }
+    ],
+    "unattributed": 3
+   },
+   "unattributed": "Not attributed",
+   "rows": [
+    {
+     "id": "b",
+     "name": "B",
+     "kwh": 5,
+     "pct": 50,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "a",
+     "name": "A",
+     "kwh": 2,
+     "pct": 20,
+     "color": "#38bdf8"
+    },
+    {
+     "id": "",
+     "name": "Not attributed",
+     "kwh": 3,
+     "pct": 30,
+     "color": "#64748b"
+    }
+   ]
+  },
+  {
+   "name": "without a total the children make it",
+   "input": {
+    "node": "g",
+    "kwh_in": 0,
+    "kwh_out": 0,
+    "covered_s": 0,
+    "children": [
+     {
+      "id": "a",
+      "name": "A",
+      "kwh": 1
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "kwh": 3
+     }
+    ],
+    "unattributed": null
+   },
+   "unattributed": "x",
+   "rows": [
+    {
+     "id": "b",
+     "name": "B",
+     "kwh": 3,
+     "pct": 75,
+     "color": "#f59e0b"
+    },
+    {
+     "id": "a",
+     "name": "A",
+     "kwh": 1,
+     "pct": 25,
+     "color": "#38bdf8"
+    }
+   ]
+  },
+  {
+   "name": "nothing at all",
+   "input": {
+    "node": "g",
+    "kwh_in": 0,
+    "kwh_out": 0,
+    "covered_s": 0,
+    "children": [],
+    "unattributed": 0
+   },
+   "unattributed": "x",
+   "rows": []
+  },
+  {
+   "name": "equal children keep their order",
+   "input": {
+    "node": "g",
+    "kwh_in": 4,
+    "kwh_out": 0,
+    "covered_s": 0,
+    "children": [
+     {
+      "id": "a",
+      "name": "A",
+      "kwh": 1
+     },
+     {
+      "id": "b",
+      "name": "B",
+      "kwh": 1
+     },
+     {
+      "id": "c",
+      "name": "C",
+      "kwh": 2
+     }
+    ],
+    "unattributed": null
+   },
+   "unattributed": "x",
+   "rows": [
+    {
+     "id": "c",
+     "name": "C",
+     "kwh": 2,
+     "pct": 50,
+     "color": "#22c55e"
+    },
+    {
+     "id": "a",
+     "name": "A",
+     "kwh": 1,
+     "pct": 25,
+     "color": "#38bdf8"
+    },
+    {
+     "id": "b",
+     "name": "B",
+     "kwh": 1,
+     "pct": 25,
+     "color": "#f59e0b"
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "kind": "kwh",
+   "v": 0,
+   "text": "0.00 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 1.234,
+   "text": "1.23 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 9.994,
+   "text": "9.99 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 9.996,
+   "text": "10.00 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 12.34,
+   "text": "12.3 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 99.94,
+   "text": "99.9 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 99.96,
+   "text": "100.0 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 123.4,
+   "text": "123 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": 999.4,
+   "text": "999 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": -3.456,
+   "text": "-3.46 kWh"
+  },
+  {
+   "kind": "kwh",
+   "v": null,
+   "text": "—"
+  },
+  {
+   "kind": "power",
+   "v": 0,
+   "text": "0 W"
+  },
+  {
+   "kind": "power",
+   "v": 850,
+   "text": "850 W"
+  },
+  {
+   "kind": "power",
+   "v": 999.4,
+   "text": "999 W"
+  },
+  {
+   "kind": "power",
+   "v": 1250,
+   "text": "1.25 kW"
+  },
+  {
+   "kind": "power",
+   "v": -420,
+   "text": "-420 W"
+  },
+  {
+   "kind": "power",
+   "v": -2500,
+   "text": "-2.50 kW"
+  },
+  {
+   "kind": "power",
+   "v": 12345.6,
+   "text": "12.35 kW"
+  },
+  {
+   "kind": "power",
+   "v": null,
+   "text": "—"
+  },
+  {
+   "kind": "pct",
+   "v": 0,
+   "text": "0 %"
+  },
+  {
+   "kind": "pct",
+   "v": 49.5,
+   "text": "50 %"
+  },
+  {
+   "kind": "pct",
+   "v": 50.4,
+   "text": "50 %"
+  },
+  {
+   "kind": "pct",
+   "v": 99.6,
+   "text": "100 %"
+  },
+  {
+   "kind": "pct",
+   "v": 2.5,
+   "text": "3 %"
+  },
+  {
+   "kind": "pct",
+   "v": null,
+   "text": "—"
+  }
+ ],
+ "descend": {
+  "config": {
+   "consumers": [
+    {
+     "id": "rack",
+     "name": "Rack",
+     "children": [
+      {
+       "id": "nas"
+      }
+     ]
+    },
+    {
+     "id": "tv"
+    }
+   ]
+  },
+  "cases": [
+   {
+    "id": "house",
+    "canDescend": true,
+    "name": "House"
+   },
+   {
+    "id": "rack",
+    "canDescend": true,
+    "name": "Rack"
+   },
+   {
+    "id": "nas",
+    "canDescend": false,
+    "name": "nas"
+   },
+   {
+    "id": "tv",
+    "canDescend": false,
+    "name": "tv"
+   },
+   {
+    "id": "",
+    "canDescend": false,
+    "name": ""
+   },
+   {
+    "id": "ghost",
+    "canDescend": false,
+    "name": "ghost"
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+id: mw0g08zp68mnv
+name: '{{t0012}}'
+objects:
+- id: mw0g7133h117y
+  type: trend
+  x: 40.0
+  y: 80.0
+  width: 820.0
+  height: 420.0
+  window_s: 600.0
+  trend_tags:
+  - label: '{{t0003}}'
+    tag: livello
+  - label: '{{t0004}}'
+    tag: pompa1.portata
+  font_size: 10.0
+- id: mw0g77k4q6o7e
+  type: alarm_viewer
+  x: 880.0
+  y: 80.0
+  width: 360.0
+  height: 420.0
+  font_size: 11.0
+  alarm_viewer_max_rows: 5.0
+  alarm_viewer_show_ack: true
+  alarm_viewer_show_ts: true
+  alarm_viewer_show_empty: true
+  alarm_viewer_mode: list
+width: 1280.0
+height: 800.0

@@ -1,0 +1,340 @@
+id: pro_p4
+name: '{{t0090}}'
+background: "#0f172a"
+width: 1280
+height: 800
+
+# Clima: le cinque stanze (istanze del faceplate `stanza`, lo stesso della
+# Panoramica), la media sul quadrante, il comfort del soggiorno, il trend.
+#
+# Il nome della pagina, la lingua e l'ora stanno nella testata della cornice,
+# il navigatore nel piede (cornici/navigazione.yaml).
+
+objects:
+
+# ══════════════════════════════════════════════════════════════════════════════
+# LE CINQUE STANZE — istanze del faceplate `stanza`
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro4_tab_box
+  type: rect
+  x: 24
+  y: 72
+  width: 416
+  height: 376
+  fill: '#0c1a2e'
+  stroke: '#1e3a5f'
+  stroke_width: 1
+  rx: 6
+- id: pro4_hdr_stanza
+  type: text
+  x: 40
+  y: 80
+  width: 130
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0015}}'
+  font_size: 12
+  font_weight: bold
+  color: '#64748b'
+- id: pro4_hdr_temp
+  type: text
+  x: 170
+  y: 80
+  width: 100
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0072}}'
+  font_size: 12
+  font_weight: bold
+  text_anchor: middle
+  color: '#64748b'
+- id: pro4_hdr_umid
+  type: text
+  x: 270
+  y: 80
+  width: 70
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0017}}'
+  font_size: 12
+  font_weight: bold
+  text_anchor: middle
+  color: '#64748b'
+- id: pro4_hdr_bar
+  type: text
+  x: 344
+  y: 80
+  width: 80
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0093}}'
+  font_size: 12
+  font_weight: bold
+  text_anchor: middle
+  color: '#64748b'
+- id: pro4_st_sala
+  type: faceplate
+  x: 40
+  y: 110
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: sala
+    nome: '{{t0018}}'
+- id: pro4_st_studio
+  type: faceplate
+  x: 40
+  y: 154
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: studio
+    nome: '{{t0019}}'
+- id: pro4_st_lavanderia
+  type: faceplate
+  x: 40
+  y: 198
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: lavanderia
+    nome: '{{t0020}}'
+- id: pro4_st_bagno
+  type: faceplate
+  x: 40
+  y: 242
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: bagno
+    nome: '{{t0021}}'
+- id: pro4_st_tecnico
+  type: faceplate
+  x: 40
+  y: 286
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: tecnico
+    nome: '{{t0022}}'
+- id: pro4_div
+  type: line
+  x: 40
+  y: 334
+  x2: 424
+  y2: 334
+  stroke: '#1e3a5f'
+  stroke_width: 1
+- id: pro4_media_nm
+  type: text
+  x: 40
+  y: 342
+  width: 130
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0094}}'
+  font_size: 15
+  font_weight: bold
+  color: '#38bdf8'
+- id: pro4_media_t
+  type: text
+  x: 170
+  y: 342
+  width: 100
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: clima.temp_media
+  format: '{value:.1f}°C'
+  font_size: 21
+  font_weight: bold
+  text_anchor: middle
+  color: '#38bdf8'
+- id: pro4_pres_lbl
+  type: text
+  x: 40
+  y: 392
+  width: 130
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0095}}'
+  font_size: 14
+  color: '#64748b'
+- id: pro4_pres_val
+  type: text
+  x: 170
+  y: 392
+  width: 254
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: clima.pressione_hpa
+  format: '{value:.1f} hPa'
+  font_size: 18
+  font_weight: bold
+  color: '#94a3b8'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TEMPERATURA MEDIA E COMFORT DEL SOGGIORNO
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro4_gauge_box
+  type: rect
+  x: 456
+  y: 72
+  width: 800
+  height: 376
+  fill: '#0c1017'
+  stroke: '#1e293b'
+  stroke_width: 1
+  rx: 6
+- id: pro4_gauge_hdr
+  type: text
+  x: 472
+  y: 80
+  width: 768
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0098}}'
+  font_size: 13
+  font_weight: bold
+  color: '#64748b'
+- id: pro4_gauge_t
+  type: gauge
+  x: 488
+  y: 112
+  width: 320
+  height: 320
+  tag: clima.temp_media
+  min: 0
+  max: 40
+  decimals: 1
+  unit: °C
+  warn_low: 14
+  warn_high: 28
+  alarm_high: 32
+  fill: '#38bdf8'
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: pro4_ci_lbl
+  type: text
+  x: 848
+  y: 128
+  width: 392
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0096}}'
+  font_size: 15
+  color: '#64748b'
+- id: pro4_ci_val
+  type: text
+  x: 848
+  y: 156
+  width: 392
+  height: 60
+  text_wrap: true
+  text_valign: middle
+  tag: clima.comfort_soggiorno
+  format: '{{t0170}}'
+  font_size: 40
+  font_weight: bold
+  color: '#a3e635'
+- id: pro4_ci_bar
+  type: progress_bar
+  x: 848
+  y: 226
+  width: 392
+  height: 18
+  tag: clima.comfort_soggiorno
+  min: 0
+  max: 100
+  show_value: false
+  fill: '#a3e635'
+  bg_color: '#1a2e05'
+  font_size: 11
+  label_font_size: 11
+- id: pro4_ci_note
+  type: text
+  x: 848
+  y: 252
+  width: 392
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0097}}'
+  font_size: 12
+  color: '#475569'
+- id: pro4_umid_note
+  type: text
+  x: 848
+  y: 312
+  width: 392
+  height: 32
+  text_wrap: true
+  text_valign: middle
+  tag: sala.umidita
+  format: '{{t0171}}'
+  font_size: 16
+  color: '#7dd3fc'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TREND TEMPERATURE — tre stanze nello storico SQLite
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro4_trend_lbl
+  type: text
+  x: 24
+  y: 458
+  width: 800
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0100}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro4_trend_note
+  type: text
+  x: 956
+  y: 458
+  width: 300
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0104}}'
+  font_size: 12
+  text_anchor: end
+  color: '#475569'
+- id: pro4_trend
+  type: trend
+  x: 24
+  y: 482
+  width: 1232
+  height: 244
+  window_s: 7200
+  unit: °C
+  trend_tags:
+  - tag: sala.temperatura
+    label: '{{t0101}}'
+    color: '#3b82f6'
+  - tag: studio.temperatura
+    label: '{{t0102}}'
+    color: '#60a5fa'
+  - tag: lavanderia.temperatura
+    label: '{{t0103}}'
+    color: '#93c5fd'
+  font_size: 10

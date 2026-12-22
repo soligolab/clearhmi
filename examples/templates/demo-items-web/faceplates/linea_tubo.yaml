@@ -1,0 +1,22 @@
+# A line with a pipe inside (phase B4 point 4 of the plan
+# docs/archive/2026-12-01-assistente-pipe-e-foglie.md, 02-12-2026): on the page
+# `o_fp_ramo` starts from the pipe `tubo` of the instance `o_fp_linea`, with
+# `from_obj_id: o_fp_linea/tubo`. The instance is drawn with `fit` at 0.75×,
+# and the branch stays on the pipe as drawn.
+id: linea_tubo
+label: Linea con tubo
+width: 200
+height: 40
+objects:
+- id: tubo
+  type: pipe
+  x: 0
+  y: 0
+  points:
+  - x: 0
+    y: 20
+  - x: 200
+    y: 20
+  pipe_style: metallo
+  stroke: '#475569'
+  stroke_width: 10

@@ -1,0 +1,133 @@
+# Pending checks ▸ Symbol blend (16-12-2026): a signal part with `blend: true`
+# passes from one photo to the next in proportion to its input (plan
+# docs/plans/2026-12-02-dissolvenza-fra-le-foto-del-simbolo.md). The photo of
+# the next range is drawn over the current one, with the opacity of the
+# position in the range. Only the web viewer draws it: the LVGL panel changes
+# in steps until phase D4 of the plan.
+#   A  prj:p34-sky-blend on p34.light, which moves by itself
+#   B  prj:p34-sky-steps, the same photos without blend, on the same tag
+#   C  prj:p34-sky-blend on p34.manual, written by the slider
+# The symbols are in `simboli:` of project.yaml, the photos in images/.
+id: v_p34
+name: '{{t0034}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p34_intro
+  type: text
+  x: 20.0
+  y: 66.0
+  width: 1240.0
+  height: 60
+  text: '{{t3400}}'
+  font_size: 13.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: c_p34_a
+  type: text
+  x: 20.0
+  y: 140
+  width: 380
+  height: 54
+  text: '{{t3401}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p34_blend
+  type: symbol
+  x: 20.0
+  y: 200.0
+  width: 320.0
+  height: 200.0
+  symbol_id: prj:p34-sky-blend
+  symbol_parts:
+    light:
+      tag: p34.light
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: r_p34_a
+  type: text
+  x: 20.0
+  y: 406.0
+  width: 320.0
+  height: 22.0
+  tag: p34.light
+  format: '{{t3404}}'
+  font_size: 13.0
+  color: '#cbd5e1'
+  text_valign: middle
+  text_anchor: middle
+- id: c_p34_b
+  type: text
+  x: 440.0
+  y: 140
+  width: 380
+  height: 54
+  text: '{{t3402}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p34_steps
+  type: symbol
+  x: 440.0
+  y: 200.0
+  width: 320.0
+  height: 200.0
+  symbol_id: prj:p34-sky-steps
+  symbol_parts:
+    light:
+      tag: p34.light
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: r_p34_b
+  type: text
+  x: 440.0
+  y: 406.0
+  width: 320.0
+  height: 22.0
+  tag: p34.light
+  format: '{{t3404}}'
+  font_size: 13.0
+  color: '#cbd5e1'
+  text_valign: middle
+  text_anchor: middle
+- id: c_p34_c
+  type: text
+  x: 860.0
+  y: 140
+  width: 380
+  height: 54
+  text: '{{t3403}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p34_manual
+  type: symbol
+  x: 860.0
+  y: 200.0
+  width: 320.0
+  height: 200.0
+  symbol_id: prj:p34-sky-blend
+  symbol_parts:
+    light:
+      tag: p34.manual
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: o_p34_slider
+  type: slider
+  x: 860.0
+  y: 412.0
+  width: 320.0
+  height: 60.0
+  tag: p34.manual
+  label: '{{t3405}}'
+  min: 0.0
+  max: 100.0
+  step: 1
+  font_size: 12
+  label_font_size: 11

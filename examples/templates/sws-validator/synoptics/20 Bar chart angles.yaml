@@ -1,0 +1,256 @@
+# Charts ▸ Bar chart angles (12-12-2026, plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B4).
+# The names under the columns turned by 45° or 90°, and the values turned by 90°.
+#   o_p20_names45      12 long names at 45°: the band under the axis grows, the first name is shortened at the frame;
+#   o_p20_names90      the same names at 90°: the band stops at 40 % of the height, the long names end with «…»;
+#   o_p20_values       values turned by 90°: over a low bar, inside the tip of a full bar, under a negative bar;
+#   o_p20_stacked      stacked, values turned by 90° in the middle of their segment; the small segment has no value;
+#   o_p20_horizontal   horizontal, with the two fields set: they do nothing, the texts stay horizontal.
+# The tags are constant, except p20.a. The checks are in README.md, «Charts ▸ Bar chart angles».
+id: v_p20
+name: '{{t0020}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p20_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 50.0
+  text: '{{t2000}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: c_p20_names45
+  type: text
+  x: 40.0
+  y: 116.0
+  width: 590.0
+  height: 18.0
+  text: '{{t2001}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p20_names45
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 138.0
+  width: 590.0
+  height: 270.0
+  font_size: 10
+  bar_scale: shared
+  bar_show_values: false
+  bar_label_angle: 45
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p20.a
+    label: '{{t2010}}'
+    color: '#22c55e'
+    max: 100
+  - tag: p20.b
+    label: '{{t2011}}'
+    color: '#3b82f6'
+  - tag: p20.c
+    label: '{{t2012}}'
+    color: '#a855f7'
+  - tag: p20.a
+    label: '{{t2013}}'
+    color: '#f97316'
+  - tag: p20.b
+    label: '{{t2014}}'
+    color: '#06b6d4'
+  - tag: p20.c
+    label: '{{t2015}}'
+    color: '#eab308'
+  - tag: p20.a
+    label: '{{t2016}}'
+    color: '#ec4899'
+  - tag: p20.b
+    label: '{{t2017}}'
+    color: '#14b8a6'
+  - tag: p20.c
+    label: '{{t2018}}'
+    color: '#f43f5e'
+  - tag: p20.a
+    label: '{{t2019}}'
+    color: '#84cc16'
+  - tag: p20.b
+    label: '{{t2020}}'
+    color: '#8b5cf6'
+  - tag: p20.c
+    label: '{{t2021}}'
+    color: '#f59e0b'
+- id: c_p20_names90
+  type: text
+  x: 650.0
+  y: 116.0
+  width: 590.0
+  height: 18.0
+  text: '{{t2002}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p20_names90
+  type: bar_chart
+  bar_gap: 0.2
+  x: 650.0
+  y: 138.0
+  width: 590.0
+  height: 270.0
+  font_size: 10
+  bar_scale: shared
+  bar_show_values: false
+  bar_label_angle: 90
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p20.a
+    label: '{{t2010}}'
+    color: '#22c55e'
+    max: 100
+  - tag: p20.b
+    label: '{{t2011}}'
+    color: '#3b82f6'
+  - tag: p20.c
+    label: '{{t2012}}'
+    color: '#a855f7'
+  - tag: p20.a
+    label: '{{t2013}}'
+    color: '#f97316'
+  - tag: p20.b
+    label: '{{t2014}}'
+    color: '#06b6d4'
+  - tag: p20.c
+    label: '{{t2015}}'
+    color: '#eab308'
+  - tag: p20.a
+    label: '{{t2016}}'
+    color: '#ec4899'
+  - tag: p20.b
+    label: '{{t2017}}'
+    color: '#14b8a6'
+  - tag: p20.c
+    label: '{{t2018}}'
+    color: '#f43f5e'
+  - tag: p20.a
+    label: '{{t2019}}'
+    color: '#84cc16'
+  - tag: p20.b
+    label: '{{t2020}}'
+    color: '#8b5cf6'
+  - tag: p20.c
+    label: '{{t2021}}'
+    color: '#f59e0b'
+- id: c_p20_values
+  type: text
+  x: 40.0
+  y: 428.0
+  width: 400.0
+  height: 18.0
+  text: '{{t2003}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p20_values
+  type: bar_chart
+  bar_gap: 0.3
+  x: 40.0
+  y: 450.0
+  width: 400.0
+  height: 270.0
+  font_size: 10
+  bar_scale: shared
+  min: -50
+  max: 100
+  bar_values_vertical: true
+  unit: '%'
+  decimals: 1
+  bar_series:
+  - tag: p20.low
+    label: '{{t2030}}'
+    color: '#22c55e'
+  - tag: p20.full
+    label: '{{t2031}}'
+    color: '#3b82f6'
+  - tag: p20.neg
+    label: '{{t2032}}'
+    color: '#f97316'
+  - tag: p20.zero
+    label: '{{t2033}}'
+    color: '#a855f7'
+  - tag: p20.a
+    label: '{{t2034}}'
+    color: '#ec4899'
+- id: c_p20_stacked
+  type: text
+  x: 470.0
+  y: 428.0
+  width: 360.0
+  height: 18.0
+  text: '{{t2004}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p20_stacked
+  type: bar_chart
+  bar_gap: 0.6
+  x: 470.0
+  y: 450.0
+  width: 360.0
+  height: 270.0
+  font_size: 10
+  bar_mode: stacked
+  bar_show_legend: true
+  bar_values_vertical: true
+  unit: 'W'
+  decimals: 0
+  bar_series:
+  - tag: p20.house
+    label: '{{t2040}}'
+    color: '#22c55e'
+  - tag: p20.server
+    label: '{{t2041}}'
+    color: '#f97316'
+  - tag: p20.car
+    label: '{{t2042}}'
+    color: '#3b82f6'
+- id: c_p20_horizontal
+  type: text
+  x: 860.0
+  y: 428.0
+  width: 380.0
+  height: 18.0
+  text: '{{t2005}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p20_horizontal
+  type: bar_chart
+  bar_gap: 0.2
+  x: 860.0
+  y: 450.0
+  width: 380.0
+  height: 270.0
+  font_size: 10
+  bar_orientation: horizontal
+  bar_scale: shared
+  bar_label_angle: 90
+  bar_values_vertical: true
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p20.a
+    label: '{{t2010}}'
+    color: '#22c55e'
+    max: 100
+  - tag: p20.b
+    label: '{{t2011}}'
+    color: '#3b82f6'
+  - tag: p20.c
+    label: '{{t2012}}'
+    color: '#a855f7'

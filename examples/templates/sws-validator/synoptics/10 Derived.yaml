@@ -1,0 +1,209 @@
+# Tags ▸ Computed with a missing input (04-12-2026, 2.28.0-dev.23, plan
+# docs/plans/2026-11-29-calcolati-con-ingressi-inesistenti.md). Three computed
+# tags in project.yaml:
+#   p10.ok             reads p10.base with tags.get: Good, two times p10.base;
+#   p10.missing_get    reads p10.no_such_tag with tags.get: Bad;
+#   p10.missing_index  reads p10.no_such_tag_2 with tags['…']: Bad.
+# The two Bad tags are WANTED: they give the two warnings of the validator of
+# the project («the expression reads … that is not a tag») and the ⚠ in the
+# Tags tab of the IDE. They count in the threshold of the warnings of the
+# templates (test gli_avvisi_dei_template_sono_pochi_e_noti).
+# Block B (05-12-2026): p10.persistent_count, a persistent tag that the script
+# p10_persistent_count raises every 5 s; it survives a restart of the runtime.
+# Block C (05-12-2026): the energy section of project.yaml, its totals energy.*.
+id: v_p10
+name: '{{t0010}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p10_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 96.0
+  text: '{{t1000}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: r_p10_base
+  type: text
+  x: 40.0
+  y: 176.0
+  width: 600.0
+  height: 36.0
+  tag: p10.base
+  format: '{{t1001}}'
+  font_size: 20.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p10_ok
+  type: text
+  x: 40.0
+  y: 224.0
+  width: 600.0
+  height: 36.0
+  tag: p10.ok
+  format: '{{t1002}}'
+  font_size: 20.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p10_get
+  type: text
+  x: 40.0
+  y: 272.0
+  width: 600.0
+  height: 36.0
+  tag: p10.missing_get
+  format: '{{t1003}}'
+  font_size: 20.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p10_index
+  type: text
+  x: 40.0
+  y: 320.0
+  width: 600.0
+  height: 36.0
+  tag: p10.missing_index
+  format: '{{t1004}}'
+  font_size: 20.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: o_p10_table
+  type: table
+  x: 680.0
+  y: 176.0
+  width: 560.0
+  height: 180.0
+  label: '{{t1005}}'
+  table_columns:
+  - label
+  - value
+  - quality
+  table_rows:
+  - label: '{{t1006}}'
+    tag: p10.base
+    format: '{value:.1f}'
+  - label: '{{t1007}}'
+    tag: p10.ok
+    format: '{value:.1f}'
+  - label: '{{t1008}}'
+    tag: p10.missing_get
+    format: '{value:.1f}'
+  - label: '{{t1009}}'
+    tag: p10.missing_index
+    format: '{value:.1f}'
+  font_size: 11
+- id: c_p10_ide
+  type: text
+  x: 20.0
+  y: 400.0
+  width: 1240.0
+  height: 200.0
+  text: '{{t1010}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: c_p10_persistent
+  type: text
+  x: 40.0
+  y: 600.0
+  width: 600.0
+  height: 44.0
+  text: '{{t1011}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: r_p10_persistent
+  type: text
+  x: 40.0
+  y: 648.0
+  width: 600.0
+  height: 36.0
+  tag: p10.persistent_count
+  format: '{{t1012}}'
+  font_size: 20.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: c_p10_energy
+  type: text
+  x: 680.0
+  y: 600.0
+  width: 580.0
+  height: 44.0
+  text: '{{t1013}}'
+  font_size: 10.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: r_p10_house
+  type: text
+  x: 680.0
+  y: 648.0
+  width: 285.0
+  height: 30.0
+  tag: energy.house.today
+  format: '{{t1014}}'
+  font_size: 16.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p10_room
+  type: text
+  x: 975.0
+  y: 648.0
+  width: 285.0
+  height: 30.0
+  tag: energy.v_room.today
+  format: '{{t1015}}'
+  font_size: 16.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p10_heater
+  type: text
+  x: 680.0
+  y: 686.0
+  width: 285.0
+  height: 30.0
+  tag: energy.v_heater.power
+  format: '{{t1016}}'
+  font_size: 16.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p10_unattributed
+  type: text
+  x: 975.0
+  y: 686.0
+  width: 285.0
+  height: 30.0
+  tag: energy.house.unattributed_today
+  format: '{{t1017}}'
+  font_size: 16.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'

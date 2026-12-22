@@ -1,0 +1,13 @@
+# The base image of each architecture: the operating system that the runtime
+# image starts from (FROM ${BASE}). One line per architecture: <arch> <image>@<digest>.
+# Read by scripts/lib_build.sh (base_ref); checked by scripts/check_base.sh.
+#
+# Change this file only with a dedicated commit, `chore(base): clearhmi-base
+# AAAA.MM.N — <reason>` (docs/HOWTO.md §36). `git log --grep 'chore(base)'` is the
+# history of the panels' operating system.
+#
+# 2026.11.1: the system layers of 2.28.0-dev.5, unchanged (scripts/base_from_image.py).
+# 2026.12.1: ubuntu:24.04 of 2026-12-08 and `apt-get upgrade` (CRA plan V2).
+# 2026.12.2: ubuntu:24.04 of 2026-12-20 and `apt-get upgrade` (CRA scan of 2.28.0-rc.1, R1).
+arm64 ghcr.io/soligolab/sws-base:2026.12.2-arm64@sha256:62b515c9c22734bd806a51ffde77166c729ba8d39bc38fa147cc0b4fb12b76b4
+amd64 ghcr.io/soligolab/sws-base:2026.12.2-amd64@sha256:4c8fea7b8cc39cee9eedac40a42d85011ac4e54d6d1619af2e84f8f1e7708648

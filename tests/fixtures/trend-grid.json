@@ -1,0 +1,1544 @@
+{
+ "_comment": "The grid and the value axis of the trend (phase G1 of docs/plans/2026-12-10-grafici-trend-e-barre.md). Read by editor/tests/trendGrid.test.ts and by hmi-core/src/trend_grid.rs. The outputs are written by the TS side: HMI_RIGENERA_TREND_GRID=1 pnpm exec vitest run tests/trendGrid.test.ts.",
+ "cases": [
+  {
+   "name": "values, no fields: round numbers, the scale moves out",
+   "input": {
+    "lo": 21.37,
+    "hi": 23.91,
+    "exact": false,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 21,
+    "hi": 24,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 21,
+      "text": "21"
+     },
+     {
+      "f": 0.3333333333333333,
+      "value": 22,
+      "text": "22"
+     },
+     {
+      "f": 0.6666666666666666,
+      "value": 23,
+      "text": "23"
+     },
+     {
+      "f": 1,
+      "value": 24,
+      "text": "24"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.3333333333333333,
+      "minor": false
+     },
+     {
+      "f": 0.6666666666666666,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "fixed scale 0..100",
+   "input": {
+    "lo": 0,
+    "hi": 100,
+    "exact": true,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 100,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.25,
+      "value": 25,
+      "text": "25"
+     },
+     {
+      "f": 0.5,
+      "value": 50,
+      "text": "50"
+     },
+     {
+      "f": 0.75,
+      "value": 75,
+      "text": "75"
+     },
+     {
+      "f": 1,
+      "value": 100,
+      "text": "100"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "fixed scale not round 3..97: no number on the ends",
+   "input": {
+    "lo": 3,
+    "hi": 97,
+    "exact": true,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 3,
+    "hi": 97,
+    "ticks": [
+     {
+      "f": 0.23404255319148937,
+      "value": 25,
+      "text": "25"
+     },
+     {
+      "f": 0.5,
+      "value": 50,
+      "text": "50"
+     },
+     {
+      "f": 0.7659574468085106,
+      "value": 75,
+      "text": "75"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.23404255319148937,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.7659574468085106,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "values over and under zero, zero_line on",
+   "input": {
+    "lo": -12.3,
+    "hi": 47.8,
+    "exact": false,
+    "log": false,
+    "shared": true,
+    "zeroLine": true
+   },
+   "grid": {
+    "lo": -20,
+    "hi": 60,
+    "ticks": [
+     {
+      "f": 0,
+      "value": -20,
+      "text": "-20"
+     },
+     {
+      "f": 0.25,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.5,
+      "value": 20,
+      "text": "20"
+     },
+     {
+      "f": 0.75,
+      "value": 40,
+      "text": "40"
+     },
+     {
+      "f": 1,
+      "value": 60,
+      "text": "60"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": 0.25
+   }
+  },
+  {
+   "name": "values over and under zero, zero_line absent",
+   "input": {
+    "lo": -12.3,
+    "hi": 47.8,
+    "exact": false,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": -20,
+    "hi": 60,
+    "ticks": [
+     {
+      "f": 0,
+      "value": -20,
+      "text": "-20"
+     },
+     {
+      "f": 0.25,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.5,
+      "value": 20,
+      "text": "20"
+     },
+     {
+      "f": 0.75,
+      "value": 40,
+      "text": "40"
+     },
+     {
+      "f": 1,
+      "value": 60,
+      "text": "60"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "dashed, 2 px",
+   "input": {
+    "lo": 0,
+    "hi": 250,
+    "exact": false,
+    "log": false,
+    "shared": true,
+    "gridStyle": "dashed",
+    "gridWidth": 2
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 300,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.3333333333333333,
+      "value": 100,
+      "text": "100"
+     },
+     {
+      "f": 0.6666666666666666,
+      "value": 200,
+      "text": "200"
+     },
+     {
+      "f": 1,
+      "value": 300,
+      "text": "300"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.3333333333333333,
+      "minor": false
+     },
+     {
+      "f": 0.6666666666666666,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 2,
+    "dash": [
+     8,
+     6
+    ],
+    "zero": null
+   }
+  },
+  {
+   "name": "dots",
+   "input": {
+    "lo": 0,
+    "hi": 250,
+    "exact": false,
+    "log": false,
+    "shared": true,
+    "gridStyle": "dots"
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 300,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.3333333333333333,
+      "value": 100,
+      "text": "100"
+     },
+     {
+      "f": 0.6666666666666666,
+      "value": 200,
+      "text": "200"
+     },
+     {
+      "f": 1,
+      "value": 300,
+      "text": "300"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.3333333333333333,
+      "minor": false
+     },
+     {
+      "f": 0.6666666666666666,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [
+     1,
+     2
+    ],
+    "zero": null
+   }
+  },
+  {
+   "name": "none",
+   "input": {
+    "lo": 0,
+    "hi": 250,
+    "exact": false,
+    "log": false,
+    "shared": true,
+    "gridStyle": "none",
+    "zeroLine": true
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 300,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.3333333333333333,
+      "value": 100,
+      "text": "100"
+     },
+     {
+      "f": 0.6666666666666666,
+      "value": 200,
+      "text": "200"
+     },
+     {
+      "f": 1,
+      "value": 300,
+      "text": "300"
+     }
+    ],
+    "horizontal": [],
+    "vertical": [],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "a major line every 5",
+   "input": {
+    "lo": 0,
+    "hi": 100,
+    "exact": true,
+    "log": false,
+    "shared": true,
+    "gridMajorEvery": 5
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 100,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.25,
+      "value": 25,
+      "text": "25"
+     },
+     {
+      "f": 0.5,
+      "value": 50,
+      "text": "50"
+     },
+     {
+      "f": 0.75,
+      "value": 75,
+      "text": "75"
+     },
+     {
+      "f": 1,
+      "value": 100,
+      "text": "100"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.05,
+      "minor": true
+     },
+     {
+      "f": 0.1,
+      "minor": true
+     },
+     {
+      "f": 0.15000000000000002,
+      "minor": true
+     },
+     {
+      "f": 0.2,
+      "minor": true
+     },
+     {
+      "f": 0.30000000000000004,
+      "minor": true
+     },
+     {
+      "f": 0.35000000000000003,
+      "minor": true
+     },
+     {
+      "f": 0.4,
+      "minor": true
+     },
+     {
+      "f": 0.45,
+      "minor": true
+     },
+     {
+      "f": 0.55,
+      "minor": true
+     },
+     {
+      "f": 0.6000000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.65,
+      "minor": true
+     },
+     {
+      "f": 0.7000000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.8,
+      "minor": true
+     },
+     {
+      "f": 0.8500000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.9,
+      "minor": true
+     },
+     {
+      "f": 0.9500000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.05,
+      "minor": true
+     },
+     {
+      "f": 0.1,
+      "minor": true
+     },
+     {
+      "f": 0.15000000000000002,
+      "minor": true
+     },
+     {
+      "f": 0.2,
+      "minor": true
+     },
+     {
+      "f": 0.30000000000000004,
+      "minor": true
+     },
+     {
+      "f": 0.35000000000000003,
+      "minor": true
+     },
+     {
+      "f": 0.4,
+      "minor": true
+     },
+     {
+      "f": 0.45,
+      "minor": true
+     },
+     {
+      "f": 0.55,
+      "minor": true
+     },
+     {
+      "f": 0.6000000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.65,
+      "minor": true
+     },
+     {
+      "f": 0.7000000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.8,
+      "minor": true
+     },
+     {
+      "f": 0.8500000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.9,
+      "minor": true
+     },
+     {
+      "f": 0.9500000000000001,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "a major line every 2, the first tick not on the frame",
+   "input": {
+    "lo": 3,
+    "hi": 97,
+    "exact": true,
+    "log": false,
+    "shared": true,
+    "gridMajorEvery": 2
+   },
+   "grid": {
+    "lo": 3,
+    "hi": 97,
+    "ticks": [
+     {
+      "f": 0.23404255319148937,
+      "value": 25,
+      "text": "25"
+     },
+     {
+      "f": 0.5,
+      "value": 50,
+      "text": "50"
+     },
+     {
+      "f": 0.7659574468085106,
+      "value": 75,
+      "text": "75"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.10106382978723405,
+      "minor": true
+     },
+     {
+      "f": 0.3670212765957447,
+      "minor": true
+     },
+     {
+      "f": 0.6329787234042553,
+      "minor": true
+     },
+     {
+      "f": 0.898936170212766,
+      "minor": true
+     },
+     {
+      "f": 0.23404255319148937,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.7659574468085106,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.125,
+      "minor": true
+     },
+     {
+      "f": 0.375,
+      "minor": true
+     },
+     {
+      "f": 0.625,
+      "minor": true
+     },
+     {
+      "f": 0.875,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "log scale: the 4 divisions of before",
+   "input": {
+    "lo": 1,
+    "hi": 1000,
+    "exact": false,
+    "log": true,
+    "shared": true,
+    "gridMajorEvery": 2
+   },
+   "grid": {
+    "lo": 1,
+    "hi": 1000,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 1,
+      "text": null
+     },
+     {
+      "f": 0.25,
+      "value": 5.623413251903491,
+      "text": null
+     },
+     {
+      "f": 0.5,
+      "value": 31.622776601683793,
+      "text": null
+     },
+     {
+      "f": 0.75,
+      "value": 177.82794100389228,
+      "text": null
+     },
+     {
+      "f": 1,
+      "value": 1000,
+      "text": null
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.125,
+      "minor": true
+     },
+     {
+      "f": 0.375,
+      "minor": true
+     },
+     {
+      "f": 0.625,
+      "minor": true
+     },
+     {
+      "f": 0.875,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.125,
+      "minor": true
+     },
+     {
+      "f": 0.375,
+      "minor": true
+     },
+     {
+      "f": 0.625,
+      "minor": true
+     },
+     {
+      "f": 0.875,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "no shared trace: no numbers, the 4 divisions",
+   "input": {
+    "lo": 0,
+    "hi": 1,
+    "exact": false,
+    "log": false,
+    "shared": false,
+    "gridMajorEvery": 2
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 1,
+    "ticks": [],
+    "horizontal": [
+     {
+      "f": 0.125,
+      "minor": true
+     },
+     {
+      "f": 0.375,
+      "minor": true
+     },
+     {
+      "f": 0.625,
+      "minor": true
+     },
+     {
+      "f": 0.875,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.125,
+      "minor": true
+     },
+     {
+      "f": 0.375,
+      "minor": true
+     },
+     {
+      "f": 0.625,
+      "minor": true
+     },
+     {
+      "f": 0.875,
+      "minor": true
+     },
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "flat values (the caller gives 4.5..5.5)",
+   "input": {
+    "lo": 4.5,
+    "hi": 5.5,
+    "exact": false,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 4.5,
+    "hi": 5.5,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 4.5,
+      "text": "4.50"
+     },
+     {
+      "f": 0.25,
+      "value": 4.75,
+      "text": "4.75"
+     },
+     {
+      "f": 0.5,
+      "value": 5,
+      "text": "5.00"
+     },
+     {
+      "f": 0.75,
+      "value": 5.25,
+      "text": "5.25"
+     },
+     {
+      "f": 1,
+      "value": 5.5,
+      "text": "5.50"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "negative values only",
+   "input": {
+    "lo": -80.4,
+    "hi": -19.2,
+    "exact": false,
+    "log": false,
+    "shared": true,
+    "zeroLine": true
+   },
+   "grid": {
+    "lo": -100,
+    "hi": 0,
+    "ticks": [
+     {
+      "f": 0,
+      "value": -100,
+      "text": "-100"
+     },
+     {
+      "f": 0.2,
+      "value": -80,
+      "text": "-80"
+     },
+     {
+      "f": 0.4,
+      "value": -60,
+      "text": "-60"
+     },
+     {
+      "f": 0.6,
+      "value": -40,
+      "text": "-40"
+     },
+     {
+      "f": 0.8,
+      "value": -20,
+      "text": "-20"
+     },
+     {
+      "f": 1,
+      "value": 0,
+      "text": "0"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.2,
+      "minor": false
+     },
+     {
+      "f": 0.4,
+      "minor": false
+     },
+     {
+      "f": 0.6,
+      "minor": false
+     },
+     {
+      "f": 0.8,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "small decimals",
+   "input": {
+    "lo": 0.0123,
+    "hi": 0.0456,
+    "exact": false,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 0.01,
+    "hi": 0.05,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0.01,
+      "text": "0.01"
+     },
+     {
+      "f": 0.25,
+      "value": 0.02,
+      "text": "0.02"
+     },
+     {
+      "f": 0.4999999999999999,
+      "value": 0.03,
+      "text": "0.03"
+     },
+     {
+      "f": 0.75,
+      "value": 0.04,
+      "text": "0.04"
+     },
+     {
+      "f": 1,
+      "value": 0.05,
+      "text": "0.05"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.4999999999999999,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "a Y zoom: exact ends",
+   "input": {
+    "lo": 12.34,
+    "hi": 18.9,
+    "exact": true,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 12.34,
+    "hi": 18.9,
+    "ticks": [
+     {
+      "f": 0.25304878048780494,
+      "value": 14,
+      "text": "14"
+     },
+     {
+      "f": 0.5579268292682928,
+      "value": 16,
+      "text": "16"
+     },
+     {
+      "f": 0.8628048780487807,
+      "value": 18,
+      "text": "18"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25304878048780494,
+      "minor": false
+     },
+     {
+      "f": 0.5579268292682928,
+      "minor": false
+     },
+     {
+      "f": 0.8628048780487807,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "grid_major_every 0 counts as 1, grid_line_width 0 as 1",
+   "input": {
+    "lo": 0,
+    "hi": 10,
+    "exact": false,
+    "log": false,
+    "shared": true,
+    "gridMajorEvery": 0,
+    "gridWidth": 0
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 10,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0.0"
+     },
+     {
+      "f": 0.25,
+      "value": 2.5,
+      "text": "2.5"
+     },
+     {
+      "f": 0.5,
+      "value": 5,
+      "text": "5.0"
+     },
+     {
+      "f": 0.75,
+      "value": 7.5,
+      "text": "7.5"
+     },
+     {
+      "f": 1,
+      "value": 10,
+      "text": "10.0"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  },
+  {
+   "name": "power in W, 0..3600",
+   "input": {
+    "lo": 0,
+    "hi": 3612,
+    "exact": false,
+    "log": false,
+    "shared": true
+   },
+   "grid": {
+    "lo": 0,
+    "hi": 4000,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.25,
+      "value": 1000,
+      "text": "1000"
+     },
+     {
+      "f": 0.5,
+      "value": 2000,
+      "text": "2000"
+     },
+     {
+      "f": 0.75,
+      "value": 3000,
+      "text": "3000"
+     },
+     {
+      "f": 1,
+      "value": 4000,
+      "text": "4000"
+     }
+    ],
+    "horizontal": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "vertical": [
+     {
+      "f": 0.25,
+      "minor": false
+     },
+     {
+      "f": 0.5,
+      "minor": false
+     },
+     {
+      "f": 0.75,
+      "minor": false
+     }
+    ],
+    "width": 1,
+    "dash": [],
+    "zero": null
+   }
+  }
+ ],
+ "own": [
+  {
+   "name": "values 0.4..11.7",
+   "lo": 0.4,
+   "hi": 11.7,
+   "axis": {
+    "lo": 0,
+    "hi": 15,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.3333333333333333,
+      "value": 5,
+      "text": "5"
+     },
+     {
+      "f": 0.6666666666666666,
+      "value": 10,
+      "text": "10"
+     },
+     {
+      "f": 1,
+      "value": 15,
+      "text": "15"
+     }
+    ]
+   }
+  },
+  {
+   "name": "values -3..3",
+   "lo": -3,
+   "hi": 3,
+   "axis": {
+    "lo": -4,
+    "hi": 4,
+    "ticks": [
+     {
+      "f": 0,
+      "value": -4,
+      "text": "-4"
+     },
+     {
+      "f": 0.25,
+      "value": -2,
+      "text": "-2"
+     },
+     {
+      "f": 0.5,
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "f": 0.75,
+      "value": 2,
+      "text": "2"
+     },
+     {
+      "f": 1,
+      "value": 4,
+      "text": "4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "flat 0.5..1.5",
+   "lo": 0.5,
+   "hi": 1.5,
+   "axis": {
+    "lo": 0.5,
+    "hi": 1.5,
+    "ticks": [
+     {
+      "f": 0,
+      "value": 0.5,
+      "text": "0.50"
+     },
+     {
+      "f": 0.25,
+      "value": 0.75,
+      "text": "0.75"
+     },
+     {
+      "f": 0.5,
+      "value": 1,
+      "text": "1.00"
+     },
+     {
+      "f": 0.75,
+      "value": 1.25,
+      "text": "1.25"
+     },
+     {
+      "f": 1,
+      "value": 1.5,
+      "text": "1.50"
+     }
+    ]
+   }
+  }
+ ]
+}

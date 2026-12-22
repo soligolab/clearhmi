@@ -1,0 +1,256 @@
+# Charts ▸ Bar chart colours and quality (12-12-2026, plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B6).
+# The quality of each bar, the colour of the negative values, the track, the order and the automatic colours.
+#   o_p22_quality     five series: one good, one Bad (p10.missing_get), one never received (p22.never), one written by
+#                     the button o_p22_write and old after 10 s (stale_after_s), one constant;
+#   o_p22_stacked     stacked, a Bad segment: no segment, «?» over the column;
+#   o_p22_energy      horizontal, shared scale −3000..3000, the grid red under zero (negative_color), the track, the
+#                     longest bar first;
+#   o_p22_sorted      three series with their own scales: sorted on the drawn length, not on the value; the track;
+#   o_p22_auto        nine series on a light background with the automatic colours of the light palette.
+# The checks are in README.md, «Charts ▸ Bar chart colours and quality».
+id: v_p22
+name: '{{t0022}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p22_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 50.0
+  text: '{{t2200}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: c_p22_quality
+  type: text
+  x: 40.0
+  y: 116.0
+  width: 470.0
+  height: 18.0
+  text: '{{t2201}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p22_quality
+  type: bar_chart
+  bar_gap: 0.2
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  x: 40.0
+  y: 138.0
+  width: 470.0
+  height: 270.0
+  bar_scale: shared
+  min: 0
+  max: 3000
+  stale_after_s: 10
+  bar_show_legend: true
+  bar_legend_position: right
+  bar_legend_values: true
+  bar_series:
+  - tag: p22.house
+    label: '{{t2210}}'
+    color: '#22c55e'
+  - tag: p10.missing_get
+    label: '{{t2211}}'
+    color: '#3b82f6'
+  - tag: p22.never
+    label: '{{t2212}}'
+    color: '#a855f7'
+  - tag: p22.written
+    label: '{{t2213}}'
+    color: '#06b6d4'
+  - tag: p22.heatpump
+    label: '{{t2214}}'
+    color: '#f97316'
+- id: o_p22_write
+  type: button
+  x: 520.0
+  y: 138.0
+  width: 120.0
+  height: 44.0
+  label: '{{t2220}}'
+  font_size: 12.0
+  fill: '#334155'
+  tag: p22.written
+  button_mode: write
+  write_value: 150
+- id: c_p22_stacked
+  type: text
+  x: 670.0
+  y: 116.0
+  width: 590.0
+  height: 18.0
+  text: '{{t2202}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p22_stacked
+  type: bar_chart
+  bar_gap: 0.2
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  x: 670.0
+  y: 138.0
+  width: 590.0
+  height: 270.0
+  bar_mode: stacked
+  bar_scale: shared
+  bar_show_legend: true
+  bar_legend_position: right
+  bar_legend_values: true
+  bar_series:
+  - tag: p22.house
+    label: '{{t2210}}'
+    color: '#22c55e'
+  - tag: p10.missing_get
+    label: '{{t2211}}'
+    color: '#3b82f6'
+  - tag: p22.heatpump
+    label: '{{t2214}}'
+    color: '#f97316'
+  - tag: p22.fridge
+    label: '{{t2215}}'
+    color: '#eab308'
+- id: c_p22_energy
+  type: text
+  x: 40.0
+  y: 428.0
+  width: 400.0
+  height: 18.0
+  text: '{{t2203}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p22_energy
+  type: bar_chart
+  bar_gap: 0.2
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  x: 40.0
+  y: 450.0
+  width: 400.0
+  height: 270.0
+  bar_orientation: horizontal
+  bar_scale: shared
+  min: -3000
+  max: 3000
+  bar_sort: desc
+  bar_track: true
+  bar_series:
+  - tag: p22.grid
+    label: '{{t2216}}'
+    color: '#3b82f6'
+    negative_color: '#ef4444'
+  - tag: p22.battery
+    label: '{{t2217}}'
+    color: '#a855f7'
+    negative_color: '#ef4444'
+  - tag: p22.solar
+    label: '{{t2218}}'
+    color: '#eab308'
+  - tag: p22.house
+    label: '{{t2210}}'
+    color: '#22c55e'
+- id: c_p22_sorted
+  type: text
+  x: 470.0
+  y: 428.0
+  width: 360.0
+  height: 18.0
+  text: '{{t2204}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p22_sorted
+  type: bar_chart
+  bar_gap: 0.2
+  font_size: 10
+  decimals: 0
+  x: 470.0
+  y: 450.0
+  width: 360.0
+  height: 270.0
+  bar_sort: desc
+  bar_track: true
+  bar_show_legend: true
+  bar_legend_values: true
+  bar_series:
+  - tag: p22.a
+    label: '{{t2221}}'
+    color: '#22c55e'
+    min: 0
+    max: 100
+  - tag: p22.b
+    label: '{{t2222}}'
+    color: '#3b82f6'
+    min: 0
+    max: 10000
+  - tag: p22.c
+    label: '{{t2223}}'
+    color: '#f97316'
+    min: 0
+    max: 500
+- id: c_p22_auto
+  type: text
+  x: 860.0
+  y: 428.0
+  width: 380.0
+  height: 18.0
+  text: '{{t2205}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p22_auto
+  type: bar_chart
+  grid_color: '#cbd5e1'
+  bg_color: '#f8fafc'
+  bar_gap: 0.2
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  x: 860.0
+  y: 450.0
+  width: 380.0
+  height: 270.0
+  bar_scale: shared
+  min: 0
+  max: 3000
+  bar_show_values: false
+  bar_show_labels: false
+  bar_series:
+  - tag: p22.house
+    label: '{{t2230}}'
+    color: '#257de0'
+  - tag: p22.house
+    label: '{{t2231}}'
+    color: '#f47230'
+  - tag: p22.house
+    label: '{{t2232}}'
+    color: '#00b894'
+  - tag: p22.house
+    label: '{{t2233}}'
+    color: '#f2a600'
+  - tag: p22.house
+    label: '{{t2234}}'
+    color: '#ee7fac'
+  - tag: p22.house
+    label: '{{t2235}}'
+    color: '#008a17'
+  - tag: p22.house
+    label: '{{t2236}}'
+    color: '#6a4ce2'
+  - tag: p22.house
+    label: '{{t2237}}'
+    color: '#ec4647'
+  - tag: p22.house
+    label: '{{t2238}}'
+    color: '#257de0'

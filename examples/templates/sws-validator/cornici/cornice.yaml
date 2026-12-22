@@ -1,0 +1,62 @@
+# The frame of every page (rule R6 of the templates). Header: the page name
+# and the date. Footer: one navigator with `nav_source: levels` and
+# `nav_lines: 2` (04-12-2026): row 1 has the groups (the top level of
+# `page_tree`), row 2 the pages of the group that is lit. With
+# `nav_lines_reversed` the groups are the bottom row and the pages of the
+# group are above them (asked by the maintainer at the check of dev.25). Before, there were
+# two navigators: `roots` in the footer and `children_of_current` in the
+# header. The content stays between the two bands, from y 56 to 740.
+id: cornice
+nome: Cornice
+larghezza: 1280.0
+altezza: 800.0
+testata:
+  altezza: 56.0
+  sfondo: '#1e293b'
+piede:
+  altezza: 60.0
+  sfondo: '#1e293b'
+oggetti:
+# Il titolo in un riquadro alto quanto la testata e centrato in verticale: un
+# testo senza riquadro ha `y` sulla linea di base sul web e in cima sul pannello.
+- id: titolo
+  type: text
+  x: 20.0
+  y: 0.0
+  width: 1020.0
+  height: 56.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{pagina.nome}}'
+  font_size: 22.0
+  font_weight: bold
+  text_anchor: start
+  color: '#e2e8f0'
+- id: data_ora
+  type: clock
+  x: 1060.0
+  y: 10.0
+  width: 200.0
+  height: 36.0
+  font_size: 18.0
+  text_anchor: end
+  color: '#e2e8f0'
+  clock_formato: data_ora
+- id: navigatore
+  type: page_navigator
+  nav_source: levels
+  nav_lines: 2
+  nav_lines_reversed: true
+  x: 10.0
+  y: 742.0
+  width: 1260.0
+  height: 56.0
+  nav_orientation: horizontal
+  nav_fill: true
+  nav_gap: 4.0
+  font_size: 13.0
+  fill: '#334155'
+  stroke: '#475569'
+  color: '#e2e8f0'
+  nav_active_fill: '#2563eb'
+  nav_active_color: '#ffffff'

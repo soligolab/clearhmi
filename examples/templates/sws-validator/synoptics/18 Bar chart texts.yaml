@@ -1,0 +1,211 @@
+# Charts ▸ Bar chart texts (12-12-2026, plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B2).
+# A text of the bar chart is never cut: it fits, it ends with «…», or it is not drawn. A number is never shortened.
+#   o_p18_names        six long names under narrow columns; a bar at 100 %; -5 on a scale from 0; Y title and ticks;
+#   o_p18_font20       font 20: the value of the full bar goes inside its end; a long Y title ends with «…»;
+#   o_p18_narrow       ten narrow columns: «1234.5 W» does not fit and is not drawn, «12.5 W» fits;
+#   o_p18_horizontal   horizontal: a long name, the names column at most 40 % of the width, the ticks under the plot;
+#   o_p18_legend       twelve series and the legend: at most 35 % of the height, then «+3».
+# The tags are constant, except p18.sweep. The checks are in README.md, «Charts ▸ Bar chart texts».
+id: v_p18
+name: '{{t0018}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p18_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 60.0
+  text: '{{t1800}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: o_p18_names
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 130.0
+  width: 400.0
+  height: 250.0
+  font_size: 10
+  bar_ticks: 5
+  bar_y_label: '%'
+  unit: '%'
+  decimals: 0
+  warn_low: 20
+  warn_high: 80
+  bar_series:
+  - tag: p18.sweep
+    label: '{{t1801}}'
+    color: '#f97316'
+  - tag: p18.full
+    label: '{{t1802}}'
+    color: '#eab308'
+  - tag: p18.low
+    label: '{{t1803}}'
+    color: '#06b6d4'
+  - tag: p18.neg
+    label: '{{t1704}}'
+    color: '#a855f7'
+  - tag: p18.low
+    label: '{{t1804}}'
+    color: '#22c55e'
+  - tag: p18.sweep
+    label: '{{t1805}}'
+    color: '#64748b'
+- id: o_p18_font20
+  type: bar_chart
+  bar_gap: 0.2
+  x: 470.0
+  y: 130.0
+  width: 300.0
+  height: 250.0
+  font_size: 20
+  bar_y_label: '{{t1806}}'
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p18.full
+    label: '{{t1701}}'
+    color: '#0ea5e9'
+  - tag: p18.sweep
+    label: '{{t1702}}'
+    color: '#22c55e'
+- id: o_p18_narrow
+  type: bar_chart
+  bar_gap: 0.2
+  x: 800.0
+  y: 130.0
+  width: 440.0
+  height: 250.0
+  font_size: 10
+  unit: 'W'
+  decimals: 1
+  bar_series:
+  - tag: p18.power
+    label: '1'
+    color: '#3b82f6'
+    max: 2000
+  - tag: p18.small
+    label: '2'
+    color: '#22c55e'
+    max: 2000
+  - tag: p18.power
+    label: '3'
+    color: '#3b82f6'
+    max: 2000
+  - tag: p18.small
+    label: '4'
+    color: '#22c55e'
+    max: 2000
+  - tag: p18.power
+    label: '5'
+    color: '#3b82f6'
+    max: 2000
+  - tag: p18.small
+    label: '6'
+    color: '#22c55e'
+    max: 2000
+  - tag: p18.power
+    label: '7'
+    color: '#3b82f6'
+    max: 2000
+  - tag: p18.small
+    label: '8'
+    color: '#22c55e'
+    max: 2000
+  - tag: p18.power
+    label: '9'
+    color: '#3b82f6'
+    max: 2000
+  - tag: p18.small
+    label: '10'
+    color: '#22c55e'
+    max: 2000
+- id: o_p18_horizontal
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 410.0
+  width: 360.0
+  height: 230.0
+  font_size: 10
+  bar_orientation: horizontal
+  bar_ticks: 5
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p18.full
+    label: '{{t1807}}'
+    color: '#eab308'
+  - tag: p18.sweep
+    label: '{{t1704}}'
+    color: '#a855f7'
+  - tag: p18.neg
+    label: '{{t1705}}'
+    color: '#22c55e'
+- id: o_p18_legend
+  type: bar_chart
+  bar_gap: 0.2
+  x: 430.0
+  y: 410.0
+  width: 570.0
+  height: 230.0
+  font_size: 10
+  bar_show_labels: false
+  bar_show_legend: true
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p18.sweep
+    label: '{{t1801}}'
+    color: '#257de0'
+  - tag: p18.low
+    label: '{{t1802}}'
+    color: '#f47230'
+  - tag: p18.full
+    label: '{{t1803}}'
+    color: '#00b894'
+  - tag: p18.sweep
+    label: '{{t1804}}'
+    color: '#f2a600'
+  - tag: p18.low
+    label: '{{t1805}}'
+    color: '#ee7fac'
+  - tag: p18.full
+    label: '{{t1807}}'
+    color: '#008a17'
+  - tag: p18.sweep
+    label: '{{t1704}}'
+    color: '#6a4ce2'
+  - tag: p18.low
+    label: '{{t1705}}'
+    color: '#ec4647'
+  - tag: p18.full
+    label: '{{t1808}}'
+    color: '#338ced'
+  - tag: p18.sweep
+    label: '{{t1809}}'
+    color: '#e76624'
+  - tag: p18.low
+    label: '{{t1810}}'
+    color: '#00a888'
+  - tag: p18.full
+    label: '{{t1701}}'
+    color: '#d28e05'
+- id: c_p18_note
+  type: text
+  x: 1020.0
+  y: 410.0
+  width: 230.0
+  height: 230.0
+  text: '{{t1811}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#a3b2c9'

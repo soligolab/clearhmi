@@ -1,0 +1,1053 @@
+meta:
+  name: demo-items-lvgl
+  version: 1.0.0
+
+# Target LVGL fin dalla creazione: il campo sopravvive alla copia del template
+# (`create_project` copia project.yaml così com'è; il target del wizard vale
+# solo per i progetti vuoti).
+#
+# NB: `framebuffer_device` NON è la strada in uso. Su questi pannelli il viewer
+# gira via SDL2/XWayland — il percorso DRM/framebuffer è bloccato dai permessi
+# (l'utente non è nei gruppi video/input, vedi OPEN_QUESTIONS Q19). Il campo
+# resta per dire "questo progetto è per il pannello", non per indicare un
+# device da aprire.
+target:
+  kind: lvgl_framebuffer
+
+# ── Perché questo template esiste ────────────────────────────────────────────
+#
+# È il banco di prova dei due motori di rendering. Esiste in due varianti
+# gemelle, `demo-items-web` e `demo-items-lvgl`, con le STESSE pagine, gli
+# STESSI id, le STESSE coordinate e gli STESSI tipi: dal 27-08-2026 LVGL
+# disegna tutti quelli della palette, anche `image`, `kpi_tile`,
+# `alarm_history` e `data_log`, che prima la variante LVGL ometteva.
+#
+# Serve a poter aprire la stessa pagina sul browser e sul pannello e
+# confrontarle a colpo d'occhio. Qualunque differenza è un difetto di parità
+# del motore, non una differenza di progetto — che è esattamente quello che
+# serve al lavoro F9c.
+#
+# ── Perché nessuna sorgente ──────────────────────────────────────────────────
+#
+# Il template precedente (`demo-items`) dipendeva dal broker pubblico
+# `broker.freemqtt.com`. Su un pannello senza Internet, o col broker giù, la
+# demo sembrava rotta pur essendo sana: un banco di prova che mente non serve a
+# provare niente.
+#
+# Qui i dati li muove uno script Python interno (vedi `global_scripts` in
+# fondo). Verificato il 2026-08-24: dentro il container sul WP630 ci sono
+# libpython3.12 e Python 3.12.3, quindi gira sul pannello anche staccato dalla
+# rete.
+
+# ── Tag ──────────────────────────────────────────────────────────────────────
+#
+# Due famiglie separate, e la separazione NON è cosmetica:
+#
+#   demo.sim.*  li scrive lo script. Non metterci sopra widget di comando.
+#   demo.cmd.*  li scrivono i widget (slider, setpoint, checkbox, bottoni).
+#               Lo script non li tocca mai.
+#
+# Mescolarle darebbe un widget che combatte col dito dell'utente: trascini lo
+# slider, un secondo dopo lo script riscrive il valore e il cursore torna
+# indietro. Sembrerebbe un difetto del touch e sarebbe un difetto del template.
+tags:
+  # ── simulati: storico attivo dove serve a trend/sparkline/xy_plot ──
+  - id: demo.sim.ramp
+    description: "Rampa 0→100 in 60 s, poi riparte. Traccia 1 del trend e sorgente della progress bar."
+    data_type: float
+    history: true
+  - id: demo.sim.wave
+    description: "Sinusoide 0-100 con periodo 40 s. Traccia 2 del trend e sorgente della sparkline."
+    data_type: float
+    history: true
+  - id: demo.sim.pressure
+    description: "Pressione simulata 0-120 bar. Attraversa da sola le soglie di allarme (70 e 90), così allarmi, banner, campanella e storico hanno qualcosa da mostrare senza che nessuno tocchi niente."
+    data_type: float
+    history: true
+  - id: demo.sim.flow
+    description: "Portata simulata, in ritardo di fase sulla pressione: è l'asse Y dell'xy_plot, con la pressione sulla X."
+    data_type: float
+    history: true
+  - id: demo.sim.level
+    description: "Livello 0-100 del serbatoio. Riempimento del pipe e del gauge."
+    data_type: float
+    history: true
+  - id: demo.sim.counter
+    description: "Contatore monotono, un passo al secondo. Testo formattato e prima colonna della tabella."
+    data_type: int
+  - id: demo.sim.running
+    description: "Marcia simulata: commuta ogni 12 s. Guida led, lampada di stato e colore del simbolo."
+    data_type: bool
+  - id: demo.sim.fault
+    description: "Guasto simulato: impulso raro (circa ogni 90 s, dura 8 s). Serve a far comparire un allarme critico diverso dalla soglia di pressione, così lo storico non ha una riga sola."
+    data_type: bool
+  - id: demo.sim.mode
+    description: "Modo operativo: ciclo Auto → Manuale → Fermo ogni 15 s. Sorgente del text_list e della lampada di stato."
+    data_type: string
+  - id: demo.sim.bar_a
+    description: "Prima serie del grafico a barre."
+    data_type: float
+  - id: demo.sim.bar_b
+    description: "Seconda serie del grafico a barre."
+    data_type: float
+  - id: demo.sim.bar_c
+    description: "Terza serie del grafico a barre — può andare negativa, per provare le barre sotto lo zero."
+    data_type: float
+  - id: demo.sim.pie_a
+    description: "Prima fetta del grafico a torta."
+    data_type: float
+  - id: demo.sim.pie_b
+    description: "Seconda fetta del grafico a torta."
+    data_type: float
+  - id: demo.sim.pie_c
+    description: "Terza fetta del grafico a torta."
+    data_type: float
+
+  # ── faceplate motor_basic: i suffissi li impone il faceplate stesso
+  #    (`{tag_prefix}.running`, `.speed`, `.fault`), non sono a scelta ──
+  - id: demo.sim.motor.running
+    description: "Faceplate motor_basic: motore in marcia."
+    data_type: bool
+  - id: demo.sim.motor.speed
+    description: "Faceplate motor_basic: giri al minuto."
+    data_type: float
+    history: true
+  - id: demo.sim.motor.fault
+    description: "Faceplate motor_basic: guasto motore."
+    data_type: bool
+
+  # ── comandi: li scrivono i widget, lo script non li tocca ──
+  #
+  # Tutti a `write_min_role: Viewer` (04-11-2026, regola R7 dei template): chi
+  # apre la demo la prova senza accedere, e un comando che chiede il login, in
+  # una demo, sembra un difetto.
+  - id: demo.cmd.slider
+    description: "Scritto trascinando lo slider. Con un binding sposta l'ellisse della pagina 1: è la prova del movimento degli oggetti."
+    data_type: float
+    write_min_role: Viewer
+  - id: demo.cmd.frazione
+    description: "Scritto dallo slider frazionario (0..1, passo 0,05): il pannello deve scrivere un numero con la virgola, non un intero."
+    data_type: float
+    write_min_role: Viewer
+  - id: demo.cmd.setpoint
+    description: "Scritto dal widget setpoint (+/-)."
+    data_type: float
+    write_min_role: Viewer
+  - id: demo.cmd.enable
+    description: "Scritto dalla checkbox."
+    data_type: bool
+    write_min_role: Viewer
+  - id: demo.cmd.select
+    description: "Scritto dai radio button."
+    data_type: string
+    write_min_role: Viewer
+  - id: demo.cmd.button
+    description: "Scritto dal pulsante (write_value). Torna a false da solo dopo un secondo, così il pulsante si può ripremere."
+    data_type: bool
+    write_min_role: Viewer
+
+  # ── energia (06-12-2026): le potenze finte della pagina «Energia» ──
+  # Le muovono i generatori dei tag, non lo script. Il motore dell'energia le
+  # integra nel tempo e scrive i tag `energy.*`.
+  - id: demo.energy.grid_w
+    description: "Potenza della rete, -1000..3000 W in 3 min: + prelievo, - immissione."
+    data_type: float
+    unit: W
+    decimals: 0
+    generator: { shape: triangle, period_ms: 180000, min: -1000.0, max: 3000.0 }
+  - id: demo.energy.pv_w
+    description: "Potenza del fotovoltaico, 0..3000 W in 4 min."
+    data_type: float
+    unit: W
+    decimals: 0
+    generator: { shape: triangle, period_ms: 240000, min: 0.0, max: 3000.0 }
+  - id: demo.energy.house_w
+    description: "Potenza di tutta la casa, 2500..4000 W in 2 min."
+    data_type: float
+    unit: W
+    decimals: 0
+    generator: { shape: triangle, period_ms: 120000, min: 2500.0, max: 4000.0 }
+  - id: demo.energy.heat_pump_w
+    description: "Potenza della pompa di calore, 0..1500 W in 5 min."
+    data_type: float
+    unit: W
+    decimals: 0
+    generator: { shape: triangle, period_ms: 300000, min: 0.0, max: 1500.0 }
+  - id: demo.energy.oven_w
+    description: "Potenza del forno, 0..1000 W in 1 min, sotto il gruppo «Cucina»."
+    data_type: float
+    unit: W
+    decimals: 0
+    generator: { shape: triangle, period_ms: 60000, min: 0.0, max: 1000.0 }
+
+sources: []
+
+alarms:
+  - id: demo.pressure_warning
+    tag: demo.sim.pressure
+    levels:
+      - condition:
+          kind: above
+          threshold: 70.0
+        severity: Warning
+        message: '{{t0004}}'
+      - condition:
+          kind: above
+          threshold: 90.0
+        severity: Critical
+        message: '{{t0005}}'
+  - id: demo.motor_fault
+    tag: demo.sim.fault
+    levels:
+      - condition:
+          kind: bool_true
+        severity: Critical
+        message: '{{t0006}}'
+functions: []
+custom_symbols: []
+datastores: []
+
+# ── Lo script che anima tutto ────────────────────────────────────────────────
+#
+# Sta in `global_scripts`, quindi è parte del progetto: viaggia nel bundle, nei
+# backup e nel deploy, ed è visibile e modificabile nell'IDE sotto
+# Configurazione → Script. Salvandolo, il supervisore lo ricarica a caldo senza
+# riavviare il runtime.
+#
+# Un solo script invece di cinque piccoli: il tempo lo ricava tutto da
+# `demo.sim.counter`, e tenerlo in un posto solo evita che due script leggano
+# due valori diversi dello stesso secondo.
+global_scripts:
+  - id: demo-sim
+    enabled: true
+    trigger:
+      kind: interval
+      interval_s: 1
+    code: |
+      # Anima i tag demo.sim.* — un passo al secondo.
+      #
+      # NIENTE `import`: il runtime esegue gli script globali dentro
+      # RestrictedPython con `safe_builtins`, che blocca `__import__`. Un
+      # `import math` qui fallisce sul dispositivo con
+      # "ImportError: __import__ not found" a ogni tick.
+      #
+      # Attenzione: sul PC di sviluppo RestrictedPython di solito NON è
+      # installato, e il runtime allora ricade sull'esecuzione non ristretta —
+      # dove `import math` funziona benissimo. Uno script provato solo lì passa
+      # e poi si rompe sul pannello. Misurato il 2026-08-25, e costato un giro
+      # di deploy.
+      #
+      # Concessi: quelli di safe_builtins (int float round abs len range bool
+      # str pow divmod…) e, dal 05-11-2026, min max sum list dict enumerate any
+      # all sorted. `for`, `+=` e `print` funzionano anche sul pannello.
+      #
+      # Il tempo viene dal contatore, non dall'orologio: così l'andamento è
+      # ripetibile e non dipende da quando è stato aperto il progetto.
+      # `demo.cmd.*` non si tocca: quelli sono dell'utente.
+
+      def wave(step, period, offset, amplitude):
+          """Seno di ampiezza `amplitude` attorno a `offset`, periodo in secondi.
+
+          La tabella sta DENTRO la funzione, e non è una svista. Il runtime
+          esegue lo script con `exec(codice, globals, {})`: le assegnazioni di
+          primo livello finiscono in un dizionario locale usa-e-getta, mentre
+          le funzioni definite qui vedono solo `globals`. Una costante definita
+          fuori dà quindi "NameError" appena la funzione la usa — misurato sul
+          WP630 il 2026-08-25. Vale per qualunque script globale, non solo per
+          questo: dentro una funzione, porta con te tutto quello che ti serve.
+
+          Sostituisce math.sin, che non si può importare (vedi sopra): 32 punti
+          con interpolazione lineare, indistinguibili da un seno vero a questa
+          scala.
+          """
+          sin = [
+              0.0, 0.1951, 0.3827, 0.5556, 0.7071, 0.8315, 0.9239, 0.9808,
+              1.0, 0.9808, 0.9239, 0.8315, 0.7071, 0.5556, 0.3827, 0.1951,
+              0.0, -0.1951, -0.3827, -0.5556, -0.7071, -0.8315, -0.9239, -0.9808,
+              -1.0, -0.9808, -0.9239, -0.8315, -0.7071, -0.5556, -0.3827, -0.1951,
+          ]
+          x = (float(step) / float(period)) * 32.0
+          x = x - int(x / 32.0) * 32.0
+          i = int(x)
+          f = x - i
+          return round(offset + amplitude * (sin[i] * (1.0 - f) + sin[(i + 1) % 32] * f), 2)
+
+      t = tags.read("demo.sim.counter")
+      t = 0 if t is None else int(t) + 1
+      tags.write("demo.sim.counter", t)
+
+      # Rampa: 0→100 in 60 s, poi riparte di colpo. Il gradino serve: mette
+      # alla prova l'autofit del trend, che su una curva liscia non si vede.
+      tags.write("demo.sim.ramp", round((t % 60) * 100.0 / 60.0, 2))
+
+      # Sinusoide, periodo 40 s.
+      tags.write("demo.sim.wave", wave(t, 40, 50.0, 45.0))
+
+      # Pressione: periodo 50 s con picco a 110, così attraversa da sola sia la
+      # soglia di 70 (attenzione) sia quella di 90 (critico) e poi rientra.
+      # Senza questo, allarmi e storico resterebbero vuoti a meno di forzare i
+      # valori a mano.
+      tags.write("demo.sim.pressure", wave(t, 50, 55.0, 55.0))
+
+      # Portata: stessa forma della pressione ma sfasata di un quarto di
+      # periodo, così l'xy_plot disegna un anello invece di una retta.
+      tags.write("demo.sim.flow", wave(t + 12, 50, 50.0, 40.0))
+
+      # Livello: triangolare lenta, 0→100→0 in 120 s.
+      p = t % 120
+      tags.write("demo.sim.level", round(p * 100.0 / 60.0 if p < 60 else (120 - p) * 100.0 / 60.0, 2))
+
+      # Marcia: commuta ogni 12 s.
+      running = (t // 12) % 2 == 0
+      tags.write("demo.sim.running", running)
+
+      # Guasto: impulso di 8 s ogni 90. Raro di proposito — un guasto sempre
+      # attivo non fa vedere la transizione, che è la cosa interessante.
+      tags.write("demo.sim.fault", (t % 90) < 8)
+
+      # Modo: Auto → Manuale → Fermo, 15 s ciascuno.
+      tags.write("demo.sim.mode", ["Auto", "Manuale", "Fermo"][(t // 15) % 3])
+
+      # Barre: tre serie con andamenti diversi; la terza va sotto zero, perché
+      # le barre negative sono un caso che si rompe facilmente.
+      tags.write("demo.sim.bar_a", wave(t, 30, 40.0, 30.0))
+      tags.write("demo.sim.bar_b", wave(t, 45, 55.0, 25.0))
+      tags.write("demo.sim.bar_c", wave(t, 25, -20.0, 45.0))
+
+      # Torta: tre fette che cambiano proporzione ma restano positive.
+      tags.write("demo.sim.pie_a", wave(t, 35, 30.0, 15.0))
+      tags.write("demo.sim.pie_b", wave(t, 55, 35.0, 15.0))
+      tags.write("demo.sim.pie_c", wave(t, 20, 25.0, 10.0))
+
+      # Faceplate motore.
+      tags.write("demo.sim.motor.running", running)
+      tags.write("demo.sim.motor.speed", wave(t, 18, 1450.0, 60.0) if running else 0.0)
+      tags.write("demo.sim.motor.fault", (t % 90) < 8)
+
+      # Il pulsante si auto-rilascia dopo un secondo. È l'unico demo.cmd.*
+      # toccato dallo script, e solo per rimetterlo a false: senza, dopo il
+      # primo click resterebbe premuto per sempre e non si potrebbe riprovare.
+      if tags.read("demo.cmd.button"):
+          tags.write("demo.cmd.button", False)
+
+languages:
+  default: it
+  langs: [it, en, es]
+  entries:
+    - key: t0001
+      values:
+        it: "Demo oggetti"
+        en: "Items demo"
+        es: "Demo de objetos"
+    - key: t0002
+      values:
+        it: "Comandi"
+        en: "Commands"
+        es: "Comandos"
+    - key: t0003
+      values:
+        it: "Motore"
+        en: "Motor"
+        es: "Motor"
+    - key: t0004
+      values:
+        it: "Pressione sopra 70 bar"
+        en: "Pressure above 70 bar"
+        es: "Presión por encima de 70 bar"
+    - key: t0005
+      values:
+        it: "Pressione sopra 90 bar — critico"
+        en: "Pressure above 90 bar — critical"
+        es: "Presión por encima de 90 bar — crítico"
+    - key: t0006
+      values:
+        it: "Guasto motore simulato"
+        en: "Simulated motor fault"
+        es: "Fallo de motor simulado"
+    - key: t0007
+      values:
+        it: "Allarmi e composizione"
+        en: "Alarms and composition"
+        es: "Alarmas y composición"
+    - key: t0012
+      values:
+        it: "alarm_banner — l'allarme attivo più grave"
+        en: "alarm_banner — the most severe active alarm"
+        es: "alarm_banner — la alarma activa más grave"
+    - key: t0013
+      values:
+        it: "alarm_viewer — allarmi attivi, con conferma"
+        en: "alarm_viewer — active alarms, with acknowledge"
+        es: "alarm_viewer — alarmas activas, con reconocimiento"
+    - key: t0014
+      values:
+        it: "alarm_history"
+        en: "alarm_history"
+        es: "alarm_history"
+    - key: t0015
+      values:
+        it: "faceplate — motor_basic, di sistema"
+        en: "faceplate — motor_basic, built-in"
+        es: "faceplate — motor_basic, de sistema"
+    - key: t0016
+      values:
+        it: "Motore demo"
+        en: "Demo motor"
+        es: "Motor de demostración"
+    - key: t0017
+      values:
+        it: "recipe_panel — ricette del progetto"
+        en: "recipe_panel — project recipes"
+        es: "recipe_panel — recetas del proyecto"
+    - key: t0018
+      values:
+        it: "text_wrap — a capo nel riquadro"
+        en: "text_wrap — wraps inside its box"
+        es: "text_wrap — ajuste en el recuadro"
+    - key: t0019
+      values:
+        it: "Questo testo è più lungo del suo riquadro e va a capo da solo, restando centrato."
+        en: "This text is longer than its box and wraps by itself, staying centred."
+        es: "Este texto es más largo que su recuadro y se ajusta solo, quedando centrado."
+    - key: t0020
+      values:
+        it: "motion_* — l'oggetto segue un percorso, guidato da un tag"
+        en: "motion_* — the object follows a path, driven by a tag"
+        es: "motion_* — el objeto sigue un recorrido, guiado por un tag"
+    - key: t0021
+      values:
+        it: "Base e comandi"
+        en: "Basics and commands"
+        es: "Básico y comandos"
+    - key: t0022
+      values:
+        it: "rect — riempimento e bordo"
+        en: "rect — fill and border"
+        es: "rect — relleno y borde"
+    - key: t0023
+      values:
+        it: "ellipse — segue demo.cmd.slider (binding su x)"
+        en: "ellipse — follows demo.cmd.slider (binding on x)"
+        es: "ellipse — sigue demo.cmd.slider (binding en x)"
+    - key: t0024
+      values:
+        it: "line — spessore e colore"
+        en: "line — thickness and colour"
+        es: "line — grosor y color"
+    - key: t0025
+      values:
+        it: "text — valore formattato da un tag"
+        en: "text — value formatted from a tag"
+        es: "text — valor formateado desde un tag"
+    - key: t0026
+      values:
+        it: "Contatore: {value:.0f}"
+        en: "Counter: {value:.0f}"
+        es: "Contador: {value:.0f}"
+    - key: t0027
+      values:
+        it: "button — scrive demo.cmd.button"
+        en: "button — writes demo.cmd.button"
+        es: "button — escribe demo.cmd.button"
+    - key: t0028
+      values:
+        it: "Avvia (chiede conferma)"
+        en: "Start (asks for confirmation)"
+        es: "Arrancar (pide confirmación)"
+    - key: t0029
+      values:
+        it: "Questo comando avvia l'impianto."
+        en: "This command starts the plant."
+        es: "Este comando arranca la instalación."
+    - key: t0030
+      values:
+        it: "checkbox — demo.cmd.enable"
+        en: "checkbox — demo.cmd.enable"
+        es: "checkbox — demo.cmd.enable"
+    - key: t0031
+      values:
+        it: "Abilitato"
+        en: "Enabled"
+        es: "Habilitado"
+    - key: t0032
+      values:
+        it: "radio — demo.cmd.select"
+        en: "radio — demo.cmd.select"
+        es: "radio — demo.cmd.select"
+    - key: t0033
+      values:
+        it: "Locale"
+        en: "Local"
+        es: "Local"
+    - key: t0034
+      values:
+        it: "Remoto"
+        en: "Remote"
+        es: "Remoto"
+    - key: t0035
+      values:
+        it: "Fuori servizio"
+        en: "Out of service"
+        es: "Fuera de servicio"
+    - key: t0036
+      values:
+        it: "setpoint — demo.cmd.setpoint"
+        en: "setpoint — demo.cmd.setpoint"
+        es: "setpoint — demo.cmd.setpoint"
+    - key: t0037
+      values:
+        it: "Consegna"
+        en: "Setpoint"
+        es: "Consigna"
+    - key: t0038
+      values:
+        it: "slider — demo.cmd.slider, muove l'ellisse qui sopra"
+        en: "slider — demo.cmd.slider, moves the ellipse above"
+        es: "slider — demo.cmd.slider, mueve la elipse de arriba"
+    - key: t0039
+      values:
+        it: "symbol — colore dallo stato di marcia"
+        en: "symbol — colour from the running state"
+        es: "symbol — color según el estado de marcha"
+    - key: t0040
+      values:
+        it: "automatico"
+        en: "automatic"
+        es: "automático"
+    - key: t0041
+      values:
+        it: "manuale"
+        en: "manual"
+        es: "manual"
+    - key: t0042
+      values:
+        it: "fermo"
+        en: "stopped"
+        es: "parado"
+    - key: t0043
+      values:
+        it: "image (SVG)"
+        en: "image (SVG)"
+        es: "image (SVG)"
+    - key: t0044
+      values:
+        it: "kpi_tile"
+        en: "kpi_tile"
+        es: "kpi_tile"
+    - key: t0045
+      values:
+        it: "Pressione"
+        en: "Pressure"
+        es: "Presión"
+    - key: t0046
+      values:
+        it: "z_index e opacity — sovrapposizione e trasparenza"
+        en: "z_index and opacity — stacking and transparency"
+        es: "z_index y opacity — superposición y transparencia"
+    - key: t0047
+      values:
+        it: "Grafici e tabelle"
+        en: "Charts and tables"
+        es: "Gráficos y tablas"
+    - key: t0048
+      values:
+        it: "trend — due tracce, storico dal datastore"
+        en: "trend — two traces, history from the datastore"
+        es: "trend — dos trazas, histórico desde el datastore"
+    - key: t0049
+      values:
+        it: "Rampa"
+        en: "Ramp"
+        es: "Rampa"
+    - key: t0050
+      values:
+        it: "Onda"
+        en: "Wave"
+        es: "Onda"
+    - key: t0051
+      values:
+        it: "sparkline — una traccia, nuda"
+        en: "sparkline — one trace, bare"
+        es: "sparkline — una traza, desnuda"
+    - key: t0052
+      values:
+        it: "xy_plot — pressione contro portata"
+        en: "xy_plot — pressure against flow"
+        es: "xy_plot — presión frente a caudal"
+    - key: t0053
+      values:
+        it: "bar_chart — tre serie, la terza va sotto zero"
+        en: "bar_chart — three series, the third goes below zero"
+        es: "bar_chart — tres series, la tercera baja de cero"
+    - key: t0054
+      values:
+        it: "B"
+        en: "B"
+        es: "B"
+    - key: t0055
+      values:
+        it: "C"
+        en: "C"
+        es: "C"
+    - key: t0056
+      values:
+        it: "pie_chart — ad anello"
+        en: "pie_chart — as a doughnut"
+        es: "pie_chart — en forma de anillo"
+    - key: t0057
+      values:
+        it: "Uno"
+        en: "One"
+        es: "Uno"
+    - key: t0058
+      values:
+        it: "Due"
+        en: "Two"
+        es: "Dos"
+    - key: t0059
+      values:
+        it: "Tre"
+        en: "Three"
+        es: "Tres"
+    - key: t0060
+      values:
+        it: "altro"
+        en: "other"
+        es: "otro"
+    - key: t0061
+      values:
+        it: "table — righe con tag e formato"
+        en: "table — rows with tag and format"
+        es: "table — filas con tag y formato"
+    - key: t0062
+      values:
+        it: "Valori"
+        en: "Values"
+        es: "Valores"
+    - key: t0063
+      values:
+        it: "Portata"
+        en: "Flow"
+        es: "Caudal"
+    - key: t0064
+      values:
+        it: "Livello"
+        en: "Level"
+        es: "Nivel"
+    - key: t0065
+      values:
+        it: "Modo"
+        en: "Mode"
+        es: "Modo"
+    - key: t0066
+      values:
+        it: "grid — celle con oggetti dentro"
+        en: "grid — cells with objects inside"
+        es: "grid — celdas con objetos dentro"
+    - key: t0067
+      values:
+        it: "M"
+        en: "M"
+        es: "M"
+    - key: t0068
+      values:
+        it: "F"
+        en: "F"
+        es: "F"
+    - key: t0069
+      values:
+        it: "Indicatori"
+        en: "Indicators"
+        es: "Indicadores"
+    - key: t0070
+      values:
+        it: "led — acceso quando in marcia"
+        en: "led — lit when running"
+        es: "led — encendido cuando está en marcha"
+    - key: t0071
+      values:
+        it: "state_lamp — colore per modo operativo"
+        en: "state_lamp — colour per operating mode"
+        es: "state_lamp — color por modo de funcionamiento"
+    - key: t0072
+      values:
+        it: "Auto"
+        en: "Auto"
+        es: "Auto"
+    - key: t0073
+      values:
+        it: "Manuale"
+        en: "Manual"
+        es: "Manual"
+    - key: t0074
+      values:
+        it: "Fermo"
+        en: "Stopped"
+        es: "Parado"
+    - key: t0075
+      values:
+        it: "text_list — testo per valore"
+        en: "text_list — text per value"
+        es: "text_list — texto por valor"
+    - key: t0076
+      values:
+        it: "sconosciuto"
+        en: "unknown"
+        es: "desconocido"
+    - key: t0077
+      values:
+        it: "In automatico"
+        en: "In automatic"
+        es: "En automático"
+    - key: t0078
+      values:
+        it: "In manuale"
+        en: "In manual"
+        es: "En manual"
+    - key: t0079
+      values:
+        it: "alarm_bell — conta gli allarmi attivi"
+        en: "alarm_bell — counts the active alarms"
+        es: "alarm_bell — cuenta las alarmas activas"
+    - key: t0080
+      values:
+        it: "gauge — livello con zone di soglia"
+        en: "gauge — level with threshold zones"
+        es: "gauge — nivel con zonas de umbral"
+    - key: t0081
+      values:
+        it: "progress_bar — rampa 0→100"
+        en: "progress_bar — ramp 0→100"
+        es: "progress_bar — rampa 0→100"
+    - key: t0082
+      values:
+        it: "pipe — riempimento dal livello"
+        en: "pipe — fill from the level"
+        es: "pipe — relleno según el nivel"
+    - key: t0083
+      values:
+        it: "lang_button e lang_selector"
+        en: "lang_button and lang_selector"
+        es: "lang_button y lang_selector"
+    - key: t0084
+      values:
+        it: "IT"
+        en: "IT"
+        es: "IT"
+    - key: t0085
+      values:
+        it: "EN"
+        en: "EN"
+        es: "EN"
+    - key: t0086
+      values:
+        it: "data_log"
+        en: "data_log"
+        es: "data_log"
+    - key: t0087
+      values:
+        it: "text_anchor: i tre testi sono ancorati alla stessa x"
+        en: "text_anchor: the three texts are anchored to the same x"
+        es: "text_anchor: los tres textos están anclados a la misma x"
+    - key: t0088
+      values:
+        it: "start"
+        en: "start"
+        es: "start"
+    - key: t0089
+      values:
+        it: "middle"
+        en: "middle"
+        es: "middle"
+    - key: t0090
+      values:
+        it: "end"
+        en: "end"
+        es: "end"
+    - key: t0091
+      values:
+        it: "Stato del dato — lampeggio, bordo d'allarme, qualità, dato vecchio"
+        en: "Data state — blink, alarm border, quality, stale data"
+        es: "Estado del dato — parpadeo, borde de alarma, calidad, dato obsoleto"
+    - key: t0092
+      values:
+        it: "blink_mode: always"
+        en: "blink_mode: always"
+        es: "blink_mode: always"
+    - key: t0093
+      values:
+        it: "blink_mode: tag (fault)"
+        en: "blink_mode: tag (fault)"
+        es: "blink_mode: tag (fault)"
+    - key: t0094
+      values:
+        it: "show_alarm_state"
+        en: "show_alarm_state"
+        es: "show_alarm_state"
+    - key: t0095
+      values:
+        it: "quality_dot — pallino di qualità"
+        en: "quality_dot — quality dot"
+        es: "quality_dot — punto de calidad"
+    - key: t0096
+      values:
+        it: "stale_after_s: 10 — muovi lo slider"
+        en: "stale_after_s: 10 — move the slider"
+        es: "stale_after_s: 10 — mueve el slider"
+    - key: t0097
+      values:
+        it: "slider: {value:.0f}"
+        en: "slider: {value:.0f}"
+        es: "slider: {value:.0f}"
+    - key: t0098
+      values:
+        it: "pipe agganciata: gauge → barra"
+        en: "attached pipe: gauge → bar"
+        es: "pipe enganchada: gauge → barra"
+    - key: t0099
+      values:
+        it: "clock — data e ora del dispositivo"
+        en: "clock — date and time of the device"
+        es: "clock — fecha y hora del dispositivo"
+    - key: t0100
+      values:
+        it: "Apri la finestra della pompa"
+        en: "Open the pump window"
+        es: "Abrir la ventana de la bomba"
+    - key: t0101
+      values:
+        it: "Dettaglio di {nome}"
+        en: "Details of {nome}"
+        es: "Detalle de {nome}"
+    - key: t0102
+      values:
+        it: "in marcia"
+        en: "running"
+        es: "en marcha"
+    - key: t0103
+      values:
+        it: "Consegna"
+        en: "Setpoint"
+        es: "Consigna"
+    - key: t0104
+      values:
+        it: "Chiudi"
+        en: "Close"
+        es: "Cerrar"
+    - key: t0105
+      values:
+        it: "Pompa {nome}"
+        en: "Pump {nome}"
+        es: "Bomba {nome}"
+    - key: t0106
+      values:
+        it: "Finestra pompa"
+        en: "Pump window"
+        es: "Ventana de la bomba"
+    - key: t0107
+      values:
+        it: "Frazione 0..1, passo 0,05"
+        en: "Fraction 0..1, step 0.05"
+        es: "Fracción 0..1, paso 0,05"
+    - key: t0108
+      values:
+        it: "Sola lettura"
+        en: "Read only"
+        es: "Solo lectura"
+    - key: t0109
+      values:
+        it: "navbutton — porta a un'altra pagina"
+        en: "navbutton — goes to another page"
+        es: "navbutton — lleva a otra página"
+    - key: t0110
+      values:
+        it: "page_navigator — un bottone per pagina, come quello del piede"
+        en: "page_navigator — one button per page, like the one in the footer"
+        es: "page_navigator — un botón por página, como el del pie"
+    - key: t0111
+      values:
+        it: "faceplate del progetto — parametri e predefiniti"
+        en: "project faceplate — parameters and defaults"
+        es: "faceplate del proyecto — parámetros y predefinidos"
+    - key: t0112
+      values:
+        it: "ramo dal tubo di un faceplate"
+        en: "branch from a faceplate pipe"
+        es: "rama del tubo de un faceplate"
+    - key: t0113
+      values:
+        it: "Energia"
+        en: "Energy"
+        es: "Energía"
+    - key: t0114
+      values:
+        it: "energy_view: totali, barre per periodo, flusso, ripartizione"
+        en: "energy_view: totals, bars per period, flow, breakdown"
+        es: "energy_view: totales, barras por periodo, flujo, reparto"
+    - key: t0115
+      values:
+        it: "kpi_tile sui tag energy.*"
+        en: "kpi_tile on the energy.* tags"
+        es: "kpi_tile sobre las variables energy.*"
+    - key: t0116
+      values:
+        it: "Casa, oggi"
+        en: "House, today"
+        es: "Casa, hoy"
+    - key: t0117
+      values:
+        it: "Potenza della casa"
+        en: "Power of the house"
+        es: "Potencia de la casa"
+    - key: t0118
+      values:
+        it: "Autosufficienza, oggi"
+        en: "Self-sufficiency, today"
+        es: "Autosuficiencia, hoy"
+
+# ── Energia (06-12-2026) ─────────────────────────────────────────────────────
+#
+# La rete, il fotovoltaico, la casa e due utilizzatori, uno dentro un gruppo:
+# basta per l'oggetto `energy_view` della pagina «Energia» (sul web) e per le
+# tessere sui tag `energy.*` (sui due motori). Il gruppo «Cucina» fa vedere la
+# discesa nell'albero e il «non attribuito».
+energy:
+  grid: { id: grid, name: Rete, power_tag: demo.energy.grid_w }
+  production:
+  - { id: pv, name: Fotovoltaico, power_tag: demo.energy.pv_w }
+  house_power_tag: demo.energy.house_w
+  consumers:
+  - id: heat_pump
+    name: Pompa di calore
+    power_tag: demo.energy.heat_pump_w
+  - id: kitchen
+    name: Cucina
+    children:
+    - id: oven
+      name: Forno
+      power_tag: demo.energy.oven_w
+
+# ── Pagina iniziale ──────────────────────────────────────────────────────────
+#
+# Senza questa riga il viewer apre la **prima pagina in ordine alfabetico**, che
+# quasi mai è quella giusta: qui sarebbe "Base e comandi" solo per fortuna, e
+# cambierebbe al primo rinomino. Il viewer LVGL la usa dal 2026-08-28, quando
+# `--page` è diventato opzionale.
+page_layout:
+  size_mode: fixed
+  default_width: 1280.0
+  default_height: 800.0
+  home_page_id: demo_p1   # Base e comandi
+  # L'ordine delle pagine (04-11-2026): senza albero sarebbe quello alfabetico
+  # dei nomi, e il navigatore della cornice metterebbe «Allarmi» per prima. La
+  # finestra della pompa sta in fondo e il navigatore la salta da sé.
+  page_tree:
+  - id: demo_p1
+  - id: demo_p2
+  - id: demo_p3
+  - id: demo_p4
+  - id: demo_p5
+  - id: demo_fin
+  # La cornice di tutte le pagine (regola R6): in testata il nome della pagina
+  # e la data con l'ora, nel piede un bottone per pagina. Il contenuto sta fra
+  # le due fasce, da y 56 a 740. La finestra della pompa non ne ha.
+  cornice_predefinita: cornice
+simboli:
+# The value written in a symbol (plan docs/archive/2026-11-29-valore-nei-simboli.md):
+# a display that writes the pressure in red seven segments, only while the
+# simulation runs. The same in the two twins.
+- slug: demo-value-display
+  w: 120
+  h: 60
+  tipo: project
+  body: steel-dark
+  it: Display del valore
+  en: Value display
+  ops:
+  - op: corpo
+  - op: forma
+    tag: rect
+    geo:
+    - - x
+      - 2.0
+    - - y
+      - 2.0
+    - - width
+      - 116.0
+    - - height
+      - 56.0
+    - - rx
+      - 6.0
+    mat: null
+    velo: paint-h
+    extra: []
+  - op: statico
+  - op: forma
+    tag: rect
+    geo:
+    - - x
+      - 10.0
+    - - y
+      - 10.0
+    - - width
+      - 100.0
+    - - height
+      - 40.0
+    - - rx
+      - 3.0
+    mat: null
+    velo: null
+    extra:
+    - - fill
+      - '#0b0f14'
+  - op: ingresso
+    id: running
+  - op: parte
+    id: value
+    kind: value
+    geo:
+      x: 14.0
+      y: 16.0
+      w: 92.0
+      h: 28.0
+      font: segmenti7
+      color: '#ef4444'
+      align: right
+      decimals: 1
+      show_when:
+        input: running
+        op: eq
+        value: 1.0
+  - op: statico
+  # A part that follows another input (plan docs/archive/2026-12-01-assistente-pipe-e-foglie.md,
+  # phase A2b): the led has no input of its own, it lights with «running».
+  - op: forma
+    tag: circle
+    geo:
+    - - cx
+      - 104.0
+    - - cy
+      - 54.0
+    - - r
+      - 2.5
+    mat: lamp-green-off
+    velo: null
+    extra: []
+  - op: parte
+    id: lamp-run
+    kind: lamp
+    geo:
+      input: running
+  - op: forma
+    tag: circle
+    geo:
+    - - cx
+      - 104.0
+    - - cy
+      - 54.0
+    - - r
+      - 2.5
+    mat: lamp-green
+    velo: null
+    extra: []
+  - op: statico

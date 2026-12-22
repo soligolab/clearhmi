@@ -1,0 +1,5062 @@
+# sws-validator: the living test project of ClearHMI. This file is the source: edit it directly.
+meta:
+  name: sws-validator
+  version: 0.1.0
+  description: 'ClearHMI validator: a living test project with a page for each function of ClearHMI. Internal variables move by themselves,
+    so it runs without a plant, on the web and on an LVGL panel.'
+target:
+  kind: lvgl_framebuffer
+sources:
+- kind: http_probe
+  id: probe
+  poll_interval_ms: 500
+  timeout_ms: 2000
+  targets:
+  - url: https://127.0.0.1:7443/health
+    online_tag: p12.a_online
+    last_ok_tag: p12.a_last_ok
+    response_ms_tag: p12.a_ms
+    http_status_tag: p12.a_status
+  - url_tag: p12.b_url
+    enabled_tag: p12.b_on
+    online_tag: p12.b_online
+    last_ok_tag: p12.b_last_ok
+    response_ms_tag: p12.b_ms
+    http_status_tag: p12.b_status
+- kind: ssh_exec
+  id: ssh
+  username: sws-validator
+  command: 'true'
+  port: 1
+  timeout_ms: 5000
+  command_tag: p13.run
+  accept_any_host_key: true
+  targets:
+  - host: 127.0.0.1
+    ok_tag: p13.a_ok
+    last_error_tag: p13.a_error
+  - host: bad host
+    ok_tag: p13.b_ok
+    last_error_tag: p13.b_error
+  - host: 127.0.0.1
+    enabled_tag: p13.c_on
+    ok_tag: p13.c_ok
+    last_error_tag: p13.c_error
+# The two sources of v_p38 (18-12-2026): Modbus TCP to 127.0.0.1 port 1, where
+# no server listens, so the devices never answer. `absent` is at rest while
+# p38.rest is true (30 s yes, 30 s no, script p38_sim); `absent_always` is at
+# rest always, with the constant true tag p38.always_true (decision 2 of the
+# maintainer: not the window 00:00-23:59, which leaves out one minute a day).
+- kind: modbus_tcp
+  id: absent
+  host: 127.0.0.1
+  port: 1
+  poll_interval_ms: 1000
+  reconnect_max_s: 2
+  devices:
+  - unit_id: 1
+    nome: absent
+    registers:
+    - tag: p38.value
+      address: 0
+      formato: u16
+  expected_absence:
+    tag: p38.rest
+- kind: modbus_tcp
+  id: absent_always
+  host: 127.0.0.1
+  port: 1
+  poll_interval_ms: 1000
+  devices:
+  - unit_id: 1
+    nome: absent_always
+    registers:
+    - tag: p38.always_value
+      address: 0
+      formato: u16
+  expected_absence:
+    tag: p38.always_true
+alarms:
+# The alarms of v_p14 (10-12-2026): the generators of the two tags cross the
+# threshold in each period, so both come and go by themselves.
+- id: p14_press_high
+  tag: p14.pressure
+  levels:
+  - condition:
+      kind: above
+      threshold: 25.0
+    severity: Critical
+    message: '{{t1415}}'
+- id: p14_temp_high
+  tag: p14.temp
+  levels:
+  - condition:
+      kind: above
+      threshold: 72.0
+    severity: Warning
+    message: '{{t1416}}'
+# The alarms of v_p37 (18-12-2026): inhibition as ISA-18.2 «suppressed by
+# design». Both are true above 60 on the ramp p37.level (p37_delayed reads its
+# copy: one alarm per tag); the button of the page writes their inhibit tag
+# p37.inhibit.
+- id: p37_high
+  tag: p37.level
+  inhibit_tag: p37.inhibit
+  levels:
+  - condition:
+      kind: above
+      threshold: 60.0
+    severity: Warning
+    message: '{{t3710}}'
+- id: p37_delayed
+  tag: p37.level_copy
+  inhibit_tag: p37.inhibit
+  on_delay_s: 20.0
+  levels:
+  - condition:
+      kind: above
+      threshold: 60.0
+    severity: Info
+    message: '{{t3711}}'
+# The alarm of v_p38 (18-12-2026): the source `absent` does not answer. The
+# inhibit tag is its expected absence, as the IDE prepares it. No on_delay_s:
+# the rest changes every 30 s, and a delay of 60 s would never end.
+- id: p38_comm
+  tag: absent.disponibile
+  inhibit_tag: absent.expected_absence
+  levels:
+  - condition:
+      kind: bool_false
+    severity: Warning
+    message: '{{t3814}}'
+functions:
+- id: v_fn_bump
+  name: v_fn_bump
+  description: 'Adds 1 to fn.runs. Only the «Test functions» button of the viewer runs it (v_p6, block G).'
+  code: |-
+    n = state.get('n', 0) + 1
+    state.set('n', n)
+    tags.write('fn.runs', n)
+custom_symbols: []
+datastores: []
+energy:
+  grid:
+    id: v_grid
+    name: Grid
+    power_tag: p11.grid_w
+  production:
+  - id: v_pv
+    name: PV
+    power_tag: p11.pv_w
+  storage:
+  - id: v_battery
+    name: Battery
+    power_tag: p11.battery_w
+  house_power_tag: p10.house_w
+  consumers:
+  - id: v_room
+    name: Room
+    children:
+    - id: v_heater
+      name: Heater
+      power_tag: p10.heater_w
+    - id: v_lamp
+      name: Lamp
+      counter_tag: p10.lamp_kwh
+page_layout:
+  size_mode: fixed
+  default_width: 1280.0
+  default_height: 800.0
+  home_page_id: v_pipes
+  page_tree:
+  - id: v_pipes
+    children:
+    - id: v_p1
+    - id: v_p2
+    - id: v_p3
+    - id: v_p4
+    - id: v_p7
+  - id: v_tags
+    children:
+    - id: v_p5
+    - id: v_p10
+  - id: v_energy
+    children:
+    - id: v_p11
+  - id: v_nav
+    children:
+    - id: v_p8
+    - id: v_p9
+    - id: v_p33
+  - id: v_comm
+    children:
+    - id: v_p12
+    - id: v_p13
+    - id: v_p38
+  - id: v_phone
+    children:
+    - id: v_p14
+    - id: v_p39
+  - id: v_charts
+    children:
+    - id: v_p15
+    - id: v_p16
+    - id: v_p17
+    - id: v_p18
+    - id: v_p19
+    - id: v_p20
+    - id: v_p21
+    - id: v_p22
+    - id: v_p23
+    - id: v_p32
+  - id: v_gauges
+    children:
+    - id: v_p24
+    - id: v_p25
+    - id: v_p26
+    - id: v_p27
+    - id: v_p28
+    - id: v_p29
+    - id: v_p30
+    - id: v_p31
+  - id: v_pending
+    children:
+    - id: v_p6
+    - id: v_p34
+    - id: v_p35
+    - id: v_p36
+    - id: v_p37
+  cornice_predefinita: cornice
+languages:
+  default: en
+  langs:
+  - en
+  - it
+  entries:
+  - key: t0001
+    values:
+      en: Stroke width
+      it: Spessore
+  - key: t0002
+    values:
+      en: Points and segments
+      it: Punti e tratti
+  - key: t0003
+    values:
+      en: Values on the pipe
+      it: Valori sul tubo
+  - key: t0004
+    values:
+      en: Branches
+      it: Diramazioni
+  - key: t0005
+    values:
+      en: Leaves of an instance
+      it: Foglie di un'istanza
+  - key: t0006
+    values:
+      en: Symbols and quality
+      it: Simboli e qualità
+  - key: t0100
+    values:
+      en: The same faceplate, seven times, scaled in different ways. Each pipe, line and polyline has the thickness of the
+        ruler on the left, on the web and on the LVGL panel.
+      it: Lo stesso faceplate, sette volte, scalato in modi diversi. Ogni tubo, linea e polilinea ha lo spessore del righello
+        a sinistra, sul web e sul pannello LVGL.
+  - key: t0101
+    values:
+      en: 'Ruler: the same objects drawn on the page.'
+      it: 'Righello: gli stessi oggetti disegnati sulla pagina.'
+  - key: t0102
+    values:
+      en: 'Declared thickness: arrow 5, metal 12, flow 10, line 4, polyline 6 px. The dark outline of the metal pipe is 1
+        px on each side in every box.'
+      it: 'Spessori scritti: freccia 5, metallo 12, flusso 10, linea 4, polilinea 6 px. Il contorno scuro del metallo è 1
+        px per lato in ogni riquadro.'
+  - key: t0103
+    values:
+      en: 'No scale: the reference.'
+      it: 'Senza scala: il riferimento.'
+  - key: t0104
+    values:
+      en: 'fit 0.6×: shorter, same thickness.'
+      it: 'fit 0,6×: più corto, stesso spessore.'
+  - key: t0105
+    values:
+      en: 'fit 1.5× in a wider box: same thickness (not 1.5 times). The content is in the centre, with two empty bands of
+        30 px on the left and right.'
+      it: 'fit 1,5× in un riquadro più largo: stesso spessore (non 1,5 volte). Il contenuto sta al centro, con due bande vuote
+        di 30 px a sinistra e a destra.'
+  - key: t0106
+    values:
+      en: 'stretch in width only (2× · 1×): longer, same thickness.'
+      it: 'stretch solo in larghezza (2× · 1×): più lungo, stesso spessore.'
+  - key: t0107
+    values:
+      en: 'faceplate_zoom 2: all double, but not the thickness.'
+      it: 'faceplate_zoom 2: tutto doppio, ma non lo spessore.'
+  - key: t0108
+    values:
+      en: 'fit 0.6× with zoom 2: the zoom has no effect, same as fit 0.6×.'
+      it: 'fit 0,6× con zoom 2: lo zoom non conta, uguale a fit 0,6×.'
+  - key: t0109
+    values:
+      en: 'faceplate_scale: true (older projects) = stretch 0.5× · 1×: same thickness.'
+      it: 'faceplate_scale: true (progetti vecchi) = stretch 0,5× · 1×: stesso spessore.'
+  - key: t0110
+    values:
+      en: 'Flow: it moves in all the boxes and turns back every 4 s, all together. Correct: a light stripe of 3.5 px, dashes
+        of 6/14 px and the speed of the ruler in every box.'
+      it: 'Flusso: scorre in tutti i riquadri e cambia verso ogni 4 s, tutti insieme. Giusto: striscia chiara di 3,5 px, trattini
+        di 6/14 px e la velocità del righello in ogni riquadro.'
+  - key: t0111
+    values:
+      en: 'IDE: select a pipe of the ruler. «Thickness (px)» is in the «Style» section, next to «Dash (e.g. 6,3)», and no
+        longer in «Colours».'
+      it: 'IDE: seleziona un tubo del righello. «Spessore (px)» sta nella sezione «Stile», accanto a «Tratteggio (es. 6,3)»,
+        e non più in «Colori».'
+  - key: t0112
+    values:
+      en: 'Ends: correct if the blue arrow and the flanges of the metal pipe have the size of the ruler in every box.'
+      it: 'Estremità: giusto se la freccia blu e le flange del metallo hanno la misura del righello in ogni riquadro.'
+  - key: t0113
+    values:
+      en: 'Flow direction:'
+      it: 'Verso del flusso:'
+  - key: t0200
+    values:
+      en: 'In the IDE, select a pipe: yellow handles on the points, a «+» at the middle of each segment. After each operation,
+        one Undo (Ctrl+Z) goes back one step. At run time the page is the same on the web and on the panel, except the bezier.'
+      it: 'Nell''IDE seleziona un tubo: maniglie gialle sui punti, «+» a metà di ogni tratto. Dopo ogni operazione un solo
+        Annulla (Ctrl+Z) torna al passo prima. In esecuzione la pagina è uguale su web e pannello, salvo il bezier.'
+  - key: t0201
+    values:
+      en: 'Straight, 4 points. «+»: one more point. A segment drags in any direction. Right click on an inner point → «Remove
+        the point».'
+      it: 'Dritto, 4 punti. «+»: un punto in più. Un tratto si trascina in ogni direzione. Clic destro su un punto interno
+        → «Togli il punto».'
+  - key: t0202
+    values:
+      en: 'Orthogonal: 3 written points, 5 handles on the corners. A dragged segment stays horizontal or vertical. «+»: a
+        new handle.'
+      it: 'Ortogonale: 3 punti scritti, 5 maniglie sugli angoli. Un tratto trascinato resta orizzontale o verticale. «+»:
+        maniglia nuova.'
+  - key: t0203
+    values:
+      en: 'Diagonal: 3 written points, 5 handles, also on the 45° elbows. A segment drags in any direction; the pipe stays
+        at 0, 45 or 90°.'
+      it: 'Diagonale: 3 punti scritti, 5 maniglie anche sui gomiti a 45°. Un tratto va in ogni direzione; il tubo resta a
+        0, 45 o 90°.'
+  - key: t0204
+    values:
+      en: 'Bezier, 4 points. Grab a segment on the straight line between two handles, where the «+» is. The LVGL panel does
+        not draw a bezier: known limit.'
+      it: 'Bezier, 4 punti. Un tratto si prende sulla linea dritta fra due maniglie, dove c''è il «+». Il pannello LVGL non
+        disegna il bezier: limite noto.'
+  - key: t0205
+    values:
+      en: 'Orthogonal, one oblique «straight» segment. Drag the first segment, then «+» on the oblique one: it stays straight,
+        no elbow.'
+      it: 'Ortogonale con un tratto obliquo «dritto». Trascina il primo tratto, poi «+» sull''obliquo: resta una linea dritta,
+        senza gomito.'
+  - key: t0206
+    values:
+      en: 'Straight with only 2 points. Right click on an end: no menu, a pipe keeps at least 2 points. The «+» adds the third.'
+      it: 'Dritto con 2 soli punti. Clic destro su un capo: nessun menu, un tubo tiene almeno 2 punti. Il «+» aggiunge il
+        terzo.'
+  - key: t0207
+    values:
+      en: 'Closed polyline, 3 points. «+» on the bottom side: a new point there. With 2 points the right click offers no «Remove
+        the point».'
+      it: 'Polilinea chiusa, 3 punti. «+» sul lato in basso: un punto nuovo lì. Con 2 punti il clic destro non offre più «Togli
+        il punto».'
+  - key: t0208
+    values:
+      en: 'Motion along a path, 3 points. Select it: orange handles, «+», segment drag, «Remove the point» on any point.'
+      it: 'Movimento su percorso, 3 punti. Selezionalo: maniglie arancio, «+», trascinamento del tratto, «Togli il punto»
+        su ogni punto.'
+  - key: t0209
+    values:
+      en: 'Tank→valve: the vertical segment drags only left or right; «Remove the point» on the upper elbow moves the step.
+        Valve→pump has no points: 3 handles, and at the first touch the corners become points. The joined ends stay on the
+        ports.'
+      it: 'Serbatoio→valvola: il tratto verticale si trascina solo a destra o a sinistra; «Togli il punto» sul gomito in alto
+        sposta lo scalino. Valvola→pompa non ha punti: 3 maniglie, e al primo tocco gli angoli diventano punti. I capi agganciati
+        restano sulle bocche.'
+  - key: t0210
+    values:
+      en: 'One end on the pump, one end free. Drag the horizontal segment up: the free end follows it, the end on the pump
+        stays.'
+      it: 'Un capo sulla pompa, uno libero. Trascina il tratto orizzontale in su: il capo libero lo segue, quello sulla pompa
+        resta fermo.'
+  - key: t0211
+    values:
+      en: 'Straight, its start on the port of the valve. Drag the first segment: it turns around the joined end, which stays
+        on the port.'
+      it: 'Dritto, con l''inizio sulla bocca della valvola. Trascina il primo tratto: ruota attorno al capo agganciato, che
+        resta sulla bocca.'
+  - key: t0300
+    values:
+      en: 'Web and LVGL panel: each label has the same text at the same place. Top right: the values with 3 decimals. IDE:
+        the cyan handle moves the label; «Labels on the pipe» edits each item.'
+      it: 'Web e pannello LVGL: ogni etichetta ha lo stesso testo nello stesso posto. In alto a destra i valori con 3 decimali.
+        IDE: il quadratino azzurro sposta l''etichetta; «Etichette sul tubo» modifica ogni voce.'
+  - key: t0301
+    values:
+      en: Flow {value:.3f}
+      it: Portata {value:.3f}
+  - key: t0302
+    values:
+      en: Pressure {value:.3f}
+      it: Pressione {value:.3f}
+  - key: t0303
+    values:
+      en: Temperature {value:.3f}
+      it: Temperatura {value:.3f}
+  - key: t0310
+    values:
+      en: 'A1 · No format: unit and decimals from the tag. Flow (15 %): 1 decimal, l/min. Pressure (middle, 10 px above):
+        2 decimals, bar. Temperature (85 %): 0 decimals, °C.'
+      it: 'A1 · Senza formato: unità e decimali dal tag. Portata (15 %): 1 decimale, l/min. Pressione (a metà, 10 px sopra):
+        2 decimali, bar. Temperatura (85 %): 0 decimali, °C.'
+  - key: t0311
+    values:
+      en: 'A2 · «Supply» is a fixed text. In the middle a written format wins over the tag: 3 decimals. On the right a translated
+        format: change the language at the top and the text changes.'
+      it: 'A2 · «Mandata» è un testo fisso. Al centro un formato scritto vince sul tag: 3 decimali. A destra un formato tradotto:
+        cambia lingua col selettore in alto e il testo cambia.'
+  - key: t0312
+    values:
+      en: Supply
+      it: Mandata
+  - key: t0313
+    values:
+      en: pressure {value:.1f} bar
+      it: pressione {value:.1f} bar
+  - key: t0314
+    values:
+      en: 'A3 · With no colour and size, the pipe ones apply: temperature cyan, 13 px. Flow amber, 18 px, 20 px above. Pressure
+        red, 15 px, below (offset −26). «end» green, 10 px, on the right end.'
+      it: 'A3 · Senza colore e corpo valgono quelli del tubo: temperatura azzurra, 13 px. Portata ambra, 18 px, 20 px sopra.
+        Pressione rossa, 15 px, sotto (offset −26). «fine» verde, 10 px, sul capo.'
+  - key: t0315
+    values:
+      en: end
+      it: fine
+  - key: t0320
+    values:
+      en: B1 · Orthogonal. «start» on the first end, temperature on the last end. On the vertical segment the flow is on the
+        right; the pressure (offset −12) starts 12 px to the left and crosses it.
+      it: B1 · Ortogonale. «inizio» sul primo capo, temperatura sull'ultimo. Sul tratto verticale la portata è a destra; la
+        pressione (offset −12) parte 12 px a sinistra e lo attraversa.
+  - key: t0321
+    values:
+      en: start
+      it: inizio
+  - key: t0322
+    values:
+      en: 'B2 · Diagonal: at 45° the flow is above, 20 px up and to the right. Below, two 60° segments: on «\» the text starts
+        right of the pipe; on «/» it starts on the left and crosses it.'
+      it: 'B2 · Diagonale: a 45° la portata sta sopra, 20 px in alto a destra. Sotto, due tratti a 60°: su «\» il testo comincia
+        a destra del tubo; su «/» comincia a sinistra e lo attraversa.'
+  - key: t0323
+    values:
+      en: 'B3 · Pipes drawn the other way. From the right: «start» on the right, flow at 25 %, «end» (position 1.4) on the
+        left end. From the bottom: labels on the right, «start» at the bottom, temperature at 25 %.'
+      it: 'B3 · Tubi al contrario. Da destra: «inizio» a destra, portata al 25 % da destra, «fine» (posizione 1,4) sul capo
+        sinistro. Dal basso: etichette a destra, «inizio» in basso, temperatura al 25 %.'
+  - key: t0324
+    values:
+      en: 'B4 · Bezier: web and IDE only, LVGL does not draw it. Labels on the lines between the points, not on the curve.'
+      it: 'B4 · Bezier: solo web e IDE, LVGL non lo disegna. Etichette sulle rette fra i punti, non sulla curva.'
+  - key: t0330
+    values:
+      en: 'C1 · value_labels with no format: the name shows (STOP); 2 has no name, the number shows. On the right the same
+        in the format: [STOP] and [2]. It changes every 4 s.'
+      it: 'C1 · value_labels senza formato: si vede il nome (STOP); il 2 non ha nome, si vede il numero. A destra lo stesso
+        nel formato: [STOP] e [2]. Cambia ogni 4 s.'
+  - key: t0331
+    values:
+      en: 'C2 · Only the older «label»: in the middle, 10 px above. IDE: «Labels on the pipe» empty, no handle. Press «+»:
+        the old label goes. Remove the new one (✕): the old one is back.'
+      it: 'C2 · Solo la vecchia «label»: a metà, 10 px sopra. IDE: «Etichette sul tubo» vuota, nessun quadratino. Premi «+»:
+        la vecchia sparisce. Togli la nuova con ✕: la vecchia torna.'
+  - key: t0332
+    values:
+      en: single label
+      it: etichetta unica
+  - key: t0333
+    values:
+      en: 'C3 · Leaf p3_meter1.power: kW and 2 decimals from the type member. Move the slider, also with no login. Before
+        the first write, «no value» shows.'
+      it: 'C3 · Foglia p3_meter1.power: kW e 2 decimali dal membro del tipo. Muovi il cursore, anche senza login. Prima della
+        prima scrittura si vede «nessun valore».'
+  - key: t0334
+    values:
+      en: no value
+      it: nessun valore
+  - key: t0340
+    values:
+      en: 'D · The same faceplate 4 times; the values move in all. In fit, zoom and stretch, text and distance from the
+        pipe grow or shrink together (in stretch by the smaller factor, 1.25×). The flow has 1 decimal and l/min. Web
+        and LVGL show the same.'
+      it: 'D · Lo stesso faceplate 4 volte; i valori si muovono in tutte. Nel fit, nello zoom e nello stretch testo e
+        distanza dal tubo crescono o calano insieme (nello stretch del fattore minore, 1,25×). La portata ha 1 decimale
+        e l/min. Web e LVGL mostrano lo stesso.'
+  - key: t0341
+    values:
+      en: Original, 240 × 64
+      it: Originale, 240 × 64
+  - key: t0342
+    values:
+      en: fit 1.5× (360 × 96)
+      it: fit 1,5× (360 × 96)
+  - key: t0343
+    values:
+      en: stretch 1.5 × 1.25 (360 × 80)
+      it: stretch 1,5 × 1,25 (360 × 80)
+  - key: t0344
+    values:
+      en: zoom 0.75 (p3.flow2)
+      it: zoom 0,75 (p3.flow2)
+  - key: t0400
+    values:
+      en: 'A — Straight pipe, seven branches: end piece and thickness'
+      it: 'A — Tubo dritto, sette rami: pezzo all''innesto e spessore'
+  - key: t0401
+    values:
+      en: 'From the left: flat, metal, pvc, cable, metal with start_marker none, signal, metal. Correct: each branch leaves
+        at 90°. At the joint there is the end piece of its style: flange on metal, union on pvc; nothing on cable, signal,
+        flat and start_marker none. The metal on the right has no thickness: it is as thick as the pipe. The flat has no thickness:
+        it stays at 8 px.'
+      it: 'Da sinistra: flat, metallo, pvc, cavo, metallo con start_marker none, segnale, metallo. Giusto: ogni ramo esce
+        a 90°. All''innesto c''è il pezzo del suo stile: flangia sul metallo, raccordo sul pvc; niente su cavo, segnale, flat
+        e start_marker none. Il metallo a destra non ha spessore: è grosso come il tubo. Il flat non ha spessore: resta a
+        8 px.'
+  - key: t0402
+    values:
+      en: B — Orthogonal pipe with flow
+      it: B — Tubo orthogonal con flusso
+  - key: t0403
+    values:
+      en: The flow moves on the pipe and on the branch at 50 %, which has its own flow; not on the branches at 25 and 75 %.
+        The branch at 50 % leaves the vertical segment to the side. The pipe on the right ends on the pipe at 90 % (to_obj_id),
+        with a flange.
+      it: Il flusso scorre sul tubo e sul ramo al 50 %, che ha il suo; non sui rami al 25 e al 75 %. Il ramo al 50 % esce
+        di lato dal tratto verticale. Il tubo a destra finisce sul tubo al 90 % (to_obj_id), con la flangia.
+  - key: t0404
+    values:
+      en: C — Moving pipes, and the limit of 8 levels
+      it: C — Tubi che si muovono, e il limite di 8 livelli
+  - key: t0405
+    values:
+      en: 'The block moves with a y binding (p4.lift), the ball with motion_tag (p4.slide). Correct: the pipes and their branches
+        follow them and do not come off. Below, 9 branches in a chain, each on the start of the one before. Correct: the 8
+        blue ones start at 15 % of the pipe; the amber one starts at the centre, because past 8 levels the end is not followed.
+        Same on web and LVGL.'
+      it: 'Il blocco si muove con un legame y (p4.lift), il pallino con motion_tag (p4.slide). Giusto: i tubi e i loro rami
+        li seguono, senza staccarsi. Sotto, 9 rami in catena, ognuno all''inizio del precedente. Giusto: gli 8 azzurri partono
+        dal 15 % del tubo; l''arancio parte dal centro, perché oltre 8 livelli il capo non si segue. Uguale su web e LVGL.'
+  - key: t0406
+    values:
+      en: D — Branches from the pipe in a faceplate
+      it: D — Rami dal tubo dentro un faceplate
+  - key: t0407
+    values:
+      en: 'Four instances of p4_line: fit 0.75×, stretch 1.5× in width, zoom 1.25×, no scale. Correct: each branch touches
+        the pipe of the instance where you see it. The branch of the instance with no scale ends on the pipe (to_obj_id).
+        The zoom branch has no thickness: it is as thick as the pipe, 10 px, not 12.5.'
+      it: 'Quattro istanze di p4_line: fit 0,75×, stretch 1,5× in larghezza, zoom 1,25×, senza scala. Giusto: ogni ramo tocca
+        il tubo dell''istanza dove si vede. Il ramo dell''istanza senza scala finisce sul tubo (to_obj_id). Il ramo dello
+        zoom non ha spessore: è grosso come il tubo, 10 px, non 12,5.'
+  - key: t0408
+    values:
+      en: 'IDE, on a copy. 1. Drag the free end of a branch to the middle of a segment of p4_main_a, then of the pipe in p4_fp_fit,
+        away from the centre and sides of the instance: the magnet joins it. 2. The properties panel shows the target and
+        «along the pipe, at N %». 3. Move and resize p4_fp_fit, add a point to p4_main_b: the branches stay attached.'
+      it: 'IDE, su una copia. 1. Trascina il capo libero di un ramo a metà di un tratto di p4_main_a, poi del tubo in p4_fp_fit,
+        lontano dal centro e dai lati dell''istanza: la calamita lo aggancia. 2. Il pannello proprietà mostra il bersaglio
+        e «lungo il tubo, al N %». 3. Sposta e ridimensiona p4_fp_fit, aggiungi un punto a p4_main_b: i rami restano attaccati.'
+  - key: t0409
+    values:
+      en: 'IDE. 1. Drag the start of p4_main_a onto p4_br_a50: the magnet does not join (cycle). 2. On a copy, in the page
+        file: p4_main_a with from_obj_id p4_br_a50 and from_port at:0.5 → cycle error; p4_br_fit on p4_fp_fit/xyz → error;
+        on p4_fp_fit/label → warning. 3. A y binding on p4_fp_fit: the branch stays where it is written (to confirm).'
+      it: 'IDE. 1. Trascina l''inizio di p4_main_a su p4_br_a50: la calamita non aggancia (ciclo). 2. Su una copia, nel file
+        della pagina: p4_main_a con from_obj_id p4_br_a50 e from_port at:0.5 → errore di ciclo; p4_br_fit su p4_fp_fit/xyz
+        → errore; su p4_fp_fit/label → avviso. 3. Legame y su p4_fp_fit: il ramo resta dov''è scritto (da confermare).'
+  - key: t0410
+    values:
+      en: fit 0.75×
+      it: fit 0,75×
+  - key: t0411
+    values:
+      en: stretch 1.5× × 1
+      it: stretch 1,5× × 1
+  - key: t0412
+    values:
+      en: zoom 1.25×
+      it: zoom 1,25×
+  - key: t0413
+    values:
+      en: no scale
+      it: senza scala
+  - key: t0500
+    values:
+      en: 'Three instances of the type p5_pump: history and write role change per leaf. Locks show only with users: Configuration
+        ▸ Users, create an Admin, Deploy, then Logout (anonymous = Viewer).'
+      it: 'Tre istanze del tipo p5_pump: storico e ruolo di scrittura cambiano per foglia. I lucchetti si vedono solo con
+        gli utenti: Configurazione ▸ Utenti, crea un Admin, Deploy, poi Logout (anonimo = Viewer).'
+  - key: t0501
+    values:
+      en: Flow
+      it: Portata
+  - key: t0502
+    values:
+      en: Pressure
+      it: Pressione
+  - key: t0503
+    values:
+      en: Motor current
+      it: Corrente motore
+  - key: t0504
+    values:
+      en: Motor temperature
+      it: Temperatura motore
+  - key: t0505
+    values:
+      en: Run / stop
+      it: Marcia / arresto
+  - key: t0506
+    values:
+      en: Flow setpoint
+      it: Setpoint portata
+  - key: t0507
+    values:
+      en: Pump 1
+      it: Pompa 1
+  - key: t0508
+    values:
+      en: Pump 2
+      it: Pompa 2
+  - key: t0509
+    values:
+      en: Pump 3 (reference)
+      it: Pompa 3 (riferimento)
+  - key: t0510
+    values:
+      en: 'History: root on; the instance turns pressure off and motor.temp on. Roles: command open to Viewer (no lock); setpoint
+        closed to Admin (Admin lock, also if the member says Viewer).'
+      it: 'Storico: radice accesa; l''istanza spegne pressure e accende motor.temp. Ruoli: command aperto a Viewer (nessun
+        lucchetto); setpoint chiuso ad Admin (lucchetto Admin, anche se il membro dice Viewer).'
+  - key: t0511
+    values:
+      en: 'History: root off; the instance turns on only flow and valve[1]. Roles: no entry; command stays at Operator (Operator
+        lock); setpoint at Viewer from the member (no lock).'
+      it: 'Storico: radice spenta; l''istanza accende solo flow e valve[1]. Ruoli: nessuna voce; command resta a Operator
+        (lucchetto Operator); setpoint a Viewer dal membro (nessun lucchetto).'
+  - key: t0512
+    values:
+      en: 'No map. History: the rules of the type (all but motor.temp and valve). Roles: root at Supervisor; command with
+        Supervisor lock; setpoint free (the member wins over the root).'
+      it: 'Nessuna mappa. Storico: le regole del tipo (tutto tranne motor.temp e valve). Ruoli: radice a Supervisor; command
+        con lucchetto Supervisor; setpoint libero (il membro vince sulla radice).'
+  - key: t0520
+    values:
+      en: 'Flow and motor temperature. Wait 2 minutes, then reload the page (panel: go to another page and back). The «recorded»
+        lines start in the past, the others only from now.'
+      it: 'Portata e temperatura motore. Aspetta 2 minuti, poi ricarica la pagina (pannello: cambia pagina e torna). Le linee
+        «registrata» ripartono dal passato, le altre solo da adesso.'
+  - key: t0521
+    values:
+      en: 'Pressure and motor current, same test. Pump 1: pressure no, current yes. Pump 2: root off, neither. Pump 3: both.'
+      it: 'Pressione e corrente motore, stessa prova. Pompa 1: la pressione no, la corrente sì. Pompa 2: radice spenta, nessuna
+        delle due. Pompa 3: tutte e due.'
+  - key: t0522
+    values:
+      en: P1 flow · recorded
+      it: P1 portata · registrata
+  - key: t0523
+    values:
+      en: P2 flow · recorded
+      it: P2 portata · registrata
+  - key: t0524
+    values:
+      en: P3 flow · recorded
+      it: P3 portata · registrata
+  - key: t0525
+    values:
+      en: P1 motor temp. · recorded
+      it: P1 temp. motore · registrata
+  - key: t0526
+    values:
+      en: P3 motor temp. · not recorded
+      it: P3 temp. motore · non registrata
+  - key: t0527
+    values:
+      en: P1 pressure · not recorded
+      it: P1 pressione · non registrata
+  - key: t0528
+    values:
+      en: P2 pressure · not recorded
+      it: P2 pressione · non registrata
+  - key: t0529
+    values:
+      en: P3 pressure · recorded
+      it: P3 pressione · registrata
+  - key: t0530
+    values:
+      en: P1 current · recorded
+      it: P1 corrente · registrata
+  - key: t0531
+    values:
+      en: P2 current · not recorded
+      it: P2 corrente · non registrata
+  - key: t0532
+    values:
+      en: P3 current · recorded
+      it: P3 corrente · registrata
+  - key: t0540
+    values:
+      en: 'C1 — IDE ▸ Tags: the switch in the «Live value» header changes raw to formatted. p5_pump1.flow: 4 decimals → 1
+        decimal and l/min; motor.temp: the number as it is + °C; command and state do not change; p5.level: 1 decimal and
+        %. In raw a leaf has no unit. Reload the browser: the choice stays.'
+      it: 'C1 — IDE ▸ Variabili: l''interruttore nell''intestazione di «Valore live» passa da grezzo a formattato. p5_pump1.flow:
+        4 decimali → 1 decimale e l/min; motor.temp: il numero com''è + °C; command e state non cambiano; p5.level: 1 decimale
+        e %. In grezzo una foglia non ha unità. Ricarica il browser: la scelta resta.'
+  - key: t0541
+    values:
+      en: 'C2 — Trends first, then the IDE. IDE ▸ Tags, p5_pump1: a History box per leaf, blue outline on pressure and motor.temp.
+        Export the CSV: member_history = motor.temp=true;pressure=false. Turn pressure on: the outline goes; turn it off:
+        the outline comes back. The orphan entry: see C3.'
+      it: 'C2 — Prima i trend, poi l''IDE. IDE ▸ Variabili, p5_pump1: casella Storico per foglia, bordo blu su pressure e
+        motor.temp. Esporta il CSV: member_history = motor.temp=true;pressure=false. Accendi pressure: il bordo sparisce;
+        rispegnila: il bordo torna. La voce orfana: vedi C3.'
+  - key: t0542
+    values:
+      en: 'C3 — p5_pump1: role menu, command = Viewer, setpoint = Admin. CSV: member_write_roles = command=Viewer;setpoint=Admin.
+        Last, on a 2nd project from the template: add ;ghost=true to member_history and write command=Viewer;setpoint=Boss;ghost=Admin,
+        import, open △ (no reload): 3 new findings.'
+      it: 'C3 — p5_pump1: menu del ruolo, command = Viewer, setpoint = Admin. CSV: member_write_roles = command=Viewer;setpoint=Admin.
+        Per ultimo, su un 2° progetto dal template: aggiungi ;ghost=true a member_history e scrivi command=Viewer;setpoint=Boss;ghost=Admin,
+        importa, apri △ (senza ricaricare): 3 avvisi nuovi.'
+  - key: t0600
+    values:
+      en: 'A · Project symbol (dev.21, dev.13, dev.16, symbol editor phase 2). «running» changes every 5 s. Right if: when
+        on, the green lamp lights and the pressure shows in red seven segments with 1 decimal; when off, no number. The pipe
+        stays on the port «n-left».'
+      it: 'A · Simbolo del progetto (dev.21, dev.13, dev.16, editor dei simboli fase 2). «running» cambia ogni 5 s. Giusto
+        se: acceso, la spia verde si accende e la pressione compare in rosso a 7 segmenti con 1 decimale; spento, niente numero.
+        Il tubo resta sulla bocca «n-left».'
+  - key: t0601
+    values:
+      en: 'A2 · The pipe follows the pump (light viewer). Right if: the end of the pipe stays on the left port of the pump,
+        that moves back and forth.'
+      it: 'A2 · Il tubo segue la pompa (viewer leggero). Giusto se: il capo del tubo resta sulla bocca sinistra della pompa,
+        che va avanti e indietro.'
+  - key: t0602
+    values:
+      en: 'B · Photo in the symbol (dev.21, rc.23, rc.30 A5-A7). Right if: with «Screen on» the photo goes from off to on,
+        the yellow value is over the photo and the green led glows. Off: dark photo, no value.'
+      it: 'B · Foto nel simbolo (dev.21, rc.23, rc.30 A5-A7). Giusto se: con «Schermo acceso» la foto passa da spenta ad accesa,
+        il valore giallo sta sopra la foto e il led verde ha il bagliore. Spento: foto scura, niente valore.'
+  - key: t0603
+    values:
+      en: Screen on
+      it: Schermo acceso
+  - key: t0604
+    values:
+      en: 'Image library (19-11): p6-photo.png is used here and in the symbol; p6-spare.png is used by no object.'
+      it: 'Libreria immagini (19-11): p6-photo.png è usata qui e nel simbolo; p6-spare.png non è usata da nessun oggetto.'
+  - key: t0605
+    values:
+      en: 'C · Effects and animated pieces (rc.23, symbol animations). Right if: on the left, flame and smoke every 8 s, glow
+        and bubbles every 5 s. On the right the impeller turns, gate and level follow the wave; the signal is green at 1,
+        red blinking at 2-9, hidden at 0.'
+      it: 'C · Effetti e pezzi animati (rc.23, animazioni dei simboli). Giusto se: a sinistra fiamma e fumo ogni 8 s, bagliore
+        e bollicine ogni 5 s. A destra la girante gira, paratoia e livello seguono l''onda, il segnale è verde a 1, rosso
+        lampeggiante da 2 a 9, nascosto a 0.'
+  - key: t0606
+    values:
+      en: Signal step {value:.0f}
+      it: Passo del segnale {value:.0f}
+  - key: t0607
+    values:
+      en: Open the faceplate
+      it: Apri il faceplate
+  - key: t0608
+    values:
+      en: 'Faceplate popup (light viewer, 09-11). Right if: the value inside moves, also after a change of page and back.'
+      it: 'Popup del faceplate (viewer leggero, 09-11). Giusto se: il valore dentro si muove, anche dopo un cambio di pagina
+        e ritorno.'
+  - key: t0610
+    values:
+      en: 'D · Bad quality (dev.7, 29-11, rc.12, rc.15, CRA). Push «Make Bad» and confirm: p6.calc divides by zero and keeps
+        its last value. Right if: faceplate, pump, led, kpi, texts and the first table row go grey with «?» and a red dot.'
+      it: 'D · Qualità Bad (dev.7, 29-11, rc.12, rc.15, CRA). Premi «Rendi Bad» e conferma: p6.calc divide per zero e resta
+        all''ultimo valore. Giusto se: faceplate, pompa, led, kpi, testi e la prima riga della tabella diventano grigi con
+        «?» e pallino rosso.'
+  - key: t0611
+    values:
+      en: Make Bad / Good
+      it: Rendi Bad / Good
+  - key: t0612
+    values:
+      en: Change the quality of p6.calc?
+      it: Cambiare la qualità di p6.calc?
+  - key: t0613
+    values:
+      en: Left {value:.2f}
+      it: Sinistra {value:.2f}
+  - key: t0614
+    values:
+      en: Centre {value:.2f}
+      it: Centro {value:.2f}
+  - key: t0615
+    values:
+      en: Right {value:.2f}
+      it: Destra {value:.2f}
+  - key: t0616
+    values:
+      en: Computed p6.calc
+      it: Calcolato p6.calc
+  - key: t0617
+    values:
+      en: Computed tags
+      it: Tag calcolati
+  - key: t0618
+    values:
+      en: Division (p6.calc)
+      it: Divisione (p6.calc)
+  - key: t0619
+    values:
+      en: Fast (always Good)
+      it: Veloce (sempre Good)
+  - key: t0630
+    values:
+      en: 'E · History (29-11, dev.9, dev.10, rc.15, light viewer). Right if: the 24 h trend starts where the history starts,
+        with no ramp from 0; the «1 h mean» of «Weighted mean» weighs the time, not the samples; the still kpi has its line
+        in the middle; the mini trend keeps the peaks of 80.'
+      it: 'E · Storico (29-11, dev.9, dev.10, rc.15, viewer leggero). Giusto se: il trend di 24 h parte dove parte lo storico,
+        senza rampa da 0; «media 1 h» di «Media pesata» pesa il tempo, non i campioni; la kpi ferma ha la linea a metà; la
+        mini tendenza tiene i picchi di 80.'
+  - key: t0631
+    values:
+      en: Slow (+10 by hand)
+      it: Lento (+10 a mano)
+  - key: t0632
+    values:
+      en: Fast (generator)
+      it: Veloce (generatore)
+  - key: t0633
+    values:
+      en: Weighted mean
+      it: Media pesata
+  - key: t0634
+    values:
+      en: Still value
+      it: Valore fermo
+  - key: t0640
+    values:
+      en: 'F · Setpoints and commands (19-11, rc.15, 09-11). Right if: the first has a green check, does not write below 3,
+        asks to confirm; the others an orange check; the third and «Critical pulse» ask for the password.'
+      it: 'F · Setpoint e comandi (19-11, rc.15, 09-11). Giusto se: il primo ha la spunta verde, sotto 3 non scrive, chiede
+        conferma; gli altri la spunta arancio; il terzo e «Impulso critico» chiedono la password.'
+  - key: t0641
+    values:
+      en: Pressure (min 3, max 10)
+      it: Pressione (min 3, max 10)
+  - key: t0642
+    values:
+      en: 'Never written: «—», empty field'
+      it: 'Mai scritto: «—» e campo vuoto'
+  - key: t0643
+    values:
+      en: Critical (password)
+      it: Critico (password)
+  - key: t0644
+    values:
+      en: Critical pulse
+      it: Impulso critico
+  - key: t0645
+    values:
+      en: +10 slow
+      it: +10 lento
+  - key: t0646
+    values:
+      en: 'Still for 10 s: grey pumps with the hourglass; «+10 slow» refreshes them for 10 s. The second always breathes,
+        grey too. «Live» never has it.'
+      it: 'Fermo da 10 s: pompe grigie con la clessidra; «+10 lento» le rinfresca per 10 s. La seconda respira sempre, anche
+        grigia. «Vivo» mai clessidra.'
+  - key: t0647
+    values:
+      en: Live {value:.1f}
+      it: Vivo {value:.1f}
+  - key: t0648
+    values:
+      en: Write the new value?
+      it: Scrivere il nuovo valore?
+  - key: t0649
+    values:
+      en: Slow to 0
+      it: Lento a 0
+  - key: t0690
+    values:
+      en: Value of the parameter
+      it: Valore del parametro
+  - key: t0900
+    values:
+      en: Pipes
+      it: Tubi
+  - key: t0901
+    values:
+      en: 'ClearHMI validator. This project has a page for each function of ClearHMI, and it grows with the product. Generate a project from this template, open it in the browser or send it to a panel, and walk the pages. Every page says what to look at. README.md gives the expected result of each check. The footer has two rows: the groups at the bottom and, above them, the pages of the group that is lit.'
+      it: 'Validatore ClearHMI. Questo progetto ha una pagina per ogni funzione di ClearHMI, e cresce con il prodotto. Genera un progetto da questo template, aprilo nel browser o mandalo a un pannello, e percorri le pagine. Ogni pagina dice cosa guardare. README.md dà il risultato atteso di ogni verifica. Il piede ha due righe: i gruppi in basso e, sopra, le pagine del gruppo acceso.'
+  - key: t0902
+    values:
+      en: 'Pipes: the stroke width in scaled faceplates, the points and segments, the values along the pipe, the branches
+        (also from a pipe inside a faceplate).'
+      it: 'Tubi: lo spessore nei faceplate scalati, i punti e i tratti, i valori lungo il tubo, le diramazioni (anche dal
+        tubo dentro un faceplate).'
+  - key: t0910
+    values:
+      en: 'Tags'
+      it: 'Variabili'
+  - key: t0911
+    values:
+      en: 'Tags: the leaves of an instance (live value, history, write role), and a computed tag that reads a tag that does not exist.'
+      it: 'Variabili: le foglie di un''istanza (valore live, storico, ruolo di scrittura), e un calcolato che legge una variabile che non esiste.'
+  - key: t0920
+    values:
+      en: Pending checks
+      it: Verifiche arretrate
+  - key: t0921
+    values:
+      en: 'Pending checks: older functions that were never checked on a panel. Each page says which item it closes.'
+      it: 'Verifiche arretrate: funzioni più vecchie mai provate su un pannello. Ogni pagina dice quale voce chiude.'
+  - key: t0007
+    values:
+      en: 'Connections and fittings'
+      it: 'Collegamenti e raccordi'
+  - key: t0008
+    values:
+      en: 'Navigators'
+      it: 'Navigatori'
+  - key: t0009
+    values:
+      en: 'Panel time'
+      it: 'Ora del pannello'
+  - key: t0010
+    values:
+      en: 'Computed with a missing input'
+      it: 'Calcolato con un ingresso mancante'
+  - key: t0011
+    values:
+      en: 'The object «Energy»'
+      it: 'L''oggetto «Energia»'
+  - key: t0700
+    values:
+      en: 'Each pipe has its ends on the nozzles of the symbols, on a different pipe, or on a free end with an end piece. Correct if: each end piece is at the end of its pipe, out of the body of the symbol or of the host pipe. Web and LVGL are the same.'
+      it: 'Ogni tubo ha i capi sulle bocche dei simboli, su un altro tubo, o su un capo libero con un''estremità. Corretto se: ogni estremità sta al capo del suo tubo, fuori dal corpo del simbolo o del tubo che lo ospita. Web e LVGL sono uguali.'
+  - key: t0701
+    values:
+      en: 'A · «Automatic» end piece on a nozzle'
+      it: 'A · Estremità «Automatica» su una bocca'
+  - key: t0702
+    values:
+      en: 'Two valves and a pipe for each style. Correct if: each row shows the end piece of its name at the two ends. The last row (16 px on a nozzle of 10 px) shows a reducer.'
+      it: 'Due valvole e un tubo per ogni stile. Corretto se: ogni riga mostra l''estremità del suo nome ai due capi. L''ultima riga (16 px su una bocca di 10 px) mostra una riduzione.'
+  - key: t0703
+    values:
+      en: 'B · A small plant'
+      it: 'B · Un piccolo impianto'
+  - key: t0704
+    values:
+      en: 'Correct if: a union on the valve and a weld on the pump; a reducer at the two ends of the 16 px pipe; the union of the branch on the side of the pipe, not on its axis; a flange on the two free ends; a quick coupling on the hose.'
+      it: 'Corretto se: un bocchettone sulla valvola e una saldatura sulla pompa; una riduzione ai due capi del tubo da 16 px; il bocchettone del ramo sul fianco del tubo, non sul suo asse; una flangia sui due capi liberi; un attacco rapido sul flessibile.'
+  - key: t0710
+    values:
+      en: 'metallo: flange'
+      it: 'metallo: flangia'
+  - key: t0711
+    values:
+      en: 'inox: weld'
+      it: 'inox: saldatura'
+  - key: t0712
+    values:
+      en: 'coibentato 7.5 px: flange'
+      it: 'coibentato 7,5 px: flangia'
+  - key: t0713
+    values:
+      en: 'pvc: union'
+      it: 'pvc: bocchettone'
+  - key: t0714
+    values:
+      en: 'flessibile: quick coupling'
+      it: 'flessibile: attacco rapido'
+  - key: t0715
+    values:
+      en: 'canale: collar'
+      it: 'canale: collare'
+  - key: t0716
+    values:
+      en: 'cavo 18 px: cable gland'
+      it: 'cavo 18 px: pressacavo'
+  - key: t0717
+    values:
+      en: 'segnale: none'
+      it: 'segnale: nessuna'
+  - key: t0718
+    values:
+      en: 'metallo 16 px: reducer'
+      it: 'metallo 16 px: riduzione'
+  - key: t0800
+    values:
+      en: 'The navigators of 2.28.0-dev.23: nav_lines (1 to 4 rows, or columns when vertical) and nav_source: levels. The footer of the frame is a navigator by levels on 2 rows.'
+      it: 'I navigatori della 2.28.0-dev.23: nav_lines (da 1 a 4 righe, o colonne in verticale) e nav_source: levels. Il piede della cornice è un navigatore per livelli su 2 righe.'
+  - key: t0801
+    values:
+      en: 'A · levels, 3 rows. Correct if: row 1 has the 4 groups, row 2 the pages of «Navigation and time», row 3 is empty (this page has no sub-pages). The lit button of each row is blue.'
+      it: 'A · levels, 3 righe. Corretto se: la riga 1 ha i 4 gruppi, la riga 2 le pagine di «Navigazione e ore», la riga 3 è vuota (questa pagina non ha sottopagine). In ogni riga il bottone acceso è blu.'
+  - key: t0802
+    values:
+      en: 'B · levels, 2 rows, nav_fill off, buttons of 200 px, centred. Correct if: each row puts its buttons in the centre: 4 groups above, 2 pages below.'
+      it: 'B · levels, 2 righe, nav_fill spento, bottoni da 200 px, al centro. Corretto se: ogni riga mette i suoi bottoni al centro: 4 gruppi sopra, 2 pagine sotto.'
+  - key: t0803
+    values:
+      en: 'C · all, 3 rows, nav_align end. Correct if: 14 pages, 5 + 5 + 4. The buttons stay in columns; the short row is on the right.'
+      it: 'C · all, 3 righe, nav_align end. Corretto se: 14 pagine, 5 + 5 + 4. I bottoni restano in colonna; la riga corta sta a destra.'
+  - key: t0804
+    values:
+      en: 'D · children_of v_pipes, 2 rows, buttons of 150 px, centred. Correct if: 3 + 2 buttons. The second row is in the centre, under the first.'
+      it: 'D · children_of v_pipes, 2 righe, bottoni da 150 px, al centro. Corretto se: 3 + 2 bottoni. La seconda riga sta al centro, sotto la prima.'
+  - key: t0805
+    values:
+      en: 'E · all, vertical, nav_lines 2. Correct if: two columns of 7, in reading order: the first column, then the second.'
+      it: 'E · all, verticale, nav_lines 2. Corretto se: due colonne da 7, nell''ordine di lettura: la prima colonna, poi la seconda.'
+  - key: t0806
+    values:
+      en: 'F · drill, one line (nav_lines 3 does not count). Correct if: «‹ Back», then «Navigators» (blue), «Panel time» and «Area anchor». «‹ Back» opens «Navigation and time».'
+      it: 'F · drill, una riga (nav_lines 3 non vale). Corretto se: «‹ Indietro», poi «Navigatori» (blu), «Ora del pannello» e «Aggancio all''area». «‹ Indietro» apre «Navigazione e ore».'
+  - key: t0930
+    values:
+      en: 'Navigation and time'
+      it: 'Navigazione e ore'
+  - key: t0931
+    values:
+      en: 'Navigation and time: the navigators on more rows and by levels, and the times of the pages in the time of the panel.'
+      it: 'Navigazione e ore: i navigatori su più righe e per livelli, e le ore delle pagine nell''ora del pannello.'
+  - key: t0940
+    values:
+      en: 'Energy'
+      it: 'Energia'
+  - key: t0941
+    values:
+      en: 'Energy: the object «Energy» with the totals, the bars per period, the flow and the breakdown by consumer.'
+      it: 'Energia: l''oggetto «Energia» con i totali, le barre per periodo, il flusso e la ripartizione per utilizzatore.'
+  - key: t0950
+    values:
+      en: 'The times of the pages use the time of the panel, on the web and on LVGL. A browser in a different time zone shows the same times. Compare them with the clock of the operating system of the panel.'
+      it: 'Le ore delle pagine usano l''ora del pannello, sul web e su LVGL. Un browser in un altro fuso mostra le stesse ore. Confrontale con l''orologio del sistema operativo del pannello.'
+  - key: t0951
+    values:
+      en: 'A · Two fixed instants'
+      it: 'A · Due istanti fissi'
+  - key: t0952
+    values:
+      en: 'Winter: {value:datetime}'
+      it: 'Inverno: {value:datetime}'
+  - key: t0953
+    values:
+      en: 'Winter, UTC: {value:datetime_utc}'
+      it: 'Inverno, UTC: {value:datetime_utc}'
+  - key: t0954
+    values:
+      en: 'Summer: {value:datetime}'
+      it: 'Estate: {value:datetime}'
+  - key: t0955
+    values:
+      en: 'Summer, UTC: {value:datetime_utc}'
+      it: 'Estate, UTC: {value:datetime_utc}'
+  - key: t0956
+    values:
+      en: 'Summer, date: {value:date}'
+      it: 'Estate, data: {value:date}'
+  - key: t0957
+    values:
+      en: 'Summer, time: {value:time}'
+      it: 'Estate, ora: {value:time}'
+  - key: t0958
+    values:
+      en: 'Summer, time UTC: {value:time_utc}'
+      it: 'Estate, ora UTC: {value:time_utc}'
+  - key: t0959
+    values:
+      en: 'p9.winter = 15-01-2026 12:00:00 UTC, p9.summer = 15-07-2026 12:00:00 UTC. Correct if, with the panel in Europe/Rome: winter 13:00:00, summer 14:00:00, the UTC rows 12:00:00. In a different time zone of the panel, the panel time changes and the UTC rows do not.'
+      it: 'p9.winter = 15-01-2026 12:00:00 UTC, p9.summer = 15-07-2026 12:00:00 UTC. Corretto se, con il pannello in Europe/Rome: inverno 13:00:00, estate 14:00:00, le righe UTC 12:00:00. Con un altro fuso del pannello, l''ora del pannello cambia e le righe UTC no.'
+  - key: t0960
+    values:
+      en: 'Correct if: the clock, the «time» column of the table and the right end of the axis of the trend show the time of the panel, the same as the clock of the operating system. Before 2.28.0-dev.23 the LVGL viewer was in UTC.'
+      it: 'Corretto se: l''orologio, la colonna «ora» della tabella e il capo destro dell''asse del trend mostrano l''ora del pannello, uguale all''orologio del sistema operativo. Prima della 2.28.0-dev.23 il viewer LVGL era in UTC.'
+  - key: t0961
+    values:
+      en: 'B · The time of now'
+      it: 'B · L''ora di adesso'
+  - key: t0962
+    values:
+      en: 'Last update'
+      it: 'Ultimo aggiornamento'
+  - key: t0963
+    values:
+      en: 'Wave (p9.wave)'
+      it: 'Onda (p9.wave)'
+  - key: t0964
+    values:
+      en: 'Summer (p9.summer)'
+      it: 'Estate (p9.summer)'
+  - key: t1000
+    values:
+      en: 'Three computed tags. p10.ok reads p10.base with tags.get. p10.missing_get reads p10.no_such_tag with tags.get, and p10.missing_index reads p10.no_such_tag_2 with tags[''…'']: these two inputs do not exist. Correct if: p10.ok is two times p10.base, with Good quality. The other two are Bad, with the mark of the Bad quality, on the web and on LVGL.'
+      it: 'Tre calcolati. p10.ok legge p10.base con tags.get. p10.missing_get legge p10.no_such_tag con tags.get, e p10.missing_index legge p10.no_such_tag_2 con tags[''…'']: questi due ingressi non esistono. Corretto se: p10.ok vale due volte p10.base, con qualità Good. Gli altri due sono Bad, con il segno della qualità Bad, sul web e su LVGL.'
+  - key: t1001
+    values:
+      en: 'p10.base: {value:.1f}'
+      it: 'p10.base: {value:.1f}'
+  - key: t1002
+    values:
+      en: 'p10.ok = 2 × p10.base: {value:.1f}'
+      it: 'p10.ok = 2 × p10.base: {value:.1f}'
+  - key: t1003
+    values:
+      en: 'p10.missing_get: {value:.1f}'
+      it: 'p10.missing_get: {value:.1f}'
+  - key: t1004
+    values:
+      en: 'p10.missing_index: {value:.1f}'
+      it: 'p10.missing_index: {value:.1f}'
+  - key: t1005
+    values:
+      en: 'Quality'
+      it: 'Qualità'
+  - key: t1006
+    values:
+      en: 'p10.base'
+      it: 'p10.base'
+  - key: t1007
+    values:
+      en: 'p10.ok'
+      it: 'p10.ok'
+  - key: t1008
+    values:
+      en: 'p10.missing_get'
+      it: 'p10.missing_get'
+  - key: t1009
+    values:
+      en: 'p10.missing_index'
+      it: 'p10.missing_index'
+  - key: t0650
+    values:
+      en: 'G · 🧪 «Test functions» (05-12-2026): off by default, no 🧪 button on any page. Turn on its box in Project settings and deploy: the button comes back; run v_fn_bump and the counter goes up by 1.'
+      it: 'G · 🧪 «Test funzioni» (05-12-2026): spento di default, nessun pulsante 🧪 nelle pagine. Accendi la sua casella in Impostazioni progetto e fai il deploy: il pulsante torna; esegui v_fn_bump e il contatore sale di 1.'
+  - key: t0651
+    values:
+      en: Runs {value:.0f}
+      it: Esecuzioni {value:.0f}
+  - key: t1011
+    values:
+      en: 'B · Persistent tag (05-12-2026). p10.persistent_count goes up by 1 every 5 s. Restart the runtime (or close and open the project): the count goes on from its last value, it does not start again from 0.'
+      it: 'B · Tag persistente (05-12-2026). p10.persistent_count sale di 1 ogni 5 s. Riavvia il runtime (o chiudi e riapri il progetto): il conteggio riprende dall''ultimo valore, non ricomincia da 0.'
+  - key: t1012
+    values:
+      en: Persistent count {value:.0f}
+      it: Conteggio persistente {value:.0f}
+  - key: t1013
+    values:
+      en: 'C · Energy (05-12-2026). The heater (power, 0..2 kW) and the lamp (a counter that starts again every 5 min) are in the group Room; the house is 2.5..3 kW. Correct if: the totals grow every minute, Room = Heater + Lamp, and «not attributed» = House − Room.'
+      it: 'C · Energia (05-12-2026). Il riscaldatore (potenza, 0..2 kW) e la lampada (un contatore che riparte ogni 5 min) stanno nel gruppo Stanza; la casa fa 2,5..3 kW. Giusto se: i totali crescono ogni minuto, Stanza = Riscaldatore + Lampada, e «non attribuito» = Casa − Stanza.'
+  - key: t1014
+    values:
+      en: House today {value:.3f} kWh
+      it: Casa oggi {value:.3f} kWh
+  - key: t1015
+    values:
+      en: Room today {value:.3f} kWh
+      it: Stanza oggi {value:.3f} kWh
+  - key: t1016
+    values:
+      en: Heater now {value:.0f} W
+      it: Riscaldatore ora {value:.0f} W
+  - key: t1017
+    values:
+      en: Not attributed {value:.3f} kWh
+      it: Non attribuito {value:.3f} kWh
+  - key: t1010
+    values:
+      en: 'In the IDE: 1. The validation of the project gives a warning for p10.missing_get and for p10.missing_index. 2. In the Tags tab these two tags have the ⚠ mark; a click on it opens the expression. 3. On a second project, «Rinomina ovunque» / «Rename everywhere» on p10.base changes also the expression of p10.ok, which reads it with tags.get.'
+      it: 'Nell''IDE: 1. La validazione del progetto dà un avviso per p10.missing_get e per p10.missing_index. 2. Nella scheda Tags questi due tag hanno il segno ⚠; un clic apre l''espressione. 3. Su un secondo progetto, «Rinomina ovunque» su p10.base cambia anche l''espressione di p10.ok, che lo legge con tags.get.'
+  - key: t1100
+    values:
+      en: 'The object «Energy» (energy_view) on the energy section of the project: the house, the group Room (Heater, Lamp), the grid, the PV and the battery move by themselves. Left: the house, from the day. Right: the group Room, from the month, without the flow. Correct if: the checks in the README of the template («Energy ▸ The object Energy») are true.'
+      it: 'L''oggetto «Energia» (energy_view) sulla sezione energia del progetto: la casa, il gruppo Room (Heater, Lamp), la rete, il fotovoltaico e la batteria si muovono da soli. A sinistra: la casa, dal giorno. A destra: il gruppo Room, dal mese, senza il flusso. Corretto se: i controlli nel README del template («Energy ▸ The object Energy») sono veri.'
+  - key: t1101
+    values:
+      en: 'energy_node: v_room, energy_period: month, energy_show_flow: false. Narrow: the parts go in a column.'
+      it: 'energy_node: v_room, energy_period: month, energy_show_flow: false. Stretto: le parti vanno in colonna.'
+  - key: t0012
+    values:
+      en: 'HTTP probe'
+      it: 'Sonda HTTP'
+  - key: t0970
+    values:
+      en: 'Communication'
+      it: 'Comunicazione'
+  - key: t0971
+    values:
+      en: 'Communication: the sources that read other devices. The HTTP probe asks the panel itself, so it runs without a plant. «Expected absence» has two Modbus sources that never answer, at rest.'
+      it: 'Comunicazione: le sorgenti che leggono altri dispositivi. La sonda HTTP interroga il pannello stesso, quindi gira senza un impianto. «Assenza prevista» ha due sorgenti Modbus che non rispondono mai, a riposo.'
+  - key: t0014
+    values:
+      en: 'Operator on a phone'
+      it: 'Operatore sul telefono'
+  - key: t0980
+    values:
+      en: 'Phone'
+      it: 'Telefono'
+  - key: t0981
+    values:
+      en: 'Phone: the web viewer under 600 px of width. The operator frame, «In this page», the confirmation with «Hold down», the alarms and the trends. The remote link opens a page from the phone.'
+      it: 'Telefono: il viewer web sotto 600 px di larghezza. La cornice dell''operatore, «In questa pagina», la conferma con «Tieni premuto», gli allarmi e i trend. Il link remoto apre una pagina dal telefono.'
+  - key: t1400
+    values:
+      en: 'Open this page in the web viewer with a width under 600 px (a phone, or the device mode of the browser). The viewer puts the operator frame around the page. Correct if: the checks in the README of the template («Phone ▸ Operator on a phone») are true.'
+      it: 'Apri questa pagina nel viewer web con una larghezza sotto 600 px (un telefono, o la modalità dispositivo del browser). Il viewer mette la cornice dell''operatore intorno alla pagina. Corretto se: i controlli nel README del template («Phone ▸ Operator on a phone») sono veri.'
+  - key: t1401
+    values:
+      en: 'Flow'
+      it: 'Portata'
+  - key: t1402
+    values:
+      en: 'Base pressure'
+      it: 'Pressione base'
+  - key: t1403
+    values:
+      en: 'Inverter temperature'
+      it: 'Temperatura inverter'
+  - key: t1404
+    values:
+      en: 'Turbine run'
+      it: 'Marcia turbina'
+  - key: t1405
+    values:
+      en: 'Start'
+      it: 'Avvia'
+  - key: t1406
+    values:
+      en: 'Stop'
+      it: 'Ferma'
+  - key: t1407
+    values:
+      en: 'Flow setpoint'
+      it: 'Setpoint portata'
+  - key: t1408
+    values:
+      en: 'Mode'
+      it: 'Modo'
+  - key: t1409
+    values:
+      en: 'On a phone this page only shows: a touch on it does nothing. The commands go through «In this page», and each one asks «Hold down» for 1.5 s.'
+      it: 'Sul telefono questa pagina si guarda e basta: un tocco non fa niente. I comandi passano da «In questa pagina», e ognuno chiede «Tieni premuto» per 1,5 s.'
+  - key: t1411
+    values:
+      en: 'Off'
+      it: 'Spento'
+  - key: t1412
+    values:
+      en: 'Manual'
+      it: 'Manuale'
+  - key: t1413
+    values:
+      en: 'Auto'
+      it: 'Automatico'
+  - key: t1414
+    values:
+      en: 'Base pressure: {value:.1f} bar'
+      it: 'Pressione base: {value:.1f} bar'
+  - key: t1415
+    values:
+      en: 'Base pressure high'
+      it: 'Pressione base alta'
+  - key: t1416
+    values:
+      en: 'Inverter temperature high'
+      it: 'Temperatura inverter alta'
+  - key: t0015
+    values:
+      en: 'Trend'
+      it: 'Trend'
+  - key: t0990
+    values:
+      en: 'Charts'
+      it: 'Grafici'
+  - key: t0991
+    values:
+      en: 'Charts: the trend and the bar chart. Each page shows how to read the values, zoom and compare, on the web and on the LVGL panel.'
+      it: 'Grafici: il trend e il grafico a barre. Ogni pagina mostra come leggere i valori, zoomare e confrontare, sul web e sul pannello LVGL.'
+  - key: t0992
+    values:
+      en: 'Gauges'
+      it: 'Gauge'
+  - key: t0993
+    values:
+      en: 'Gauges: the gauge on the web and on the LVGL panel. Each page shows a part of the gauge plan, with what to look at.'
+      it: 'Gauge: il gauge sul web e sul pannello LVGL. Ogni pagina mostra una parte del piano del gauge, con cosa guardare.'
+  - key: t1500
+    values:
+      en: 'The values window. Wait 2 minutes for the history. Tap the trend, tap far from the line, tap on the line, drag, then hold 0.5 s and drag. Then the zooms: ↶, ⟲ and a drag inside a zoom. Correct if: the checks in the README of the template («Charts ▸ Trend») are true.'
+      it: 'La finestra dei valori. Aspetta 2 minuti per lo storico. Tocca il trend, tocca lontano dalla linea, tocca sulla linea, trascina, poi tieni 0,5 s e trascina. Poi gli zoom: ↶, ⟲ e il trascinamento dentro uno zoom. Corretto se: i controlli nel README del template («Charts ▸ Trend») sono veri.'
+  - key: t1501
+    values:
+      en: 'Wave'
+      it: 'Onda'
+  - key: t1502
+    values:
+      en: 'Level'
+      it: 'Livello'
+  - key: t1503
+    values:
+      en: 'Tap: the window stops at that point, with a solid line, and stays. Tap far from the line: the window moves there. Tap on the line: the window closes. Drag: a dashed line reads the values; the window stays where you lift the finger. Hold 0.5 s, then drag: a zoom box; the stopped window stays. The values have the unit and the decimals of the tag (Level: 21.40 m); the trend with one line shows its value at the top right.'
+      it: 'Tocco: la finestra si ferma in quel punto, con una linea piena, e resta. Tocco lontano dalla linea: la finestra si sposta lì. Tocco sulla linea: la finestra si chiude. Trascinamento: una linea tratteggiata legge i valori; la finestra resta dove alzi il dito. Tieni 0,5 s, poi trascina: un riquadro di zoom; la finestra ferma resta. I valori hanno l''unità e i decimali del tag (Livello: 21.40 m); il trend con una linea mostra il suo valore in alto a destra.'
+  - key: t0017
+    values:
+      en: 'Bar chart'
+      it: 'Grafico a barre'
+  - key: t1700
+    values:
+      en: 'The bar chart: one layout for the web and the LVGL panel (phase B1). Compare this page in the browser and on the panel: the bars, the names, the ticks and the legend are at the same places. The chart on the right of the first row has the font 14: its bands grow with the text. Correct if: the checks in the README of the template («Charts ▸ Bar chart») are true.'
+      it: 'Il grafico a barre: una disposizione per il web e per il pannello LVGL (fase B1). Confronta questa pagina nel browser e sul pannello: barre, nomi, tacche e legenda stanno negli stessi punti. Il grafico a destra della prima riga ha il corpo 14: le sue fasce crescono col testo. Corretto se: i controlli nel README del template («Charts ▸ Bar chart») sono veri.'
+  - key: t1701
+    values:
+      en: 'Tank A'
+      it: 'Serbatoio A'
+  - key: t1702
+    values:
+      en: 'Tank B'
+      it: 'Serbatoio B'
+  - key: t1703
+    values:
+      en: 'Tank C'
+      it: 'Serbatoio C'
+  - key: t1704
+    values:
+      en: 'Grid'
+      it: 'Rete'
+  - key: t1705
+    values:
+      en: 'House'
+      it: 'Casa'
+  - key: t1706
+    values:
+      en: 'Battery'
+      it: 'Batteria'
+  - key: t1707
+    values:
+      en: 'Font 10 and font 14: the same chart. With the font 14 the names under the columns, the ticks on the left and the rows of the legend have more space, and the rows of the legend do not overlap. Stacked: one bar, three segments, one scale from 0 to 300 with ticks. Horizontal: each series has its own scale, so there are no ticks and no zero line; a negative value goes to the left of the zero of its scale.'
+      it: 'Corpo 10 e corpo 14: lo stesso grafico. Col corpo 14 i nomi sotto le colonne, le tacche a sinistra e le righe della legenda hanno più spazio, e le righe della legenda non si sovrappongono. Impilato: una barra, tre segmenti, una scala da 0 a 300 con le tacche. Orizzontale: ogni serie ha la sua scala, quindi niente tacche né linea dello zero; un valore negativo va a sinistra dello zero della sua scala.'
+  - key: t0018
+    values:
+      en: 'Bar chart texts'
+      it: 'Testi del grafico a barre'
+  - key: t1800
+    values:
+      en: 'The texts of the bar chart are never cut (phase B2): a text fits, it ends with «…», or it is not drawn. A number is never shortened. Each engine measures the texts with its own font, so a name can be shortened at a different letter in the browser and on the panel. Correct if: the checks in the README of the template («Charts ▸ Bar chart texts») are true.'
+      it: 'I testi del grafico a barre non si tagliano mai (fase B2): un testo ci sta, finisce con «…», o non si disegna. Un numero non si accorcia mai. Ogni motore misura i testi col suo font, quindi un nome può accorciarsi a una lettera diversa nel browser e sul pannello. Corretto se: i controlli nel README del template («Charts ▸ Bar chart texts») sono veri.'
+  - key: t1801
+    values:
+      en: 'Heat pump'
+      it: 'Pompa di calore'
+  - key: t1802
+    values:
+      en: 'Photovoltaic'
+      it: 'Fotovoltaico'
+  - key: t1803
+    values:
+      en: 'Battery storage'
+      it: 'Accumulo a batteria'
+  - key: t1804
+    values:
+      en: 'House load'
+      it: 'Carico della casa'
+  - key: t1805
+    values:
+      en: 'Proxmox server'
+      it: 'Server Proxmox'
+  - key: t1806
+    values:
+      en: 'Level of the two tanks (%)'
+      it: 'Livello dei due serbatoi (%)'
+  - key: t1807
+    values:
+      en: 'Photovoltaic inverter on the roof'
+      it: 'Inverter fotovoltaico sul tetto'
+  - key: t1808
+    values:
+      en: 'Boiler'
+      it: 'Caldaia'
+  - key: t1809
+    values:
+      en: 'Car charger'
+      it: 'Colonnina dell''auto'
+  - key: t1810
+    values:
+      en: 'Lights'
+      it: 'Luci'
+  - key: t1811
+    values:
+      en: 'A value goes beyond the end of its bar; with no room there, inside the end, dark; with no room there either, nowhere. A negative value on a scale that starts at 0 goes on the other side of the zero. The legend: at most 35 % of the height, then «+k».'
+      it: 'Un valore va oltre la punta della sua barra; se lì non c''è posto, dentro la punta, scuro; se non c''è posto neanche lì, da nessuna parte. Un valore negativo su una scala che parte da 0 va dall''altra parte dello zero. La legenda: al più il 35 % dell''altezza, poi «+k».'
+  - key: t0019
+    values:
+      en: 'Bar chart scale and grid'
+      it: 'Scala e griglia del grafico a barre'
+  - key: t1900
+    values:
+      en: 'One scale for all the bars (phase B3): with «bar_scale: shared» the bars have one axis with round numbers, and the ticks come from the length of the axis. The grid has four styles, a width, a marked line every N and the zero line. Correct if: the checks in the README of the template («Charts ▸ Bar chart scale and grid») are true.'
+      it: 'Una scala per tutte le barre (fase B3): con «bar_scale: shared» le barre hanno un asse solo, a numeri tondi, e le tacche vengono dalla lunghezza dell''asse. La griglia ha quattro stili, uno spessore, una linea marcata ogni N e la linea dello zero. Corretto se: i controlli nel README del template («Charts ▸ Bar chart scale and grid») sono veri.'
+  - key: t1901
+    values:
+      en: 'Per series (the default): four scales, no ticks'
+      it: 'Per serie (il default): quattro scale, niente tacche'
+  - key: t1902
+    values:
+      en: 'Shared: one round axis from the series'
+      it: 'Comune: un asse tondo dalle serie'
+  - key: t1903
+    values:
+      en: 'Shared, min 0 and max 130: ticks only on round numbers'
+      it: 'Comune, min 0 e max 130: tacche solo sui numeri tondi'
+  - key: t1904
+    values:
+      en: 'Grid: lines (the default)'
+      it: 'Griglia: linee (il default)'
+  - key: t1905
+    values:
+      en: 'Dashed, 2 px, a marked line every 2'
+      it: 'Tratteggio, 2 px, una linea marcata ogni 2'
+  - key: t1906
+    values:
+      en: 'Dots, horizontal, a marked line every 5'
+      it: 'Punti, orizzontale, una linea marcata ogni 5'
+  - key: t1907
+    values:
+      en: 'No grid and no zero line'
+      it: 'Niente griglia e niente linea dello zero'
+  - key: t1910
+    values:
+      en: 'House'
+      it: 'Casa'
+  - key: t1911
+    values:
+      en: 'Grid'
+      it: 'Rete'
+  - key: t1912
+    values:
+      en: 'Battery'
+      it: 'Batteria'
+  - key: t1913
+    values:
+      en: 'Server'
+      it: 'Server'
+  - key: t1914
+    values:
+      en: 'Tank A'
+      it: 'Serb. A'
+  - key: t1915
+    values:
+      en: 'Tank B'
+      it: 'Serb. B'
+  - key: t1916
+    values:
+      en: 'Tank C'
+      it: 'Serb. C'
+  - key: t0020
+    values:
+      en: 'Bar chart angles'
+      it: 'Angoli del grafico a barre'
+  - key: t2000
+    values:
+      en: 'Turned texts (phase B4): «bar_label_angle» turns the names under the columns by 45° or 90°, and «bar_values_vertical» turns the values by 90°. Vertical charts only. A text is never cut: it fits, it ends with «…», or it is not drawn. Correct if: the checks in the README of the template («Charts ▸ Bar chart angles») are true.'
+      it: 'Testi ruotati (fase B4): «bar_label_angle» ruota di 45° o 90° i nomi sotto le colonne, e «bar_values_vertical» ruota di 90° i valori. Solo nei grafici verticali. Un testo non si taglia mai: ci sta, finisce con «…», oppure non si disegna. Corretto se: i controlli nel README del template («Charts ▸ Bar chart angles») sono veri.'
+  - key: t2001
+    values:
+      en: 'Names at 45°: the band grows'
+      it: 'Nomi a 45°: la fascia cresce'
+  - key: t2002
+    values:
+      en: 'Names at 90°: the band stops at 40 %'
+      it: 'Nomi a 90°: la fascia si ferma al 40 %'
+  - key: t2003
+    values:
+      en: 'Values at 90°: over, inside, under'
+      it: 'Valori a 90°: sopra, dentro, sotto'
+  - key: t2004
+    values:
+      en: 'Stacked, values at 90°'
+      it: 'Impilata, valori a 90°'
+  - key: t2005
+    values:
+      en: 'Horizontal: the two fields do nothing'
+      it: 'Orizzontale: i due campi non fanno niente'
+  - key: t2010
+    values:
+      en: 'Photovoltaic roof'
+      it: 'Tetto fotovoltaico'
+  - key: t2011
+    values:
+      en: 'Heat pump'
+      it: 'Pompa di calore'
+  - key: t2012
+    values:
+      en: 'Car charger'
+      it: 'Colonnina dell''auto'
+  - key: t2013
+    values:
+      en: 'Kitchen lights'
+      it: 'Luci della cucina'
+  - key: t2014
+    values:
+      en: 'Washing machine'
+      it: 'Lavatrice'
+  - key: t2015
+    values:
+      en: 'Server rack'
+      it: 'Armadio dei server'
+  - key: t2016
+    values:
+      en: 'Garden pump'
+      it: 'Pompa del giardino'
+  - key: t2017
+    values:
+      en: 'Boiler room'
+      it: 'Locale caldaia'
+  - key: t2018
+    values:
+      en: 'Garage door'
+      it: 'Porta del garage'
+  - key: t2019
+    values:
+      en: 'Ventilation'
+      it: 'Ventilazione'
+  - key: t2020
+    values:
+      en: 'Office sockets'
+      it: 'Prese dell''ufficio'
+  - key: t2021
+    values:
+      en: 'Swimming pool filter and heater'
+      it: 'Filtro e riscaldatore della piscina'
+  - key: t2030
+    values:
+      en: 'Low'
+      it: 'Bassa'
+  - key: t2031
+    values:
+      en: 'Full'
+      it: 'Piena'
+  - key: t2032
+    values:
+      en: 'Negative'
+      it: 'Negativa'
+  - key: t2033
+    values:
+      en: 'Zero'
+      it: 'Zero'
+  - key: t2034
+    values:
+      en: 'Sweep'
+      it: 'Variabile'
+  - key: t2040
+    values:
+      en: 'House'
+      it: 'Casa'
+  - key: t2041
+    values:
+      en: 'Server'
+      it: 'Server'
+  - key: t2042
+    values:
+      en: 'Car'
+      it: 'Auto'
+  - key: t0021
+    values:
+      en: 'Bar chart legend'
+      it: 'Legenda del grafico a barre'
+  - key: t2100
+    values:
+      en: 'The legend (phase B5): under, over or at the right of the chart, in rows or in columns, with the columns that fit and the values. In the viewer, a tap on an entry hides its bar, and a second tap shows it. Correct if: the checks of the README («Charts ▸ Bar chart legend») are true.'
+      it: 'La legenda (fase B5): sotto, sopra o a destra del grafico, per righe o per colonne, con le colonne che ci stanno e i valori. Nel viewer un tocco su una voce nasconde la sua barra, un secondo tocco la mostra. Corretto se: i controlli del README («Charts ▸ Bar chart legend») sono veri.'
+  - key: t2101
+    values:
+      en: 'At the right, one column, with the values'
+      it: 'A destra, una colonna, con i valori'
+  - key: t2102
+    values:
+      en: 'Over the chart, three columns, in columns'
+      it: 'Sopra il grafico, tre colonne, per colonne'
+  - key: t2103
+    values:
+      en: 'Under the chart, the columns that fit'
+      it: 'Sotto il grafico, le colonne che ci stanno'
+  - key: t2104
+    values:
+      en: 'Stacked: a hidden segment leaves the total'
+      it: 'Impilato: un segmento nascosto esce dal totale'
+  - key: t2105
+    values:
+      en: 'Horizontal, at the right'
+      it: 'Orizzontale, a destra'
+  - key: t2110
+    values:
+      en: 'House'
+      it: 'Casa'
+  - key: t2111
+    values:
+      en: 'Server'
+      it: 'Server'
+  - key: t2112
+    values:
+      en: 'Car'
+      it: 'Auto'
+  - key: t2113
+    values:
+      en: 'Heat pump'
+      it: 'Pompa di calore'
+  - key: t2114
+    values:
+      en: 'Garage fridge'
+      it: 'Frigo del garage'
+  - key: t2115
+    values:
+      en: 'Kitchen'
+      it: 'Cucina'
+  - key: t2116
+    values:
+      en: 'Office'
+      it: 'Ufficio'
+  - key: t2117
+    values:
+      en: 'Lights'
+      it: 'Luci'
+  - key: t0022
+    values:
+      en: 'Bar chart colours and quality'
+      it: 'Colori e qualità del grafico a barre'
+  - key: t2200
+    values:
+      en: 'Colours and quality (phase B6): a bar not known is grey and dashed, with «?»; the colour under zero, the track, the order on the drawn length, the automatic colours. Correct if: the checks of the README («Charts ▸ Bar chart colours and quality») are true.'
+      it: 'Colori e qualità (fase B6): una barra senza valore è grigia e tratteggiata, con «?»; il colore sotto lo zero, il binario, l''ordine sulla lunghezza disegnata, i colori automatici. Corretto se: i controlli del README («Charts ▸ Bar chart colours and quality») sono veri.'
+  - key: t2201
+    values:
+      en: 'Quality of each bar: Bad, never received, old after 10 s'
+      it: 'Qualità di ogni barra: Bad, mai ricevuta, vecchia dopo 10 s'
+  - key: t2202
+    values:
+      en: 'Stacked, a Bad segment: «?» over the column'
+      it: 'Impilata, un segmento Bad: «?» sopra la colonna'
+  - key: t2203
+    values:
+      en: 'Colour under zero, track, longest first'
+      it: 'Colore sotto lo zero, binario, dalla più lunga'
+  - key: t2204
+    values:
+      en: 'Scales per series: sorted on the length'
+      it: 'Scale per serie: ordine sulla lunghezza'
+  - key: t2205
+    values:
+      en: 'Automatic colours, light background'
+      it: 'Colori automatici, sfondo chiaro'
+  - key: t2210
+    values:
+      en: 'House'
+      it: 'Casa'
+  - key: t2211
+    values:
+      en: 'Server'
+      it: 'Server'
+  - key: t2212
+    values:
+      en: 'Car'
+      it: 'Auto'
+  - key: t2213
+    values:
+      en: 'Fridge'
+      it: 'Frigo'
+  - key: t2214
+    values:
+      en: 'Heat pump'
+      it: 'Pompa di calore'
+  - key: t2215
+    values:
+      en: 'Garage fridge'
+      it: 'Frigo del garage'
+  - key: t2216
+    values:
+      en: 'Grid'
+      it: 'Rete'
+  - key: t2217
+    values:
+      en: 'Battery'
+      it: 'Batteria'
+  - key: t2218
+    values:
+      en: 'Solar'
+      it: 'Solare'
+  - key: t2220
+    values:
+      en: 'Write 150 W'
+      it: 'Scrivi 150 W'
+  - key: t2221
+    values:
+      en: 'A 0–100'
+      it: 'A 0–100'
+  - key: t2222
+    values:
+      en: 'B 0–10000'
+      it: 'B 0–10000'
+  - key: t2223
+    values:
+      en: 'C 0–500'
+      it: 'C 0–500'
+  - key: t2230
+    values:
+      en: 'Series 1'
+      it: 'Serie 1'
+  - key: t2231
+    values:
+      en: 'Series 2'
+      it: 'Serie 2'
+  - key: t2232
+    values:
+      en: 'Series 3'
+      it: 'Serie 3'
+  - key: t2233
+    values:
+      en: 'Series 4'
+      it: 'Serie 4'
+  - key: t2234
+    values:
+      en: 'Series 5'
+      it: 'Serie 5'
+  - key: t2235
+    values:
+      en: 'Series 6'
+      it: 'Serie 6'
+  - key: t2236
+    values:
+      en: 'Series 7'
+      it: 'Serie 7'
+  - key: t2237
+    values:
+      en: 'Series 8'
+      it: 'Serie 8'
+  - key: t2238
+    values:
+      en: 'Series 9'
+      it: 'Serie 9'
+  - key: t0023
+    values:
+      en: 'Trend grid'
+      it: 'Griglia del trend'
+  - key: t2300
+    values:
+      en: 'The trend grid (phase G1): the numbers of the value axis are round, and the horizontal lines are on them. Style, width, marked lines and the zero line come from the bar chart. Correct if: the checks of the README («Charts ▸ Trend grid») are true.'
+      it: 'La griglia del trend (fase G1): i numeri dell''asse dei valori sono tondi, e le linee orizzontali stanno su di loro. Stile, spessore, linee marcate e linea dello zero vengono dal grafico a barre. Corretto se: i controlli del README («Charts ▸ Trend grid») sono veri.'
+  - key: t2301
+    values:
+      en: 'No grid field: round numbers, no zero line'
+      it: 'Nessun campo della griglia: numeri tondi, niente linea dello zero'
+  - key: t2302
+    values:
+      en: 'zero_line, a marked line every 2'
+      it: 'zero_line, una linea marcata ogni 2'
+  - key: t2303
+    values:
+      en: 'Dashed, 2 px'
+      it: 'Tratteggio, 2 px'
+  - key: t2304
+    values:
+      en: 'Dots, marked every 5, fixed scale 0..100'
+      it: 'Punti, marcata ogni 5, scala fissa 0..100'
+  - key: t2305
+    values:
+      en: 'No lines: numbers and zero line stay'
+      it: 'Nessuna linea: restano i numeri e la linea dello zero'
+  - key: t2306
+    values:
+      en: 'A second trace with its own scale'
+      it: 'Una seconda traccia con la sua scala'
+  - key: t2307
+    values:
+      en: 'Signed value'
+      it: 'Valore con segno'
+  - key: t0024
+    values:
+      en: 'Gauge basics'
+      it: 'Gauge di base'
+  - key: t2400
+    values:
+      en: 'Gauge basics (phase 1): the web and the LVGL panel draw the gauge from the same layout. No new field: the look of the web, now also on the panel. Correct if: the checks of the README («Gauges ▸ Gauge basics») are true.'
+      it: 'Gauge di base (fase 1): il web e il pannello LVGL disegnano il gauge dalla stessa disposizione. Nessun campo nuovo: l''''aspetto del web, ora anche sul pannello. Corretto se: i controlli del README («Gauges ▸ Gauge basics») sono veri.'
+  - key: t2401
+    values:
+      en: 'Default: moves from 0 to 100'
+      it: 'Predefinito: va da 0 a 100'
+  - key: t2402
+    values:
+      en: '49–51 Hz: the needle at 50.3, not on 50'
+      it: '49–51 Hz: la lancetta a 50,3, non su 50'
+  - key: t2403
+    values:
+      en: 'No tag: «?», no needle'
+      it: 'Senza tag: «?», niente lancetta'
+  - key: t2404
+    values:
+      en: '130 on 0–100: full red arc, a mark after the end'
+      it: '130 su 0–100: arco rosso pieno, un segno dopo la fine'
+  - key: t2405
+    values:
+      en: '−20 on 0–100: a mark before the start'
+      it: '−20 su 0–100: un segno prima dell''''inizio'
+  - key: t2406
+    values:
+      en: 'Ticks, zones, thresholds 70 and 90, setpoint 65'
+      it: 'Tacche, zone, soglie 70 e 90, setpoint 65'
+  - key: t2407
+    values:
+      en: 'show_value false: no value, no unit'
+      it: 'show_value falso: niente valore né unità'
+  - key: t2408
+    values:
+      en: 'flip_h: grows from the right, texts readable'
+      it: 'flip_h: cresce da destra, testi leggibili'
+  - key: t2409
+    values:
+      en: 'bg_color and color: amber texts on a background'
+      it: 'bg_color e color: testi ambra su uno sfondo'
+  - key: t2410
+    values:
+      en: '100×100, 0–3000 W, no decimals'
+      it: '100×100, 0–3000 W, senza decimali'
+  - key: t2411
+    values:
+      en: 'A half circle from −90 to 90'
+      it: 'Un mezzo cerchio da −90 a 90'
+  - key: t2412
+    values:
+      en: 'Level'
+      it: 'Livello'
+  - key: t2413
+    values:
+      en: 'Grid'
+      it: 'Rete'
+  - key: t2414
+    values:
+      en: 'Oven'
+      it: 'Forno'
+  - key: t0025
+    values:
+      en: 'Gauge drawing'
+      it: 'Disegno del gauge'
+  - key: t2500
+    values:
+      en: 'Gauge drawing (phase 2): the arc, the needle, the ticks and the dial have their fields. An absent field takes the value of the style. Correct if: the checks of the README («Gauges ▸ Gauge drawing») are true.'
+      it: 'Disegno del gauge (fase 2): l''''arco, la lancetta, le tacche e il quadrante hanno i loro campi. Un campo assente prende il valore dello stile. Corretto se: i controlli del README («Gauges ▸ Gauge drawing») sono veri.'
+  - key: t2501
+    values:
+      en: 'Flat track of 20 px, red zone at 30 %, threshold 70, setpoint 40'
+      it: 'Arco piatto di 20 px, zona rossa al 30 %, soglia 70, setpoint 40'
+  - key: t2502
+    values:
+      en: 'Track of 4 px, tapered needle of 3 px at 90 %, hub 8 px'
+      it: 'Arco di 4 px, lancetta affusolata di 3 px al 90 %, perno di 8 px'
+  - key: t2503
+    values:
+      en: 'Triangle pointer out of the arc, no hub'
+      it: 'Puntatore a triangolo fuori dall''''arco, senza perno'
+  - key: t2504
+    values:
+      en: 'No needle, no hub; value in the centre, label at the bottom'
+      it: 'Senza lancetta né perno; valore al centro, etichetta in basso'
+  - key: t2505
+    values:
+      en: 'The needle moves in 1.5 s (20 ↔ 80 every 4 s)'
+      it: 'La lancetta scorre in 1,5 s (20 ↔ 80 ogni 4 s)'
+  - key: t2506
+    values:
+      en: '0–250 W, gauge_ticks 6: 0, 50, 100…; 4 minor ticks'
+      it: '0–250 W, gauge_ticks 6: 0, 50, 100…; 4 tacche minori'
+  - key: t2507
+    values:
+      en: 'Dial with a bezel of 3 px, 1 minor tick'
+      it: 'Quadrante con cornice di 3 px, 1 tacca minore'
+  - key: t2508
+    values:
+      en: '100×100: no minor ticks, no tick numbers'
+      it: '100×100: niente tacche minori né numeri'
+  - key: t2509
+    values:
+      en: '0–10000, gauge_ticks 21: numbers that touch are not drawn'
+      it: '0–10000, gauge_ticks 21: i numeri che si toccano non si disegnano'
+  - key: t2510
+    values:
+      en: 'gauge_tick_labels false: ticks without numbers'
+      it: 'gauge_tick_labels falso: tacche senza numeri'
+  - key: t2511
+    values:
+      en: 'Room'
+      it: 'Stanza'
+  - key: t2512
+    values:
+      en: 'Power'
+      it: 'Potenza'
+  - key: t2513
+    values:
+      en: 'Oven'
+      it: 'Forno'
+  - key: t0026
+    values:
+      en: 'Gauge styles'
+      it: 'Stili del gauge'
+  - key: t2600
+    values:
+      en: 'Gauge styles (phase 3): the arc and the ring in the five states of the plan (thresholds 70 and 90, setpoint 75), and at the small sizes of the house. No drawing field is written: each one takes the value of the style. Correct if: the checks of the README («Gauges ▸ Gauge styles») are true.'
+      it: 'Stili del gauge (fase 3): l''arco e l''anello nei cinque stati del piano (soglie 70 e 90, setpoint 75), e alle misure piccole di casa. Nessun campo di disegno è scritto: ognuno prende il valore dello stile. Corretto se: i controlli del README («Gauges ▸ Gauge styles») sono veri.'
+  - key: t2601
+    values:
+      en: 'Normal 62'
+      it: 'Normale 62'
+  - key: t2602
+    values:
+      en: 'Warning 78'
+      it: 'Avviso 78'
+  - key: t2603
+    values:
+      en: 'Alarm 95'
+      it: 'Allarme 95'
+  - key: t2604
+    values:
+      en: 'Never received'
+      it: 'Mai ricevuto'
+  - key: t2605
+    values:
+      en: 'Out of the scale 120'
+      it: 'Fuori scala 120'
+  - key: t2606
+    values:
+      en: 'Arc'
+      it: 'Arco'
+  - key: t2607
+    values:
+      en: 'Ring'
+      it: 'Anello'
+  - key: t2608
+    values:
+      en: 'The small sizes of the house (0–250 W, warning at 200)'
+      it: 'Le misure piccole di casa (0–250 W, avviso a 200)'
+  - key: t2609
+    values:
+      en: 'Arc 70×85'
+      it: 'Arco 70×85'
+  - key: t2610
+    values:
+      en: 'Arc 100×100'
+      it: 'Arco 100×100'
+  - key: t2611
+    values:
+      en: 'Ring 70×70'
+      it: 'Anello 70×70'
+  - key: t2612
+    values:
+      en: 'Ring 100×100'
+      it: 'Anello 100×100'
+  - key: t2613
+    values:
+      en: 'Level'
+      it: 'Livello'
+  - key: t2614
+    values:
+      en: 'Power'
+      it: 'Potenza'
+  - key: t2615
+    values:
+      en: 'Arc 100×100, 7999 W on 0–8000'
+      it: 'Arco 100×100, 7999 W su 0–8000'
+  - key: t0027
+    values:
+      en: 'Gauge styles, light page'
+      it: 'Stili del gauge, pagina chiara'
+  - key: t2700
+    values:
+      en: 'The arc and the ring of «Gauge styles» on a light page: the track and the ticks take the light tone of the style. Correct if: the checks of the README («Gauges ▸ Gauge styles») are true.'
+      it: 'L''arco e l''anello di «Gauge styles» su una pagina chiara: il fondo scala e le tacche prendono il tono chiaro dello stile. Corretto se: i controlli del README («Gauges ▸ Gauge styles») sono veri.'
+  - key: t0028
+    values:
+      en: 'Gauge instrument'
+      it: 'Strumento del gauge'
+  - key: t2800
+    values:
+      en: 'Gauge instrument (phase 4): a dial with a bezel, the bands of the thresholds in the scale, the ticks and the numbers inside, the unit over the hub and the value in a window under it. Row 1: the five states of the plan (thresholds 70 and 90, setpoint 75). Row 2: the sizes and the options. Correct if: the checks of the README («Gauges ▸ Gauge instrument») are true.'
+      it: 'Strumento del gauge (fase 4): un quadrante con la ghiera, le bande delle soglie nella scala, le tacche e i numeri all''interno, l''unità sopra il perno e il valore in una finestrella sotto. Riga 1: i cinque stati del piano (soglie 70 e 90, setpoint 75). Riga 2: le misure e le opzioni. Corretto se: i controlli del README («Gauges ▸ Gauge instrument») sono veri.'
+  - key: t2801
+    values:
+      en: 'Instrument 200×200 on 0–120 bar'
+      it: 'Strumento 200×200 su 0–120 bar'
+  - key: t2802
+    values:
+      en: '100×100: no minor ticks, no numbers'
+      it: '100×100: senza tacche minori né numeri'
+  - key: t2803
+    values:
+      en: '100×100 on 0–250 W, warning at 200'
+      it: '100×100 su 0–250 W, avviso a 200'
+  - key: t2804
+    values:
+      en: '0–250 W: a step of 50, four minor ticks'
+      it: '0–250 W: passo 50, quattro tacche minori'
+  - key: t2805
+    values:
+      en: '0–100: a step of 20, one minor tick'
+      it: '0–100: passo 20, una tacca minore'
+  - key: t2806
+    values:
+      en: 'Mirrored (flip_h), alarm 95'
+      it: 'Specchiato (flip_h), allarme 95'
+  - key: t2807
+    values:
+      en: 'Pressure'
+      it: 'Pressione'
+  - key: t2808
+    values:
+      en: 'Sizes and options'
+      it: 'Misure e opzioni'
+  - key: t2809
+    values:
+      en: 'Out of the scale 140'
+      it: 'Fuori scala 140'
+  - key: t2810
+    values:
+      en: 'Instrument'
+      it: 'Strumento'
+  - key: t0029
+    values:
+      en: 'Gauge ISA'
+      it: 'Gauge ISA'
+  - key: t2900
+    values:
+      en: 'Gauge ISA-101 (phase 5): a thin grey track, a darker grey band for the normal range, grey ticks at the thresholds, a pointer out of the track and the value in the centre. The colour comes only in warning and in alarm. Row 1: the five states of the plan (thresholds 70 and 90, setpoint 75). Row 2: the sizes and the options. Correct if: the checks of the README («Gauges ▸ Gauge ISA») are true.'
+      it: 'Gauge ISA-101 (fase 5): un fondo scala grigio sottile, una banda grigia più scura per il campo normale, tacche grigie alle soglie, un puntatore fuori dal fondo scala e il valore al centro. Il colore arriva solo in avviso e in allarme. Riga 1: i cinque stati del piano (soglie 70 e 90, setpoint 75). Riga 2: le misure e le opzioni. Corretto se: i controlli del README («Gauges ▸ Gauge ISA») sono veri.'
+  - key: t2901
+    values:
+      en: 'ISA-101 170×140 on 0–100 %'
+      it: 'ISA-101 170×140 su 0–100 %'
+  - key: t2902
+    values:
+      en: '70×85 on 0–250 W, warning at 200'
+      it: '70×85 su 0–250 W, avviso a 200'
+  - key: t2903
+    values:
+      en: '100×100 on 0–250 W, warning at 200'
+      it: '100×100 su 0–250 W, avviso a 200'
+  - key: t2904
+    values:
+      en: 'Four thresholds: the band from 30 to 70'
+      it: 'Quattro soglie: la banda da 30 a 70'
+  - key: t2905
+    values:
+      en: 'The ISA slider, for comparison (78)'
+      it: 'Lo slider ISA, per confronto (78)'
+  - key: t0030
+    values:
+      en: 'Gauge ISA, light page'
+      it: 'Gauge ISA, pagina chiara'
+  - key: t3000
+    values:
+      en: 'The gauges of «Gauge ISA» on a light page: the track, the band, the ticks and the numbers take the light tone of the style. Correct if: the checks of the README («Gauges ▸ Gauge ISA») are true.'
+      it: 'I gauge di «Gauge ISA» su una pagina chiara: il fondo scala, la banda, le tacche e i numeri prendono il tono chiaro dello stile. Corretto se: i controlli del README («Gauges ▸ Gauge ISA») sono veri.'
+  - key: t0032
+    values:
+      en: 'Trend series menu'
+      it: 'Menù delle tracce del trend'
+  - key: t3200
+    values:
+      en: 'A legend too long for its row becomes one button, «Traces n/m», that opens the list of the traces. At full screen a marker stays when the finger lifts, and one marker shows the values. Correct if: the checks of the README («Charts ▸ Trend series menu») are true.'
+      it: 'Una legenda troppo lunga per la sua riga diventa un pulsante, «Tracce n/m», che apre l''elenco delle tracce. A tutto schermo un marker resta quando il dito si alza, e un marker mostra i valori. Corretto se: i controlli del README («Charts ▸ Trend series menu») sono veri.'
+  - key: t3201
+    values:
+      en: '13 traces: the button «Traces 13/13» in place of the legend'
+      it: '13 tracce: il pulsante «Tracce 13/13» al posto della legenda'
+  - key: t3202
+    values:
+      en: '3 traces: the legend stays a row of names'
+      it: '3 tracce: la legenda resta una riga di nomi'
+  - key: t3221
+    values:
+      en: 'Consumer line 1'
+      it: 'Linea utenza 1'
+  - key: t3222
+    values:
+      en: 'Consumer line 2'
+      it: 'Linea utenza 2'
+  - key: t3223
+    values:
+      en: 'Consumer line 3'
+      it: 'Linea utenza 3'
+  - key: t3224
+    values:
+      en: 'Consumer line 4'
+      it: 'Linea utenza 4'
+  - key: t3225
+    values:
+      en: 'Consumer line 5'
+      it: 'Linea utenza 5'
+  - key: t3226
+    values:
+      en: 'Consumer line 6'
+      it: 'Linea utenza 6'
+  - key: t3227
+    values:
+      en: 'Consumer line 7'
+      it: 'Linea utenza 7'
+  - key: t3228
+    values:
+      en: 'Consumer line 8'
+      it: 'Linea utenza 8'
+  - key: t3229
+    values:
+      en: 'Consumer line 9'
+      it: 'Linea utenza 9'
+  - key: t3230
+    values:
+      en: 'Consumer line 10'
+      it: 'Linea utenza 10'
+  - key: t3231
+    values:
+      en: 'Consumer line 11'
+      it: 'Linea utenza 11'
+  - key: t3232
+    values:
+      en: 'Consumer line 12'
+      it: 'Linea utenza 12'
+  - key: t3233
+    values:
+      en: 'Consumer line 13'
+      it: 'Linea utenza 13'
+  - key: t0033
+    values:
+      en: 'Area anchor'
+      it: 'Aggancio all''area'
+  - key: t3300
+    values:
+      en: 'When the frame changes, the IDE moves the objects of the pages that use it. Each rectangle says which edges of the free area it follows. Do the checks of the README on a copy of the project: «Adapt pages» moves the objects of every page.'
+      it: 'Quando la cornice cambia, l''IDE sposta gli oggetti delle pagine che la usano. Ogni rettangolo dice quali bordi dell''area libera segue. Fai le prove del README su una copia del progetto: «Adatta le pagine» sposta gli oggetti di tutte le pagine.'
+  - key: t3301
+    values:
+      en: 'A · no anchor: follows the top edge'
+      it: 'A · senza aggancio: segue il bordo alto'
+  - key: t3302
+    values:
+      en: 'B · bottom: follows the footer'
+      it: 'B · basso: segue il piede'
+  - key: t3303
+    values:
+      en: 'C · top and bottom: becomes longer or shorter'
+      it: 'C · alto e basso: si allunga o si accorcia'
+  - key: t3304
+    values:
+      en: 'D · bottom and right: stays in the corner'
+      it: 'D · basso e destro: resta nell''angolo'
+  - key: t3305
+    values:
+      en: 'E · four edges: fills the area'
+      it: 'E · quattro bordi: riempie l''area'
+  - key: t0034
+    values:
+      en: 'Symbol blend'
+      it: 'Dissolvenza nel simbolo'
+  - key: t3400
+    values:
+      en: 'A signal part with `blend: true` passes from one photo to the next in proportion to its input. Ranges: 0–40 night, 40–80 dawn, 80–101 day. On the web the photos mix. On the LVGL panel the change is in steps, on all three symbols (plan phase D4).'
+      it: 'Una parte segnale con `blend: true` passa da una foto alla successiva in proporzione al suo ingresso. Intervalli: 0–40 notte, 40–80 alba, 80–101 giorno. Sul web le foto si mescolano. Sul pannello LVGL il passaggio è a gradini, su tutti e tre i simboli (fase D4 del piano).'
+  - key: t3401
+    values:
+      en: 'A · blend, p34.light moves by itself (0..100 in 40 s). Correct on the web if: no jump at 40 and at 80.'
+      it: 'A · dissolvenza, p34.light si muove da solo (0..100 in 40 s). Corretto sul web se: nessun salto a 40 e a 80.'
+  - key: t3402
+    values:
+      en: 'B · the same photos without blend, the same tag. Correct if: the photo jumps at 40 and at 80.'
+      it: 'B · le stesse foto senza dissolvenza, la stessa variabile. Corretto se: la foto salta a 40 e a 80.'
+  - key: t3403
+    values:
+      en: 'C · blend, with the slider (p34.manual). Correct on the web if: at 20 night and dawn are half and half; at 40 only dawn; at 90 only day.'
+      it: 'C · dissolvenza, con il cursore (p34.manual). Corretto sul web se: a 20 notte e alba sono metà e metà; a 40 solo alba; a 90 solo giorno.'
+  - key: t3404
+    values:
+      en: 'Light {value:.0f}'
+      it: 'Luce {value:.0f}'
+  - key: t3405
+    values:
+      en: 'Light'
+      it: 'Luce'
+  - key: t0035
+    values:
+      en: Object style
+      it: Stile degli oggetti
+  - key: t0036
+    values:
+      en: Object style, light page
+      it: Stile degli oggetti, pagina chiara
+  - key: t0037
+    values:
+      en: 'Alarm inhibition'
+      it: 'Inibizione degli allarmi'
+  - key: t3700
+    values:
+      en: 'Both alarms are true above 60 and have the inhibit tag p37.inhibit. While the inhibition is on, an active alarm returns to normal with no acknowledgement, and its history row says «Suppressed». At the end, the alarm starts again from zero. p37_delayed has a delay of 20 s. Shelving (🔇 of the list, bell on the right) works in the same way, but a Supervisor or an Admin starts and ends it: the row says «Shelved».'
+      it: 'I due allarmi sono veri sopra 60 e hanno il tag di inibizione p37.inhibit. Con l''inibizione accesa, un allarme attivo torna normale senza conferma, e la sua riga di storico dice «Soppresso». Alla fine l''allarme riparte da zero. p37_delayed ha un ritardo di 20 s. La messa in silenzio (🔇 dell''elenco, campanella a destra) fa lo stesso, ma la comanda un Supervisor o un Admin: la riga dice «In silenzio».'
+  - key: t3701
+    values:
+      en: 'Level {value:.0f}'
+      it: 'Livello {value:.0f}'
+  - key: t3702
+    values:
+      en: 'Level × 3, u8: {value}'
+      it: 'Livello × 3, u8: {value}'
+  - key: t3703
+    values:
+      en: 'Inhibit'
+      it: 'Inibisci'
+  - key: t3704
+    values:
+      en: 'On = the inhibition is on (p37.inhibit true). Above 85 the value «Level × 3» saturates at 255 and is Uncertain.'
+      it: 'Acceso = l''inibizione è accesa (p37.inhibit vero). Sopra 85 il valore «Livello × 3» satura a 255 ed è Incerto.'
+  - key: t3705
+    values:
+      en: 'Active alarms of this page (p37_). 🔇 shelves an alarm for 1 minute (Supervisor or Admin).'
+      it: 'Allarmi attivi di questa pagina (p37_). 🔇 mette in silenzio un allarme per 1 minuto (Supervisor o Admin).'
+  - key: t3706
+    values:
+      en: 'History of p37_high (no delay)'
+      it: 'Storico di p37_high (senza ritardo)'
+  - key: t3707
+    values:
+      en: 'History of p37_delayed (on_delay_s 20)'
+      it: 'Storico di p37_delayed (on_delay_s 20)'
+  - key: t3710
+    values:
+      en: 'Level high'
+      it: 'Livello alto'
+  - key: t3711
+    values:
+      en: 'Level high for 20 s'
+      it: 'Livello alto da 20 s'
+  - key: t0038
+    values:
+      en: 'Expected absence'
+      it: 'Assenza prevista'
+  - key: t3800
+    values:
+      en: 'Two Modbus TCP sources ask 127.0.0.1 port 1, where no server listens: the devices never answer. At rest a silence is not an error: no warning in the log, and the tags are Uncertain, not Bad. Correct if: the checks in the README of the template («Communication ▸ Expected absence») are true.'
+      it: 'Due sorgenti Modbus TCP interrogano 127.0.0.1 porta 1, dove non ascolta nessun server: i dispositivi non rispondono mai. A riposo un silenzio non è un errore: nessun avviso nel registro, e i tag sono Incerti, non Bad. Corretto se: le prove del README del template («Communication ▸ Expected absence») sono vere.'
+  - key: t3801
+    values:
+      en: 'Source absent: at rest while p38.rest is true. The script p38_sim makes it true for 30 s and false for 30 s.'
+      it: 'Sorgente absent: a riposo mentre p38.rest è vero. Lo script p38_sim lo tiene vero per 30 s e falso per 30 s.'
+  - key: t3802
+    values:
+      en: 'Next change of p38.rest in {value:.0f} s'
+      it: 'Prossimo cambio di p38.rest fra {value:.0f} s'
+  - key: t3803
+    values:
+      en: 'p38.rest: the condition (on = at rest)'
+      it: 'p38.rest: la condizione (acceso = a riposo)'
+  - key: t3804
+    values:
+      en: 'absent.expected_absence: the source is at rest'
+      it: 'absent.expected_absence: la sorgente è a riposo'
+  - key: t3805
+    values:
+      en: 'absent.disponibile: always off, also at rest (it tells the truth)'
+      it: 'absent.disponibile: sempre spento, anche a riposo (dice la verità)'
+  - key: t3806
+    values:
+      en: 'Quality of p38.value: {value}'
+      it: 'Qualità di p38.value: {value}'
+  - key: t3807
+    values:
+      en: 'Source absent_always: at rest always. Its condition is p38.always_true, a constant true tag.'
+      it: 'Sorgente absent_always: sempre a riposo. La sua condizione è p38.always_true, un tag costante vero.'
+  - key: t3808
+    values:
+      en: 'p38.always_true: always on'
+      it: 'p38.always_true: sempre acceso'
+  - key: t3809
+    values:
+      en: 'absent_always.expected_absence: always on'
+      it: 'absent_always.expected_absence: sempre acceso'
+  - key: t3810
+    values:
+      en: 'absent_always.disponibile: always off'
+      it: 'absent_always.disponibile: sempre spento'
+  - key: t3811
+    values:
+      en: 'Quality of p38.always_value: {value}'
+      it: 'Qualità di p38.always_value: {value}'
+  - key: t3812
+    values:
+      en: 'Active alarms of this page (p38_): p38_comm watches absent.disponibile, inhibited by absent.expected_absence, no delay'
+      it: 'Allarmi attivi di questa pagina (p38_): p38_comm guarda absent.disponibile, inibito da absent.expected_absence, senza ritardo'
+  - key: t3813
+    values:
+      en: 'History of p38_comm'
+      it: 'Storico di p38_comm'
+  - key: t3814
+    values:
+      en: 'The source absent does not answer'
+      it: 'La sorgente absent non risponde'
+  - key: t0039
+    values:
+      en: 'Remote link'
+      it: 'Link remoto'
+  - key: t3900
+    values:
+      en: 'The link of the remote screen opens this page: https://<gateway>/open/<panel>#pagina=v_p39, or https://<panel>:7443/#pagina=v_p39 in the panel''s network. From outside the panel''s networks the viewer asks for a login first.'
+      it: 'Il link dello schermo remoto apre questa pagina: https://<gateway>/open/<pannello>#pagina=v_p39, o https://<pannello>:7443/#pagina=v_p39 nella rete del pannello. Da fuori le reti del pannello il viewer chiede prima il login.'
+  - key: t3901
+    values:
+      en: 'Signed in as: {{user.name}}'
+      it: 'Utente: {{user.name}}'
+  - key: t3902
+    values:
+      en: 'Role: {{user.role}}'
+      it: 'Ruolo: {{user.role}}'
+  - key: t3903
+    values:
+      en: 'Empty = anonymous Viewer, only in the panel''s network. A cloud user is cloud:<email>: Administrator of the company = Admin, Developer = Operator. A panel user from outside needs «Remote access».'
+      it: 'Vuoto = Viewer anonimo, solo nella rete del pannello. Un utente cloud è cloud:<email>: Amministratore dell''azienda = Admin, Sviluppatore = Operator. Un utente del pannello da fuori vuole «Accesso remoto».'
+  - key: t3904
+    values:
+      en: 'Pump'
+      it: 'Pompa'
+  - key: t3905
+    values:
+      en: 'p39.pump, the default threshold: Operator. Correct if: an Operator, an Admin and a cloud Developer write it. A Viewer does not.'
+      it: 'p39.pump, la soglia predefinita: Operator. Corretto se: lo scrivono un Operator, un Admin e uno Sviluppatore del cloud. Un Viewer no.'
+  - key: t3906
+    values:
+      en: 'Oven'
+      it: 'Forno'
+  - key: t3907
+    values:
+      en: 'p39.oven, threshold Admin. Correct if: an Admin and a cloud Administrator write it. An Operator and a cloud Developer do not.'
+      it: 'p39.oven, soglia Admin. Corretto se: lo scrivono un Admin e un Amministratore del cloud. Un Operator e uno Sviluppatore del cloud no.'
+  - key: t3908
+    values:
+      en: 'Critical'
+      it: 'Critico'
+  - key: t3909
+    values:
+      en: 'p39.critical, critical with a reason. Correct if: a panel user gives the password and the reason. A cloud user gives the confirmation and the reason, with no password. The audit has the reason.'
+      it: 'p39.critical, critico con il motivo. Corretto se: un utente del pannello dà la password e il motivo. Un utente cloud dà la conferma e il motivo, senza password. L''audit ha il motivo.'
+  - key: t3910
+    values:
+      en: 'From outside (a phone on mobile data): no value shows before the login. A user without «Remote access» is refused with «This user has no remote access…». In the panel''s network the page opens anonymous, as before.'
+      it: 'Da fuori (un telefono con i dati mobili): nessun valore si vede prima del login. Un utente senza «Accesso remoto» è rifiutato con «Questo utente non ha l''accesso remoto…». Nella rete del pannello la pagina si apre anonima, come prima.'
+  - key: t3911
+    values:
+      en: '«Copia link» / «Copy link» in the IDE, with this page open, copies the link with #pagina=v_p39 and shows its QR. The link has no secret: who opens it must sign in.'
+      it: '«Copia link» nell''IDE, con questa pagina aperta, copia il link con #pagina=v_p39 e mostra il suo QR. Il link non ha segreti: chi lo apre deve fare il login.'
+  - key: t3500
+    values:
+      en: 'Each object leaves the fields of the style empty, so it follows the project style: Configuration → Project → Style → Objects. Without a style the page is «classic». The pairs of the style follow the tone of the page: «Object style» is dark, «Object style, light page» is light.'
+      it: 'Ogni oggetto lascia vuoti i campi dello stile, quindi segue lo stile di progetto: Configurazione → Progetto → Stile → Oggetti. Senza stile la pagina è «classic». Le coppie dello stile seguono il tono della pagina: «Stile degli oggetti» è scura, «Stile degli oggetti, pagina chiara» è chiara.'
+  - key: t3501
+    values:
+      en: button
+      it: button
+  - key: t3502
+    values:
+      en: navbutton
+      it: navbutton
+  - key: t3503
+    values:
+      en: checkbox
+      it: checkbox
+  - key: t3504
+    values:
+      en: radio
+      it: radio
+  - key: t3505
+    values:
+      en: setpoint
+      it: setpoint
+  - key: t3506
+    values:
+      en: lang_selector
+      it: lang_selector
+  - key: t3507
+    values:
+      en: lang_button
+      it: lang_button
+  - key: t3508
+    values:
+      en: page_navigator
+      it: page_navigator
+  - key: t3509
+    values:
+      en: led
+      it: led
+  - key: t3510
+    values:
+      en: state_lamp
+      it: state_lamp
+  - key: t3511
+    values:
+      en: text_list
+      it: text_list
+  - key: t3512
+    values:
+      en: progress_bar
+      it: progress_bar
+  - key: t3513
+    values:
+      en: kpi_tile
+      it: kpi_tile
+  - key: t3514
+    values:
+      en: clock
+      it: clock
+  - key: t3515
+    values:
+      en: sparkline
+      it: sparkline
+  - key: t3516
+    values:
+      en: gauge
+      it: gauge
+  - key: t3517
+    values:
+      en: slider
+      it: slider
+  - key: t3518
+    values:
+      en: trend
+      it: trend
+  - key: t3519
+    values:
+      en: bar_chart
+      it: bar_chart
+  - key: t3520
+    values:
+      en: pie_chart
+      it: pie_chart
+  - key: t3521
+    values:
+      en: xy_plot
+      it: xy_plot
+  - key: t3522
+    values:
+      en: table
+      it: table
+  - key: t3523
+    values:
+      en: data_log
+      it: data_log
+  - key: t3524
+    values:
+      en: recipe_panel
+      it: recipe_panel
+  - key: t3525
+    values:
+      en: alarm_viewer
+      it: alarm_viewer
+  - key: t3526
+    values:
+      en: alarm_history
+      it: alarm_history
+  - key: t3527
+    values:
+      en: alarm_bell
+      it: alarm_bell
+  - key: t3528
+    values:
+      en: grid
+      it: grid
+  - key: t3529
+    values:
+      en: rect
+      it: rect
+  - key: t3530
+    values:
+      en: ellipse
+      it: ellipse
+  - key: t3531
+    values:
+      en: polygon
+      it: polygon
+  - key: t3532
+    values:
+      en: polyline
+      it: polyline
+  - key: t3533
+    values:
+      en: line
+      it: line
+  - key: t3534
+    values:
+      en: pipe
+      it: pipe
+  - key: t3540
+    values:
+      en: 'B · the same types, with one field set by hand (in the caption). Correct if: that field does not change when the style changes; the other fields follow the style.'
+      it: 'B · gli stessi tipi, con un campo scritto a mano (nella didascalia). Corretto se: quel campo non cambia quando cambia lo stile; gli altri campi seguono lo stile.'
+  - key: t3541
+    values:
+      en: 'button · fill #b91c1c'
+      it: 'button · fill #b91c1c'
+  - key: t3542
+    values:
+      en: 'led · on #a855f7, off #3b0764'
+      it: 'led · on #a855f7, off #3b0764'
+  - key: t3543
+    values:
+      en: 'rect · fill #f97316, stroke #fde68a'
+      it: 'rect · fill #f97316, stroke #fde68a'
+  - key: t3544
+    values:
+      en: 'progress_bar · fill #ec4899'
+      it: 'progress_bar · fill #ec4899'
+  - key: t3545
+    values:
+      en: 'kpi_tile · bg_color #7c2d12'
+      it: 'kpi_tile · bg_color #7c2d12'
+  - key: t3546
+    values:
+      en: gauge · gauge_style ring
+      it: gauge · gauge_style ring
+  - key: t3547
+    values:
+      en: pipe · pipe_style inox
+      it: pipe · pipe_style inox
+  - key: t3550
+    values:
+      en: Start
+      it: Avvia
+  - key: t3551
+    values:
+      en: Light page
+      it: Pagina chiara
+  - key: t3552
+    values:
+      en: Dark page
+      it: Pagina scura
+  - key: t3553
+    values:
+      en: Enable
+      it: Abilita
+  - key: t3554
+    values:
+      en: Local
+      it: Locale
+  - key: t3555
+    values:
+      en: Remote
+      it: Remoto
+  - key: t3556
+    values:
+      en: Setpoint
+      it: Setpoint
+  - key: t3557
+    values:
+      en: Level
+      it: Livello
+  - key: t3558
+    values:
+      en: Flow
+      it: Portata
+  - key: t3559
+    values:
+      en: Stop
+      it: Fermo
+  - key: t3560
+    values:
+      en: Run
+      it: Marcia
+  - key: t3561
+    values:
+      en: Unknown
+      it: Sconosciuto
+  - key: t0031
+    values:
+      en: 'Gauge presets'
+      it: 'Preset del gauge'
+  - key: t3100
+    values:
+      en: 'The presets of the gauge: the menu «Preset» (the form) and, beside it, the menu «Accent» (the colour of the value arc), at the top of «Style» in the IDE. A preset is not saved in the project. Rows 1 and 2: the 18 forms at 62 (thresholds 70 and 90, setpoint 75). Row 3: the 7 accents. Row 4: the font of the gauge. Correct if: the checks of the README («Gauges ▸ Gauge presets») are true.'
+      it: 'I preset del gauge: il menù «Preset» (la forma) e, accanto, il menù «Accento» (il colore dell''arco del valore), in cima a «Stile» nell''IDE. Un preset non si salva nel progetto. Righe 1 e 2: le 18 forme a 62 (soglie 70 e 90, setpoint 75). Riga 3: i 7 accenti. Riga 4: il font del gauge. Corretto se: i controlli del README («Gauges ▸ Gauge presets») sono veri.'
+  - key: t3101
+    values:
+      en: 'Rows 1 and 2: the 18 forms (the label is the name of the form)'
+      it: 'Righe 1 e 2: le 18 forme (l''etichetta è il nome della forma)'
+  - key: t3102
+    values:
+      en: 'Row 3: «Modern arc» with the 7 accents'
+      it: 'Riga 3: «Arco moderno» con i 7 accenti'
+  - key: t3103
+    values:
+      en: 'Row 4: the font of the gauge (font_family), on the style «Classic»'
+      it: 'Riga 4: il font del gauge (font_family), sullo stile «Classico»'
+  - key: t3120
+    values:
+      en: 'Classic'
+      it: 'Classico'
+  - key: t3121
+    values:
+      en: 'Tapered classic'
+      it: 'Classico affusolato'
+  - key: t3122
+    values:
+      en: 'Dashboard'
+      it: 'Cruscotto'
+  - key: t3123
+    values:
+      en: 'Half circle with needle'
+      it: 'Semicerchio con lancetta'
+  - key: t3124
+    values:
+      en: 'Modern arc'
+      it: 'Arco moderno'
+  - key: t3125
+    values:
+      en: 'Arc with needle'
+      it: 'Arco con lancetta'
+  - key: t3126
+    values:
+      en: 'Thick arc'
+      it: 'Arco spesso'
+  - key: t3127
+    values:
+      en: 'Thin arc'
+      it: 'Arco sottile'
+  - key: t3128
+    values:
+      en: 'Half circle'
+      it: 'Semicerchio'
+  - key: t3129
+    values:
+      en: 'Quarter circle'
+      it: 'Quarto di cerchio'
+  - key: t3130
+    values:
+      en: 'Quiet ring'
+      it: 'Anello sobrio'
+  - key: t3131
+    values:
+      en: 'Digital ring'
+      it: 'Anello digitale'
+  - key: t3132
+    values:
+      en: 'KPI ring'
+      it: 'Anello KPI'
+  - key: t3133
+    values:
+      en: 'Pressure gauge'
+      it: 'Manometro'
+  - key: t3134
+    values:
+      en: 'Dark instrument'
+      it: 'Strumento scuro'
+  - key: t3135
+    values:
+      en: 'Light instrument'
+      it: 'Strumento chiaro'
+  - key: t3136
+    values:
+      en: 'Speedometer'
+      it: 'Tachimetro'
+  - key: t3137
+    values:
+      en: 'ISA-101'
+      it: 'ISA-101'
+  - key: t3140
+    values:
+      en: 'Green'
+      it: 'Verde'
+  - key: t3141
+    values:
+      en: 'Blue'
+      it: 'Blu'
+  - key: t3142
+    values:
+      en: 'Cyan'
+      it: 'Ciano'
+  - key: t3143
+    values:
+      en: 'Teal'
+      it: 'Verde acqua'
+  - key: t3144
+    values:
+      en: 'Indigo'
+      it: 'Indaco'
+  - key: t3145
+    values:
+      en: 'Violet'
+      it: 'Viola'
+  - key: t3146
+    values:
+      en: 'Slate'
+      it: 'Ardesia'
+  - key: t3110
+    values:
+      en: 'Mono, warning 78'
+      it: 'Mono, avviso 78'
+  - key: t3111
+    values:
+      en: 'Serif, alarm 95'
+      it: 'Serif, allarme 95'
+  - key: t0016
+    values:
+      en: 'Trend markers'
+      it: 'Marker del trend'
+  - key: t1600
+    values:
+      en: 'The measure markers of the expanded view (web; the LVGL panel comes in phase T5). Wait 12 minutes for the history. Open ⤢, tap the plot two times, then read the table under the chart. Correct if: the checks in the README of the template («Charts ▸ Trend markers») are true.'
+      it: 'I marker di misura della vista estesa (web; il pannello LVGL arriva con la fase T5). Aspetta 12 minuti per lo storico. Apri ⤢, tocca il grafico due volte, poi leggi la tabella sotto il grafico. Corretto se: i controlli nel README del template («Charts ▸ Trend markers») sono veri.'
+  - key: t1601
+    values:
+      en: 'Power'
+      it: 'Potenza'
+  - key: t1602
+    values:
+      en: 'Pump'
+      it: 'Pompa'
+  - key: t1603
+    values:
+      en: 'Flow'
+      it: 'Portata'
+  - key: t1604
+    values:
+      en: 'Power: always 1200 W. Pump: on for 5 min, off for 5 min. Flow: from 0 to 12 m³/h and back every 10 min. Two markers 10 min apart give: Power 200 Wh; Pump 5m (50 %) and 2 switches; Flow about 1.0 m³, with a mean of about 6.0 m³/h. A third marker removes the oldest only past 3 markers.'
+      it: 'Potenza: sempre 1200 W. Pompa: accesa 5 min, spenta 5 min. Portata: da 0 a 12 m³/h e ritorno ogni 10 min. Due marker a 10 min di distanza danno: Potenza 200 Wh; Pompa 5m (50 %) e 2 commutazioni; Portata circa 1.0 m³, con una media di circa 6.0 m³/h. Il marker più vecchio sparisce solo oltre i 3 marker.'
+  - key: t1200
+    values:
+      en: 'The HTTP probe (source probe, kind http_probe) asks two targets every 500 ms. Only an answer 200 is online. A: the panel itself (url). B: the address in a tag (url_tag), enabled by a tag (enabled_tag); the script p12_probe_sim changes the two tags every 10 s. Correct if: the checks in the README of the template («Communication ▸ HTTP probe») are true.'
+      it: 'La sonda HTTP (sorgente probe, tipo http_probe) interroga due destinazioni ogni 500 ms. Solo una risposta 200 è online. A: il pannello stesso (url). B: l''indirizzo in un tag (url_tag), abilitato da un tag (enabled_tag); lo script p12_probe_sim cambia i due tag ogni 10 s. Corretto se: i controlli nel README del template («Communication ▸ HTTP probe») sono veri.'
+  - key: t1201
+    values:
+      en: 'A: the panel itself, https://127.0.0.1:7443/health'
+      it: 'A: il pannello stesso, https://127.0.0.1:7443/health'
+  - key: t1202
+    values:
+      en: 'HTTP status: {value:.0f}'
+      it: 'Stato HTTP: {value:.0f}'
+  - key: t1203
+    values:
+      en: 'Response time: {value:.0f} ms'
+      it: 'Tempo di risposta: {value:.0f} ms'
+  - key: t1204
+    values:
+      en: 'Last 200: {value:datetime}'
+      it: 'Ultimo 200: {value:datetime}'
+  - key: t1205
+    values:
+      en: 'B: the address from p12.b_url, enabled by p12.b_on'
+      it: 'B: l''indirizzo da p12.b_url, abilitata da p12.b_on'
+  - key: t1206
+    values:
+      en: 'Step {value:.0f} of 0-2 (10 s each)'
+      it: 'Passo {value:.0f} di 0-2 (10 s ciascuno)'
+  - key: t1207
+    values:
+      en: 'URL: {value}'
+      it: 'URL: {value}'
+  - key: t1208
+    values:
+      en: 'Enabled (p12.b_on)'
+      it: 'Abilitata (p12.b_on)'
+  - key: t1209
+    values:
+      en: 'Seconds since the last 200: {value:.0f}'
+      it: 'Secondi dall''ultimo 200: {value:.0f}'
+  - key: t1210
+    values:
+      en: 'Quality of p12.b_status: {value}'
+      it: 'Qualità di p12.b_status: {value}'
+  - key: t1211
+    values:
+      en: 'Online (answer 200)'
+      it: 'Online (risposta 200)'
+  - key: t0013
+    values:
+      en: 'SSH command'
+      it: 'Comando SSH'
+  - key: t1300
+    values:
+      en: 'The SSH command (source ssh, kind ssh_exec) runs «true» on three targets when p13.run becomes true. The source has port 1 and no password, so no target can succeed: the page shows why each one fails. Correct if: the checks in the README of the template («Communication ▸ SSH command») are true.'
+      it: 'Il comando SSH (sorgente ssh, tipo ssh_exec) lancia «true» su tre destinazioni quando p13.run diventa vero. La sorgente ha la porta 1 e nessuna password, quindi nessuna destinazione può riuscire: la pagina mostra perché ognuna fallisce. Corretto se: i controlli nel README del template («Communication ▸ SSH command») sono veri.'
+  - key: t1301
+    values:
+      en: 'Run the command'
+      it: 'Lancia il comando'
+  - key: t1302
+    values:
+      en: 'Running (p13.run)'
+      it: 'In corso (p13.run)'
+  - key: t1303
+    values:
+      en: 'Target C on / off'
+      it: 'Destinazione C sì / no'
+  - key: t1304
+    values:
+      en: 'A, 127.0.0.1: {value}'
+      it: 'A, 127.0.0.1: {value}'
+  - key: t1305
+    values:
+      en: 'B, «bad host»: {value}'
+      it: 'B, «bad host»: {value}'
+  - key: t1306
+    values:
+      en: 'C, enabled by p13.c_on: {value}'
+      it: 'C, abilitata da p13.c_on: {value}'
+  - key: t1307
+    values:
+      en: 'Green LED = exit 0. The text is the reason of the last failure, empty after a success. With a real device (a copy of the project, port 22, a password), A shows a green LED and an empty text.'
+      it: 'LED verde = exit 0. Il testo è il motivo dell''ultimo errore, vuoto dopo un successo. Con un dispositivo vero (una copia del progetto, porta 22, una password), A mostra il LED verde e il testo vuoto.'
+tags:
+- id: p1.flow
+  description: 'Moves by itself: -1 / +1 every 4 s (direction of the flow)'
+  data_type: float
+  generator:
+    shape: square
+    period_ms: 8000
+    min: -1.0
+    max: 1.0
+    enabled: true
+- id: p2.motion
+  description: 'Moves by itself: ramp 0..100 in 20 s (motion path of o_motion)'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: ramp
+    period_ms: 20000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p2.level
+  description: 'Moves by itself: tank level 10..90 % in 60 s'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 10.0
+    max: 90.0
+    enabled: true
+- id: p3.flow
+  description: 'Moves by itself: 0..48.5 l/min in 30 s. Labels without a format show 1 decimal and l/min.'
+  data_type: float
+  unit: l/min
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 30000
+    min: 0.0
+    max: 48.5
+    enabled: true
+- id: p3.flow2
+  description: 'Moves by itself: 0..30 l/min in 15 s. Only the zoom copy of the faceplate p3_line reads it.'
+  data_type: float
+  unit: l/min
+  decimals: 1
+  generator:
+    shape: ramp
+    period_ms: 15000
+    min: 0.0
+    max: 30.0
+    enabled: true
+- id: p3.pressure
+  description: 'Moves by itself: 0.5..6 bar in 20 s. Labels without a format show 2 decimals and bar.'
+  data_type: float
+  unit: bar
+  decimals: 2
+  generator:
+    shape: ramp
+    period_ms: 20000
+    min: 0.5
+    max: 6.0
+    enabled: true
+- id: p3.temp
+  description: 'Moves by itself: 12..88 °C in 60 s. Labels without a format show 0 decimals and °C.'
+  data_type: float
+  unit: °C
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 12.0
+    max: 88.0
+    enabled: true
+- id: p3.mode
+  description: 'Moves by itself: 0 and 2 every 4 s. 0 has a name (STOP), 2 has none: the label shows the number.'
+  data_type: int
+  value_labels:
+    0: STOP
+    1: MAN
+  generator:
+    shape: square
+    period_ms: 8000
+    min: 0.0
+    max: 2.0
+    enabled: true
+- id: p3_meter1
+  description: 'An instance of p3_meter: the leaf p3_meter1.power takes unit and decimals from the member.'
+  type_ref: p3_meter
+- id: p4.lift
+  description: 'Moves by itself: 0..100 and back in 20 s. Moves the block p4_mover up and down (binding on y), and with it
+    the pipe p4_main_c and its chain of branches.'
+  data_type: float
+  unit: '%'
+  generator:
+    shape: triangle
+    period_ms: 20000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p4.slide
+  description: 'Moves by itself: 0..100 and back in 16 s. Moves the ball p4_ball on its motion_path (motion_tag), and with
+    it the pipe p4_main_m and its branch.'
+  data_type: float
+  unit: '%'
+  generator:
+    shape: triangle
+    period_ms: 16000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p5.counter
+  description: Step counter of the script p5_pumps_sim, one step per second
+  data_type: int
+- id: p5.init
+  description: Set by the script p5_pumps_sim after the first step (start values written)
+  data_type: bool
+- id: p5.level
+  description: Flat tag with unit and decimals, for the raw/formatted toggle
+  data_type: float
+  unit: '%'
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+- id: p5_pump1
+  description: Pump 1, history on with two exceptions, command open, setpoint closed
+  type_ref: p5_pump
+  history: true
+  member_history:
+    pressure: false
+    motor.temp: true
+  member_write_roles:
+    command: Viewer
+    setpoint: Admin
+- id: p5_pump2
+  description: Pump 2, history off with two leaves on, command at Operator
+  type_ref: p5_pump
+  history: false
+  member_history:
+    flow: true
+    valve[1]: true
+- id: p5_pump3
+  description: Pump 3, the rules of the type; the root asks Supervisor
+  type_ref: p5_pump
+  history: true
+  write_min_role: Supervisor
+- id: p34.light
+  description: 'Moves by itself: 0..100 in 40 s. The light of the sky symbols A and B of v_p34.'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 40000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p34.manual
+  description: 'Written by the slider of v_p34: the light of the sky symbol C.'
+  data_type: float
+  decimals: 0
+  write_min_role: Viewer
+- id: p37.level
+  description: 'Moves by itself: a ramp 0..100 in 180 s. Above 60 the alarms p37_high and p37_delayed are true (page v_p37).'
+  data_type: float
+  decimals: 0
+  history: true
+  generator:
+    shape: ramp
+    period_ms: 180000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p37.inhibit
+  description: 'The inhibit tag of the alarms of v_p37. The button «Inhibit» of the page writes it.'
+  data_type: bool
+  write_min_role: Viewer
+- id: p37.level_copy
+  description: 'Derived: the same value as p37.level, for the alarm p37_delayed (one alarm per tag, page v_p37).'
+  data_type: float
+  decimals: 0
+  expression: tags['p37.level']
+- id: p37.level_u8
+  description: 'Derived: p37.level × 3 as u8. Above 85 it saturates at 255 and is Uncertain (page v_p37, the MQTT check of the README).'
+  data_type: u8
+  expression: tags['p37.level'] * 3
+- id: p38.rest
+  description: 'The condition of the expected absence of the source absent: true = at rest. The script p38_sim makes it true for 30 s and false for 30 s (page v_p38).'
+  data_type: bool
+- id: p38.left_s
+  description: 'Seconds to the next change of p38.rest (script p38_sim, page v_p38).'
+  data_type: i64
+  unit: s
+- id: p38.always_true
+  description: 'Derived: a constant true. The condition of the source absent_always, which is at rest always (page v_p38).'
+  data_type: bool
+  expression: 'True'
+- id: p38.value
+  description: 'Source absent, holding register 0: never read, no server at 127.0.0.1 port 1 (page v_p38).'
+  data_type: u16
+- id: p38.always_value
+  description: 'Source absent_always, holding register 0: never read, no server at 127.0.0.1 port 1 (page v_p38).'
+  data_type: u16
+- id: p38.value_quality
+  description: 'The quality of p38.value, from tags.quality (script p38_sim, page v_p38).'
+  data_type: string
+- id: p38.always_quality
+  description: 'The quality of p38.always_value, from tags.quality (script p38_sim, page v_p38).'
+  data_type: string
+- id: absent.disponibile
+  description: 'Written by the runtime: the source absent has a device that answers. Always false here (page v_p38).'
+  data_type: bool
+- id: absent.expected_absence
+  description: 'Written by the runtime: the source absent is at rest (its expected absence holds). The inhibit tag of p38_comm (page v_p38).'
+  data_type: bool
+- id: absent_always.disponibile
+  description: 'Written by the runtime: the source absent_always has a device that answers. Always false here (page v_p38).'
+  data_type: bool
+- id: absent_always.expected_absence
+  description: 'Written by the runtime: the source absent_always is at rest. Always true here (page v_p38).'
+  data_type: bool
+- id: p35.level
+  description: 'Moves by itself: 0..100 in 30 s. The value of the objects of v_p35 and v_p36 (object style).'
+  data_type: float
+  decimals: 0
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 30000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p35.flow
+  description: 'Moves by itself: 10..90 in 50 s. The second series of the charts of v_p35 and v_p36.'
+  data_type: float
+  decimals: 0
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 50000
+    min: 10.0
+    max: 90.0
+    enabled: true
+- id: p35.run
+  description: 'Moves by itself: 0 and 1 every 3 s. The leds of v_p35 and v_p36, on and off.'
+  data_type: int
+  generator:
+    shape: square
+    period_ms: 6000
+    min: 0.0
+    max: 1.0
+    enabled: true
+- id: p35.mode
+  description: 'Moves by itself: 0 and 2 every 4 s. The state lamp and the text list of v_p35 and v_p36.'
+  data_type: int
+  generator:
+    shape: square
+    period_ms: 8000
+    min: 0.0
+    max: 2.0
+    enabled: true
+- id: p35.cmd
+  description: 'Written by the button and the checkbox of v_p35 and v_p36.'
+  data_type: bool
+  write_min_role: Viewer
+- id: p35.select
+  description: 'Written by the radio of v_p35 and v_p36: 0 local, 1 remote.'
+  data_type: int
+  write_min_role: Viewer
+- id: p35.sp
+  description: 'Written by the setpoint and the sliders of v_p35 and v_p36.'
+  data_type: float
+  decimals: 0
+  write_min_role: Viewer
+- id: p6.counter
+  description: Step of the script p6_sim, one per second.
+  data_type: int
+- id: p6.init
+  description: 'True after the first step of p6_sim: the start values are written once.'
+  data_type: bool
+- id: p6.running
+  description: 'Written by p6_sim: true for 5 s, false for 5 s. The input «running» of the display.'
+  data_type: bool
+- id: p6.pressure
+  description: 'Moves by itself: 0..8 bar in 30 s. The display writes it with 1 decimal.'
+  data_type: float
+  unit: bar
+  decimals: 2
+  generator:
+    shape: triangle
+    period_ms: 30000
+    min: 0.0
+    max: 8.0
+    enabled: true
+- id: p6.wave
+  description: 'Moves by itself: 0..100 in 20 s. Moves the pump and the gate and the level of the animated symbol.'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 20000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p6.screen
+  description: 'The screen of the photo symbol: written by the checkbox «Screen on».'
+  data_type: bool
+  write_min_role: Viewer
+- id: p6.fx_fire
+  description: 'Written by p6_sim: true for 8 s, false for 8 s. Flame and smoke of the effects symbol.'
+  data_type: bool
+- id: p6.fx_pump
+  description: 'Written by p6_sim: true for 5 s, false for 5 s. Glow and bubbles of the effects symbol.'
+  data_type: bool
+- id: p6.step
+  description: 'Written by p6_sim: 0..9, one step per second. The signal of the animated symbol.'
+  data_type: int
+- id: p6.make_bad
+  description: 'Written by the button «Make Bad / Good»: true makes p6.calc divide by zero.'
+  data_type: bool
+  write_min_role: Viewer
+- id: p6.calc
+  description: 'Computed: p6.fast divided by 1, or by 0 while p6.make_bad is true. A division by zero makes it Bad with the
+    last value.'
+  data_type: float
+  unit: l/min
+  decimals: 2
+  expression: round(tags['p6.fast'] / (0 if tags['p6.make_bad'] else 1), 2)
+- id: fn.runs
+  description: 'Written by the function v_fn_bump: how many times the «Test functions» button ran it (v_p6, block G).'
+  data_type: float
+  decimals: 0
+- id: p6.fast
+  description: 'Moves by itself: 0..50 in 120 s, with history. Trend, weighted mean and popup.'
+  data_type: float
+  unit: l/min
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 0.0
+    max: 50.0
+    enabled: true
+- id: p6.slow
+  description: 'Changes only with the buttons «+10 slow» (up to 100) and «Slow to 0»: history on change, so one value can
+    stay for hours. Stale mark, time-weighted mean and increment.'
+  data_type: float
+  unit: l/min
+  decimals: 1
+  history: true
+  range_lo: 0.0
+  range_hi: 100.0
+  write_min_role: Viewer
+- id: p6.still
+  description: 'Written once by p6_sim (42.0) and never again, with history: the mini trend stays in the middle.'
+  data_type: float
+  decimals: 1
+  history: true
+- id: p6.peak
+  description: 'Written by p6_sim: 20..26, with a peak of 80 every 30 s. History on: the mini trend must keep the peaks.'
+  data_type: float
+  decimals: 0
+  history: true
+- id: p6.sp
+  description: Setpoint, bar, 3..10. Written once by p6_sim (5.0), then only by the setpoints.
+  data_type: float
+  unit: bar
+  decimals: 1
+  write_min_role: Viewer
+- id: p6.sp_never
+  description: 'Setpoint that nothing writes: seeded 0.0, Uncertain, ts 0 (never received). The row must show «—» and an empty
+    field.'
+  data_type: float
+  unit: bar
+  decimals: 1
+  write_min_role: Viewer
+- id: p6.pulse
+  description: 'Written by the critical momentary button: true while pressed, false on release.'
+  data_type: bool
+  write_min_role: Viewer
+- id: p9.winter
+  description: 'Written by p9_time_sim: 2026-01-15 12:00:00 UTC in ms (page v_p9).'
+  data_type: float
+  decimals: 0
+- id: p9.summer
+  description: 'Written by p9_time_sim: 2026-07-15 12:00:00 UTC in ms (page v_p9).'
+  data_type: float
+  decimals: 0
+- id: p9.wave
+  description: 'Moves by itself: 0..100 in 120 s, with history. Table and trend of v_p9.'
+  data_type: float
+  decimals: 0
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p10.base
+  description: 'Moves by itself: 0..10 in 20 s. p10.ok reads it with tags.get (page v_p10).'
+  data_type: float
+  decimals: 1
+  generator:
+    shape: ramp
+    period_ms: 20000
+    min: 0.0
+    max: 10.0
+    enabled: true
+- id: p10.persistent_count
+  description: 'Persistent: goes up by 1 every 5 s (script p10_persistent_count). After a restart of the runtime it goes on from its last value (page v_p10, block B).'
+  data_type: float
+  decimals: 0
+  persistent: true
+- id: p10.heater_w
+  description: 'Energy, block C of v_p10: a heater, 0..2000 W in 10 min (power, integrated in time).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 600000
+    min: 0.0
+    max: 2000.0
+    enabled: true
+- id: p10.lamp_kwh
+  description: 'Energy, block C of v_p10: a lamp with a cumulative counter that starts again every 5 min (the reset of a counter).'
+  data_type: float
+  unit: kWh
+  decimals: 3
+  generator:
+    shape: ramp
+    period_ms: 300000
+    min: 0.0
+    max: 0.05
+    enabled: true
+- id: p10.house_w
+  description: 'Energy, block C of v_p10: the power of the whole house, 2500..3000 W.'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 2500.0
+    max: 3000.0
+    enabled: true
+- id: p11.grid_w
+  description: 'Energy, v_p11: the power of the grid, -1500..3000 W in 3 min (+ import, - export).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 180000
+    min: -1500.0
+    max: 3000.0
+- id: p11.pv_w
+  description: 'Energy, v_p11: the power of the PV, 0..2500 W in 4 min.'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 240000
+    min: 0.0
+    max: 2500.0
+- id: p11.battery_w
+  description: 'Energy, v_p11: the power of the battery, -1000..1000 W in 150 s (+ charge, - discharge).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 150000
+    min: -1000.0
+    max: 1000.0
+- id: p10.ok
+  description: 'Computed: two times p10.base, read with tags.get. Good.'
+  data_type: float
+  decimals: 1
+  expression: round(tags.get('p10.base', 0) * 2, 2)
+- id: p10.missing_get
+  description: 'Computed, WANTED Bad: it reads p10.no_such_tag with tags.get, and that tag does not exist (page v_p10).'
+  data_type: float
+  decimals: 1
+  expression: tags.get('p10.no_such_tag', 0) + 1
+- id: p10.missing_index
+  description: 'Computed, WANTED Bad: it reads p10.no_such_tag_2 with tags[...], and that tag does not exist (page v_p10).'
+  data_type: float
+  decimals: 1
+  expression: tags['p10.no_such_tag_2'] * 2
+- id: p12.a_online
+  description: 'HTTP probe, target A (the panel itself): true while it answers 200 (page v_p12).'
+  data_type: bool
+- id: p12.a_last_ok
+  description: 'HTTP probe, target A: the time of the last answer 200, ms from 1970 (page v_p12).'
+  data_type: datetime
+- id: p12.a_ms
+  description: 'HTTP probe, target A: the duration of the last answer 200 (page v_p12).'
+  data_type: i64
+  unit: ms
+- id: p12.a_status
+  description: 'HTTP probe, target A: the status of the last answer, 0 = no answer (page v_p12).'
+  data_type: i64
+- id: p12.b_url
+  description: 'HTTP probe, target B: its address. The script p12_probe_sim writes it (page v_p12).'
+  data_type: string
+- id: p12.b_on
+  description: 'HTTP probe, target B: false = not asked. The script p12_probe_sim writes it (page v_p12).'
+  data_type: bool
+- id: p12.b_online
+  description: 'HTTP probe, target B: true while it answers 200 (page v_p12).'
+  data_type: bool
+- id: p12.b_last_ok
+  description: 'HTTP probe, target B: the time of the last answer 200, ms from 1970 (page v_p12).'
+  data_type: datetime
+- id: p12.b_ms
+  description: 'HTTP probe, target B: the duration of the last answer 200 (page v_p12).'
+  data_type: i64
+  unit: ms
+- id: p12.b_status
+  description: 'HTTP probe, target B: the status of the last answer, 0 = no answer (page v_p12).'
+  data_type: i64
+- id: p12.step
+  description: 'The step of the script p12_probe_sim: 0 = the panel, 1 = a port with no server, 2 = disabled (page v_p12).'
+  data_type: i64
+- id: p12.b_age_s
+  description: 'Seconds since the last answer 200 of target B, from tags.timestamp_ms (script p12_probe_sim, page v_p12).'
+  data_type: float
+  decimals: 0
+- id: p12.b_quality
+  description: 'The quality of p12.b_status, from tags.quality (script p12_probe_sim, page v_p12).'
+  data_type: string
+- id: p13.run
+  description: 'SSH command source: a write of true runs the command; true while it runs (page v_p13).'
+  data_type: bool
+  write_min_role: Supervisor
+- id: p13.c_on
+  description: 'SSH command source: false or no value = target C is skipped (page v_p13).'
+  data_type: bool
+- id: p13.a_ok
+  description: 'SSH command, target A (127.0.0.1): true after an exit 0 (page v_p13).'
+  data_type: bool
+- id: p13.a_error
+  description: 'SSH command, target A (127.0.0.1): the reason of the last failure (page v_p13).'
+  data_type: string
+- id: p13.b_ok
+  description: 'SSH command, target B («bad host»): true after an exit 0 (page v_p13).'
+  data_type: bool
+- id: p13.b_error
+  description: 'SSH command, target B («bad host»): the reason of the last failure (page v_p13).'
+  data_type: string
+- id: p13.c_ok
+  description: 'SSH command, target C (127.0.0.1, enabled by p13.c_on): true after an exit 0 (page v_p13).'
+  data_type: bool
+- id: p13.c_error
+  description: 'SSH command, target C (127.0.0.1, enabled by p13.c_on): the reason of the last failure (page v_p13).'
+  data_type: string
+- id: p14.flow
+  description: 'Moves by itself between 30 and 50 l/s every 60 s (page v_p14).'
+  data_type: float
+  unit: l/s
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 30.0
+    max: 50.0
+    enabled: true
+- id: p14.pressure
+  description: 'Moves by itself from 20 to 27 bar every 90 s; above 25 the alarm p14_press_high is active (page v_p14).'
+  data_type: float
+  unit: bar
+  decimals: 1
+  history: true
+  generator:
+    shape: ramp
+    period_ms: 90000
+    min: 20.0
+    max: 27.0
+    enabled: true
+- id: p14.temp
+  description: 'Moves by itself from 60 to 75 °C every 120 s; above 72 the alarm p14_temp_high is active (page v_p14).'
+  data_type: float
+  unit: °C
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 60.0
+    max: 75.0
+    enabled: true
+- id: p14.run
+  description: 'Turbine run: Start writes true, Stop writes false (page v_p14).'
+  data_type: bool
+- id: p14.setpoint
+  description: 'Flow setpoint, 0 to 60 l/s (page v_p14).'
+  data_type: float
+  unit: l/s
+  decimals: 0
+- id: p14.mode
+  description: 'Mode: 0 off, 1 manual, 2 auto (page v_p14).'
+  data_type: int
+- id: p15.wave
+  description: 'Moves by itself from 0 to 100 % and back every 120 s, with history (page v_p15).'
+  data_type: float
+  unit: '%'
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p15.level
+  description: 'Moves by itself from 10 to 30 m every 300 s, then drops to 10, with history (page v_p15).'
+  data_type: float
+  unit: m
+  decimals: 2
+  history: true
+  generator:
+    shape: ramp
+    period_ms: 300000
+    min: 10.0
+    max: 30.0
+    enabled: true
+- id: p16.power
+  description: 'Always 1200 W, with history (page v_p16). Between two markers 30 min apart, the integral is 600 Wh.'
+  data_type: float
+  unit: W
+  decimals: 0
+  history: true
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 1200.0
+    max: 1200.0
+    enabled: true
+- id: p16.pump_wave
+  description: 'Moves by itself: 0 for 5 min, then 1 for 5 min. It drives p16.pump (page v_p16).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 600000
+    min: 0.0
+    max: 1.0
+    enabled: true
+- id: p16.pump
+  description: 'Computed: true while p16.pump_wave is 1. On for 5 min, off for 5 min, with history (page v_p16).'
+  data_type: bool
+  history: true
+  expression: tags['p16.pump_wave'] >= 0.5
+- id: p16.flow
+  description: 'Moves by itself from 0 to 12 m³/h and back every 10 min, with history (page v_p16). The mean over 10 min
+    is 6 m³/h.'
+  data_type: float
+  unit: m³/h
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 600000
+    min: 0.0
+    max: 12.0
+    enabled: true
+- id: p17.tank_a
+  description: 'Moves by itself from 0 to 100 % and back every 60 s (page v_p17).'
+  data_type: float
+  unit: '%'
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p17.tank_b
+  description: 'Moves by itself from 20 to 90 % every 90 s, then drops to 20 (page v_p17).'
+  data_type: float
+  unit: '%'
+  decimals: 1
+  generator:
+    shape: ramp
+    period_ms: 90000
+    min: 20.0
+    max: 90.0
+    enabled: true
+- id: p17.tank_c
+  description: 'Moves by itself from 40 to 70 % and back every 40 s (page v_p17).'
+  data_type: float
+  unit: '%'
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 40000
+    min: 40.0
+    max: 70.0
+    enabled: true
+- id: p17.grid
+  description: 'Moves by itself from -6000 to 6000 W and back every 120 s: negative is the power sent to the grid (page
+    v_p17).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: -6000.0
+    max: 6000.0
+    enabled: true
+- id: p17.house
+  description: 'Moves by itself from 300 to 5000 W and back every 80 s (page v_p17).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 80000
+    min: 300.0
+    max: 5000.0
+    enabled: true
+- id: p17.battery
+  description: 'Moves by itself from -3000 to 3000 W and back every 100 s (page v_p17).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 100000
+    min: -3000.0
+    max: 3000.0
+    enabled: true
+- id: p18.full
+  description: 'Always 100 %: a full bar (page v_p18).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 100.0
+    max: 100.0
+    enabled: true
+- id: p18.sweep
+  description: 'Moves by itself from 0 to 100 % and back every 60 s (page v_p18).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p18.low
+  description: 'Always 35 % (page v_p18).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 35.0
+    max: 35.0
+    enabled: true
+- id: p18.neg
+  description: 'Always -5 %: below the scale from 0 to 100, a bar of no length (page v_p18).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: -5.0
+    max: -5.0
+    enabled: true
+- id: p18.power
+  description: 'Always 1234.5 W: a value too wide for a narrow column (page v_p18).'
+  data_type: float
+  unit: W
+  decimals: 1
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 1234.5
+    max: 1234.5
+    enabled: true
+- id: p18.small
+  description: 'Always 12.5 W: a value that fits a narrow column (page v_p18).'
+  data_type: float
+  unit: W
+  decimals: 1
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 12.5
+    max: 12.5
+    enabled: true
+- id: p19.house
+  description: 'From 0 to 6000 W and back every 60 s (page v_p19).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 6000.0
+    enabled: true
+- id: p19.grid
+  description: 'From -3000 to 3000 W and back every 90 s (page v_p19).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 90000
+    min: -3000.0
+    max: 3000.0
+    enabled: true
+- id: p19.battery
+  description: 'Always -1200 W (page v_p19).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: -1200.0
+    max: -1200.0
+    enabled: true
+- id: p19.server
+  description: 'Always 180 W (page v_p19).'
+  data_type: float
+  unit: W
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 180.0
+    max: 180.0
+    enabled: true
+- id: p19.a
+  description: 'Always 30 % (page v_p19).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 30.0
+    max: 30.0
+    enabled: true
+- id: p19.b
+  description: 'Always 70 % (page v_p19).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 70.0
+    max: 70.0
+    enabled: true
+- id: p19.c
+  description: 'From 0 to 100 % and back every 60 s (page v_p19).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p19.neg
+  description: 'Always -20 % (page v_p19).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: -20.0
+    max: -20.0
+    enabled: true
+- id: p20.a
+  description: 'From 0 to 100 % and back every 60 s (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p20.b
+  description: 'Always 70 % (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 70.0
+    max: 70.0
+    enabled: true
+- id: p20.c
+  description: 'Always 30 % (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 30.0
+    max: 30.0
+    enabled: true
+- id: p20.low
+  description: 'Always 4 %: a low bar, its value goes over it (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 4.0
+    max: 4.0
+    enabled: true
+- id: p20.full
+  description: 'Always 100 %: a full bar, its value goes inside the tip (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 100.0
+    max: 100.0
+    enabled: true
+- id: p20.neg
+  description: 'Always -15 %: its value goes under the bar (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: -15.0
+    max: -15.0
+    enabled: true
+- id: p20.zero
+  description: 'Always 0 % (page v_p20).'
+  data_type: float
+  unit: '%'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 0.0
+    max: 0.0
+    enabled: true
+- id: p20.house
+  description: 'Always 1200 W (page v_p20).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 1200.0
+    max: 1200.0
+    enabled: true
+- id: p20.server
+  description: 'Always 300 W: a small segment, without a value (page v_p20).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 300.0
+    max: 300.0
+    enabled: true
+- id: p20.car
+  description: 'Always 2500 W (page v_p20).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 2500.0
+    max: 2500.0
+    enabled: true
+- id: p21.house
+  description: 'From 800 to 2400 W and back every 60 s (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 800.0
+    max: 2400.0
+    enabled: true
+- id: p21.server
+  description: 'Always 212 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 212.0
+    max: 212.0
+    enabled: true
+- id: p21.car
+  description: 'Always 0 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 0.0
+    max: 0.0
+    enabled: true
+- id: p21.heatpump
+  description: 'Always 950 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 950.0
+    max: 950.0
+    enabled: true
+- id: p21.fridge
+  description: 'Always 96 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 96.0
+    max: 96.0
+    enabled: true
+- id: p21.kitchen
+  description: 'Always 430 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 430.0
+    max: 430.0
+    enabled: true
+- id: p21.office
+  description: 'Always 75 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 75.0
+    max: 75.0
+    enabled: true
+- id: p21.lights
+  description: 'Always 18 W (page v_p21).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 18.0
+    max: 18.0
+    enabled: true
+- id: p22.house
+  description: 'From 800 to 2400 W and back every 60 s (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 800.0
+    max: 2400.0
+    enabled: true
+- id: p22.heatpump
+  description: 'Always 950 W (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 950.0
+    max: 950.0
+    enabled: true
+- id: p22.fridge
+  description: 'Always 96 W (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 96.0
+    max: 96.0
+    enabled: true
+- id: p22.never
+  description: 'No source writes it: never received (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+- id: p22.written
+  description: 'Written only by the button «Write 150 W»: never received before, old 10 s after (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  write_min_role: Viewer
+- id: p22.grid
+  description: '−1200 W for 10 s, then 1800 W for 10 s (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 20000
+    min: -1200.0
+    max: 1800.0
+    enabled: true
+- id: p22.battery
+  description: 'Always 400 W (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 400.0
+    max: 400.0
+    enabled: true
+- id: p22.solar
+  description: 'Always 2600 W (page v_p22).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 2600.0
+    max: 2600.0
+    enabled: true
+- id: p22.a
+  description: 'Always 30 (page v_p22).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 30.0
+    max: 30.0
+    enabled: true
+- id: p22.b
+  description: 'Always 9000 (page v_p22).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 9000.0
+    max: 9000.0
+    enabled: true
+- id: p22.c
+  description: 'Always 40 (page v_p22).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 40.0
+    max: 40.0
+    enabled: true
+- id: p23.signed
+  description: 'Moves by itself from −40 to 80 and back every 120 s, with history (page v_p23).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: -40.0
+    max: 80.0
+    enabled: true
+- id: p32.s01
+  description: 'Moves by itself from 0 to 100 and back every 80 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 80000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s02
+  description: 'Moves by itself from 0 to 100 and back every 100 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 100000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s03
+  description: 'Moves by itself from 0 to 100 and back every 120 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s04
+  description: 'Moves by itself from 0 to 100 and back every 140 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 140000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s05
+  description: 'Moves by itself from 0 to 100 and back every 160 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 160000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s06
+  description: 'Moves by itself from 0 to 100 and back every 180 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 180000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s07
+  description: 'Moves by itself from 0 to 100 and back every 200 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 200000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s08
+  description: 'Moves by itself from 0 to 100 and back every 220 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 220000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s09
+  description: 'Moves by itself from 0 to 100 and back every 240 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 240000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s10
+  description: 'Moves by itself from 0 to 100 and back every 260 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 260000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s11
+  description: 'Moves by itself from 0 to 100 and back every 280 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 280000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s12
+  description: 'Moves by itself from 0 to 100 and back every 300 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 300000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p32.s13
+  description: 'Moves by itself from 0 to 100 and back every 320 s, with history (page v_p32).'
+  data_type: float
+  decimals: 1
+  history: true
+  generator:
+    shape: triangle
+    period_ms: 320000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p24.level
+  description: 'Moves by itself from 0 to 100 and back every 60 s (page v_p24).'
+  data_type: float
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p24.hz
+  description: 'Always 50.3 (page v_p24).'
+  data_type: float
+  decimals: 1
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 50.3
+    max: 50.3
+    enabled: true
+- id: p24.over
+  description: 'Always 130, over the scale of its gauge (page v_p24).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 130.0
+    max: 130.0
+    enabled: true
+- id: p24.under
+  description: 'Always −20, under the scale of its gauge (page v_p24).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: -20.0
+    max: -20.0
+    enabled: true
+- id: p24.sp
+  description: 'Always 65: the setpoint of o_p24_full (page v_p24).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 65.0
+    max: 65.0
+    enabled: true
+- id: p24.power
+  description: 'Moves by itself from 0 to 3000 W and back every 90 s (page v_p24).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 90000
+    min: 0.0
+    max: 3000.0
+    enabled: true
+- id: p25.level
+  description: 'Moves by itself from 0 to 100 and back every 60 s (page v_p25).'
+  data_type: float
+  decimals: 1
+  generator:
+    shape: triangle
+    period_ms: 60000
+    min: 0.0
+    max: 100.0
+    enabled: true
+- id: p25.sp
+  description: 'Always 40: the setpoint of o_p25_thick (page v_p25).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 40.0
+    max: 40.0
+    enabled: true
+- id: p25.step
+  description: 'Jumps from 20 to 80 and back every 4 s: the needle of o_p25_moving moves (page v_p25).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 8000
+    min: 20.0
+    max: 80.0
+    enabled: true
+- id: p25.power
+  description: 'Moves by itself from 0 to 250 W and back every 90 s (page v_p25).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 90000
+    min: 0.0
+    max: 250.0
+    enabled: true
+- id: p25.house
+  description: 'Moves by itself from 0 to 3000 W and back every 90 s (page v_p25).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 90000
+    min: 0.0
+    max: 3000.0
+    enabled: true
+- id: p25.big
+  description: 'Moves by itself from 0 to 10000 W and back every 120 s (page v_p25).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 120000
+    min: 0.0
+    max: 10000.0
+    enabled: true
+- id: p26.normal
+  description: 'Always 62: the normal state (pages v_p26, v_p27, v_p29, v_p30 and v_p31).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 62.0
+    max: 62.0
+    enabled: true
+- id: p26.warn
+  description: 'Always 78: the warning state, over 70 (pages v_p26, v_p27, v_p29, v_p30 and v_p31).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 78.0
+    max: 78.0
+    enabled: true
+- id: p26.alarm
+  description: 'Always 95: the alarm state, over 90 (pages v_p26, v_p27, v_p29, v_p30 and v_p31).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 95.0
+    max: 95.0
+    enabled: true
+- id: p26.over
+  description: 'Always 120: out of the scale 0..100 (pages v_p26, v_p27, v_p29 and v_p30).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 120.0
+    max: 120.0
+    enabled: true
+- id: p26.sp
+  description: 'Always 75: the setpoint (pages v_p26, v_p27, v_p29, v_p30 and v_p31).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 75.0
+    max: 75.0
+    enabled: true
+- id: p26.power
+  description: 'Moves by itself from 0 to 250 W and back every 90 s (pages v_p26, v_p29 and v_p30).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: triangle
+    period_ms: 90000
+    min: 0.0
+    max: 250.0
+    enabled: true
+- id: p26.big
+  description: 'Always 7999 W (page v_p26).'
+  data_type: float
+  unit: 'W'
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 7999.0
+    max: 7999.0
+    enabled: true
+- id: p26.never
+  description: 'No source writes it: never received (pages v_p26, v_p27, v_p28, v_p29 and v_p30).'
+  data_type: float
+  decimals: 0
+- id: p28.over
+  description: 'Always 140: out of the scale 0..120 (pages v_p27 and v_p28).'
+  data_type: float
+  decimals: 0
+  generator:
+    shape: square
+    period_ms: 60000
+    min: 140.0
+    max: 140.0
+    enabled: true
+- id: p39.pump
+  description: 'Written by the button «Pump» of v_p39. No write_min_role: the default threshold, Operator.'
+  data_type: bool
+- id: p39.oven
+  description: 'Written by the button «Oven» of v_p39. Threshold Admin: a cloud Developer (Operator) cannot write it.'
+  data_type: bool
+  write_min_role: Admin
+- id: p39.critical
+  description: 'Written by the button «Critical» of v_p39: a critical command with a reason (Operator).'
+  data_type: bool
+types:
+- id: p3_meter
+  description: 'A meter: one power value, written by the slider of page 3.'
+  members:
+  - name: power
+    description: Power, kW with 2 decimals (from the member, not from a tag)
+    data_type: f64
+    unit: kW
+    decimals: 2
+    range_lo: 0.0
+    range_hi: 10.0
+    write_min_role: Viewer
+- id: p5_motor
+  description: Motor of a pump (nested type, so the leaf paths have a dot)
+  members:
+  - name: current
+    description: Motor current
+    data_type: float
+    unit: A
+    decimals: 1
+    history: true
+  - name: temp
+    description: Motor temperature
+    data_type: float
+    unit: °C
+    history: false
+- id: p5_pump
+  description: Pump with command, flow, pressure, setpoint, motor and two valves
+  members:
+  - name: command
+    description: Run command (true = run)
+    data_type: bool
+    history: true
+  - name: flow
+    description: Flow
+    data_type: float
+    unit: l/min
+    decimals: 1
+    history: true
+  - name: pressure
+    description: Delivery pressure
+    data_type: float
+    unit: bar
+    decimals: 2
+    history: true
+  - name: setpoint
+    description: Flow setpoint
+    data_type: float
+    unit: l/min
+    decimals: 1
+    history: true
+    write_min_role: Viewer
+  - name: motor
+    description: Motor
+    type_ref: p5_motor
+  - name: state
+    description: Run state as text (run / stop)
+    data_type: string
+    history: false
+  - name: valve
+    description: Valves (0 = suction, 1 = delivery)
+    data_type: bool
+    array:
+    - 2
+    history: false
+global_scripts:
+- id: p5_pumps_sim
+  enabled: true
+  trigger:
+    kind: interval
+    interval_s: 1
+  code: |
+    # Moves the leaves of p5_pump1..3, one step per second (page v_p5).
+    # A generator applies only to a flat tag, so a script writes the leaves.
+    #
+    # NO `import`: the runtime runs global scripts in RestrictedPython with
+    # safe_builtins. A function sees only the globals, not the names set at
+    # the top level: `wave` carries its own table.
+    #
+    # `command` and `setpoint` belong to the user: the script writes them only
+    # once, at the first step (p5.init), to give a start value.
+    # The values keep 4 decimals: the «Live value» column shows them raw.
+
+    def wave(step, period, amplitude):
+        sin = [
+            0.0, 0.1951, 0.3827, 0.5556, 0.7071, 0.8315, 0.9239, 0.9808,
+            1.0, 0.9808, 0.9239, 0.8315, 0.7071, 0.5556, 0.3827, 0.1951,
+            0.0, -0.1951, -0.3827, -0.5556, -0.7071, -0.8315, -0.9239, -0.9808,
+            -1.0, -0.9808, -0.9239, -0.8315, -0.7071, -0.5556, -0.3827, -0.1951,
+        ]
+        x = (float(step) / float(period)) * 32.0
+        x = x - int(x / 32.0) * 32.0
+        i = int(x)
+        f = x - i
+        return amplitude * (sin[i] * (1.0 - f) + sin[(i + 1) % 32] * f)
+
+    t = tags.read("p5.counter")
+    t = 0 if t is None else int(t) + 1
+    tags.write("p5.counter", t)
+
+    first = not tags.read("p5.init")
+    for n in [1, 2, 3]:
+        p = "p5_pump" + str(n)
+        if first:
+            tags.write(p + ".setpoint", 30.0 + 15.0 * n)
+            tags.write(p + ".command", True)
+        sp = tags.read(p + ".setpoint")
+        sp = 50.0 if sp is None else float(sp)
+        flow = 0.0
+        if tags.read(p + ".command"):
+            flow = sp + wave(t + 7 * n, 40, 6.0) + 0.0137 * n
+        tags.write(p + ".flow", round(flow, 4))
+        tags.write(p + ".state", "run" if flow > 0.0 else "stop")
+        tags.write(p + ".pressure", round(1.5 + flow * 0.08 + wave(t + 3 * n, 25, 0.3), 4))
+        tags.write(p + ".motor.current", round(flow * 0.1 + wave(t, 30, 0.2), 4))
+        tags.write(p + ".motor.temp", round(40.0 + 8.0 * n + wave(t + 11 * n, 90, 6.0), 4))
+        tags.write(p + ".valve[0]", ((t // 10) + n) % 2 == 0)
+        tags.write(p + ".valve[1]", ((t // 15) + n) % 2 == 0)
+    if first:
+        tags.write("p5.init", True)
+- id: p6_sim
+  enabled: true
+  trigger:
+    kind: interval
+    interval_s: 1
+  code: |
+    # Moves the flat tags of page v_p6, one step per second.
+    # NO `import`: global scripts run in RestrictedPython with safe_builtins.
+    # The start values (p6.slow, p6.still, p6.sp, p6.make_bad) are written once, at the
+    # first step: after that only the user writes p6.slow and p6.sp, and
+    # nothing writes p6.still again (its mini trend must stay flat).
+    t = tags.read("p6.counter")
+    t = 0 if t is None else int(t) + 1
+    tags.write("p6.counter", t)
+    if not tags.read("p6.init"):
+        tags.write("p6.slow", 10.0)
+        tags.write("p6.still", 42.0)
+        tags.write("p6.sp", 5.0)
+        tags.write("p6.make_bad", False)
+        tags.write("p6.init", True)
+    tags.write("p6.running", (t // 5) % 2 == 0)
+    tags.write("p6.fx_fire", (t // 8) % 2 == 0)
+    tags.write("p6.fx_pump", (t // 5) % 2 == 1)
+    tags.write("p6.step", t % 10)
+    tags.write("p6.peak", 80.0 if t % 30 == 0 else 20.0 + (t % 7))
+- id: p10_persistent_count
+  enabled: true
+  trigger:
+    kind: interval
+    interval_s: 5
+  code: |
+    # The persistent tag of page v_p10 (block B): +1 every 5 s. After a restart
+    # of the runtime the count goes on from the saved value.
+    n = tags.read("p10.persistent_count")
+    tags.write("p10.persistent_count", (0 if n is None else int(n)) + 1)
+- id: p9_time_sim
+  enabled: true
+  trigger:
+    kind: interval
+    interval_s: 1
+  code: |
+    # Writes the two fixed instants of page v_p9, in ms since 1970 (UTC).
+    # NO `import`: global scripts run in RestrictedPython with safe_builtins.
+    tags.write("p9.winter", 1768478400000.0)
+    tags.write("p9.summer", 1784116800000.0)
+- id: p12_probe_sim
+  enabled: true
+  trigger:
+    kind: interval
+    interval_s: 1
+  code: |
+    # Target B of the HTTP probe (page v_p12): three steps of 10 s.
+    # 0 = the panel itself, 1 = a port with no server, 2 = disabled.
+    step = (now_ms() // 10000) % 3
+    tags.write("p12.step", step)
+    tags.write("p12.b_url", "https://127.0.0.1:1/" if step == 1 else "https://127.0.0.1:7443/health")
+    tags.write("p12.b_on", step != 2)
+    # The two script functions of phase 1: quality and time of a tag.
+    q = tags.quality("p12.b_status")
+    tags.write("p12.b_quality", "-" if q is None else q)
+    ts = tags.timestamp_ms("p12.b_last_ok")
+    # A tag that never had a value has no time (None): -1.
+    tags.write("p12.b_age_s", -1 if not ts else (now_ms() - ts) / 1000.0)
+- id: p38_sim
+  enabled: true
+  trigger:
+    kind: interval
+    interval_s: 1
+  code: |
+    # The condition of the source `absent` (page v_p38): 30 s at rest, 30 s not.
+    # NO `import`: global scripts run in RestrictedPython with safe_builtins.
+    s = now_ms() // 1000
+    tags.write("p38.rest", (s // 30) % 2 == 0)
+    tags.write("p38.left_s", 30 - s % 30)
+    # The quality of the two registers that never answer: Uncertain at rest,
+    # Bad out of it.
+    q = tags.quality("p38.value")
+    tags.write("p38.value_quality", "-" if q is None else q)
+    q = tags.quality("p38.always_value")
+    tags.write("p38.always_quality", "-" if q is None else q)
+simboli:
+- slug: p6-value-display
+  w: 120
+  h: 60
+  tipo: project
+  body: steel-dark
+  it: Display del valore (p6)
+  en: Value display (p6)
+  ops:
+  - op: corpo
+  - op: forma
+    tag: rect
+    geo:
+      x: 2.0
+      y: 2.0
+      width: 116.0
+      height: 56.0
+      rx: 6.0
+    velo: paint-h
+  - op: statico
+  - op: forma
+    tag: rect
+    geo:
+      x: 10.0
+      y: 10.0
+      width: 100.0
+      height: 40.0
+      rx: 3.0
+    extra:
+      fill: '#0b0f14'
+  - op: ingresso
+    id: running
+  - op: parte
+    id: value
+    kind: value
+    geo:
+      x: 14.0
+      y: 16.0
+      w: 92.0
+      h: 28.0
+      font: segmenti7
+      color: '#ef4444'
+      align: right
+      decimals: 1
+      show_when:
+        input: running
+        op: eq
+        value: 1.0
+  - op: statico
+  - op: forma
+    tag: circle
+    geo:
+      cx: 104.0
+      cy: 54.0
+      r: 2.5
+    mat: lamp-green-off
+  - op: parte
+    id: lamp-run
+    kind: lamp
+    geo:
+      input: running
+  - op: forma
+    tag: circle
+    geo:
+      cx: 104.0
+      cy: 54.0
+      r: 2.5
+    mat: lamp-green
+  - op: statico
+  - op: bocca
+    x: 0.0
+    y: 30.0
+    side: left
+    d: 10.0
+    id: n-left
+- slug: p6-photo-screen
+  w: 140
+  h: 100
+  tipo: project
+  body: steel-dark
+  it: Schermo con foto (p6)
+  en: Screen with photos (p6)
+  ops:
+  - op: corpo
+  - op: forma
+    tag: rect
+    geo:
+      x: 1.0
+      y: 1.0
+      width: 138.0
+      height: 98.0
+      rx: 6.0
+    velo: paint-v
+  - op: statico
+  - op: image
+    src: p6-photo.png
+    geo:
+      x: 6.0
+      y: 4.0
+      width: 30.0
+      height: 30.0
+    clip:
+      tag: circle
+      geo:
+        cx: 21.0
+        cy: 19.0
+        r: 13.0
+      mat: steel
+      extra:
+        stroke: '#f59e0b'
+      group: badge
+  - op: forma
+    tag: rect
+    geo:
+      x: 44.0
+      y: 8.0
+      width: 70.0
+      height: 20.0
+      rx: 3.0
+    mat: label
+    group: plate
+  - op: forma
+    tag: rect
+    geo:
+      x: 50.0
+      y: 14.0
+      width: 58.0
+      height: 8.0
+      rx: 2.0
+    mat: steel-dark
+    group: plate
+  - op: forma
+    tag: circle
+    geo:
+      cx: 127.0
+      cy: 18.0
+      r: 5.0
+    extra:
+      fill: '#22c55e'
+    group: led
+  - op: parte
+    id: screen
+    kind: signal
+    geo:
+      entries:
+      - value: false
+        image: p6-off.png
+      - value: true
+        image: p6-on.png
+  - op: image
+    src: p6-off.png
+    geo:
+      x: 8.0
+      y: 36.0
+      width: 124.0
+      height: 58.0
+  - op: statico
+  - op: parte
+    id: reading
+    kind: value
+    geo:
+      x: 14.0
+      y: 44.0
+      w: 112.0
+      h: 42.0
+      font: segmenti7
+      color: '#fde047'
+      align: center
+      decimals: 1
+      show_when:
+        input: screen
+        op: eq
+        value: 1.0
+  - op: effetto
+    kind: glow
+    group: led
+    input: screen
+    color: '#22c55e'
+    radius: 5.0
+- slug: p6-effects
+  w: 120
+  h: 100
+  tipo: project
+  body: body-pump
+  it: Effetti (p6)
+  en: Effects (p6)
+  ops:
+  - op: ingresso
+    id: fire
+  - op: ingresso
+    id: pump
+  - op: corpo
+  - op: forma
+    tag: rect
+    geo:
+      x: 4.0
+      y: 60.0
+      width: 112.0
+      height: 36.0
+      rx: 3.0
+    velo: paint-h
+  - op: statico
+  - op: forma
+    tag: rect
+    geo:
+      x: 20.0
+      y: 20.0
+      width: 40.0
+      height: 8.0
+      rx: 4.0
+    extra:
+      fill: '#a5f3fc'
+    group: neon
+  - op: forma
+    tag: rect
+    geo:
+      x: 74.0
+      y: 14.0
+      width: 32.0
+      height: 40.0
+      rx: 4.0
+    extra:
+      fill: '#1e3a8a'
+      fill_opacity: 0.4
+    group: tank
+  - op: forma
+    tag: rect
+    geo:
+      x: 12.0
+      y: 40.0
+      width: 14.0
+      height: 20.0
+    mat: steel
+    group: chimney
+  - op: forma
+    tag: path
+    geo:
+      d: M42 58 C38 48 44 40 50 32 C56 40 62 48 58 58 Z
+    extra:
+      fill: '#f97316'
+    group: flame
+  - op: effetto
+    kind: glow
+    group: neon
+    input: pump
+    color: '#22d3ee'
+    radius: 5.0
+  - op: effetto
+    kind: bubbles
+    group: tank
+    input: pump
+    count: 5
+    period_ms: 1800.0
+  - op: effetto
+    kind: smoke
+    group: chimney
+    input: fire
+    period_ms: 2500.0
+  - op: effetto
+    kind: flame
+    group: flame
+    input: fire
+- slug: p6-anim-pieces
+  w: 120
+  h: 100
+  tipo: project
+  body: body-pump
+  it: Pezzi animati (p6)
+  en: Animated pieces (p6)
+  ops:
+  - op: corpo
+  - op: forma
+    tag: rect
+    geo:
+      x: 4.0
+      y: 60.0
+      width: 112.0
+      height: 36.0
+      rx: 3.0
+    velo: paint-h
+  - op: parte
+    id: fan
+    kind: rotor
+    geo:
+      cx: 24.0
+      cy: 24.0
+      symmetry: 90.0
+      ccw: true
+  - op: forma
+    tag: path
+    geo:
+      d: M24 10 L28 24 L24 38 L20 24 Z M10 24 L24 20 L38 24 L24 28 Z
+    mat: steel
+  - op: parte
+    id: tank
+    kind: level
+    geo:
+      x: 44.0
+      y: 8.0
+      w: 32.0
+      h: 12.0
+      dir: right
+  - op: forma
+    tag: rect
+    geo:
+      x: 44.0
+      y: 8.0
+      width: 32.0
+      height: 12.0
+    mat: liquid
+  - op: parte
+    id: gate
+    kind: slide
+    geo:
+      dx: 0.0
+      dy: -16.0
+      transition_ms: 400.0
+  - op: forma
+    tag: rect
+    geo:
+      x: 84.0
+      y: 30.0
+      width: 28.0
+      height: 26.0
+      rx: 2.0
+    mat: steel-dark
+  - op: parte
+    id: motor
+    kind: vibrate
+    geo:
+      amplitude: 2.0
+      axis: x
+      period_ms: 200.0
+  - op: forma
+    tag: rect
+    geo:
+      x: 10.0
+      y: 66.0
+      width: 30.0
+      height: 24.0
+      rx: 2.0
+    mat: steel
+  - op: parte
+    id: glow
+    kind: pulse
+    geo:
+      depth: 0.6
+      period_ms: 1000.0
+  - op: forma
+    tag: circle
+    geo:
+      cx: 60.0
+      cy: 78.0
+      r: 10.0
+    mat: steel
+  - op: parte
+    id: beacon
+    kind: signal
+    geo:
+      color: '#64748b'
+      entries:
+      - value: 1
+        color: '#22c55e'
+      - value_min: 2
+        value_max: 10
+        color: '#ef4444'
+        blink: true
+      - value: 0
+        hidden: true
+  - op: forma
+    tag: circle
+    geo:
+      cx: 98.0
+      cy: 78.0
+      r: 10.0
+# The report with sections (15-12-2026): one section of each type, on tags
+# that have a history. README: «Reports ▸ Report with sections».
+- slug: p34-sky-blend
+  w: 160
+  h: 100
+  tipo: project
+  body: steel-dark
+  it: Cielo con dissolvenza (p34)
+  en: Sky with blend (p34)
+  ops:
+  - op: parte
+    id: light
+    kind: signal
+    geo:
+      blend: true
+      entries:
+      - value_min: 0.0
+        value_max: 40.0
+      - value_min: 40.0
+        value_max: 80.0
+        image: p34-dawn.png
+      - value_min: 80.0
+        value_max: 101.0
+        image: p34-day.png
+  - op: image
+    src: p34-night.png
+    geo:
+      x: 0.0
+      y: 0.0
+      width: 160.0
+      height: 100.0
+- slug: p34-sky-steps
+  w: 160
+  h: 100
+  tipo: project
+  body: steel-dark
+  it: Cielo a gradini (p34)
+  en: Sky in steps (p34)
+  ops:
+  - op: parte
+    id: light
+    kind: signal
+    geo:
+      entries:
+      - value_min: 0.0
+        value_max: 40.0
+      - value_min: 40.0
+        value_max: 80.0
+        image: p34-dawn.png
+      - value_min: 80.0
+        value_max: 101.0
+        image: p34-day.png
+  - op: image
+    src: p34-night.png
+    geo:
+      x: 0.0
+      y: 0.0
+      width: 160.0
+      height: 100.0
+reports:
+- id: v_report_sections
+  titolo: Validator — report with sections
+  periodo: turno
+  look:
+    logo: images/p6-photo.png
+    accent_color: '#0d9488'
+    subtitle: One section of each type
+  sections:
+  - type: text
+    title: What this report shows
+    text: "One section of each type.\nThe tags are those of the pages Trend and Trend markers."
+  - type: summary
+    title: Plant
+    rows:
+    - { tag: p16.power, measure: max_with_time }
+    - { tag: p16.power, measure: mean }
+    - { tag: p14.pressure, measure: time_above, threshold: 2, label: Time above 2 bar }
+    - { tag: p16.pump, measure: time_on, label: Pump running }
+    - { tag: p15.level, measure: daily_max, label: Highest level of the day }
+  - { type: chart, title: Flow and pressure, tags: [p14.flow, p14.pressure], interval_min: 1 }
+  - { type: chart, title: Power per 5 minutes, kind: bars, tags: [p16.power], interval_min: 5 }
+  - { type: energy }
+  - { type: statistics, tags: [p16.power, p14.flow, p15.level] }
+  - { type: table, title: Level each 30 minutes, tags: [p15.level], interval_min: 30 }
+  - { type: alarms }

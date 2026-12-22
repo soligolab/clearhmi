@@ -1,0 +1,11 @@
+id: plx800-io
+label:
+  en: PLX800 demo
+  it: Demo PLX800
+description:
+  en: 'The PLX800 demo at 1920×1080: the I/O module («plx800_io» source), the LogicLab PLC of the same device, the system
+    pages and the power supplies of the board in V. You can control the outputs only if no other program already drives the
+    module.'
+  it: 'La demo del PLX800 a 1920×1080: il modulo I/O (sorgente «plx800_io»), il PLC LogicLab dello stesso dispositivo, le
+    pagine di sistema e le alimentazioni della scheda in V. Le uscite si comandano solo se nessun altro programma pilota già
+    il modulo.'

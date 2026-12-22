@@ -1,0 +1,12 @@
+id: demo-slider
+label:
+  en: Slider — styles and modes
+  it: Slider — stili e modi
+description:
+  en: 'All the sliders of the product on five pages: classic, pill, plate with the eight icons and ISA-101; value, ticks,
+    bands and snap; bipolar, measured value and spring lever; light background; an image behind, the limits from the tag and
+    the critical command. Internal variables, two of them move by themselves: you can try it without a plant, on the web and
+    on the LVGL panel.'
+  it: 'Tutti gli slider del prodotto su cinque pagine: classico, pillola, piastra con le otto icone e ISA-101; valore, tacche,
+    bande e aggancio; bipolare, valore misurato e leva a molla; sfondo chiaro; un''immagine dietro, i limiti dal tag e il
+    comando critico. Variabili interne, due che si muovono da sole: si prova senza impianto, sul web e sul pannello LVGL.'

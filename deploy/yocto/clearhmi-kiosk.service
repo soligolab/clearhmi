@@ -1,0 +1,17 @@
+[Unit]
+Description=SWS Kiosk Browser
+After=clearhmi-runtime.service graphical.target
+Requires=clearhmi-runtime.service
+
+[Service]
+Type=simple
+# `user`, not `pixsys`: that account is privileged and only for tests
+# (rule of 08-09-2026); `user` has the screen (CRA D19, 18-11-2026).
+User=user
+Environment=WAYLAND_DISPLAY=wayland-0
+ExecStartPre=/bin/sleep 2
+ExecStart=/data/user/hmi/clearhmi-kiosk --url https://localhost:7443
+Restart=on-failure
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,20 @@
+[package]
+name    = "hmi-plugin-mqtt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace      = true
+tokio-util.workspace = true
+rumqttc.workspace    = true
+serde_json.workspace = true
+tracing.workspace    = true
+anyhow.workspace     = true
+prost.workspace  = true
+hmi-core       = { path = "../hmi-core" }
+
+[dev-dependencies]
+rcgen.workspace        = true
+tokio-rustls.workspace = true
+tempfile.workspace     = true

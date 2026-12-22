@@ -1,0 +1,136 @@
+id: tc620_panoramica
+name: '{{t0008}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+# Titolo, ora e navigatore stanno nella cornice (cornici/testata.yaml): l'area
+# della pagina va da 92 (sotto la testata) a 740 (sopra il piede).
+objects:
+- id: g_cpu
+  type: gauge
+  x: 20.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.cpu_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0001}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_ram
+  type: gauge
+  x: 335.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.ram_usata_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0002}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_temp
+  type: gauge
+  x: 650.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.temperatura_cpu
+  min: 0.0
+  max: 100.0
+  label: '{{t0003}}'
+  unit: °C
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_disco
+  type: gauge
+  x: 965.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.disco_progetti.usato_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0004}}'
+  unit: '%'
+  warn_high: 80.0
+  alarm_high: 95.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: tr1_t
+  type: text
+  x: 20.0
+  y: 332.0
+  width: 610.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0005}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr1
+  type: trend
+  x: 20.0
+  y: 356.0
+  width: 610.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.cpu_pct
+    label: '{{t0001}}'
+    color: '#38bdf8'
+  - tag: tc620.ram_usata_pct
+    label: '{{t0002}}'
+    color: '#a78bfa'
+  font_size: 10
+- id: tr2_t
+  type: text
+  x: 650.0
+  y: 332.0
+  width: 610.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0006}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr2
+  type: trend
+  x: 650.0
+  y: 356.0
+  width: 610.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.temperatura_cpu
+    label: '{{t0001}}'
+    color: '#ef4444'
+  - tag: tc620.temperatura_gpu
+    label: '{{t0007}}'
+    color: '#f59e0b'
+  font_size: 10

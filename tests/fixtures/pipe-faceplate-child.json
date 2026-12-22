@@ -1,0 +1,30 @@
+{
+  "_doc": "A pipe on the page joins a child of a faceplate instance: `from_obj_id: <instance>/<child>` (phase B4 point 4, 02-12-2026). The child is put on the page as the faceplate draws it (fit, stretch, zoom). Read by editor/tests/faceplateChildren.test.ts and by hmi-lvgl-viewer/src/lvgl_render.rs. `start` is the first point of the branch on the page.",
+  "faceplate": {
+    "id": "line_fp", "width": 200, "height": 100,
+    "objects": [
+      { "id": "cable", "type": "pipe", "x": 0, "y": 0, "stroke_width": 8, "points": [{ "x": 0, "y": 50 }, { "x": 200, "y": 50 }] },
+      { "id": "riser", "type": "pipe", "x": 0, "y": 0, "points": [{ "x": 100, "y": 0 }, { "x": 100, "y": 100 }] }
+    ]
+  },
+  "cases": [
+    {
+      "name": "fit: half size, centred in the box",
+      "instance": { "id": "fp1", "type": "faceplate", "faceplate_id": "line_fp", "x": 100, "y": 100, "width": 100, "height": 100, "faceplate_scale": "fit" },
+      "branch": { "id": "br", "type": "pipe", "from_obj_id": "fp1/cable", "from_port": "at:0.5", "points": [{ "x": 0, "y": 0 }, { "x": 150, "y": 300 }] },
+      "start": [150, 150]
+    },
+    {
+      "name": "stretch: twice as wide",
+      "instance": { "id": "fp2", "type": "faceplate", "faceplate_id": "line_fp", "x": 0, "y": 0, "width": 400, "height": 100, "faceplate_scale": "stretch" },
+      "branch": { "id": "br", "type": "pipe", "from_obj_id": "fp2/cable", "from_port": "at:0.25", "points": [{ "x": 0, "y": 0 }, { "x": 100, "y": 200 }] },
+      "start": [100, 50]
+    },
+    {
+      "name": "zoom 2, a vertical child",
+      "instance": { "id": "fp3", "type": "faceplate", "faceplate_id": "line_fp", "x": 10, "y": 10, "width": 400, "height": 200, "faceplate_zoom": 2 },
+      "branch": { "id": "br", "type": "pipe", "from_obj_id": "fp3/riser", "from_port": "at:0.5", "points": [{ "x": 0, "y": 0 }, { "x": 400, "y": 110 }] },
+      "start": [210, 110]
+    }
+  ]
+}

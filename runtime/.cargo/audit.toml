@@ -1,0 +1,36 @@
+# Cosa `cargo audit` può ignorare, e perché — letto dalla CI (job «Rust audit»)
+# e da chi lo lancia a mano da `runtime/`.
+#
+# Ogni voce qui è una vulnerabilità **nota, valutata e senza via d'uscita da
+# parte nostra**: non si aggiunge una riga per far diventare verde un job, si
+# aggiunge quando la correzione non esiste o non dipende da noi. Il referto
+# della revisione pre-2.7.0 (`docs/archive/2026-09-09-revisione-pre-2.7.0.md`)
+# racconta i tentativi. Un avviso NUOVO fa fallire il job come deve.
+#
+# Da rivedere a ogni aggiornamento delle dipendenze: se `rumqttc` o
+# `async-opcua` si muovono, queste righe vanno tolte e il job deve tornare a
+# dire la sua.
+
+[advisories]
+ignore = [
+    # rsa 0.9, "Marvin attack": a timing side channel in RSA private key operations.
+    # `async-opcua` (OPC UA plugin) brings it. `rsa` 0.10.0 has the fix, but
+    # `async-opcua-crypto` 0.19.0, the latest, still asks for `rsa ^0.9` (checked
+    # 2026-12-06). Real exposure: the private key of the OPC UA client, on the LAN,
+    # towards servers that the user chooses.
+    "RUSTSEC-2023-0071",
+
+    # rustls-webpki 0.102 (name constraints, CRL, CRL parsing panic, revoked
+    # intermediates). `rumqttc` 0.25.1, the latest, brings it into Cargo.lock.
+    # Nothing calls it to check a certificate: since 2026-12-08 the MQTT plugin
+    # builds its own `ClientConfig` on every TLS path (CA file, pinned fingerprint,
+    # no verification), so the workspace rustls with `rustls-webpki` 0.103 does the
+    # check. rumqttc uses 0.102 only for an error type and for
+    # `TlsConfiguration::Simple`, which we do not use. Remove these lines when
+    # rumqttc drops 0.102.
+    "RUSTSEC-2026-0098",
+    "RUSTSEC-2026-0099",
+    "RUSTSEC-2026-0049",
+    "RUSTSEC-2026-0104",
+    "RUSTSEC-2026-0382",
+]

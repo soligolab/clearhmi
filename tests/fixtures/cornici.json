@@ -1,0 +1,39 @@
+{
+  "_perche": "La composizione di una cornice sotto una pagina (piano 2026-10-15-cornici-di-pagina): il runtime (hmi-web/src/cornici.rs, componi) la fa per i viewer, l'editor (editor/src/cornici/modello.ts, oggettiComposti) per il sottofondo attenuato. Stessi id, stesso ordine, stessi segnaposti.",
+  "progetto": "Casa",
+  "cornice": {
+    "id": "base", "nome": "Base", "larghezza": 1280, "altezza": 800,
+    "testata": { "altezza": 56, "sfondo": "#1e293b" },
+    "piede": { "altezza": 60 },
+    "oggetti": [
+      { "id": "titolo", "type": "text", "x": 20, "y": 36, "text": "{{pagina.nome}} · {{progetto.nome}} · {{t0001}}" },
+      { "id": "ora", "type": "clock", "x": 1060, "y": 10, "width": 200, "height": 36 },
+      { "id": "nav", "type": "page_navigator", "x": 10, "y": 748, "width": 1260, "height": 44, "label": "{{pagina.id}}" },
+      { "id": "tubo", "type": "pipe", "x": 0, "y": 0, "to_obj_id": "ora", "from_obj_id": "fuori" }
+    ]
+  },
+  "pagina": { "id": "pg1", "name": "Cucina", "objects": [ { "id": "a", "type": "rect", "x": 100, "y": 100 } ] },
+  "atteso": [
+    { "id": "cornice:base:_testata", "type": "rect", "y": 0, "height": 56, "fill": "#1e293b" },
+    { "id": "cornice:base:titolo", "text": "Cucina · Casa · {{t0001}}" },
+    { "id": "cornice:base:ora" },
+    { "id": "cornice:base:nav", "label": "pg1" },
+    { "id": "cornice:base:tubo", "to_obj_id": "cornice:base:ora", "from_obj_id": "fuori" }
+  ],
+  "reanchor": {
+    "_why": "Objects anchored to the free area (16-12-2026): the editor moves them when the frame changes. Each case gives the area before and after, one object, and the fields expected after reanchor().",
+    "cases": [
+      {"name": "no anchor follows the top edge", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 80, "w": 1280, "h": 660}, "object": {"id": "o", "type": "rect", "x": 100, "y": 100, "width": 200, "height": 80}, "expected": {"x": 100, "y": 124, "width": 200, "height": 80}},
+      {"name": "no anchor ignores the footer", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 56, "w": 1280, "h": 644}, "object": {"id": "o", "type": "rect", "x": 100, "y": 100, "width": 200, "height": 80}, "expected": {"x": 100, "y": 100, "width": 200, "height": 80}},
+      {"name": "bottom follows the footer", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 56, "w": 1280, "h": 644}, "object": {"id": "o", "type": "rect", "x": 100, "y": 600, "width": 200, "height": 80, "area_anchor": ["bottom"]}, "expected": {"x": 100, "y": 560, "height": 80}},
+      {"name": "bottom ignores the header", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 80, "w": 1280, "h": 660}, "object": {"id": "o", "type": "rect", "x": 100, "y": 600, "width": 200, "height": 80, "area_anchor": ["bottom"]}, "expected": {"y": 600}},
+      {"name": "top and bottom make the object longer", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 80, "w": 1280, "h": 620}, "object": {"id": "o", "type": "rect", "x": 100, "y": 56, "width": 200, "height": 684, "area_anchor": ["top", "bottom"]}, "expected": {"y": 80, "height": 620, "width": 200}},
+      {"name": "right follows the width", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 56, "w": 1920, "h": 964}, "object": {"id": "o", "type": "rect", "x": 1000, "y": 100, "width": 200, "height": 80, "area_anchor": ["top", "right"]}, "expected": {"x": 1640, "y": 100, "width": 200}},
+      {"name": "four edges fill the area", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 92, "w": 1920, "h": 928}, "object": {"id": "o", "type": "rect", "x": 0, "y": 56, "width": 1280, "height": 684, "area_anchor": ["top", "bottom", "left", "right"]}, "expected": {"x": 0, "y": 92, "width": 1920, "height": 928}},
+      {"name": "a line moves with all its points", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 80, "w": 1280, "h": 660}, "object": {"id": "l", "type": "line", "x": 10, "y": 100, "x2": 300, "y2": 140}, "expected": {"x": 10, "y": 124, "x2": 300, "y2": 164}},
+      {"name": "a line with two opposite edges only moves", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 80, "w": 1280, "h": 620}, "object": {"id": "l", "type": "line", "x": 10, "y": 100, "x2": 300, "y2": 140, "area_anchor": ["top", "bottom"]}, "expected": {"y": 124, "y2": 164}},
+      {"name": "the size never goes below 1", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 400, "w": 1280, "h": 0}, "object": {"id": "o", "type": "rect", "x": 100, "y": 56, "width": 200, "height": 684, "area_anchor": ["top", "bottom"]}, "expected": {"y": 400, "height": 1}},
+      {"name": "the same area changes nothing", "before": {"x": 0, "y": 56, "w": 1280, "h": 684}, "after": {"x": 0, "y": 56, "w": 1280, "h": 684}, "object": {"id": "o", "type": "rect", "x": 100, "y": 100, "width": 200, "height": 80, "area_anchor": ["bottom", "right"]}, "expected": {"x": 100, "y": 100, "width": 200, "height": 80}}
+    ]
+  }
+}

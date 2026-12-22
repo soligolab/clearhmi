@@ -1,0 +1,600 @@
+# Phase B3 of the plan docs/archive/2026-12-01-assistente-pipe-e-foglie.md:
+# the labels along a pipe (`pipe_labels`). Each block has a caption that says
+# what to look at and what is right. Web and LVGL must show the same text at
+# the same place (`labelPlace` in editor/src/canvas/pipeLabels.ts,
+# `posto_etichetta` in hmi-core/src/tubazioni.rs).
+# Top: the language selector (for the translated format of A2) and the values
+# with 3 decimals. Row A: tag without format, fixed text, written and
+# translated format, colours, sizes, sides. Row B: orthogonal, diagonal, two
+# 60-degree segments (side `right` on an oblique segment), pipes drawn the
+# other way, bezier. Row C: value_labels (a value with a name and one
+# without), the older single `label`, a leaf of a structured variable.
+# Row D: the faceplate `p3_line` at no scale, fit, stretch and zoom; the zoom
+# copy reads p3.flow2, a tag that only a faceplate label reads.
+# The bezier pipe (o_p3_bezier) is for the web and the IDE only: the LVGL
+# panel does not draw `routing: bezier` (`render_pipe` refuses it), as page 2.
+# The labels sit on the straight lines between its written points.
+# Every caption fits in its box on LVGL (DejaVu Sans, line space 1.25): keep
+# them at 3 lines or fewer when you change a text.
+id: v_p3
+name: '{{t0003}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p3_intro
+  type: text
+  x: 20.0
+  y: 58.0
+  width: 560.0
+  height: 52.0
+  text: '{{t0300}}'
+  font_size: 12.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_lang
+  type: lang_selector
+  x: 590.0
+  y: 62.0
+  width: 190.0
+  height: 32.0
+  font_size: 13
+- id: r_p3_flow
+  type: text
+  x: 800.0
+  y: 64.0
+  width: 150.0
+  height: 22.0
+  tag: p3.flow
+  format: '{{t0301}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: r_p3_pressure
+  type: text
+  x: 955.0
+  y: 64.0
+  width: 150.0
+  height: 22.0
+  tag: p3.pressure
+  format: '{{t0302}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: r_p3_temp
+  type: text
+  x: 1110.0
+  y: 64.0
+  width: 150.0
+  height: 22.0
+  tag: p3.temp
+  format: '{{t0303}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: c_p3_a1
+  type: text
+  x: 20.0
+  y: 114.0
+  width: 400.0
+  height: 50.0
+  text: '{{t0310}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_fromtag
+  type: pipe
+  x: 40.0
+  y: 195.0
+  width: 360.0
+  height: 10.0
+  points:
+  - x: 40.0
+    y: 200.0
+  - x: 400.0
+    y: 200.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - tag: p3.flow
+    position: 0.15
+  - tag: p3.pressure
+  - tag: p3.temp
+    position: 0.85
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_a2
+  type: text
+  x: 430.0
+  y: 114.0
+  width: 400.0
+  height: 50.0
+  text: '{{t0311}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_format
+  type: pipe
+  x: 450.0
+  y: 195.0
+  width: 360.0
+  height: 10.0
+  points:
+  - x: 450.0
+    y: 200.0
+  - x: 810.0
+    y: 200.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - text: '{{t0312}}'
+    position: 0.12
+  - tag: p3.flow
+    format: '{value:.3f} l/min'
+    position: 0.48
+  - tag: p3.pressure
+    format: '{{t0313}}'
+    position: 0.84
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_a3
+  type: text
+  x: 840.0
+  y: 114.0
+  width: 420.0
+  height: 50.0
+  text: '{{t0314}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_styles
+  type: pipe
+  x: 860.0
+  y: 195.0
+  width: 380.0
+  height: 10.0
+  points:
+  - x: 860.0
+    y: 200.0
+  - x: 1240.0
+    y: 200.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  color: '#67e8f9'
+  font_size: 13.0
+  pipe_labels:
+  - tag: p3.temp
+    position: 0.1
+  - tag: p3.flow
+    position: 0.4
+    offset: 20.0
+    color: '#fbbf24'
+    font_size: 18.0
+  - tag: p3.pressure
+    position: 0.7
+    offset: -26.0
+    color: '#f87171'
+    font_size: 15.0
+  - text: '{{t0315}}'
+    position: 1.0
+    offset: 8.0
+    color: '#a3e635'
+    font_size: 10.0
+  state_alarm_color: '#ef4444'
+- id: c_p3_b1
+  type: text
+  x: 20.0
+  y: 234.0
+  width: 400.0
+  height: 50.0
+  text: '{{t0320}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_ortho
+  type: pipe
+  x: 40.0
+  y: 310.0
+  width: 360.0
+  height: 100.0
+  routing: orthogonal
+  points:
+  - x: 40.0
+    y: 310.0
+  - x: 230.0
+    y: 310.0
+  - x: 230.0
+    y: 410.0
+  - x: 400.0
+    y: 410.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - text: '{{t0321}}'
+    position: 0.0
+  - tag: p3.flow
+    position: 0.45
+  - tag: p3.pressure
+    position: 0.6
+    offset: -12.0
+  - tag: p3.temp
+    position: 1.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_b2
+  type: text
+  x: 430.0
+  y: 234.0
+  width: 400.0
+  height: 50.0
+  text: '{{t0322}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_diag
+  type: pipe
+  x: 450.0
+  y: 310.0
+  width: 360.0
+  height: 100.0
+  routing: diagonal
+  points:
+  - x: 450.0
+    y: 310.0
+  - x: 570.0
+    y: 310.0
+  - x: 670.0
+    y: 410.0
+  - x: 810.0
+    y: 410.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - tag: p3.pressure
+    position: 0.15
+  - tag: p3.flow
+    position: 0.5
+    offset: 20.0
+  - tag: p3.temp
+    position: 0.85
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_p3_steep_dn
+  type: pipe
+  stroke: '#475569'
+  stroke_width: 8.0
+  pipe_labels:
+  - tag: p3.temp
+    position: 0.5
+  points:
+  - x: 465.0
+    y: 340.0
+  - x: 495.0
+    y: 392.0
+  x: 465.0
+  y: 340.0
+  width: 30.0
+  height: 52.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_p3_steep_up
+  type: pipe
+  stroke: '#475569'
+  stroke_width: 8.0
+  pipe_labels:
+  - tag: p3.pressure
+    position: 0.5
+  points:
+  - x: 530.0
+    y: 392.0
+  - x: 560.0
+    y: 340.0
+  x: 530.0
+  y: 340.0
+  width: 30.0
+  height: 52.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_b3
+  type: text
+  x: 840.0
+  y: 234.0
+  width: 420.0
+  height: 48.0
+  text: '{{t0323}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_rtl
+  type: pipe
+  x: 860.0
+  y: 305.0
+  width: 380.0
+  height: 10.0
+  points:
+  - x: 1240.0
+    y: 310.0
+  - x: 860.0
+    y: 310.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - text: '{{t0321}}'
+    position: 0.0
+  - tag: p3.flow
+    position: 0.25
+  # Out of range on purpose: both engines hold it to the end (position 1).
+  - text: '{{t0315}}'
+    position: 1.4
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_p3_up
+  type: pipe
+  x: 995.0
+  y: 326.0
+  width: 10.0
+  height: 84.0
+  points:
+  - x: 1000.0
+    y: 410.0
+  - x: 1000.0
+    y: 326.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - text: '{{t0321}}'
+    position: 0.0
+  - tag: p3.temp
+    position: 0.25
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_b4
+  type: text
+  x: 1030.0
+  y: 320.0
+  width: 230.0
+  height: 48.0
+  text: '{{t0324}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_bezier
+  type: pipe
+  x: 1075.0
+  y: 374.0
+  width: 165.0
+  height: 56.0
+  routing: bezier
+  points:
+  - x: 1075.0
+    y: 430.0
+  - x: 1125.0
+    y: 376.0
+  - x: 1185.0
+    y: 428.0
+  - x: 1240.0
+    y: 374.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  font_size: 11.0
+  pipe_labels:
+  - tag: p3.flow
+    position: 0.4
+  - tag: p3.temp
+    position: 0.9
+    color: '#fbbf24'
+  state_alarm_color: '#ef4444'
+- id: c_p3_c1
+  type: text
+  x: 20.0
+  y: 436.0
+  width: 400.0
+  height: 50.0
+  text: '{{t0330}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_enum
+  type: pipe
+  x: 40.0
+  y: 520.0
+  width: 360.0
+  height: 10.0
+  points:
+  - x: 40.0
+    y: 525.0
+  - x: 400.0
+    y: 525.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - tag: p3.mode
+    position: 0.3
+  - tag: p3.mode
+    format: '[{value}]'
+    position: 0.75
+    color: '#fbbf24'
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_c2
+  type: text
+  x: 430.0
+  y: 436.0
+  width: 400.0
+  height: 50.0
+  text: '{{t0331}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_legacy
+  type: pipe
+  x: 450.0
+  y: 520.0
+  width: 360.0
+  height: 10.0
+  points:
+  - x: 450.0
+    y: 525.0
+  - x: 810.0
+    y: 525.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  label: '{{t0332}}'
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_p3_c3
+  type: text
+  x: 840.0
+  y: 436.0
+  width: 420.0
+  height: 50.0
+  text: '{{t0333}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_leaf
+  type: pipe
+  x: 860.0
+  y: 513.0
+  width: 380.0
+  height: 10.0
+  points:
+  - x: 860.0
+    y: 518.0
+  - x: 1240.0
+    y: 518.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  pipe_labels:
+  - text: '{{t0334}}'
+    tag: p3_meter1.power
+    position: 0.5
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_p3_slider
+  type: slider
+  x: 860.0
+  y: 532.0
+  width: 380.0
+  height: 38.0
+  tag: p3_meter1.power
+  min: 0.0
+  max: 10.0
+  step: 0.1
+  font_size: 12
+  label_font_size: 11
+- id: c_p3_d
+  type: text
+  x: 20.0
+  y: 574.0
+  width: 1240.0
+  height: 50.0
+  text: '{{t0340}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: c_p3_d1
+  type: text
+  x: 20.0
+  y: 625.0
+  width: 240.0
+  height: 15.0
+  text: '{{t0341}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: c_p3_d2
+  type: text
+  x: 300.0
+  y: 625.0
+  width: 360.0
+  height: 15.0
+  text: '{{t0342}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: c_p3_d3
+  type: text
+  x: 700.0
+  y: 625.0
+  width: 360.0
+  height: 15.0
+  text: '{{t0343}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: c_p3_d4
+  type: text
+  x: 1080.0
+  y: 625.0
+  width: 180.0
+  height: 15.0
+  text: '{{t0344}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: o_p3_fp_native
+  type: faceplate
+  x: 20.0
+  y: 642.0
+  width: 240.0
+  height: 64.0
+  faceplate_id: p3_line
+  faceplate_params:
+    flow: p3.flow
+    temp: p3.temp
+- id: o_p3_fp_fit
+  type: faceplate
+  x: 300.0
+  y: 642.0
+  width: 360.0
+  height: 96.0
+  faceplate_id: p3_line
+  faceplate_scale: fit
+  faceplate_params:
+    flow: p3.flow
+    temp: p3.temp
+- id: o_p3_fp_stretch
+  type: faceplate
+  x: 700.0
+  y: 642.0
+  width: 360.0
+  height: 80.0
+  faceplate_id: p3_line
+  faceplate_scale: stretch
+  faceplate_params:
+    flow: p3.flow
+    temp: p3.temp
+- id: o_p3_fp_zoom
+  type: faceplate
+  x: 1080.0
+  y: 642.0
+  width: 180.0
+  height: 48.0
+  faceplate_id: p3_line
+  faceplate_zoom: 0.75
+  faceplate_params:
+    flow: p3.flow2
+    temp: p3.temp

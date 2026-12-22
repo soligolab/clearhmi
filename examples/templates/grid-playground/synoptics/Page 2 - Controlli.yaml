@@ -1,0 +1,210 @@
+id: gp_page2
+name: "{{t0031}}"
+background: "#0f172a"
+width: 1280
+height: 800
+# Nome della pagina, lingua, data/ora e navigazione stanno nella cornice
+# (`cornici/cornice.yaml`, R6): qui solo l'area attiva, y 56–740. I testi
+# sono riquadri (`width`/`height`): il web e LVGL li mettono nello stesso punto.
+objects:
+
+# ══════════════════════════════════════════════════════════════════
+# COLOR PICKER → scrive demo.fill_color (grouped)
+# ══════════════════════════════════════════════════════════════════
+- id: gp2_picker_lbl
+  type: text
+  x: 43
+  y: 92
+  width: 1000
+  height: 28
+  text_wrap: true
+  text_valign: middle
+  text: "{{t0016}}"
+  font_size: 16
+  color: "#94a3b8"
+
+- id: gp2_btn_red
+  type: button
+  x: 43
+  y: 126
+  width: 156
+  height: 54
+  label: "{{t0017}}"
+  fill: "#dc2626"
+  tag: demo.fill_color
+  write_value: "#dc2626"
+  group_id: g_colori
+  font_size: 14
+
+- id: gp2_btn_green
+  type: button
+  x: 213
+  y: 126
+  width: 156
+  height: 54
+  label: "{{t0018}}"
+  fill: "#16a34a"
+  tag: demo.fill_color
+  write_value: "#16a34a"
+  group_id: g_colori
+  font_size: 14
+
+- id: gp2_btn_blue
+  type: button
+  x: 384
+  y: 126
+  width: 156
+  height: 54
+  label: "{{t0019}}"
+  fill: "#2563eb"
+  tag: demo.fill_color
+  write_value: "#2563eb"
+  group_id: g_colori
+  font_size: 14
+
+- id: gp2_btn_orange
+  type: button
+  x: 555
+  y: 126
+  width: 156
+  height: 54
+  label: "{{t0020}}"
+  fill: "#ea580c"
+  tag: demo.fill_color
+  write_value: "#ea580c"
+  group_id: g_colori
+  font_size: 14
+
+- id: gp2_btn_purple
+  type: button
+  x: 725
+  y: 126
+  width: 156
+  height: 54
+  label: "{{t0021}}"
+  fill: "#9333ea"
+  tag: demo.fill_color
+  write_value: "#9333ea"
+  group_id: g_colori
+  font_size: 14
+
+# Preview live
+- id: gp2_preview_lbl
+  type: text
+  x: 43
+  y: 212
+  width: 600
+  height: 28
+  text_wrap: true
+  text_valign: middle
+  text: "{{t0022}}"
+  font_size: 16
+  color: "#94a3b8"
+
+- id: gp2_preview_rect
+  type: rect
+  x: 43
+  y: 246
+  width: 284
+  height: 85
+  fill: "#3b82f6"
+  transition_duration_ms: 400
+  bindings:
+    fill: demo.fill_color
+
+- id: gp2_preview_color
+  type: text
+  x: 356
+  y: 246
+  width: 300
+  height: 85
+  text_wrap: true
+  text_valign: middle
+  tag: demo.fill_color
+  format: "{value}"
+  font_size: 20
+  color: "#fbbf24"
+
+# ══════════════════════════════════════════════════════════════════
+# CONTATORI / Triggers manuali per allarme
+# ══════════════════════════════════════════════════════════════════
+- id: gp2_alarm_lbl
+  type: text
+  x: 43
+  y: 372
+  width: 1000
+  height: 28
+  text_wrap: true
+  text_valign: middle
+  text: "{{t0023}}"
+  font_size: 16
+  color: "#94a3b8"
+
+- id: gp2_btn_set_safe
+  type: button
+  x: 43
+  y: 406
+  width: 213
+  height: 57
+  fill: "#16a34a"
+  label: "{{t0024}}"
+  tag: counter
+  write_value: 50
+  font_size: 14
+
+- id: gp2_btn_set_warn
+  type: button
+  x: 270
+  y: 406
+  width: 213
+  height: 57
+  fill: "#dc2626"
+  label: "{{t0025}}"
+  tag: counter
+  write_value: 95
+  font_size: 14
+
+- id: gp2_counter_view
+  type: text
+  x: 512
+  y: 406
+  width: 300
+  height: 57
+  text_wrap: true
+  text_valign: middle
+  tag: counter
+  format: "{{t0029}}"
+  font_size: 20
+  font_weight: bold
+  color: "#fbbf24"
+
+# ══════════════════════════════════════════════════════════════════
+# Hint (locked)
+# ══════════════════════════════════════════════════════════════════
+- id: gp2_hint
+  type: text
+  x: 43
+  y: 520
+  width: 1194
+  height: 48
+  text_wrap: true
+  text: "{{t0026}}"
+  font_size: 16
+  color: "#64748b"
+  locked: true
+
+- id: gp2_hint2
+  type: text
+  x: 43
+  y: 584
+  width: 1194
+  height: 48
+  text_wrap: true
+  text: "{{t0027}}"
+  font_size: 16
+  color: "#64748b"
+  locked: true
+
+groups:
+- id: g_colori
+  name: Colori

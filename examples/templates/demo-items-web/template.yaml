@@ -1,0 +1,15 @@
+id: demo-items-web
+label:
+  en: Demo Items - Web
+  it: Demo Items - Web
+description:
+  en: 'Test bench of the web engine: one object for each type of the palette, on 4 pages of 1280x800 with the frame (page
+    name, date and time, navigation) and a pop-up window. An internal Python script (Configuration → Scripts) moves the data,
+    so trends, charts and alarms move by themselves without a broker or a PLC. You can use each command of the pages without
+    a login, except the acknowledgement of alarms and the recipes. Twin of "Demo Items - LVGL": the same pages, ids and coordinates
+    — the differences that you see when you compare them are differences between the two engines.'
+  it: 'Banco di prova del motore web: un oggetto per ciascuno dei tipi della palette, su 4 pagine da 1280x800 con la cornice
+    (nome della pagina, data e ora, navigazione) e una finestra pop-up. I dati li muove uno script Python interno (Configurazione
+    → Script), quindi trend, grafici e allarmi si animano da soli senza broker né PLC, e ogni comando delle pagine si usa
+    senza accedere, tranne la conferma degli allarmi e le ricette. Gemello di "Demo Items - LVGL": stesse pagine, stessi id,
+    stesse coordinate — le differenze che si vedono confrontandoli sono differenze fra i due motori.'

@@ -1,0 +1,171 @@
+{
+  "id": "pixsys",
+  "name": "Pixsys — Elevate your process",
+  "shortName": "Pixsys",
+  "logo": "logo.svg",
+  "favicon": "favicon.svg",
+  "colors": {
+    "bg": "#0f172a",
+    "surface": "#1e293b",
+    "surface2": "#334155",
+    "border": "#475569",
+    "text": "#e2e8f0",
+    "text2": "#cbd5e1",
+    "textMuted": "#94a3b8",
+    "primary": "#D2232A",
+    "primaryHover": "#b01d23",
+    "onPrimary": "#ffffff"
+  },
+  "device_presets": [
+    {
+      "label": "WP570 — 7\" capacitivo (1024×600)",
+      "group": "WebPanel",
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "label": "WP770 — 7\" resistivo (1024×600)",
+      "group": "WebPanel",
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "label": "WP600 — 8\" capacitivo (1024×768)",
+      "group": "WebPanel",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "WP800 — 8\" resistivo (1024×768)",
+      "group": "WebPanel",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "WP615 — 10,1\" capacitivo (1280×800)",
+      "group": "WebPanel",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "WP815 — 10,1\" resistivo (1280×800)",
+      "group": "WebPanel",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "WP620 — 12,1\" capacitivo (1280×800)",
+      "group": "WebPanel",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "WP820 — 12,1\" resistivo (1280×800)",
+      "group": "WebPanel",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "WP630 — 15,6\" capacitivo (1920×1080)",
+      "group": "WebPanel",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "WP830 — 15,6\" resistivo (1920×1080)",
+      "group": "WebPanel",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "TC570 — 7\" capacitivo (1024×600)",
+      "group": "TouchController",
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "label": "TC770 — 7\" resistivo (1024×600)",
+      "group": "TouchController",
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "label": "TC600 — 8\" capacitivo (1024×768)",
+      "group": "TouchController",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "TC800 — 8\" resistivo (1024×768)",
+      "group": "TouchController",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "TC615 — 10,1\" capacitivo (1280×800)",
+      "group": "TouchController",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "TC815 — 10,1\" resistivo (1280×800)",
+      "group": "TouchController",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "TC620 — 12,1\" capacitivo (1280×800)",
+      "group": "TouchController",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "TC820 — 12,1\" resistivo (1280×800)",
+      "group": "TouchController",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "TC630 — 15,6\" capacitivo (1920×1080)",
+      "group": "TouchController",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "TC830 — 15,6\" resistivo (1920×1080)",
+      "group": "TouchController",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "TY550 — 5\" capacitivo (800×480)",
+      "group": "Tiny TY",
+      "width": 800,
+      "height": 480
+    },
+    {
+      "label": "TY750 — 5\" resistivo (800×480)",
+      "group": "Tiny TY",
+      "width": 800,
+      "height": 480
+    },
+    {
+      "label": "TY570 — 7\" capacitivo (1024×600)",
+      "group": "Tiny TY",
+      "width": 1024,
+      "height": 600
+    },
+    {
+      "label": "TY770 — 7\" resistivo (1024×600)",
+      "group": "Tiny TY",
+      "width": 1024,
+      "height": 600
+    }
+  ],
+  "data_path_presets": [
+    {
+      "label": "Pixsys (Yocto WP5xx/WP6xx/WP8xx) — /data/user/hmi",
+      "path": "/data/user/hmi"
+    }
+  ]
+}

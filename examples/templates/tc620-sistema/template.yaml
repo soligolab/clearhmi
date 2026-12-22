@@ -1,0 +1,11 @@
+id: tc620-sistema
+label:
+  en: TC620 — system
+  it: TC620 — sistema
+description:
+  en: The system information of a Pixsys TC620 (CPU, memory, temperatures, disks, network) in a structure variable, with a
+    page of charts for each type. Frame with time, date, device data and navigator on all pages; faceplates for interfaces,
+    disks and loads. 1280x800, LVGL engine.
+  it: Le informazioni di sistema di un Pixsys TC620 (CPU, memoria, temperature, dischi, rete) in una variabile di tipo struttura,
+    con una pagina di grafici per tipologia. Cornice con ora, data, dati del dispositivo e navigatore su tutte le pagine;
+    faceplate per interfacce, dischi e carichi. 1280x800, motore LVGL.

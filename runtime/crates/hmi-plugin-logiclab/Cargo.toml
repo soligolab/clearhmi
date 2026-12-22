@@ -1,0 +1,15 @@
+[package]
+name    = "hmi-plugin-logiclab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace   = true
+tracing.workspace = true
+tokio-util.workspace = true
+libc = "0.2"
+roxmltree = "0.20"
+serde.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+hmi-core = { path = "../hmi-core" }

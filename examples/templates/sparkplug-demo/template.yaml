@@ -1,0 +1,10 @@
+id: sparkplug-demo
+label:
+  en: Sparkplug B (MQTT IIoT) Demo
+  it: Sparkplug B (MQTT IIoT) Demo
+description:
+  en: Start template for Sparkplug B IIoT sources (Eclipse Foundation). The MQTT broker receives protobuf payloads from edge
+    nodes; ClearHMI decodes NBIRTH/NDATA/DBIRTH/DDATA and writes the tags. Set host, port and group_id to point to your broker.
+  it: Template di partenza per sorgenti IIoT Sparkplug B (Eclipse Foundation). Il broker MQTT riceve payload protobuf da edge
+    node; ClearHMI decodifica NBIRTH/NDATA/DBIRTH/DDATA e scrive i tag. Configurare host/porta e group_id per puntare al proprio
+    broker.

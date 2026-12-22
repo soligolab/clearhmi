@@ -1,0 +1,21 @@
+/* I font dell'elenco di SWS (18-10-2026, tests/fixtures/font.json): gli stessi file del
+   pannello LVGL, in woff2 o in ttf. Il browser li scarica solo quando un testo li usa.
+   I DSEG sono i .ttf originali del pannello, byte per byte (17-12-2026): la loro licenza
+   riserva il nome «DSEG», quindi un file ridotto non può chiamarsi così. Ogni font ha
+   accanto il suo testo di licenza.
+   scripts/check_font.sh controlla che restino uguali alla fixture. Una famiglia senza
+   grassetto dichiara il regolare anche come bold: il browser non lo ingrossa da sé, e
+   resta uguale al pannello, che usa il regolare. Lo richiamano index.html (viewer) e
+   index-admin.html (IDE): il canvas deve disegnare come il viewer. */
+@font-face { font-family: "HMI Sans"; src: url("./DejaVuSans.woff2") format("woff2"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "HMI Sans"; src: url("./DejaVuSans-Bold.woff2") format("woff2"); font-weight: bold; font-display: swap; }
+@font-face { font-family: "HMI Mono"; src: url("./DejaVuSansMono.woff2") format("woff2"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "HMI Mono"; src: url("./DejaVuSansMono-Bold.woff2") format("woff2"); font-weight: bold; font-display: swap; }
+@font-face { font-family: "HMI Serif"; src: url("./DejaVuSerif.woff2") format("woff2"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "HMI Serif"; src: url("./DejaVuSerif-Bold.woff2") format("woff2"); font-weight: bold; font-display: swap; }
+@font-face { font-family: "HMI Segmenti 7"; src: url("./DSEG7Classic-Regular.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "HMI Segmenti 7"; src: url("./DSEG7Classic-Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+@font-face { font-family: "HMI Segmenti 14"; src: url("./DSEG14Classic-Regular.ttf") format("truetype"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "HMI Segmenti 14"; src: url("./DSEG14Classic-Bold.ttf") format("truetype"); font-weight: bold; font-display: swap; }
+@font-face { font-family: "HMI Matrice"; src: url("./DotGothic16-Regular.woff2") format("woff2"); font-weight: normal; font-display: swap; }
+@font-face { font-family: "HMI Matrice"; src: url("./DotGothic16-Regular.woff2") format("woff2"); font-weight: bold; font-display: swap; }

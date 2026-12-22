@@ -1,0 +1,157 @@
+# Communication ▸ SSH command (09-12-2026, plan
+# docs/plans/2026-12-09-banco-cicli-alimentazione-plx800.md, phase 2). The
+# source `ssh` (kind ssh_exec) in project.yaml has port 1, where no server
+# listens, and no password: the template carries no credentials. So each
+# target fails, and the page shows the reason of each failure:
+#   A  127.0.0.1: the connection is refused;
+#   B  «bad host»: not a valid address, ssh does not even start;
+#   C  127.0.0.1, enabled by p13.c_on: no result while it is off.
+id: v_p13
+name: '{{t0013}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p13_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 72.0
+  text: '{{t1300}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: o_p13_run
+  type: button
+  x: 40.0
+  y: 150.0
+  width: 260.0
+  height: 48.0
+  label: '{{t1301}}'
+  fill: '#2563eb'
+  tag: p13.run
+  button_mode: write
+  write_value: true
+  font_size: 16
+- id: o_p13_run_led
+  type: led
+  x: 320.0
+  y: 158.0
+  width: 32.0
+  height: 32.0
+  tag: p13.run
+  off_color: '#334155'
+  font_size: 11
+- id: c_p13_run
+  type: text
+  x: 364.0
+  y: 156.0
+  width: 400.0
+  height: 36.0
+  text: '{{t1302}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: o_p13_c_on
+  type: button
+  x: 800.0
+  y: 150.0
+  width: 260.0
+  height: 48.0
+  label: '{{t1303}}'
+  fill: '#475569'
+  tag: p13.c_on
+  button_mode: toggle
+  font_size: 16
+- id: o_p13_c_on_led
+  type: led
+  x: 1080.0
+  y: 158.0
+  width: 32.0
+  height: 32.0
+  tag: p13.c_on
+  off_color: '#334155'
+  font_size: 11
+- id: o_p13_a_ok
+  type: led
+  x: 40.0
+  y: 232.0
+  width: 32.0
+  height: 32.0
+  tag: p13.a_ok
+  off_color: '#334155'
+  font_size: 11
+- id: r_p13_a_error
+  type: text
+  x: 84.0
+  y: 230.0
+  width: 1176.0
+  height: 60.0
+  tag: p13.a_error
+  format: '{{t1304}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: o_p13_b_ok
+  type: led
+  x: 40.0
+  y: 312.0
+  width: 32.0
+  height: 32.0
+  tag: p13.b_ok
+  off_color: '#334155'
+  font_size: 11
+- id: r_p13_b_error
+  type: text
+  x: 84.0
+  y: 310.0
+  width: 1176.0
+  height: 60.0
+  tag: p13.b_error
+  format: '{{t1305}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: o_p13_c_ok
+  type: led
+  x: 40.0
+  y: 392.0
+  width: 32.0
+  height: 32.0
+  tag: p13.c_ok
+  off_color: '#334155'
+  font_size: 11
+- id: r_p13_c_error
+  type: text
+  x: 84.0
+  y: 390.0
+  width: 1176.0
+  height: 60.0
+  tag: p13.c_error
+  format: '{{t1306}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: c_p13_note
+  type: text
+  x: 20.0
+  y: 480.0
+  width: 1240.0
+  height: 80.0
+  text: '{{t1307}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'

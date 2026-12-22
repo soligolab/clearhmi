@@ -1,0 +1,236 @@
+{
+  "_comment": "The measures of the trend between two markers (plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase T3). `compute`: hmi-historian measures_between (samples are [ts_ms, value, quality]; a value holds until the next sample within VALIDITA_MS = 660000 ms). `format`: hmi-core trend_measures.rs and sws-editor canvas/trendMeasures.ts write the same texts.",
+  "compute": [
+    {
+      "name": "a constant power for 30 minutes, held by the heartbeat",
+      "from_ms": 0,
+      "to_ms": 1800000,
+      "samples": [[0, 1200.0, "Good"], [600000, 1200.0, "Good"], [1200000, 1200.0, "Good"], [1800000, 1200.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 4, "covered_ms": 1800000,
+        "value_from": 1200.0, "value_to": 1200.0, "delta": 0.0,
+        "min": 1200.0, "max": 1200.0, "mean": 1200.0,
+        "integral_h": 600.0, "slope_per_h": 0.0, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "the value in force at the start comes from before the interval",
+      "from_ms": 1000000,
+      "to_ms": 1600000,
+      "samples": [[700000, 10.0, "Good"], [1300000, 20.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 1, "covered_ms": 600000,
+        "value_from": 10.0, "value_to": 20.0, "delta": 10.0,
+        "min": 10.0, "max": 20.0, "mean": 15.0,
+        "integral_h": 2.5, "slope_per_h": 60.0, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "a Bad sample closes the value before it and leaves a gap",
+      "from_ms": 0,
+      "to_ms": 1200000,
+      "samples": [[0, 5.0, "Good"], [300000, 99.0, "Bad"], [600000, 7.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 3, "covered_ms": 900000,
+        "value_from": 5.0, "value_to": 7.0, "delta": 2.0,
+        "min": 5.0, "max": 7.0, "mean": 6.333333333333333,
+        "integral_h": 1.5833333333333333, "slope_per_h": 6.0, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "a marker inside the gap of a Bad sample has no value",
+      "from_ms": 400000,
+      "to_ms": 1200000,
+      "samples": [[0, 5.0, "Good"], [300000, 99.0, "Bad"], [600000, 7.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 1, "covered_ms": 600000,
+        "value_from": null, "value_to": 7.0, "delta": null,
+        "min": 7.0, "max": 7.0, "mean": 7.0,
+        "integral_h": 1.1666666666666667, "slope_per_h": null, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "past the validity a value counts only at its own instant",
+      "from_ms": 0,
+      "to_ms": 2000000,
+      "samples": [[0, 1.0, "Good"], [1000000, 3.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 2, "covered_ms": 0,
+        "value_from": 1.0, "value_to": null, "delta": null,
+        "min": 1.0, "max": 3.0, "mean": 2.0,
+        "integral_h": null, "slope_per_h": null, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "an on/off trace has the time on and the switches",
+      "from_ms": 0,
+      "to_ms": 3600000,
+      "samples": [
+        [0, false, "Good"], [600000, true, "Good"], [1200000, true, "Good"], [1500000, false, "Good"],
+        [2100000, true, "Good"], [2700000, false, "Good"], [3300000, false, "Good"]
+      ],
+      "measures": {
+        "boolean": true, "samples": 7, "covered_ms": 3600000,
+        "value_from": 0.0, "value_to": 0.0, "delta": null,
+        "min": 0.0, "max": 1.0, "mean": 0.4166666666666667,
+        "integral_h": null, "slope_per_h": null, "on_ms": 1500000, "switches": 4
+      }
+    },
+    {
+      "name": "no samples, no measures",
+      "from_ms": 0,
+      "to_ms": 1000,
+      "samples": [],
+      "measures": {
+        "boolean": false, "samples": 0, "covered_ms": 0,
+        "value_from": null, "value_to": null, "delta": null,
+        "min": null, "max": null, "mean": null,
+        "integral_h": null, "slope_per_h": null, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "an Uncertain sample counts as good",
+      "from_ms": 0,
+      "to_ms": 600000,
+      "samples": [[0, 4.0, "Uncertain"], [300000, 6.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 2, "covered_ms": 600000,
+        "value_from": 4.0, "value_to": 6.0, "delta": 2.0,
+        "min": 4.0, "max": 6.0, "mean": 5.0,
+        "integral_h": 0.8333333333333334, "slope_per_h": 12.0, "on_ms": null, "switches": null
+      }
+    },
+    {
+      "name": "a string sample is not there",
+      "from_ms": 0,
+      "to_ms": 600000,
+      "samples": [[0, 2.0, "Good"], [300000, "off", "Good"], [600000, 4.0, "Good"]],
+      "measures": {
+        "boolean": false, "samples": 3, "covered_ms": 600000,
+        "value_from": 2.0, "value_to": 4.0, "delta": 2.0,
+        "min": 2.0, "max": 4.0, "mean": 2.0,
+        "integral_h": 0.3333333333333333, "slope_per_h": 12.0, "on_ms": null, "switches": null
+      }
+    }
+  ],
+  "format": {
+    "reading": [
+      { "value": 21.437, "decimals": 1, "unit": "°C", "text": "21.4 °C" },
+      { "value": 21.437, "text": "21.44" },
+      { "value": 5, "text": "5" },
+      { "value": 1234.56, "text": "1235" },
+      { "value": 3, "decimals": 2, "text": "3.00" },
+      { "value": 7.5, "unit": "kW", "text": "7.50 kW" },
+      { "value": 1200, "decimals": 0, "unit": "W", "text": "1200 W" },
+      { "value": 12.5, "decimals": 1, "unit": "", "text": "12.5" },
+      { "value": -3.25, "decimals": 1, "unit": "bar", "text": "-3.3 bar" },
+      { "value": -0.001, "text": "0.00" },
+      { "value": 1.45, "decimals": 1, "text": "1.5" }
+    ],
+    "duration": [
+      { "ms": 0, "text": "0s" },
+      { "ms": 30000, "text": "30s" },
+      { "ms": 1800000, "text": "30m" },
+      { "ms": 7200000, "text": "2h" },
+      { "ms": 7500000, "text": "2h05m" },
+      { "ms": 86400000, "text": "1d" },
+      { "ms": 273600000, "text": "3d04h" },
+      { "ms": 275400000, "text": "3d04h" }
+    ],
+    "integral": [
+      { "integral_h": 600, "unit": "W", "text": "600 Wh" },
+      { "integral_h": 1500, "unit": "W", "text": "1.50 kWh" },
+      { "integral_h": 0.6, "unit": "kW", "text": "600 Wh" },
+      { "integral_h": 2.5, "unit": "kW", "text": "2.50 kWh" },
+      { "integral_h": 2500, "unit": "kW", "text": "2.50 MWh" },
+      { "integral_h": 5, "unit": "VA", "text": "5.00 VAh" },
+      { "integral_h": 1.5, "unit": "m³/h", "text": "1.50 m³" },
+      { "integral_h": 2, "unit": "l/min", "text": "120 l" },
+      { "integral_h": 50, "unit": "l/min", "text": "3.00 kl" },
+      { "integral_h": 0.5, "unit": "l/s", "text": "1.80 kl" },
+      { "integral_h": 1500, "unit": "kg/h", "text": "1.50 Mg" },
+      { "integral_h": 12, "unit": "°C", "text": "12.0 °C·h" },
+      { "integral_h": 1500, "unit": "°C", "text": "1500 °C·h" },
+      { "integral_h": 1500, "unit": "m³/h", "text": "1500 m³" },
+      { "integral_h": 1500, "unit": "mW", "text": "1.50 Wh" },
+      { "integral_h": 0.6, "unit": "mW", "text": "0.60 mWh" },
+      { "integral_h": 0, "unit": "mW", "text": "0 mWh" },
+      { "integral_h": 500, "unit": "mA", "text": "500 mAh" },
+      { "integral_h": 2500, "unit": "mA", "text": "2.50 Ah" },
+      { "integral_h": 3, "unit": "A", "text": "3.00 Ah" },
+      { "integral_h": 2, "unit": "kvar", "text": "2.00 kvarh" },
+      { "integral_h": 2500, "unit": "MW", "text": "2.50 GWh" },
+      { "integral_h": 1500, "unit": "pz/h", "text": "1500 pz" },
+      { "integral_h": 1500, "unit": "rpm", "text": "1500 rpm·h" },
+      { "integral_h": 3, "unit": "", "text": "3.00 h" },
+      { "integral_h": -250, "unit": "W", "text": "-250 Wh" },
+      { "integral_h": 0, "unit": "W", "text": "0 Wh" }
+    ],
+    "slope": [
+      { "slope_per_h": 1.24, "decimals": 1, "unit": "°C", "text": "+1.2 °C/h" },
+      { "slope_per_h": -0.5, "unit": "bar", "text": "-0.50 bar/h" },
+      { "slope_per_h": 0, "decimals": 1, "unit": "°C", "text": "0.0 °C/h" },
+      { "slope_per_h": 3, "text": "+3/h" }
+    ],
+    "on": [
+      { "on_ms": 1800000, "covered_ms": 3600000, "text": "30m (50 %)" },
+      { "on_ms": 0, "covered_ms": 600000, "text": "0s (0 %)" },
+      { "on_ms": 600000, "covered_ms": 0, "text": "10m" },
+      { "on_ms": 3725000, "covered_ms": 7200000, "text": "1h02m (52 %)" }
+    ],
+    "texts": [
+      {
+        "name": "1200 W for 30 minutes give 600 Wh",
+        "measures": {
+          "tag": "power", "boolean": false, "samples": 4, "covered_ms": 1800000,
+          "value_from": 1200, "value_to": 1200, "delta": 0, "min": 1200, "max": 1200, "mean": 1200,
+          "integral_h": 600, "slope_per_h": 0, "on_ms": null, "switches": null
+        },
+        "unit": "W", "decimals": 0, "dt_ms": 1800000,
+        "texts": {
+          "dt": "30m", "from": "1200 W", "to": "1200 W", "delta": "0 W", "min": "1200 W", "max": "1200 W",
+          "mean": "1200 W", "integral": "600 Wh", "slope": "0 W/h", "on": "—", "switches": "—"
+        }
+      },
+      {
+        "name": "a temperature that rises",
+        "measures": {
+          "tag": "room", "boolean": false, "samples": 30, "covered_ms": 7200000,
+          "value_from": 20.0, "value_to": 21.5, "delta": 1.5, "min": 19.8, "max": 21.6, "mean": 20.73,
+          "integral_h": 41.46, "slope_per_h": 0.75, "on_ms": null, "switches": null
+        },
+        "unit": "°C", "decimals": 1, "dt_ms": 7200000,
+        "texts": {
+          "dt": "2h", "from": "20.0 °C", "to": "21.5 °C", "delta": "+1.5 °C", "min": "19.8 °C", "max": "21.6 °C",
+          "mean": "20.7 °C", "integral": "41.5 °C·h", "slope": "+0.8 °C/h", "on": "—", "switches": "—"
+        }
+      },
+      {
+        "name": "an on/off trace shows the time on and the switches",
+        "measures": {
+          "tag": "pump", "boolean": true, "samples": 5, "covered_ms": 3600000,
+          "value_from": 0, "value_to": 1, "delta": null, "min": 0, "max": 1, "mean": 0.5,
+          "integral_h": null, "slope_per_h": null, "on_ms": 1800000, "switches": 3
+        },
+        "dt_ms": 3600000,
+        "texts": {
+          "dt": "1h", "from": "0", "to": "1", "delta": "—", "min": "—", "max": "—",
+          "mean": "—", "integral": "—", "slope": "—", "on": "30m (50 %)", "switches": "3"
+        }
+      },
+      {
+        "name": "a gap at the markers and no samples",
+        "measures": {
+          "tag": "room", "boolean": false, "samples": 0, "covered_ms": 0,
+          "value_from": null, "value_to": null, "delta": null, "min": null, "max": null, "mean": null,
+          "integral_h": null, "slope_per_h": null, "on_ms": null, "switches": null
+        },
+        "unit": "°C", "decimals": 1, "dt_ms": 600000,
+        "texts": {
+          "dt": "10m", "from": "—", "to": "—", "delta": "—", "min": "—", "max": "—",
+          "mean": "—", "integral": "—", "slope": "—", "on": "—", "switches": "—"
+        }
+      }
+    ]
+  }
+}

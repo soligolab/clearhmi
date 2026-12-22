@@ -1,0 +1,44 @@
+# The LogicLab PLC of the device (phase 2a, 01-12-2026): the system variables that every program has.
+# At 1920x1080 since 09-12-2026, with the PLX800 demo.
+id: plc_page
+name: '{{t0085}}'
+width: 1920.0
+height: 1080.0
+background: '#0f172a'
+objects:
+- id: nota
+  type: text
+  x: 128.4
+  y: 89.1
+  width: 1663.2
+  height: 64.8
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0089}}'
+  font_size: 16.2
+  color: '#94a3b8'
+- id: tab
+  type: table
+  x: 128.4
+  y: 175.5
+  width: 810.0
+  height: 459.0
+  label: '{{t0090}}'
+  font_size: 18.9
+  table_rows:
+  - label: '{{t0091}}'
+    tag: plc.hours
+  - label: '{{t0092}}'
+    tag: plc.minutes
+  - label: '{{t0093}}'
+    tag: plc.seconds
+  - label: '{{t0094}}'
+    tag: plc.day
+  - label: '{{t0095}}'
+    tag: plc.month
+  - label: '{{t0096}}'
+    tag: plc.year
+  - label: '{{t0097}}'
+    tag: plc.dow
+  - label: '{{t0098}}'
+    tag: plc.sys_timer

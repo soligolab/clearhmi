@@ -1,0 +1,17 @@
+id: nebulizzatore-sandokan
+label:
+  en: Mosquito sprayer (MQTT/Zigbee2MQTT)
+  it: Nebulizzatore antizanzare (MQTT/Zigbee2MQTT)
+description:
+  en: 'Monitoring of a Zigbee2MQTT smart plug (NEO NAS-WR01B / Tuya TS011F) that supplies a pump mosquito sprayer. It reads
+    state, power, current, voltage and energy from the same MQTT topic with more than one json_path, records the history in
+    SQLite, and shows three separate trend charts (power, current, voltage, with independent axes) to see when the pump starts
+    and stops. Two alarms (1 W threshold) are ready for Telegram notifications on start and stop. After the import, set the
+    Telegram bot in Configuration → Notifications (the template has no credentials). The broker of the template is a documentation
+    address (mqtt.example.invalid:1883): after the import, write the address of your broker in the MQTT source.'
+  it: 'Monitoraggio di una presa smart Zigbee2MQTT (NEO NAS-WR01B / Tuya TS011F) che alimenta un nebulizzatore antizanzare
+    a pompa: legge stato/potenza/corrente/tensione/energia dallo stesso topic MQTT con json_path multipli, registra lo storico
+    su SQLite, mostra tre grafici trend separati (potenza/corrente/tensione, assi indipendenti) per vedere quando la pompa
+    si accende/spegne, e due allarmi (soglia 1 W) pronti per notifiche Telegram su accensione/spegnimento. Dopo l''import
+    configura il bot Telegram in ConfigView → Notifiche (il template non include credenziali). Il broker del template è un
+    indirizzo di documentazione (mqtt.example.invalid:1883): dopo l''import scrivi quello del tuo broker nella sorgente MQTT.'

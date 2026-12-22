@@ -1,0 +1,157 @@
+# Navigation ▸ Area anchor (16-12-2026): the objects follow the free area of
+# the frame when the frame changes (plan
+# docs/plans/2026-11-11-oggetti-agganciati-all-area-della-cornice.md). The free
+# area of the frame `cornice` goes from y 56 to y 740. `area_anchor` tells the
+# edges that an object follows; the IDE moves the objects, the runtime does
+# not read the field. Each label has the anchor of its rectangle.
+#   E  the area, four edges: fills the area
+#   A  no anchor: follows the top edge
+#   B  bottom: follows the footer
+#   C  top and bottom: becomes longer or shorter
+#   D  bottom and right: stays in the corner
+id: v_p33
+name: '{{t0033}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: o_p33_fill
+  type: rect
+  x: 0.0
+  y: 56.0
+  width: 1280.0
+  height: 684.0
+  fill: 'none'
+  stroke: '#334155'
+  stroke_width: 2.0
+  corner_radius: 4.0
+  area_anchor:
+  - top
+  - bottom
+  - left
+  - right
+- id: c_p33_fill
+  type: text
+  x: 900.0
+  y: 62.0
+  width: 360.0
+  height: 24.0
+  text: '{{t3305}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: c_p33_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 860.0
+  height: 56.0
+  text: '{{t3300}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: o_p33_free
+  type: rect
+  x: 40.0
+  y: 140.0
+  width: 300.0
+  height: 90.0
+  fill: '#1e3a5f'
+  stroke: '#3b82f6'
+  stroke_width: 2.0
+  corner_radius: 4.0
+- id: c_p33_free
+  type: text
+  x: 52.0
+  y: 140.0
+  width: 280.0
+  height: 90.0
+  text: '{{t3301}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: o_p33_bottom
+  type: rect
+  x: 40.0
+  y: 640.0
+  width: 300.0
+  height: 90.0
+  fill: '#3f2a14'
+  stroke: '#f59e0b'
+  stroke_width: 2.0
+  corner_radius: 4.0
+  area_anchor:
+  - bottom
+- id: c_p33_bottom
+  type: text
+  x: 52.0
+  y: 640.0
+  width: 280.0
+  height: 90.0
+  text: '{{t3302}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+  area_anchor:
+  - bottom
+- id: o_p33_stretch
+  type: rect
+  x: 480.0
+  y: 140.0
+  width: 200.0
+  height: 590.0
+  fill: '#14352a'
+  stroke: '#22c55e'
+  stroke_width: 2.0
+  corner_radius: 4.0
+  area_anchor:
+  - top
+  - bottom
+- id: c_p33_stretch
+  type: text
+  x: 492.0
+  y: 140.0
+  width: 180.0
+  height: 90.0
+  text: '{{t3303}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: o_p33_corner
+  type: rect
+  x: 980.0
+  y: 650.0
+  width: 300.0
+  height: 90.0
+  fill: '#3b1d3f'
+  stroke: '#d946ef'
+  stroke_width: 2.0
+  corner_radius: 4.0
+  area_anchor:
+  - bottom
+  - right
+- id: c_p33_corner
+  type: text
+  x: 992.0
+  y: 650.0
+  width: 280.0
+  height: 90.0
+  text: '{{t3304}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+  area_anchor:
+  - bottom
+  - right

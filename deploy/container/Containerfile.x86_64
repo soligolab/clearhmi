@@ -1,0 +1,189 @@
+# SWS runtime — immagine container x86_64 (amd64), stesso installer e stessa
+# esperienza del percorso aarch64 (Containerfile.aarch64), su una macchina di
+# sviluppo/device x86_64 qualunque.
+#
+# NON compila nulla: i binari arrivano già compilati da
+# `scripts/build_container_x86_64.sh`, che lo produce dentro l'immagine
+# `Containerfile.x86_64.builder`. Nessun cross-compile — l'architettura di build
+# e quella target coincidono — ma nemmeno una compilazione sull'host, che
+# legherebbe l'immagine alla macchina che la costruisce (vedi il commento sul
+# `FROM` qui sotto).
+#
+# Il contesto di build è la directory staging preparata da quello script
+# (bin/, templates/, www/), non la radice del repo: tenerlo piccolo evita di
+# impacchettare target/ e node_modules.
+#
+# Percorso separato e indipendente da `runtime/docker/Dockerfile`
+# (immagine legacy, disattivata in CI) e da `Containerfile.aarch64` (device
+# Pixsys Yocto). Vedi docs/DEPLOY_CONTAINER_X86_64.md.
+
+# The operating system comes from the SWS base image (Containerfile.base.<arch>),
+# pinned by digest in deploy/container/BASE. The build scripts pass it as
+# --build-arg BASE=…; without it the build stops (no default on purpose: a
+# base that changes by itself is the defect the base image removes). Plan
+# docs/plans/2026-11-27-immagine-base-del-sistema.md.
+ARG BASE
+FROM ${BASE}
+
+# L'intera bin/: con il viewer (default di build_container_x86_64.sh) ci sono
+# sws-runtime e sws-lvgl-viewer, che istantanea.rs cerca nella stessa cartella.
+COPY bin/             /usr/local/bin/
+COPY templates/      /var/hmi/templates/
+COPY catalogo/       /var/hmi/catalogo/
+# git nei progetti (15-10-2026, docs/plans/2026-10-15-git-nel-cloud.md): git e
+# openssh-client nell'immagine base (Containerfile.base.*), e qui le chiavi
+# ufficiali di GitHub, GitLab e Bitbucket,
+# così il primo push verso di loro non deve fidarsi «al primo contatto».
+# Si rigenera con scripts/known_hosts_git.sh.
+COPY ssh_known_hosts  /etc/ssh/ssh_known_hosts
+
+# La licenza viaggia con l'immagine (10-11-2026): LICENSE (il testo AGPL-3.0) e
+# LICENSING.md (le due vie, AGPL o commerciale). Un'immagine pubblica è una
+# distribuzione, e l'etichetta qui sotto da sola non basta. Cambiano di rado:
+# per questo stanno prima della SPA e non dopo.
+# Since 17-12-2026 also THIRD-PARTY-NOTICES.txt: the licences of the
+# third-party components (crates, npm packages, fonts, icons). It changes with
+# the lock files, so a dependency update rebuilds this layer and the next ones.
+COPY licenza/         /usr/share/hmi/licenza/
+
+# I font che apt non porta (emoji, segmenti, matrice di punti), per il viewer:
+# vuota con --no-lvgl. Percorso atteso da lvgl_font.rs.
+COPY fonts/           /etc/hmi/fonts/
+
+# La SPA sta DENTRO l'immagine, come nel percorso aarch64 e per le stesse
+# ragioni (vedi il commento esteso in Containerfile.aarch64): col registry i
+# layer si deduplicano, quindi un frontend nuovo trasferisce il solo layer
+# della SPA e non l'immagine intera, e non esiste più il modo di ritrovarsi sul
+# dispositivo una SPA di versione diversa dal binario.
+#
+# Sta DOPO il binario e non prima: è il layer che cambia più spesso, e un layer
+# che cambia invalida tutti quelli sotto.
+COPY www/            /var/hmi/www/
+# I quadlet e l'installer di questa versione (02-10-2026): il runtime li confronta
+# con quelli installati e li sa riscrivere — docs/plans/2026-10-02-quadlet-che-viaggia.md.
+COPY quadlet/        /usr/share/hmi/quadlet/
+
+# Punti di mount dei dati persistenti. Vanno montati come volumi podman:
+# senza, config e progetti vivono nel layer scrivibile e spariscono col
+# container. /var/hmi/www NON è fra questi: è contenuto dell'immagine.
+# The folder before 2.29 is a link to it until 2.30 (plan
+# docs/plans/2026-12-20-rinomina-clearhmi.md, B3): units written before 2.29
+# mount the data below it, and they work until the update rewrites them.
+ARG CONTAINER_DIR_BEFORE=/var/sws
+RUN mkdir -p /var/hmi/config /var/hmi/projects && ln -s /var/hmi "$CONTAINER_DIR_BEFORE"
+
+# 7443 viewer operatori, 7444 IDE/admin.
+EXPOSE 7443 7444
+
+# L'indirizzo del gateway nel cloud (decisione 13, 11-10-2026): un pannello
+# nuovo lo chiama da solo e aspetta lì, col codice di abbinamento, che qualcuno
+# lo abbini dall'IDE nel cloud. Si cambia nel quadlet
+# (`Environment=SWS_TUNNEL_URL=…`) e si spegne lasciandolo vuoto
+# (`install-container.sh --senza-cloud`). Un IDE, il gateway e i container dei
+# progetti non lo usano: non hanno un codice di abbinamento.
+ENV SWS_TUNNEL_URL=wss://tunnel.soligo.net/tunnel/v1
+# The cloud IDE the pairing QR points to (`<address>/#pair=<code>`), shown
+# only while the waiting tunnel above is open. A self-hosted cloud overrides
+# it in the quadlet (`Environment=SWS_CLOUD_URL=…`); empty = code only.
+ENV SWS_CLOUD_URL=https://sws.soligo.net
+
+# **Tutti e due gli schemi, e https per primo** (23-10-2026). Il runtime parte in
+# HTTP finché non esiste config/tls.crt e in HTTPS appena c'è
+# (runtime/src/main.rs, avvio del listener): un healthcheck che ne conosce
+# uno solo è rosso per sempre nell'altro caso. L'healthcheck legacy interrogava
+# solo https ed era rosso su ogni pannello nuovo; questo interrogava solo http
+# ed era rosso su ogni pannello su cui si fosse acceso il TLS — che è la cosa
+# che il manuale consiglia di fare, e che la card «Certificato TLS» dell'IDE fa
+# con un pulsante.
+#
+# **Non era un difetto teorico.** `Notify=healthy` nel quadlet vuol dire che il
+# servizio risulta avviato solo quando questo comando passa. Accendere il TLS
+# dalla UI non si vedeva subito, perché `system_reboot` è un `exec()` in posto e
+# systemd non vede nessun riavvio; ma al primo riavvio vero — un reboot del
+# pannello, o un aggiornamento — l'unità non sarebbe mai diventata healthy, e
+# con `Restart=always`/`RestartSec=5` il pannello sarebbe ripartito ogni cinque
+# secondi. Un aggiornamento, poi, sarebbe tornato indietro da solo.
+#
+# `-k`: il certificato è autofirmato per costruzione, e qui si sta chiedendo a
+# sé stessi su localhost se si è vivi — non si sta verificando l'identità di
+# nessuno.
+# NB: HEALTHCHECK non esiste nella spec OCI — va costruito con
+# `podman build --format docker`, altrimenti podman lo scarta con un warning.
+# Terzo ripiego, la 8444 (21-10-2026): col passaggio a 7443/7444 il **gateway**
+# e i container dei suoi progetti sono rimasti sulla 8444, che è interna alla
+# rete del VPS (`PORTA_FIGLIO`, gateway/progetti.rs). Senza questa riga la
+# stessa immagine, usata come gateway, risulterebbe «unhealthy» per sempre.
+#
+# Ripiego sulla 7444 (10-10-2026): un'istanza solo-IDE — il gateway nel cloud e
+# i container dei suoi progetti — non ha il viewer, la 7443 non ascolta e
+# risultava «unhealthy» per sempre; con `Notify=healthy` e l'aggiornamento
+# automatico sarebbe stato un ritorno indietro a ogni aggiornamento. Sui
+# pannelli la 7443 risponde e il ripiego non scatta mai.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
+    CMD curl -fsk https://localhost:7443/health || curl -fs http://localhost:7443/health \
+     || curl -fsk https://localhost:7444/health || curl -fs http://localhost:7444/health \
+     || curl -fsk https://localhost:8444/health || curl -fs http://localhost:8444/health \
+     || exit 1
+
+# Nessun entrypoint script: niente SWS_ADMIN_PASSWORD obbligatorio (il
+# no-auth mode è lo stato normale del PoC) e i flag stanno tutti nel CMD,
+# così `podman run ... <altri flag>` li può sostituire.
+# --viewer-port è indispensabile: senza, il viewer non va mai in ascolto e
+# l'immagine servirebbe solo l'IDE (era il difetto del Dockerfile legacy).
+# Metadati OCI in fondo e non dopo il FROM: una LABEL in testa invalida la
+# cache di tutto ciò che segue. Qui il layer apt è nativo e non emulato, quindi
+# costa secondi e non minuti, ma la regola resta la stessa del percorso
+# aarch64, dove è già costata 15 minuti di build.
+# Le novità viaggiano con l'immagine (decisione 42): vedi il gemello aarch64.
+# Le Novità brevi di NOVITA.yaml nelle due lingue (dal 28-09-2026). Le etichette
+# vecchie (changelog e compat senza lingua), per i runtime 2.12.0-rc.3-rc.8,
+# sono uscite dall'immagine l'11-11-2026: nessun pannello gira più quelle rc, ed
+# erano 1,7 KB su 5,7 di etichette. Il runtime le legge ancora dalle immagini
+# vecchie (`novita_da_etichette`).
+ARG HMI_NOVITA_IT=""
+ARG HMI_NOVITA_EN=""
+ARG HMI_COMPAT_IT=""
+ARG HMI_COMPAT_EN=""
+# La versione nostra, non quella di Ubuntu ereditata (vedi il gemello aarch64).
+ARG HMI_VERSION=""
+# And the version the runtime declares (22-11-2026): read at start-up from the
+# environment, no longer compiled into the binary, so a new -dev.N or -rc.N does
+# not recompile the Rust (hmi_core::project::runtime_version). Project
+# containers started by the gateway and the LVGL viewer's container inherit it.
+ENV SWS_VERSION=$HMI_VERSION
+# La versione dei quadlet di questa immagine: il runtime la legge dal registry
+# prima di aggiornare, per dire se dopo servirà aggiornare la configurazione.
+ARG HMI_QUADLET=""
+LABEL org.opencontainers.image.source="https://github.com/soligolab/clearhmi" \
+      org.opencontainers.image.version="$HMI_VERSION" \
+      org.opencontainers.image.title="clearhmi-runtime" \
+      org.opencontainers.image.description="SWS runtime (x86_64) — viewer 7443, IDE/admin 7444, SPA inclusa. Montare i dati su /var/hmi/{config,projects,logs}." \
+      org.opencontainers.image.licenses="AGPL-3.0-only OR LicenseRef-SWS-Commercial" \
+      net.soligo.sws.novita.it="$HMI_NOVITA_IT" \
+      net.soligo.sws.novita.en="$HMI_NOVITA_EN" \
+      net.soligo.sws.compat.it="$HMI_COMPAT_IT" \
+      net.soligo.sws.compat.en="$HMI_COMPAT_EN" \
+      net.soligo.sws.quadlet="$HMI_QUADLET" \
+      net.soligo.hmi.quadlet="$HMI_QUADLET"
+
+ENTRYPOINT ["/usr/local/bin/clearhmi-runtime"]
+# ── L'IDE sul dispositivo e' un caso particolare, non il default ────────────
+#
+# Decisione del maintainer (2026-09-02). `--no-admin` nel CMD qui sotto **non
+# toglie il Deploy**: la porta 7444 resta e serve solo la gestione remota che
+# l'editor chiama (deploy, pull, backup, utenti, datastore), tutto autenticato.
+# Cade l'IDE: nessuna interfaccia servita, nessuna modifica del progetto sul
+# dispositivo, nessun /api/script/exec, nessun /api/fs/*. Vedi `deploy_only_app`
+# in hmi-web/src/router.rs e OPEN_QUESTIONS Q8.
+#
+# Per riaccendere l'IDE completo su un dispositivo si sovrascrive il comando nel
+# quadlet (`Exec=` in clearhmi-runtime.container) togliendo quel flag: qui non c'e' un
+# entrypoint script, e non ne vogliamo uno solo per una variabile d'ambiente.
+CMD ["--config", "/var/hmi/config", \
+     "--projects-root", "/var/hmi/projects", \
+     "--templates-root", "/var/hmi/templates", \
+     "--catalog-root", "/var/hmi/catalogo/dispositivi", \
+     "--www", "/var/hmi/www", \
+     "--viewer-port", "7443", \
+     "--admin-port", "7444", \
+     "--no-admin"]

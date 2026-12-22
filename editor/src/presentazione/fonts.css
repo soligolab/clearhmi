@@ -1,0 +1,41 @@
+/* The typeface of the presentation page (10-12-2026, plan
+   docs/archive/2026-12-06-aspetto-grafico-unificato.md, phase 2b).
+
+   The same IBM Plex Sans of the IDE (src/ui/fontIde.ts), from the npm package
+   @fontsource/ibm-plex-sans (OFL-1.1). Vite copies the woff2 files into the
+   bundle: the page gets them from its own server, never from a third party.
+   Only the Latin files of the three weights that the page uses. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2") format("woff2");
+}
+
+/* The Mono of the protocol chips and of the eyebrow (phase 2c), from
+   @fontsource/ibm-plex-mono (OFL-1.1), as the Sans above. */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}

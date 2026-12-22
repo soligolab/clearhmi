@@ -1,0 +1,518 @@
+{
+  "_why": [
+    "The project object style (`project.object_style.name`): one named style for all the object types.",
+    "Plan: docs/plans/2026-10-30-stile-grafico-di-progetto.md.",
+    "`styles[name][type][field]` is a value, or a pair `{ \"dark\": v, \"light\": v }` for the tone of the page.",
+    "A tone left out of a pair means: no value from the style, the default of today.",
+    "Precedence: the field of the object, then this table, then the default of today.",
+    "A project without `object_style` uses `classic`.",
+    "This file is the only copy: the editor imports it, `hmi-core/src/object_style.rs` includes it.",
+    "A style never chooses a value that only the web engine draws: `web_only` lists them, a test forbids them.",
+    "S3 (17-12-2026): tables for the four styles, from the S0 board, corrected type by type where a value did not read or a field was not drawn by both engines.",
+    "`tone_from_surface`: the types whose pair member comes from the surface under the object, not from the page (a clock on a dark header band of a light page).",
+    "The surface: the last object drawn before it whose rectangle holds its centre and that paints a plain hex colour. `surfaces[type]` is the field of that colour.",
+    "A surface colour is the field of the object, else `bg_color` for rect/button/navbutton, else the style for the page tone. `none`, gradients, var() do not count. No surface: the page."
+  ],
+  "names": ["classic", "isa101", "home", "industrial"],
+  "web_only": {
+    "led_shape": ["square", "triangle"],
+    "pie_mode": ["pie"],
+    "alarm_viewer_mode": ["table"],
+    "fill_gradient": ["radial"]
+  },
+  "tone_from_surface": ["clock"],
+  "surfaces": {
+    "rect": "fill", "button": "fill", "navbutton": "fill",
+    "clock": "bg_color", "kpi_tile": "bg_color", "table": "bg_color", "recipe_panel": "bg_color",
+    "alarm_history": "bg_color", "data_log": "bg_color", "trend": "bg_color", "bar_chart": "bg_color",
+    "pie_chart": "bg_color", "xy_plot": "bg_color", "alarm_viewer": "alarm_viewer_bg_color"
+  },
+  "styles": {
+    "classic": {
+      "alarm_bell": {
+        "fill": { "light": "#e2e8f0" }
+      },
+      "alarm_history": {
+        "bg_color": { "light": "#e2e8f0" }
+      },
+      "alarm_viewer": {
+        "alarm_viewer_bg_color": { "light": "#ffffff" }
+      },
+      "bar_chart": {
+        "bg_color": { "light": "#ffffff" },
+        "grid_color": { "light": "#e2e8f0" }
+      },
+      "clock": {
+        "bg_color": { "light": "#e2e8f0" }
+      },
+      "data_log": {
+        "bg_color": { "light": "#ffffff" }
+      },
+      "gauge": {
+        "stroke": { "light": "#1e293b" }
+      },
+      "grid": {
+        "grid_border_color": { "light": "#94a3b8" }
+      },
+      "kpi_tile": {
+        "bg_color": { "light": "#e2e8f0" }
+      },
+      "lang_button": {
+        "bg_color": { "light": "#cbd5e1" }
+      },
+      "lang_selector": {
+        "fill": { "light": "#cbd5e1" }
+      },
+      "navbutton": {
+        "fill": { "light": "#e2e8f0" },
+        "stroke": { "light": "#94a3b8" }
+      },
+      "page_navigator": {
+        "fill": { "light": "#e2e8f0" },
+        "stroke": { "light": "#94a3b8" },
+        "color": { "light": "#0f172a" }
+      },
+      "pie_chart": {
+        "bg_color": { "light": "#ffffff" },
+        "pie_hole_color": { "light": "#ffffff" }
+      },
+      "progress_bar": {
+        "bg_color": { "light": "#e2e8f0" }
+      },
+      "recipe_panel": {
+        "bg_color": { "light": "#e2e8f0" }
+      },
+      "state_lamp": {
+        "text_list_default_color": { "light": "#64748b" }
+      },
+      "table": {
+        "bg_color": { "light": "#e2e8f0" }
+      },
+      "text_list": {
+        "text_list_default_color": { "light": "#64748b" }
+      },
+      "trend": {
+        "bg_color": { "light": "#ffffff" },
+        "grid_color": { "light": "#e2e8f0" }
+      },
+      "xy_plot": {
+        "bg_color": { "light": "#ffffff" }
+      }
+    },
+    "isa101": {
+      "alarm_bell": {
+        "fill": { "dark": "#1e293b", "light": "#e2e8f0" }
+      },
+      "alarm_history": {
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "alarm_viewer": {
+        "alarm_viewer_bg_color": { "dark": "#0f172a", "light": "#ffffff" }
+      },
+      "bar_chart": {
+        "bg_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "axis_color": "#64748b",
+        "grid_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "button": {
+        "fill": { "dark": "#475569", "light": "#64748b" },
+        "color": "#ffffff",
+        "corner_radius": 2,
+        "stroke_width": 0
+      },
+      "checkbox": {
+        "fill": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "clock": {
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" }
+      },
+      "data_log": {
+        "bg_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "corner_radius": 2
+      },
+      "ellipse": {
+        "fill": { "dark": "#475569", "light": "#94a3b8" },
+        "stroke": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "gauge": {
+        "gauge_style": "isa",
+        "stroke": { "light": "#1e293b" }
+      },
+      "grid": {
+        "grid_border_color": { "dark": "#475569", "light": "#94a3b8" }
+      },
+      "kpi_tile": {
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "lang_button": {
+        "bg_color": { "dark": "#334155", "light": "#cbd5e1" }
+      },
+      "lang_selector": {
+        "fill": { "dark": "#334155", "light": "#cbd5e1" }
+      },
+      "led": {
+        "on_color": { "dark": "#e2e8f0", "light": "#1e293b" },
+        "off_color": { "dark": "#334155", "light": "#cbd5e1" }
+      },
+      "line": {
+        "stroke": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "navbutton": {
+        "fill": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "stroke": { "dark": "#64748b", "light": "#94a3b8" },
+        "corner_radius": 2
+      },
+      "page_navigator": {
+        "fill": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "stroke": { "dark": "#475569", "light": "#94a3b8" },
+        "color": { "dark": "#e2e8f0", "light": "#0f172a" },
+        "nav_active_fill": { "dark": "#94a3b8", "light": "#475569" },
+        "nav_active_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "corner_radius": 2
+      },
+      "pie_chart": {
+        "bg_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "pie_hole_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "corner_radius": 2
+      },
+      "pipe": {
+        "pipe_style": "flat",
+        "fill_color": { "dark": "#94a3b8", "light": "#1e293b" }
+      },
+      "polygon": {
+        "fill": { "dark": "#475569", "light": "#94a3b8" },
+        "stroke": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "polyline": {
+        "stroke": { "dark": "#94a3b8", "light": "#475569" },
+        "fill": "none"
+      },
+      "progress_bar": {
+        "fill": "#64748b",
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "radio": {
+        "fill": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "recipe_panel": {
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "rect": {
+        "fill": { "dark": "#475569", "light": "#94a3b8" },
+        "stroke": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "setpoint": {
+        "confirm_fill": { "dark": "#475569", "light": "#64748b" }
+      },
+      "slider": {
+        "slider_style": "isa"
+      },
+      "sparkline": {
+        "spark_color": { "dark": "#94a3b8", "light": "#475569" }
+      },
+      "state_lamp": {
+        "text_list_default_color": { "dark": "#94a3b8", "light": "#64748b" }
+      },
+      "table": {
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "text_list": {
+        "text_list_default_color": { "dark": "#94a3b8", "light": "#64748b" }
+      },
+      "trend": {
+        "bg_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "axis_color": "#64748b",
+        "grid_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 2
+      },
+      "xy_plot": {
+        "bg_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "corner_radius": 2
+      }
+    },
+    "home": {
+      "alarm_bell": {
+        "fill": { "dark": "#1e293b", "light": "#ffffff" }
+      },
+      "alarm_history": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "alarm_viewer": {
+        "alarm_viewer_bg_color": { "dark": "#1e293b", "light": "#ffffff" }
+      },
+      "bar_chart": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "axis_color": { "dark": "#94a3b8", "light": "#64748b" },
+        "grid_color": { "dark": "#334155", "light": "#e2e8f0" },
+        "corner_radius": 12
+      },
+      "button": {
+        "fill": { "dark": "#14b8a6", "light": "#0d9488" },
+        "color": { "dark": "#0f172a", "light": "#ffffff" },
+        "corner_radius": 20,
+        "stroke_width": 0
+      },
+      "checkbox": {
+        "fill": { "dark": "#14b8a6", "light": "#0d9488" }
+      },
+      "clock": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" }
+      },
+      "data_log": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "ellipse": {
+        "fill": { "dark": "#334155", "light": "#cbd5e1" },
+        "stroke": { "dark": "#64748b", "light": "#94a3b8" }
+      },
+      "gauge": {
+        "gauge_style": "arc",
+        "fill": { "dark": "#14b8a6", "light": "#0d9488" }
+      },
+      "grid": {
+        "grid_border_color": { "dark": "#334155", "light": "#cbd5e1" }
+      },
+      "kpi_tile": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "lang_button": {
+        "bg_color": { "dark": "#334155", "light": "#e2e8f0" }
+      },
+      "lang_selector": {
+        "fill": { "dark": "#334155", "light": "#e2e8f0" }
+      },
+      "led": {
+        "on_color": "#22c55e",
+        "off_color": { "dark": "#334155", "light": "#cbd5e1" }
+      },
+      "line": {
+        "stroke": "#64748b"
+      },
+      "navbutton": {
+        "fill": { "dark": "#1e293b", "light": "#ffffff" },
+        "stroke": { "dark": "#14b8a6", "light": "#0d9488" },
+        "corner_radius": 12
+      },
+      "page_navigator": {
+        "fill": { "dark": "#1e293b", "light": "#ffffff" },
+        "stroke": { "dark": "#334155", "light": "#cbd5e1" },
+        "color": { "dark": "#e2e8f0", "light": "#0f172a" },
+        "nav_active_fill": { "dark": "#14b8a6", "light": "#0d9488" },
+        "nav_active_color": { "dark": "#0f172a", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "pie_chart": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "pie_hole_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "pipe": {
+        "pipe_style": "tube",
+        "fill_color": { "dark": "#14b8a6", "light": "#0d9488" }
+      },
+      "polygon": {
+        "fill": { "dark": "#334155", "light": "#cbd5e1" },
+        "stroke": { "dark": "#64748b", "light": "#94a3b8" }
+      },
+      "polyline": {
+        "stroke": "#64748b",
+        "fill": "none"
+      },
+      "progress_bar": {
+        "fill": "#0d9488",
+        "bg_color": { "dark": "#1e293b", "light": "#e2e8f0" },
+        "corner_radius": 12
+      },
+      "radio": {
+        "fill": { "dark": "#14b8a6", "light": "#0d9488" }
+      },
+      "recipe_panel": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "rect": {
+        "fill": { "dark": "#334155", "light": "#cbd5e1" },
+        "stroke": { "dark": "#64748b", "light": "#94a3b8" }
+      },
+      "setpoint": {
+        "confirm_fill": "#0d9488"
+      },
+      "slider": {
+        "slider_style": "pillola",
+        "fill": { "dark": "#14b8a6", "light": "#0d9488" }
+      },
+      "sparkline": {
+        "spark_color": { "dark": "#14b8a6", "light": "#0d9488" }
+      },
+      "state_lamp": {
+        "text_list_default_color": { "dark": "#94a3b8", "light": "#64748b" }
+      },
+      "table": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      },
+      "text_list": {
+        "text_list_default_color": { "dark": "#94a3b8", "light": "#64748b" }
+      },
+      "trend": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "axis_color": { "dark": "#94a3b8", "light": "#64748b" },
+        "grid_color": { "dark": "#334155", "light": "#e2e8f0" },
+        "corner_radius": 12
+      },
+      "xy_plot": {
+        "bg_color": { "dark": "#1e293b", "light": "#ffffff" },
+        "corner_radius": 12
+      }
+    },
+    "industrial": {
+      "alarm_bell": {
+        "fill": { "dark": "#1b2a41", "light": "#dbe4f0" }
+      },
+      "alarm_history": {
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "alarm_viewer": {
+        "alarm_viewer_bg_color": { "dark": "#0f1b2d", "light": "#ffffff" }
+      },
+      "bar_chart": {
+        "bg_color": { "dark": "#0f1b2d", "light": "#ffffff" },
+        "axis_color": { "dark": "#7f93ad", "light": "#3b5578" },
+        "grid_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "button": {
+        "fill": { "dark": "#3b82f6", "light": "#2563eb" },
+        "color": "#ffffff",
+        "corner_radius": 0,
+        "stroke": { "dark": "#3b5578", "light": "#7f93ad" },
+        "stroke_width": 1
+      },
+      "checkbox": {
+        "fill": { "dark": "#3b82f6", "light": "#2563eb" }
+      },
+      "clock": {
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" }
+      },
+      "data_log": {
+        "bg_color": { "dark": "#0f1b2d", "light": "#ffffff" },
+        "corner_radius": 0
+      },
+      "ellipse": {
+        "fill": { "dark": "#2a3b55", "light": "#b6c4d6" },
+        "stroke": { "dark": "#3b5578", "light": "#7f93ad" }
+      },
+      "gauge": {
+        "gauge_style": "instrument",
+        "fill": { "dark": "#3b82f6", "light": "#2563eb" },
+        "stroke": { "light": "#1e293b" }
+      },
+      "grid": {
+        "grid_border_color": { "dark": "#3b5578", "light": "#7f93ad" }
+      },
+      "kpi_tile": {
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "lang_button": {
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" }
+      },
+      "lang_selector": {
+        "fill": { "dark": "#1b2a41", "light": "#dbe4f0" }
+      },
+      "led": {
+        "on_color": "#22c55e",
+        "off_color": { "dark": "#2a3b55", "light": "#b6c4d6" }
+      },
+      "line": {
+        "stroke": { "dark": "#6b84a6", "light": "#7f93ad" }
+      },
+      "navbutton": {
+        "fill": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "stroke": { "dark": "#3b5578", "light": "#7f93ad" },
+        "corner_radius": 0
+      },
+      "page_navigator": {
+        "fill": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "stroke": { "dark": "#3b5578", "light": "#7f93ad" },
+        "color": { "dark": "#e2e8f0", "light": "#0f172a" },
+        "nav_active_fill": { "dark": "#3b82f6", "light": "#2563eb" },
+        "nav_active_color": "#ffffff",
+        "corner_radius": 0
+      },
+      "pie_chart": {
+        "bg_color": { "dark": "#0f1b2d", "light": "#ffffff" },
+        "pie_hole_color": { "dark": "#0f1b2d", "light": "#ffffff" },
+        "corner_radius": 0
+      },
+      "pipe": {
+        "pipe_style": "metallo",
+        "fill_color": { "dark": "#3b82f6", "light": "#2563eb" }
+      },
+      "polygon": {
+        "fill": { "dark": "#2a3b55", "light": "#b6c4d6" },
+        "stroke": { "dark": "#3b5578", "light": "#7f93ad" }
+      },
+      "polyline": {
+        "stroke": { "dark": "#6b84a6", "light": "#7f93ad" },
+        "fill": "none"
+      },
+      "progress_bar": {
+        "fill": { "dark": "#3b82f6", "light": "#2563eb" },
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "radio": {
+        "fill": { "dark": "#3b82f6", "light": "#2563eb" }
+      },
+      "recipe_panel": {
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "rect": {
+        "fill": { "dark": "#2a3b55", "light": "#b6c4d6" },
+        "stroke": { "dark": "#3b5578", "light": "#7f93ad" }
+      },
+      "setpoint": {
+        "confirm_fill": { "dark": "#3b82f6", "light": "#2563eb" }
+      },
+      "slider": {
+        "slider_style": "piastra",
+        "fill": { "dark": "#3b82f6", "light": "#2563eb" }
+      },
+      "sparkline": {
+        "spark_color": { "dark": "#3b82f6", "light": "#2563eb" }
+      },
+      "state_lamp": {
+        "text_list_default_color": { "dark": "#94a3b8", "light": "#64748b" }
+      },
+      "table": {
+        "bg_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "text_list": {
+        "text_list_default_color": { "dark": "#94a3b8", "light": "#64748b" }
+      },
+      "trend": {
+        "bg_color": { "dark": "#0f1b2d", "light": "#ffffff" },
+        "axis_color": { "dark": "#7f93ad", "light": "#3b5578" },
+        "grid_color": { "dark": "#1b2a41", "light": "#dbe4f0" },
+        "corner_radius": 0
+      },
+      "xy_plot": {
+        "bg_color": { "dark": "#0f1b2d", "light": "#ffffff" },
+        "corner_radius": 0
+      }
+    }
+  }
+}

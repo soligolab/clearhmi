@@ -1,0 +1,1634 @@
+meta:
+  name: homeassistant-pro
+  version: 0.1.0
+
+# ── TIPI ──────────────────────────────────────────────────────────────────────
+# Le cose che si ripetono (04-11-2026, regola R8): due stringhe FV, cinque
+# stanze, due contatori. Ogni istanza tiene gli stessi percorsi dei tag piatti
+# di prima (`pv1.tensione_v`, `sala.temperatura`, `cucina.potenza_w`): le
+# entità HomeAssistant, gli allarmi, lo storico e le espressioni puntano agli
+# stessi percorsi. I faceplate in faceplates/ legano un'istanza intera con un
+# parametro solo.
+#
+# Una differenza c'è, e sta nel runtime (`TagDb::espandi_foglie`, 04-11-2026):
+# una foglia mai letta prende la qualità della radice. Se HomeAssistant manda
+# prima `sala.umidita`, finché non arriva la temperatura `sala.temperatura`
+# vale 0.0 con qualità Good — e l'allarme «Soggiorno troppo freddo» scatta,
+# lo storico registra uno zero. Con i tag piatti restava 0.0 Uncertain, che
+# allarmi e trend scartano. La correzione va nel prodotto, non qui.
+#
+# Lo storico lo accende la radice (`history: true` sull'istanza); un membro con
+# `history: false` ne resta fuori per tutte le istanze.
+types:
+  - id: stringa_fv
+    description: "Stringa fotovoltaica: tensione, corrente e potenza"
+    members:
+      - name: tensione_v
+        description: "Tensione di stringa"
+        data_type: float
+        unit: V
+        decimals: 1
+        history: false
+      - name: corrente_a
+        description: "Corrente di stringa"
+        data_type: float
+        unit: A
+        decimals: 2
+      - name: potenza_kw
+        description: "Potenza di stringa"
+        data_type: float
+        unit: kW
+        decimals: 3
+
+  - id: stanza
+    description: "Stanza con sensore Zigbee di temperatura e umidità"
+    members:
+      - name: temperatura
+        description: "Temperatura della stanza"
+        data_type: float
+        unit: "°C"
+        decimals: 1
+      - name: umidita
+        description: "Umidità relativa della stanza"
+        data_type: float
+        unit: "%"
+        decimals: 0
+
+  - id: contatore
+    description: "Carico con contatore smart (Sonoff POWR316D, Shelly EM): potenza, tensione, corrente, energia"
+    members:
+      - name: potenza_w
+        description: "Potenza attiva"
+        data_type: float
+        unit: W
+        decimals: 0
+      - name: tensione_v
+        description: "Tensione"
+        data_type: float
+        unit: V
+        decimals: 1
+      - name: corrente_a
+        description: "Corrente"
+        data_type: float
+        unit: A
+        decimals: 2
+      - name: energia_kwh
+        description: "Energia totale importata"
+        data_type: float
+        unit: kWh
+        decimals: 2
+        history: false
+
+# ── TAG ───────────────────────────────────────────────────────────────────────
+# Template showcase: sistema fotovoltaico+batteria, monitoraggio elettrico
+# multi-circuito, clima 5 stanze, sicurezza perimetrale completa, controlli
+# luci e tapparelle con write-back.
+#
+# Adatta gli entity_id alla tua installazione. Vedi SETUP.md.
+# Usa token_env: HA_TOKEN invece di token in chiaro in produzione.
+
+tags:
+
+  # ── Fotovoltaico — le due stringhe ────────────────────────────────────────
+  # Istanze di `stringa_fv`: i percorsi restano pv1.tensione_v, pv1.corrente_a,
+  # pv1.potenza_kw (e lo stesso per pv2). Nello storico corrente e potenza.
+  - id: pv1
+    description: "Stringa FV1"
+    type_ref: stringa_fv
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: pv2
+    description: "Stringa FV2"
+    type_ref: stringa_fv
+    history: true
+    datastore_id: sqlite-pro
+
+  # ── Fotovoltaico — Energia ─────────────────────────────────────────────────
+  - id: pv.potenza_kw
+    description: "Produzione FV istantanea totale (kW)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: pv.produzione_oggi_kwh
+    description: "Produzione FV oggi (kWh)"
+    data_type: float
+
+  - id: pv.produzione_totale_kwh
+    description: "Produzione FV totale lifetime (kWh)"
+    data_type: float
+
+  - id: pv.ore_oggi_min
+    description: "Minuti di generazione oggi (min)"
+    data_type: float
+
+  # ── Inverter — Temperature ─────────────────────────────────────────────────
+  - id: inverter.temp_interna
+    description: "Temperatura interna inverter (°C)"
+    data_type: float
+
+  - id: inverter.temp_modulo
+    description: "Temperatura modulo inverter (°C)"
+    data_type: float
+
+  # ── Batteria ───────────────────────────────────────────────────────────────
+  - id: batteria.percentuale
+    description: "Carica batteria (%)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: batteria.tensione_v
+    description: "Tensione batteria (V)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: batteria.corrente_a
+    description: "Corrente batteria (A — positivo = carica, negativo = scarica)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: batteria.potenza_kw
+    description: "Potenza batteria (kW — positivo = carica, negativo = scarica)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: batteria.temperatura
+    description: "Temperatura batteria (°C)"
+    data_type: float
+
+  - id: batteria.cicli
+    description: "Cicli di carica totali"
+    data_type: float
+
+  - id: batteria.capacita_ah
+    description: "Capacità nominale batteria (Ah)"
+    data_type: float
+
+  - id: batteria.carica_oggi_kwh
+    description: "Energia caricata oggi (kWh)"
+    data_type: float
+
+  - id: batteria.scarica_oggi_kwh
+    description: "Energia scaricata oggi (kWh)"
+    data_type: float
+
+  # ── Rete Elettrica ─────────────────────────────────────────────────────────
+  - id: rete.tensione_v
+    description: "Tensione rete (V)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: rete.corrente_a
+    description: "Corrente rete (A)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: rete.frequenza_hz
+    description: "Frequenza rete (Hz)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: rete.potenza_kw
+    description: "Scambio rete (kW — positivo = immissione, negativo = prelievo)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: rete.consumo_oggi_kwh
+    description: "Energia prelevata dalla rete oggi (kWh)"
+    data_type: float
+
+  - id: rete.immissione_oggi_kwh
+    description: "Energia immessa in rete oggi (kWh)"
+    data_type: float
+
+  - id: rete.immissione_totale_kwh
+    description: "Energia immessa in rete lifetime (kWh)"
+    data_type: float
+
+  # ── Casa — Consumo ─────────────────────────────────────────────────────────
+  - id: energia.potenza_kw
+    description: "Consumo casa istantaneo (kW)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: energia.consumo_oggi_kwh
+    description: "Consumo casa oggi (kWh)"
+    data_type: float
+
+  - id: energia.consumo_totale_kwh
+    description: "Consumo casa lifetime (kWh)"
+    data_type: float
+
+  # ── Clima — le cinque stanze ──────────────────────────────────────────────
+  # Istanze di `stanza`: sala.temperatura, sala.umidita, … come prima. Nello
+  # storico le tre stanze del trend della pagina Clima.
+  - id: sala
+    description: "Soggiorno"
+    type_ref: stanza
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: studio
+    description: "Studio"
+    type_ref: stanza
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: lavanderia
+    description: "Lavanderia"
+    type_ref: stanza
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: bagno
+    description: "Bagno piano terra"
+    type_ref: stanza
+
+  - id: tecnico
+    description: "Locale tecnico"
+    type_ref: stanza
+
+  # Il sensore del locale tecnico misura anche la pressione atmosferica. Prima
+  # stava sotto la radice `tecnico`: ora che `tecnico` è un'istanza, un tag piatto
+  # sotto la stessa radice il runtime lo prende per un membro che il tipo non ha,
+  # e non lo registra (`TagDb::set`). Sta fra gli indicatori di casa, `clima.*`.
+  - id: clima.pressione_hpa
+    description: "Pressione atmosferica locale tecnico (hPa)"
+    data_type: float
+
+  # ── Carichi — i due contatori ─────────────────────────────────────────────
+  # Istanze di `contatore`: cucina.potenza_w, cucina.tensione_v, … come prima.
+  - id: cucina
+    description: "Contatore cucina (Sonoff)"
+    type_ref: contatore
+    history: true
+    datastore_id: sqlite-pro
+
+  - id: pompacalore
+    description: "Pompa di calore"
+    type_ref: contatore
+    history: true
+    datastore_id: sqlite-pro
+
+  # Solo il contatore della cucina misura la frequenza: variabile a parte, fuori
+  # dalla radice `cucina` per la stessa ragione della pressione, sopra.
+  - id: rete.frequenza_cucina_hz
+    description: "Frequenza di rete letta dal contatore cucina (Hz)"
+    data_type: float
+
+  # ── Sicurezza — Porte ──────────────────────────────────────────────────────
+  - id: garage.aperto
+    description: "Porta sezionale garage aperta"
+    data_type: bool
+
+  - id: porta.principale
+    description: "Portoncino ingresso aperto"
+    data_type: bool
+
+  - id: porta.studio
+    description: "Portoncino studio aperto"
+    data_type: bool
+
+  # ── Sicurezza — Finestre ───────────────────────────────────────────────────
+  - id: finestra.soggiorno_sx
+    description: "Portafinestra soggiorno sinistra aperta"
+    data_type: bool
+
+  - id: finestra.soggiorno_dx
+    description: "Portafinestra soggiorno destra aperta"
+    data_type: bool
+
+  - id: finestra.cucina_sx
+    description: "Finestra cucina sinistra aperta"
+    data_type: bool
+
+  - id: finestra.cucina_dx
+    description: "Finestra cucina destra aperta"
+    data_type: bool
+
+  - id: finestra.lavanderia
+    description: "Portafinestra lavanderia aperta"
+    data_type: bool
+
+  - id: finestra.bagno
+    description: "Finestra bagno piano terra aperta"
+    data_type: bool
+
+  # ── Sicurezza — Movimento & AI ─────────────────────────────────────────────
+  - id: ingresso.movimento
+    description: "Presenza rilevata in ingresso"
+    data_type: bool
+
+  - id: esterno.movimento
+    description: "Movimento area esterna rilevato"
+    data_type: bool
+
+  - id: esterno.persona
+    description: "Persona rilevata area esterna (AI)"
+    data_type: bool
+
+  - id: esterno.veicolo
+    description: "Veicolo rilevato area esterna (AI)"
+    data_type: bool
+
+  - id: piazzale.movimento
+    description: "Allarme movimento piazzale"
+    data_type: bool
+
+  # ── Sicurezza — Perimetro ──────────────────────────────────────────────────
+  - id: perimetro.nordest
+    description: "Sensore perimetrale nord-est attivo"
+    data_type: bool
+
+  - id: perimetro.nordovest
+    description: "Sensore perimetrale nord-ovest attivo"
+    data_type: bool
+
+  - id: perimetro.ovest
+    description: "Sensore perimetrale ovest attivo"
+    data_type: bool
+
+  # ── Luci Esterne — write-back ──────────────────────────────────────────────
+  # Chi può comandarle (04-11-2026, regola R7). Questo template mostra la
+  # gestione dei permessi, quindi due comandi restano sopra Viewer apposta:
+  # la luce del cancelletto (Operator) e la tapparella del garage (Supervisor).
+  # La pagina Sicurezza lo scrive accanto a ciascuno. Tutto il resto si usa
+  # senza accedere.
+  - id: luce.cancelletto
+    description: "Lampada cancelletto ON/OFF"
+    data_type: bool
+    write_min_role: Operator     # elevato apposta: la vetrina mostra un comando che chiede di accedere
+
+  - id: luce.viale
+    description: "Lampada viale centrale ON/OFF"
+    data_type: bool
+    write_min_role: Viewer
+
+  - id: luce.strada
+    description: "Lampada strada destra ON/OFF"
+    data_type: bool
+    write_min_role: Viewer
+
+  # ── Tapparelle — write-back cover ──────────────────────────────────────────
+  # true → open_cover, false → close_cover (auto-invert nel plugin HA)
+  - id: tapparella.soggiorno_sx
+    description: "Tapparella soggiorno sinistra (open=true / closed=false)"
+    data_type: bool
+    write_min_role: Viewer
+
+  - id: tapparella.soggiorno_dx
+    description: "Tapparella soggiorno destra (open=true / closed=false)"
+    data_type: bool
+    write_min_role: Viewer
+
+  - id: tapparella.bagno
+    description: "Tapparella bagno piano terra (open=true / closed=false)"
+    data_type: bool
+    write_min_role: Viewer
+
+  - id: tapparella.garage
+    description: "Tapparella/schermatura garage (open=true / closed=false)"
+    data_type: bool
+    write_min_role: Supervisor   # elevato apposta: il garage è un accesso alla casa
+
+  # ── Presenza & Sole ────────────────────────────────────────────────────────
+  # person: "home" → true, "not_home" → false
+  - id: presenza.in_casa
+    description: "Presenza in casa (person: home / not_home)"
+    data_type: bool
+
+  - id: sole.elevazione
+    description: "Elevazione solare (gradi)"
+    data_type: float
+
+  # ── Tag derivati ───────────────────────────────────────────────────────────
+  # Calcolati da ClearHMI — non mappati su HA
+
+  - id: pv.potenza_totale_kw
+    description: "Potenza FV totale PV1+PV2 (kW)"
+    data_type: float
+    history: true
+    datastore_id: sqlite-pro
+    expression: "round(tags['pv1.potenza_kw'] + tags['pv2.potenza_kw'], 3)"
+
+  - id: energia.costo_ora_eur
+    description: "Costo energia €/h stimato (0.25 €/kWh)"
+    data_type: float
+    expression: "round(tags['energia.potenza_kw'] * 0.25, 4)"
+
+  - id: pv.autoconsumo_pct
+    description: "Quota consumo coperta da FV (0-100%)"
+    data_type: float
+    expression: |
+      pv   = tags['pv.potenza_kw']
+      casa = tags['energia.potenza_kw']
+      if pv <= 0.0 or casa <= 0.0:
+          0.0
+      else:
+          round(min(pv, casa) / casa * 100.0, 1)
+
+  # Prima stava sotto `sala`, che adesso è un'istanza di `stanza`: un indice
+  # calcolato sta accanto alla media, fra gli indicatori `clima.*`.
+  - id: clima.comfort_soggiorno
+    description: "Indice comfort soggiorno 0-100 (T ideale 22°C, U ideale 50%)"
+    data_type: float
+    expression: |
+      t = tags['sala.temperatura']
+      h = tags['sala.umidita']
+      t_score = max(0.0, 100.0 - abs(t - 22.0) * 10.0)
+      h_score = max(0.0, 100.0 - abs(h - 50.0) * 2.0)
+      round((t_score + h_score) / 2.0, 1)
+
+  - id: batteria.in_carica
+    description: "Batteria in carica (true) o scarica (false)"
+    data_type: bool
+    expression: "tags['batteria.corrente_a'] > 0.0"
+
+  - id: rete.acquisto_kw
+    description: "Potenza prelevata dalla rete (kW — sempre ≥ 0)"
+    data_type: float
+    expression: "round(max(0.0, -tags['rete.potenza_kw']), 3)"
+
+  - id: rete.vendita_kw
+    description: "Potenza immessa in rete (kW — sempre ≥ 0)"
+    data_type: float
+    expression: "round(max(0.0, tags['rete.potenza_kw']), 3)"
+
+  - id: clima.temp_media
+    description: "Temperatura media 5 stanze (°C)"
+    data_type: float
+    expression: |
+      temps = [
+          tags['sala.temperatura'],
+          tags['studio.temperatura'],
+          tags['lavanderia.temperatura'],
+          tags['bagno.temperatura'],
+          tags['tecnico.temperatura'],
+      ]
+      round(sum(temps) / len(temps), 1)
+
+  - id: energia.saldo_kw
+    description: "Saldo energetico FV-casa (kW — positivo = surplus, negativo = deficit)"
+    data_type: float
+    expression: "round(tags['pv.potenza_kw'] - tags['energia.potenza_kw'], 3)"
+
+# ── DATABASE STORICO ──────────────────────────────────────────────────────────
+# SQLite locale — retention 365 giorni
+# Path relativa alla directory del progetto
+
+datastores:
+  - id: sqlite-pro
+    label: "Storico SQLite Pro — HA Showcase"
+    backend:
+      kind: sqlite
+      path: .history/ha-pro.db
+    retention_days: 365
+
+# ── SORGENTE HOMEASSISTANT ────────────────────────────────────────────────────
+# Sostituisci url e token con i tuoi valori. Vedi SETUP.md.
+# Usa token_env: HA_TOKEN per non mettere il token in chiaro nel file.
+
+sources:
+  - kind: homeassistant
+    id: ha-pro
+    url: http://homeassistant.local:8123
+    token_env: HA_TOKEN
+
+    entities:
+
+      # ── FV Stringa 1 ───────────────────────────────────────────────────────
+      - tag: pv1.tensione_v
+        entity_id: sensor.solarman_pv1_voltage
+
+      - tag: pv1.corrente_a
+        entity_id: sensor.solarman_pv1_current
+
+      - tag: pv1.potenza_kw
+        entity_id: sensor.solarman_pv1_power
+
+      # ── FV Stringa 2 ───────────────────────────────────────────────────────
+      - tag: pv2.tensione_v
+        entity_id: sensor.solarman_pv2_voltage
+
+      - tag: pv2.corrente_a
+        entity_id: sensor.solarman_pv2_current
+
+      - tag: pv2.potenza_kw
+        entity_id: sensor.solarman_pv2_power
+
+      # ── FV Energia ─────────────────────────────────────────────────────────
+      - tag: pv.potenza_kw
+        entity_id: sensor.solarman_pv_instant_generated_pw
+
+      - tag: pv.produzione_oggi_kwh
+        entity_id: sensor.solarman_daily_production
+
+      - tag: pv.produzione_totale_kwh
+        entity_id: sensor.solarman_total_production
+
+      - tag: pv.ore_oggi_min
+        entity_id: sensor.solarman_today_generation_time
+
+      # ── Inverter ───────────────────────────────────────────────────────────
+      - tag: inverter.temp_interna
+        entity_id: sensor.solarman_inverter_inner_temperature
+
+      - tag: inverter.temp_modulo
+        entity_id: sensor.solarman_inverter_module_temperature
+
+      # ── Batteria ───────────────────────────────────────────────────────────
+      - tag: batteria.percentuale
+        entity_id: sensor.solarman_battery_percentage
+
+      - tag: batteria.tensione_v
+        entity_id: sensor.solarman_battery_voltage
+
+      - tag: batteria.corrente_a
+        entity_id: sensor.solarman_battery_charge_discharge_current
+
+      - tag: batteria.potenza_kw
+        entity_id: sensor.solarman_charge_discharge_power
+
+      - tag: batteria.temperatura
+        entity_id: sensor.solarman_battery_temperature
+
+      - tag: batteria.cicli
+        entity_id: sensor.solarman_battery_cicles
+
+      - tag: batteria.capacita_ah
+        entity_id: sensor.solarman_battery_capacity
+
+      - tag: batteria.carica_oggi_kwh
+        entity_id: sensor.solarman_battery_daily_charge
+
+      - tag: batteria.scarica_oggi_kwh
+        entity_id: sensor.solarman_battery_daily_discharge_2
+
+      # ── Rete Elettrica ─────────────────────────────────────────────────────
+      - tag: rete.tensione_v
+        entity_id: sensor.solarman_grid_voltage
+
+      - tag: rete.corrente_a
+        entity_id: sensor.solarman_grid_current
+
+      - tag: rete.frequenza_hz
+        entity_id: sensor.solarman_grid_frequency
+
+      - tag: rete.potenza_kw
+        entity_id: sensor.solarman_feed_in_out_power
+
+      - tag: rete.consumo_oggi_kwh
+        entity_id: sensor.solarman_today_grid_consumption
+
+      - tag: rete.immissione_oggi_kwh
+        entity_id: sensor.solarman_today_grid_return
+
+      - tag: rete.immissione_totale_kwh
+        entity_id: sensor.solarman_total_grid_return
+
+      # ── Casa — Consumo ─────────────────────────────────────────────────────
+      - tag: energia.potenza_kw
+        entity_id: sensor.solarman_power_consumption
+
+      - tag: energia.consumo_oggi_kwh
+        entity_id: sensor.solarman_today_power_consumption
+
+      - tag: energia.consumo_totale_kwh
+        entity_id: sensor.solarman_total_power_consumption
+
+      # ── Clima — Soggiorno ──────────────────────────────────────────────────
+      - tag: sala.temperatura
+        entity_id: sensor.sensoreambientesoggiorno_temperature
+
+      - tag: sala.umidita
+        entity_id: sensor.sensoreambientesoggiorno_humidity
+
+      # ── Clima — Studio ─────────────────────────────────────────────────────
+      - tag: studio.temperatura
+        entity_id: sensor.sensoreambientestudio_temperature
+
+      - tag: studio.umidita
+        entity_id: sensor.sensoreambientestudio_humidity
+
+      # ── Clima — Lavanderia ─────────────────────────────────────────────────
+      - tag: lavanderia.temperatura
+        entity_id: sensor.sensoreambientelavanderia_temperature
+
+      - tag: lavanderia.umidita
+        entity_id: sensor.sensoreambientelavanderia_humidity
+
+      # ── Clima — Bagno ──────────────────────────────────────────────────────
+      - tag: bagno.temperatura
+        entity_id: sensor.sensoreambientebagnopianoterra_temperature
+
+      - tag: bagno.umidita
+        entity_id: sensor.sensoreambientebagnopianoterra_humidity
+
+      # ── Clima — Locale Tecnico ─────────────────────────────────────────────
+      - tag: tecnico.temperatura
+        entity_id: sensor.sensoreambientestanzaarmadi_temperature
+
+      - tag: tecnico.umidita
+        entity_id: sensor.sensoreambientestanzaarmadi_humidity
+
+      - tag: clima.pressione_hpa
+        entity_id: sensor.sensoreambientestanzaarmadi_pressure
+
+      # ── Contatore Cucina ───────────────────────────────────────────────────
+      - tag: cucina.potenza_w
+        entity_id: sensor.contatore_cucina_contatore_cucina_active_power_2
+
+      - tag: cucina.tensione_v
+        entity_id: sensor.contatore_cucina_contatore_cucina_voltage_2
+
+      - tag: cucina.corrente_a
+        entity_id: sensor.contatore_cucina_contatore_cucina_current_2
+
+      - tag: rete.frequenza_cucina_hz
+        entity_id: sensor.contatore_cucina_contatore_cucina_frequency_2
+
+      - tag: cucina.energia_kwh
+        entity_id: sensor.contatore_cucina_contatore_cucina_energy_import
+
+      # ── Pompa di Calore ────────────────────────────────────────────────────
+      - tag: pompacalore.potenza_w
+        entity_id: sensor.pompa_di_calore_potenza
+
+      - tag: pompacalore.tensione_v
+        entity_id: sensor.pompa_di_calore_tensione
+
+      - tag: pompacalore.corrente_a
+        entity_id: sensor.pompa_di_calore_corrente
+
+      - tag: pompacalore.energia_kwh
+        entity_id: sensor.pompa_di_calore_energia_totale
+
+      # ── Sicurezza — Porte ──────────────────────────────────────────────────
+      - tag: garage.aperto
+        entity_id: binary_sensor.garagesezionale_garage_door_contact
+
+      - tag: porta.principale
+        entity_id: binary_sensor.portoncinodisimpegno
+
+      - tag: porta.studio
+        entity_id: binary_sensor.portoncinostudio
+
+      # ── Sicurezza — Finestre ───────────────────────────────────────────────
+      - tag: finestra.soggiorno_sx
+        entity_id: binary_sensor.portafinestrasoggiornosx
+
+      - tag: finestra.soggiorno_dx
+        entity_id: binary_sensor.portafinestrasoggiornodx
+
+      - tag: finestra.cucina_sx
+        entity_id: binary_sensor.finestracucinasx
+
+      - tag: finestra.cucina_dx
+        entity_id: binary_sensor.finestracucinadx
+
+      - tag: finestra.lavanderia
+        entity_id: binary_sensor.portafinestralavanderia
+
+      - tag: finestra.bagno
+        entity_id: binary_sensor.finestrabagnoterra
+
+      # ── Sicurezza — Movimento & AI ─────────────────────────────────────────
+      - tag: ingresso.movimento
+        entity_id: binary_sensor.sensore_presenza_ingresso_occupancy
+
+      - tag: esterno.movimento
+        entity_id: binary_sensor.casaretrobosco_motion
+
+      - tag: esterno.persona
+        entity_id: binary_sensor.casaretrobosco_person
+
+      - tag: esterno.veicolo
+        entity_id: binary_sensor.casaretrobosco_vehicle
+
+      - tag: piazzale.movimento
+        entity_id: binary_sensor.piazzale_motion_alarm
+
+      # ── Sicurezza — Perimetro ──────────────────────────────────────────────
+      - tag: perimetro.nordest
+        entity_id: binary_sensor.sensoreperimetralenordest
+
+      - tag: perimetro.nordovest
+        entity_id: binary_sensor.sensoreperimetralenordovest
+
+      - tag: perimetro.ovest
+        entity_id: binary_sensor.sensoreperimetraleovest
+
+      # ── Luci Esterne — write-back ──────────────────────────────────────────
+      - tag: luce.cancelletto
+        entity_id: switch.lampada_cancelletto_mauro
+        write_domain: switch
+        write_service: turn_on
+
+      - tag: luce.viale
+        entity_id: switch.lampada_viale_centrale_2
+        write_domain: switch
+        write_service: turn_on
+
+      - tag: luce.strada
+        entity_id: switch.lampada_strada_dx_2
+        write_domain: switch
+        write_service: turn_on
+
+      # ── Tapparelle — write-back cover ──────────────────────────────────────
+      # true → open_cover, false → close_cover (auto-invert plugin HA)
+      - tag: tapparella.soggiorno_sx
+        entity_id: cover.tapparella_pianoterra_soggiorno_sx
+        write_domain: cover
+        write_service: open_cover
+
+      - tag: tapparella.soggiorno_dx
+        entity_id: cover.tapparella_pianoterra_soggiorno_dx
+        write_domain: cover
+        write_service: open_cover
+
+      - tag: tapparella.bagno
+        entity_id: cover.tapparella_pianoterra_bagno
+        write_domain: cover
+        write_service: open_cover
+
+      - tag: tapparella.garage
+        entity_id: cover.tapparella_pianoterra_garage
+        write_domain: cover
+        write_service: open_cover
+
+      # ── Presenza & Sole ────────────────────────────────────────────────────
+      # person.*: "home" → true, "not_home" → false
+      - tag: presenza.in_casa
+        entity_id: person.mauro2
+
+      - tag: sole.elevazione
+        entity_id: sun.sun
+        attribute: elevation
+
+# ── ALLARMI ───────────────────────────────────────────────────────────────────
+
+alarms:
+
+  # Batteria
+  - id: alm-batteria-bassa
+    tag: batteria.percentuale
+    levels:
+      - condition:
+          kind: below
+          threshold: 15.0
+        dead_band: 3.0
+        severity: Warning
+        message: '{{t0155}}'
+      - condition:
+          kind: below
+          threshold: 5.0
+        dead_band: 1.0
+        severity: Critical
+        message: '{{t0156}}'
+
+  # Rete — Tensione
+  - id: alm-rete-sovratensione
+    tag: rete.tensione_v
+    levels:
+      - condition:
+          kind: above
+          threshold: 250.0
+        dead_band: 2.0
+        severity: Warning
+        message: '{{t0157}}'
+      - condition:
+          kind: below
+          threshold: 210.0
+        dead_band: 2.0
+        severity: Warning
+        message: '{{t0158}}'
+
+  # Rete — Frequenza
+  - id: alm-freq-alta
+    tag: rete.frequenza_hz
+    levels:
+      - condition:
+          kind: above
+          threshold: 50.3
+        dead_band: 0.05
+        severity: Warning
+        message: '{{t0159}}'
+      - condition:
+          kind: below
+          threshold: 49.7
+        dead_band: 0.05
+        severity: Warning
+        message: '{{t0160}}'
+
+  # Sicurezza
+  - id: alm-garage
+    tag: garage.aperto
+    levels:
+      - condition:
+          kind: bool_true
+        severity: Warning
+        message: '{{t0161}}'
+  - id: alm-porta
+    tag: porta.principale
+    levels:
+      - condition:
+          kind: bool_true
+        severity: Info
+        message: '{{t0162}}'
+  - id: alm-movimento-esterno
+    tag: esterno.movimento
+    levels:
+      - condition:
+          kind: bool_true
+        severity: Info
+        message: '{{t0163}}'
+  - id: alm-persona-esterna
+    tag: esterno.persona
+    levels:
+      - condition:
+          kind: bool_true
+        severity: Warning
+        message: '{{t0164}}'
+
+  # Clima
+  - id: alm-temp-alta-sala
+    tag: sala.temperatura
+    levels:
+      - condition:
+          kind: above
+          threshold: 28.0
+        dead_band: 1.0
+        severity: Warning
+        message: '{{t0165}}'
+      - condition:
+          kind: below
+          threshold: 14.0
+        dead_band: 1.0
+        severity: Warning
+        message: '{{t0166}}'
+  - id: alm-umidita-alta
+    tag: sala.umidita
+    levels:
+      - condition:
+          kind: above
+          threshold: 70.0
+        dead_band: 5.0
+        severity: Warning
+        message: '{{t0167}}'
+languages:
+  default: it
+  langs: [it, en, es]
+  entries:
+    - key: t0155
+      values:
+        it: "Batteria scarica: {value:.0f}%"
+        en: "Low battery: {value:.0f}%"
+        es: "Batería baja: {value:.0f}%"
+    - key: t0156
+      values:
+        it: "Batteria critica: {value:.0f}% — intervento urgente"
+        en: "Critical battery: {value:.0f}% — urgent action needed"
+        es: "Batería crítica: {value:.0f}% — intervención urgente"
+    - key: t0157
+      values:
+        it: "Sovratensione rete: {value:.1f} V"
+        en: "Grid overvoltage: {value:.1f} V"
+        es: "Sobretensión de red: {value:.1f} V"
+    - key: t0158
+      values:
+        it: "Sottotensione rete: {value:.1f} V"
+        en: "Grid undervoltage: {value:.1f} V"
+        es: "Subtensión de red: {value:.1f} V"
+    - key: t0159
+      values:
+        it: "Frequenza rete alta: {value:.2f} Hz"
+        en: "Grid frequency high: {value:.2f} Hz"
+        es: "Frecuencia de red alta: {value:.2f} Hz"
+    - key: t0160
+      values:
+        it: "Frequenza rete bassa: {value:.2f} Hz"
+        en: "Grid frequency low: {value:.2f} Hz"
+        es: "Frecuencia de red baja: {value:.2f} Hz"
+    - key: t0161
+      values:
+        it: "Porta garage aperta"
+        en: "Garage door open"
+        es: "Puerta del garaje abierta"
+    - key: t0162
+      values:
+        it: "Portoncino ingresso aperto"
+        en: "Front door open"
+        es: "Puerta de entrada abierta"
+    - key: t0163
+      values:
+        it: "Movimento rilevato area esterna"
+        en: "Motion detected in outdoor area"
+        es: "Movimiento detectado en el área exterior"
+    - key: t0164
+      values:
+        it: "Persona rilevata area esterna (AI)"
+        en: "Person detected in outdoor area (AI)"
+        es: "Persona detectada en el área exterior (IA)"
+    - key: t0165
+      values:
+        it: "Soggiorno troppo caldo: {value:.1f}°C"
+        en: "Living room too warm: {value:.1f}°C"
+        es: "Salón demasiado caliente: {value:.1f}°C"
+    - key: t0166
+      values:
+        it: "Soggiorno troppo freddo: {value:.1f}°C"
+        en: "Living room too cold: {value:.1f}°C"
+        es: "Salón demasiado frío: {value:.1f}°C"
+    - key: t0167
+      values:
+        it: "Umidità soggiorno elevata: {value:.0f}%"
+        en: "High living-room humidity: {value:.0f}%"
+        es: "Humedad elevada en el salón: {value:.0f}%"
+    - key: t0001
+      values:
+        it: "Panoramica"
+        en: "Overview"
+        es: "Resumen"
+    - key: t0004
+      values:
+        it: "☀ Fotovoltaico"
+        en: "☀ Photovoltaic"
+        es: "☀ Fotovoltaica"
+    - key: t0005
+      values:
+        it: "⚡ Batt & Rete"
+        en: "⚡ Batt & Grid"
+        es: "⚡ Bat & Red"
+    - key: t0006
+      values:
+        it: "🌡 Clima"
+        en: "🌡 Climate"
+        es: "🌡 Clima"
+    - key: t0007
+      values:
+        it: "🔌 Carichi"
+        en: "🔌 Loads"
+        es: "🔌 Cargas"
+    - key: t0008
+      values:
+        it: "🔒 Sicurezza"
+        en: "🔒 Security"
+        es: "🔒 Seguridad"
+    - key: t0010
+      values:
+        it: "☀ FOTOVOLTAICO"
+        en: "☀ PHOTOVOLTAIC"
+        es: "☀ FOTOVOLTAICA"
+    - key: t0011
+      values:
+        it: "🔋 BATTERIA"
+        en: "🔋 BATTERY"
+        es: "🔋 BATERÍA"
+    - key: t0012
+      values:
+        it: "🏠 CONSUMO CASA"
+        en: "🏠 HOUSE CONSUMPTION"
+        es: "🏠 CONSUMO DE LA CASA"
+    - key: t0013
+      values:
+        it: "⚡ RETE ELETTRICA"
+        en: "⚡ POWER GRID"
+        es: "⚡ RED ELÉCTRICA"
+    - key: t0014
+      values:
+        it: "CLIMA"
+        en: "CLIMATE"
+        es: "CLIMA"
+    - key: t0015
+      values:
+        it: "Stanza"
+        en: "Room"
+        es: "Habitación"
+    - key: t0017
+      values:
+        it: "Umidità"
+        en: "Humidity"
+        es: "Humedad"
+    - key: t0018
+      values:
+        it: "Soggiorno"
+        en: "Living room"
+        es: "Salón"
+    - key: t0019
+      values:
+        it: "Studio"
+        en: "Studio"
+        es: "Estudio"
+    - key: t0020
+      values:
+        it: "Lavanderia"
+        en: "Laundry"
+        es: "Lavadero"
+    - key: t0021
+      values:
+        it: "Bagno PT"
+        en: "Bathroom GF"
+        es: "Baño PB"
+    - key: t0022
+      values:
+        it: "Loc. Tecnico"
+        en: "Utility room"
+        es: "Cuarto técnico"
+    - key: t0023
+      values:
+        it: "Media"
+        en: "Average"
+        es: "Media"
+    - key: t0024
+      values:
+        it: "SICUREZZA"
+        en: "SECURITY"
+        es: "SEGURIDAD"
+    - key: t0025
+      values:
+        it: "Garage"
+        en: "Garage"
+        es: "Garaje"
+    - key: t0026
+      values:
+        it: "Porta principale"
+        en: "Main door"
+        es: "Puerta principal"
+    - key: t0027
+      values:
+        it: "Porta studio"
+        en: "Studio door"
+        es: "Puerta del estudio"
+    - key: t0028
+      values:
+        it: "Soggiorno SX"
+        en: "Living room L"
+        es: "Salón izq."
+    - key: t0029
+      values:
+        it: "Soggiorno DX"
+        en: "Living room R"
+        es: "Salón der."
+    - key: t0030
+      values:
+        it: "Cucina SX"
+        en: "Kitchen L"
+        es: "Cocina izq."
+    - key: t0031
+      values:
+        it: "Cucina DX"
+        en: "Kitchen R"
+        es: "Cocina der."
+    - key: t0036
+      values:
+        it: "PRESENZA & LUCI"
+        en: "PRESENCE & LIGHTS"
+        es: "PRESENCIA Y LUCES"
+    - key: t0039
+      values:
+        it: "LUCI ESTERNE"
+        en: "OUTDOOR LIGHTS"
+        es: "LUCES EXTERIORES"
+    - key: t0040
+      values:
+        it: "Cancelletto"
+        en: "Gate"
+        es: "Cancela"
+    - key: t0041
+      values:
+        it: "Viale centrale"
+        en: "Central path"
+        es: "Camino central"
+    - key: t0042
+      values:
+        it: "Strada DX"
+        en: "Road R"
+        es: "Carretera der."
+    - key: t0043
+      values:
+        it: "TAPPARELLE"
+        en: "ROLLER SHUTTERS"
+        es: "PERSIANAS"
+    - key: t0044
+      values:
+        it: "Comandi luci e tapparelle"
+        en: "Light and shutter controls"
+        es: "Mandos de luces y persianas"
+    - key: t0045
+      values:
+        it: "Fotovoltaico"
+        en: "Photovoltaic"
+        es: "Fotovoltaica"
+    - key: t0047
+      values:
+        it: "◎ Panoramica"
+        en: "◎ Overview"
+        es: "◎ Resumen"
+    - key: t0049
+      values:
+        it: "POTENZA TOTALE FV"
+        en: "TOTAL PV POWER"
+        es: "POTENCIA TOTAL FV"
+    - key: t0050
+      values:
+        it: "Produzione oggi"
+        en: "Produced today"
+        es: "Producción de hoy"
+    - key: t0051
+      values:
+        it: "Totale"
+        en: "Lifetime"
+        es: "Total"
+    - key: t0052
+      values:
+        it: "STRINGA 1"
+        en: "STRING 1"
+        es: "CADENA 1"
+    - key: t0053
+      values:
+        it: "Tensione"
+        en: "Voltage"
+        es: "Tensión"
+    - key: t0055
+      values:
+        it: "Corrente"
+        en: "Current"
+        es: "Corriente"
+    - key: t0058
+      values:
+        it: "STRINGA 2"
+        en: "STRING 2"
+        es: "CADENA 2"
+    - key: t0060
+      values:
+        it: "Corrente PV1 vs PV2 — 1 ora"
+        en: "PV1 vs PV2 current — 1 hour"
+        es: "Corriente PV1 vs PV2 — 1 hora"
+    - key: t0061
+      values:
+        it: "PV1 corrente (A)"
+        en: "PV1 current (A)"
+        es: "Corriente PV1 (A)"
+    - key: t0062
+      values:
+        it: "PV2 corrente (A)"
+        en: "PV2 current (A)"
+        es: "Corriente PV2 (A)"
+    - key: t0063
+      values:
+        it: "T. interna inv."
+        en: "Inv. internal T."
+        es: "T. interna inv."
+    - key: t0064
+      values:
+        it: "T. modulo inv."
+        en: "Inv. module T."
+        es: "T. módulo inv."
+    - key: t0065
+      values:
+        it: "Generazione oggi"
+        en: "Generated today"
+        es: "Generación de hoy"
+    - key: t0066
+      values:
+        it: "Autoconsumo"
+        en: "Self-consumption"
+        es: "Autoconsumo"
+    - key: t0067
+      values:
+        it: "Batteria e rete"
+        en: "Battery and grid"
+        es: "Batería y red"
+    - key: t0070
+      values:
+        it: "🔋 BATTERIA LiFePO4"
+        en: "🔋 LiFePO4 BATTERY"
+        es: "🔋 BATERÍA LiFePO4"
+    - key: t0071
+      values:
+        it: "Potenza"
+        en: "Power"
+        es: "Potencia"
+    - key: t0072
+      values:
+        it: "Temperatura"
+        en: "Temperature"
+        es: "Temperatura"
+    - key: t0073
+      values:
+        it: "Cicli carica"
+        en: "Charge cycles"
+        es: "Ciclos de carga"
+    - key: t0074
+      values:
+        it: "Caricata oggi"
+        en: "Charged today"
+        es: "Cargada hoy"
+    - key: t0075
+      values:
+        it: "Scaricata oggi"
+        en: "Discharged today"
+        es: "Descargada hoy"
+    - key: t0076
+      values:
+        it: "Capacità nominale"
+        en: "Rated capacity"
+        es: "Capacidad nominal"
+    - key: t0077
+      values:
+        it: "Frequenza"
+        en: "Frequency"
+        es: "Frecuencia"
+    - key: t0079
+      values:
+        it: "Scambio"
+        en: "Exchange"
+        es: "Intercambio"
+    - key: t0080
+      values:
+        it: "Acquisto"
+        en: "Purchase"
+        es: "Compra"
+    - key: t0081
+      values:
+        it: "Vendita"
+        en: "Export sale"
+        es: "Venta"
+    - key: t0082
+      values:
+        it: "Saldo FV"
+        en: "PV balance"
+        es: "Balance FV"
+    - key: t0083
+      values:
+        it: "Prelevata oggi"
+        en: "Drawn today"
+        es: "Consumida de red hoy"
+    - key: t0084
+      values:
+        it: "Immessa oggi"
+        en: "Fed-in today"
+        es: "Inyectada hoy"
+    - key: t0085
+      values:
+        it: "Immessa totale"
+        en: "Fed-in lifetime"
+        es: "Inyectada total"
+    - key: t0086
+      values:
+        it: "SoC batteria + Tensione rete — 1 ora"
+        en: "Battery SoC + Grid voltage — 1 hour"
+        es: "SoC de la batería + Tensión de red — 1 hora"
+    - key: t0087
+      values:
+        it: "SoC batteria (%)"
+        en: "Battery SoC (%)"
+        es: "SoC de la batería (%)"
+    - key: t0088
+      values:
+        it: "Tensione rete (V)"
+        en: "Grid voltage (V)"
+        es: "Tensión de red (V)"
+    - key: t0089
+      values:
+        it: "Positivo = immissione"
+        en: "Positive = feed-in"
+        es: "Positivo = inyección"
+    - key: t0090
+      values:
+        it: "Clima"
+        en: "Climate"
+        es: "Clima"
+    - key: t0093
+      values:
+        it: "Barra"
+        en: "Bar"
+        es: "Barra"
+    - key: t0094
+      values:
+        it: "Media 5 stanze"
+        en: "5-room average"
+        es: "Media de 5 habitaciones"
+    - key: t0095
+      values:
+        it: "Pressione"
+        en: "Pressure"
+        es: "Presión"
+    - key: t0096
+      values:
+        it: "Comfort Soggiorno"
+        en: "Living-room comfort"
+        es: "Confort del salón"
+    - key: t0097
+      values:
+        it: "100 = T 22°C + U 50%"
+        en: "100 = T 22°C + H 50%"
+        es: "100 = T 22°C + H 50%"
+    - key: t0098
+      values:
+        it: "GAUGE — TEMPERATURA MEDIA"
+        en: "GAUGE — AVERAGE TEMPERATURE"
+        es: "GAUGE — TEMPERATURA MEDIA"
+    - key: t0100
+      values:
+        it: "Temperature Soggiorno · Studio · Lavanderia — 2 ore"
+        en: "Living-room · Studio · Laundry temperatures — 2 hours"
+        es: "Temperaturas Salón · Estudio · Lavadero — 2 horas"
+    - key: t0101
+      values:
+        it: "Soggiorno (°C)"
+        en: "Living room (°C)"
+        es: "Salón (°C)"
+    - key: t0102
+      values:
+        it: "Studio (°C)"
+        en: "Studio (°C)"
+        es: "Estudio (°C)"
+    - key: t0103
+      values:
+        it: "Lavanderia (°C)"
+        en: "Laundry (°C)"
+        es: "Lavadero (°C)"
+    - key: t0104
+      values:
+        it: "Storico SQLite 365 gg"
+        en: "SQLite history 365 days"
+        es: "Histórico SQLite 365 días"
+    - key: t0105
+      values:
+        it: "Carichi elettrici"
+        en: "Electrical loads"
+        es: "Cargas eléctricas"
+    - key: t0108
+      values:
+        it: "Consumo casa"
+        en: "House consumption"
+        es: "Consumo de la casa"
+    - key: t0109
+      values:
+        it: "Costo ora"
+        en: "Cost/hour"
+        es: "Coste por hora"
+    - key: t0110
+      values:
+        it: "Saldo FV-Casa"
+        en: "PV-House balance"
+        es: "Balance FV-Casa"
+    - key: t0111
+      values:
+        it: "Consumo oggi"
+        en: "Consumed today"
+        es: "Consumo de hoy"
+    - key: t0112
+      values:
+        it: "🍳 CUCINA — Contatore Sonoff"
+        en: "🍳 KITCHEN — Sonoff meter"
+        es: "🍳 COCINA — Contador Sonoff"
+    - key: t0114
+      values:
+        it: "Energia totale"
+        en: "Total energy"
+        es: "Energía total"
+    - key: t0115
+      values:
+        it: "🌀 POMPA DI CALORE"
+        en: "🌀 HEAT PUMP"
+        es: "🌀 BOMBA DE CALOR"
+    - key: t0117
+      values:
+        it: "Potenza Cucina vs Pompa di Calore vs Consumo Casa — 1 ora"
+        en: "Kitchen vs Heat pump vs House consumption — 1 hour"
+        es: "Potencia Cocina vs Bomba de calor vs Consumo de la casa — 1 hora"
+    - key: t0118
+      values:
+        it: "Cucina (W)"
+        en: "Kitchen (W)"
+        es: "Cocina (W)"
+    - key: t0119
+      values:
+        it: "Pompa calore (W)"
+        en: "Heat pump (W)"
+        es: "Bomba de calor (W)"
+    - key: t0120
+      values:
+        it: "Consumo casa (kW)"
+        en: "House consumption (kW)"
+        es: "Consumo de la casa (kW)"
+    - key: t0121
+      values:
+        it: "Sicurezza e comandi"
+        en: "Security and controls"
+        es: "Seguridad y mandos"
+    - key: t0124
+      values:
+        it: "SENSORI SICUREZZA"
+        en: "SECURITY SENSORS"
+        es: "SENSORES DE SEGURIDAD"
+    - key: t0125
+      values:
+        it: "PORTE"
+        en: "DOORS"
+        es: "PUERTAS"
+    - key: t0126
+      values:
+        it: "Garage sezionale"
+        en: "Sectional garage"
+        es: "Garaje seccional"
+    - key: t0127
+      values:
+        it: "Portoncino ingresso"
+        en: "Entrance door"
+        es: "Puerta de entrada"
+    - key: t0128
+      values:
+        it: "Portoncino studio"
+        en: "Studio door"
+        es: "Puerta del estudio"
+    - key: t0129
+      values:
+        it: "FINESTRE"
+        en: "WINDOWS"
+        es: "VENTANAS"
+    - key: t0130
+      values:
+        it: "PERIMETRO & MOVIMENTO"
+        en: "PERIMETER & MOTION"
+        es: "PERÍMETRO Y MOVIMIENTO"
+    - key: t0131
+      values:
+        it: "Perimetro Nord-Est"
+        en: "North-East perimeter"
+        es: "Perímetro noreste"
+    - key: t0132
+      values:
+        it: "Perimetro Nord-Ovest"
+        en: "North-West perimeter"
+        es: "Perímetro noroeste"
+    - key: t0133
+      values:
+        it: "Perimetro Ovest"
+        en: "West perimeter"
+        es: "Perímetro oeste"
+    - key: t0134
+      values:
+        it: "Movimento ingresso"
+        en: "Entrance motion"
+        es: "Movimiento en la entrada"
+    - key: t0135
+      values:
+        it: "Movimento esterno"
+        en: "Outdoor motion"
+        es: "Movimiento exterior"
+    - key: t0136
+      values:
+        it: "Persona (AI)"
+        en: "Person (AI)"
+        es: "Persona (IA)"
+    - key: t0137
+      values:
+        it: "Veicolo (AI)"
+        en: "Vehicle (AI)"
+        es: "Vehículo (IA)"
+    - key: t0138
+      values:
+        it: "Piazzale"
+        en: "Yard"
+        es: "Explanada"
+    - key: t0140
+      values:
+        it: "💡 LUCI ESTERNE — write-back"
+        en: "💡 OUTDOOR LIGHTS — write-back"
+        es: "💡 LUCES EXTERIORES — write-back"
+    - key: t0143
+      values:
+        it: "true → HA: switch.turn_on / false → turn_off"
+        en: "true → HA: switch.turn_on / false → turn_off"
+        es: "true → HA: switch.turn_on / false → turn_off"
+    - key: t0144
+      values:
+        it: "🪟 TAPPARELLE — write-back"
+        en: "🪟 ROLLER SHUTTERS — write-back"
+        es: "🪟 PERSIANAS — write-back"
+    - key: t0149
+      values:
+        it: "▲ SU"
+        en: "▲ UP"
+        es: "▲ SUBIR"
+    - key: t0150
+      values:
+        it: "▼ GIÙ"
+        en: "▼ DOWN"
+        es: "▼ BAJAR"
+    - key: t0151
+      values:
+        it: "▲ SU → HA: cover.open_cover"
+        en: "▲ UP → HA: cover.open_cover"
+        es: "▲ SUBIR → HA: cover.open_cover"
+    - key: t0152
+      values:
+        it: "▼ GIÙ → HA: cover.close_cover"
+        en: "▼ DOWN → HA: cover.close_cover"
+        es: "▼ BAJAR → HA: cover.close_cover"
+    - key: t0153
+      values:
+        it: "Stato: true = aperta / false = chiusa"
+        en: "State: true = open / false = closed"
+        es: "Estado: true = abierta / false = cerrada"
+    - key: t0168
+      values:
+        it: "Oggi: {value:.1f} kWh"
+        en: "Today: {value:.1f} kWh"
+        es: "Hoy: {value:.1f} kWh"
+    - key: t0169
+      values:
+        it: "Saldo: {value:+.2f} kW"
+        en: "Balance: {value:+.2f} kW"
+        es: "Balance: {value:+.2f} kW"
+    - key: t0170
+      values:
+        it: "CI: {value:.0f}"
+        en: "CI: {value:.0f}"
+        es: "IC: {value:.0f}"
+    - key: t0171
+      values:
+        it: "Umidità soggiorno: {value:.0f}%"
+        en: "Living room humidity: {value:.0f}%"
+        es: "Humedad del salón: {value:.0f}%"
+    - key: t0172
+      values:
+        it: "Accendi / spegni"
+        en: "Switch on / off"
+        es: "Encender / apagar"
+    - key: t0175
+      values:
+        it: "In carica"
+        en: "Charging"
+        es: "Cargando"
+    - key: t0176
+      values:
+        it: "In scarica"
+        en: "Discharging"
+        es: "Descargando"
+    - key: t0177
+      values:
+        it: "In casa"
+        en: "At home"
+        es: "En casa"
+    - key: t0178
+      values:
+        it: "Fuori casa"
+        en: "Away"
+        es: "Fuera de casa"
+    - key: t0179
+      values:
+        it: "Elevazione solare: {value:.1f}°"
+        en: "Sun elevation: {value:.1f}°"
+        es: "Elevación solar: {value:.1f}°"
+    - key: t0180
+      values:
+        it: "Frequenza al contatore cucina: {value:.2f} Hz"
+        en: "Frequency at the kitchen meter: {value:.2f} Hz"
+        es: "Frecuencia en el contador de la cocina: {value:.2f} Hz"
+    - key: t0181
+      values:
+        it: "PRESENZA"
+        en: "PRESENCE"
+        es: "PRESENCIA"
+    - key: t0182
+      values:
+        it: "Due comandi chiedono di accedere: il lucchetto dice il ruolo che serve"
+        en: "Two commands ask you to sign in: the lock shows the role they need"
+        es: "Dos mandos piden iniciar sesión: el candado indica el rol necesario"
+
+# ── Pagina iniziale ──────────────────────────────────────────────────────────
+#
+# Senza questa riga il viewer apre la **prima pagina in ordine alfabetico**, che
+# quasi mai è quella giusta: qui sarebbe "Panoramica" solo per fortuna, e
+# cambierebbe al primo rinomino. Il viewer LVGL la usa dal 2026-08-28, quando
+# `--page` è diventato opzionale.
+page_layout:
+  size_mode: fixed
+  # La cornice delle pagine, in cornici/navigazione.yaml: il piede col navigatore (17-10-2026) e
+  # la testata col nome della pagina, la lingua, data e ora (04-11-2026, regola R6).
+  cornice_predefinita: navigazione
+  home_page_id: pro_p1   # Panoramica
+  # L'albero delle pagine: Panoramica con le sue quattro sezioni sotto, e Sicurezza a parte. Il navigatore
+  # di ogni pagina (`page_navigator`, `nav_source: all`) le mostra in questo ordine.
+  page_tree:
+    - id: pro_p1
+      children:
+        - id: pro_p2
+        - id: pro_p3
+        - id: pro_p4
+        - id: pro_p5
+    - id: pro_p6

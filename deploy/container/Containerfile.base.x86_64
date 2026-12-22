@@ -1,0 +1,77 @@
+# SWS base image (amd64): the operating system of the PCs and of the cloud
+# gateway, without SWS.
+#
+# Plan docs/plans/2026-11-27-immagine-base-del-sistema.md. The runtime image
+# (Containerfile.x86_64) starts FROM this image, pinned by digest in
+# deploy/container/BASE, and adds only the SWS files.
+#
+# Change the base only with a dedicated commit, `chore(base): clearhmi-base
+# AAAA.MM.N — <reason>`, that touches only BASE and these files
+# (docs/HOWTO.md §36). Build it with `scripts/build_base.sh --amd64 --push`.
+#
+# One base for builds with and without the LVGL viewer (decision 2 of the
+# plan): the viewer libraries are always installed. On amd64 they are only
+# libdrm2, libfreetype6 and fonts-dejavu-core: Mesa brings LLVM (270 MB).
+
+# `ubuntu:24.04`, la STESSA base dell'immagine aarch64.
+#
+# Non è una preferenza: la base la impone il binario. PyO3 gira con
+# `auto-initialize`, quindi il binario linka la `libpython` dell'ambiente che lo
+# compila. Prima si compilava sull'host e la riga `FROM` andava riverificata a
+# mano su ogni macchina di build — una Debian 12 produce un binario che chiede
+# `libpython3.11.so.1.0`, una macchina con pyenv `libpython3.13`, e l'immagine
+# risultava diversa da una postazione all'altra.
+#
+# Ora il binario si compila dentro `Containerfile.x86_64.builder`, che è pure
+# `ubuntu:24.04`: linka Python 3.12 e glibc 2.39, cioè esattamente ciò che
+# questa base offre. La verifica `readelf` non è sparita, la fa
+# `build_container_x86_64.sh` sul binario prodotto e si ferma se non combacia.
+#
+# Il risultato è che le due architetture sono gemelle: aarch64 ha l'SDK Yocto
+# Pixsys a garantire un binario sempre uguale, x86_64 ha l'immagine builder.
+# The base by digest, not by tag (22-11-2026): the builds of the different
+# architectures run in parallel now, and a local `ubuntu:24.04` tag flips its
+# architecture at every pull with another --platform. The digest is the
+# multi-arch index: --platform still picks the architecture. Updated by hand,
+# with a `chore(base)` commit, when we decide to take Ubuntu's updates.
+FROM docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+
+# python3: PyO3 gira con `auto-initialize`, quindi serve l'interprete completo
+#   (stdlib inclusa), non la sola libpython.
+# python3-pip + RestrictedPython: senza, il motore script parte NON sandboxato
+#   con un warning all'avvio. L'immagine legacy aveva esattamente questo buco.
+# curl: used by the HEALTHCHECK of the runtime image.
+#
+# Il viewer LVGL (10-11-2026), sotto WITH_LVGL come nel gemello aarch64: qui
+# serve SOLO a `--istantanea`, la foto di una pagina che l'assistente dell'IDE
+# nel cloud chiede con `istantanea_pagina`. Nessuno schermo, quindi niente di
+# quello che sul pannello serve a disegnare (EGL, GLES, Mesa, Wayland): le sole
+# librerie che il binario chiede per partire (NEEDED) e i font.
+# Niente libsdl2-2.0-0: qui SDL2 è statico nel viewer (feature `sdl-statico`),
+#   perché il pacchetto di Ubuntu tira dentro libgbm → Mesa → LLVM, 270 MB per
+#   una libreria che `--istantanea` non inizializza mai.
+# libdrm2: il viewer la chiede per partire (percorso DRM/KMS diretto).
+# libfreetype6 + fonts-dejavu-core: il testo, come sul pannello (Q24).
+ARG WITH_LVGL=1
+# `apt-get upgrade` takes the Ubuntu fixes published after the image above
+# (CRA plan V2, 2026-12-08).
+RUN apt-get update && \
+    apt-get upgrade -y --no-install-recommends && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        python3 \
+        libpython3.12t64 \
+        git \
+        openssh-client \
+        python3-pip \
+        $( [ "$WITH_LVGL" = "1" ] && echo libdrm2 libfreetype6 fonts-dejavu-core ) && \
+    pip install --no-cache-dir --break-system-packages "RestrictedPython>=7.0" && \
+    apt-get purge -y python3-pip && apt-get autoremove -y && \
+    rm -rf /var/lib/apt/lists/*
+
+# The label travels into every runtime image built on this base: the
+# runtime reads it to say which system a panel runs (riepilogo_immagini.sh).
+ARG HMI_BASE_VERSION=""
+LABEL net.soligo.sws.base="$HMI_BASE_VERSION" \
+      net.soligo.hmi.base="$HMI_BASE_VERSION"

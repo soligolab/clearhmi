@@ -1,0 +1,54 @@
+id: tc620_dischi
+name: '{{t0046}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+# I due punti di montaggio sono istanze del faceplate «disco» (R8): indicatore,
+# spazio libero e barra di un membro di tipo `disco`.
+objects:
+- id: d_sistema
+  type: faceplate
+  faceplate_id: disco
+  faceplate_params:
+    d: tc620.disco_sistema
+    titolo: '{{t0041}}'
+  x: 20.0
+  y: 104.0
+  width: 590.0
+  height: 210.0
+- id: d_progetti
+  type: faceplate
+  faceplate_id: disco
+  faceplate_params:
+    d: tc620.disco_progetti
+    titolo: '{{t0042}}'
+  x: 650.0
+  y: 104.0
+  width: 590.0
+  height: 210.0
+- id: tr_t
+  type: text
+  x: 20.0
+  y: 332.0
+  width: 1240.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0045}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr_disk
+  type: trend
+  x: 20.0
+  y: 356.0
+  width: 1240.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.disco_sistema.usato_pct
+    label: '{{t0041}}'
+    color: '#38bdf8'
+  - tag: tc620.disco_progetti.usato_pct
+    label: '{{t0042}}'
+    color: '#22c55e'
+  font_size: 10

@@ -1,0 +1,159 @@
+meta:
+  name: s7-demo
+  version: "0.1.0"
+
+sources:
+  - kind: s7
+    id: plc1
+    ip: "192.0.2.5"
+    rack: 0
+    slot: 1
+    poll_interval_ms: 500
+    tags:
+      - tag: pump1.speed
+        area: db
+        db_num: 1
+        byte_offset: 0
+        data_type: real
+        writable: true
+      - tag: valve1.open
+        area: db
+        db_num: 1
+        byte_offset: 4
+        data_type: bool
+        bit_offset: 0
+        writable: true
+      - tag: process.temperature
+        area: db
+        db_num: 1
+        byte_offset: 6
+        data_type: real
+      - tag: process.pressure
+        area: db
+        db_num: 1
+        byte_offset: 10
+        data_type: int
+
+tags:
+  # I due tag scritti dai comandi della Panoramica: si usano col ruolo Viewer
+  # (regola R7 dei template, 04-11-2026), senza accedere.
+  - id: pump1.speed
+    data_type: float
+    description: "Velocità pompa 1 [rpm]"
+    history: true
+    write_min_role: Viewer
+  - id: valve1.open
+    data_type: bool
+    description: "Valvola 1 aperta"
+    write_min_role: Viewer
+  - id: process.temperature
+    data_type: float
+    description: "Temperatura processo [°C]"
+    history: true
+  - id: process.pressure
+    data_type: int
+    description: "Pressione processo [mbar]"
+    history: true
+  - id: pump1.running
+    data_type: bool
+    description: "Pompa 1 in marcia (derivato)"
+    expression: "tags['pump1.speed'] > 0"
+
+alarms:
+  - id: overheat
+    tag: process.temperature
+    levels:
+      - condition:
+          kind: above
+          threshold: 80.0
+        severity: Critical
+        message: '{{t0001}}'
+  - id: high_pressure
+    tag: process.pressure
+    levels:
+      - condition:
+          kind: above
+          threshold: 5000
+        severity: Warning
+        message: '{{t0002}}'
+
+# La pagina sola, e la sua cornice (04-11-2026, regola R6): testata col nome
+# della pagina e l'ora, niente piede.
+page_layout:
+  size_mode: fixed
+  default_width: 1280.0
+  default_height: 800.0
+  home_page_id: s7_page1
+  page_tree:
+  - id: s7_page1
+  cornice_predefinita: cornice
+
+languages:
+  default: it
+  langs: [it, en, es]
+  entries:
+    - key: t0001
+      values:
+        it: "Temperatura processo troppo alta!"
+        en: "Process temperature too high!"
+        es: "¡Temperatura de proceso demasiado alta!"
+    - key: t0002
+      values:
+        it: "Pressione processo oltre soglia"
+        en: "Process pressure above threshold"
+        es: "Presión de proceso por encima del umbral"
+    - key: t0003
+      values:
+        it: "Siemens S7 — DB1"
+        en: "Siemens S7 — DB1"
+        es: "Siemens S7 — DB1"
+    - key: t0004
+      values:
+        it: "Pagina di partenza: i tag del template sono già collegati. Disegna qui il tuo impianto."
+        en: "Starting page: the template tags are already bound. Draw your plant here."
+        es: "Página de partida: los tags de la plantilla ya están vinculados. Dibuja aquí tu instalación."
+    - key: t0005
+      values:
+        it: "Velocità pompa 1 [rpm]"
+        en: "Pump 1 speed [rpm]"
+        es: "Velocidad bomba 1 [rpm]"
+    - key: t0006
+      values:
+        it: "Valvola 1 aperta"
+        en: "Valve 1 open"
+        es: "Válvula 1 abierta"
+    - key: t0007
+      values:
+        it: "Temperatura processo [°C]"
+        en: "Process temperature [°C]"
+        es: "Temperatura de proceso [°C]"
+    - key: t0008
+      values:
+        it: "Pressione processo [mbar]"
+        en: "Process pressure [mbar]"
+        es: "Presión de proceso [mbar]"
+    - key: t0009
+      values:
+        it: "Pompa 1 in marcia (derivato)"
+        en: "Pump 1 running (derived)"
+        es: "Bomba 1 en marcha (derivado)"
+    - key: t0010
+      values:
+        it: "COMANDI (write-back sul PLC)"
+        en: "COMMANDS (write-back to the PLC)"
+        es: "COMANDOS (escritura en el PLC)"
+    - key: t0011
+      values:
+        it: "Comando velocità pompa 1"
+        en: "Pump 1 speed command"
+        es: "Comando velocidad bomba 1"
+    - key: t0012
+      values:
+        it: "Apri valvola 1"
+        en: "Open valve 1"
+        es: "Abrir válvula 1"
+    - key: t0013
+      values:
+        it: "Panoramica"
+        en: "Overview"
+        es: "Resumen"

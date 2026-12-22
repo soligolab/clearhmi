@@ -1,0 +1,183 @@
+# Phone ▸ Remote link (18-12-2026, plan
+# docs/plans/2026-12-17-link-remoto-al-sinottico.md, phase L6). The page the
+# link of the remote screen opens: https://<gateway>/open/<panel>#pagina=v_p39,
+# or https://<panel>:7443/#pagina=v_p39 in the panel's network. It shows who is
+# signed in and with which role, and has three commands:
+#   p39.pump      the default threshold of a tag, Operator
+#   p39.oven      write_min_role Admin
+#   p39.critical  Operator, a critical command that asks for a reason
+# A cloud user is cloud:<email> with the role of the company (Amministratore →
+# Admin, Sviluppatore → Operator); a panel user from outside needs «Remote
+# access». The template has no users: the README says which ones to add.
+# The checks are in README.md, «Phone ▸ Remote link».
+id: v_p39
+name: '{{t0039}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p39_intro
+  type: text
+  x: 20.0
+  y: 66.0
+  width: 1240.0
+  height: 60.0
+  text: '{{t3900}}'
+  font_size: 13.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: r_p39_user
+  type: text
+  x: 20.0
+  y: 136.0
+  width: 760.0
+  height: 32.0
+  text: '{{t3901}}'
+  font_size: 20.0
+  color: '#e2e8f0'
+  text_anchor: start
+  text_valign: middle
+- id: r_p39_role
+  type: text
+  x: 20.0
+  y: 172.0
+  width: 760.0
+  height: 32.0
+  text: '{{t3902}}'
+  font_size: 20.0
+  color: '#e2e8f0'
+  text_anchor: start
+  text_valign: middle
+- id: c_p39_who
+  type: text
+  x: 800.0
+  y: 136.0
+  width: 460.0
+  height: 68.0
+  text: '{{t3903}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+- id: o_p39_pump
+  type: button
+  x: 20.0
+  y: 230.0
+  width: 200.0
+  height: 48.0
+  label: '{{t3904}}'
+  tag: p39.pump
+  button_mode: toggle
+  font_size: 14
+- id: o_p39_pump_led
+  type: led
+  x: 236.0
+  y: 238.0
+  width: 32.0
+  height: 32.0
+  tag: p39.pump
+  off_color: '#334155'
+  font_size: 11
+- id: c_p39_pump
+  type: text
+  x: 284.0
+  y: 230.0
+  width: 976.0
+  height: 48.0
+  text: '{{t3905}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+- id: o_p39_oven
+  type: button
+  x: 20.0
+  y: 294.0
+  width: 200.0
+  height: 48.0
+  label: '{{t3906}}'
+  tag: p39.oven
+  button_mode: toggle
+  font_size: 14
+- id: o_p39_oven_led
+  type: led
+  x: 236.0
+  y: 302.0
+  width: 32.0
+  height: 32.0
+  tag: p39.oven
+  off_color: '#334155'
+  font_size: 11
+- id: c_p39_oven
+  type: text
+  x: 284.0
+  y: 294.0
+  width: 976.0
+  height: 48.0
+  text: '{{t3907}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+- id: o_p39_critical
+  type: button
+  x: 20.0
+  y: 358.0
+  width: 200.0
+  height: 48.0
+  label: '{{t3908}}'
+  tag: p39.critical
+  button_mode: toggle
+  font_size: 14
+  fill: '#b91c1c'
+  critical: true
+  require_reason: true
+- id: o_p39_critical_led
+  type: led
+  x: 236.0
+  y: 366.0
+  width: 32.0
+  height: 32.0
+  tag: p39.critical
+  off_color: '#334155'
+  font_size: 11
+- id: c_p39_critical
+  type: text
+  x: 284.0
+  y: 358.0
+  width: 976.0
+  height: 48.0
+  text: '{{t3909}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+- id: c_p39_outside
+  type: text
+  x: 20.0
+  y: 430.0
+  width: 1240.0
+  height: 120.0
+  text: '{{t3910}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+- id: c_p39_link
+  type: text
+  x: 20.0
+  y: 560.0
+  width: 1240.0
+  height: 120.0
+  text: '{{t3911}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+  text_anchor: start
+  text_wrap: true
+  text_valign: top

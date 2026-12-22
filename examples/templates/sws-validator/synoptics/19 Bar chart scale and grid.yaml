@@ -1,0 +1,285 @@
+# Charts ▸ Bar chart scale and grid (12-12-2026, plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B3).
+# One round scale for all the bars, and the grid.
+#   o_p19_per_series   four series with their own min/max (as the page Energy): no ticks, no grid;
+#   o_p19_shared       the same series, bar_scale shared: one round axis from -10000 to 10000, ticks from the height;
+#   o_p19_exact        shared, min 0 and max 130, bar_ticks 5: ticks 0, 50, 100; the top (130) has no number;
+#   o_p19_lines        the grid of today: lines at the ticks;
+#   o_p19_dashed       dashed, 2 px, a marked line every 2; grid_color and axis_color set;
+#   o_p19_dots         horizontal, dots, a marked line every 5;
+#   o_p19_none         no grid and no zero line: only the ticks.
+# The tags are constant, except p19.house, p19.grid and p19.c. The checks are in README.md,
+# «Charts ▸ Bar chart scale and grid».
+id: v_p19
+name: '{{t0019}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p19_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 50.0
+  text: '{{t1900}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: c_p19_per_series
+  type: text
+  x: 40.0
+  y: 126.0
+  width: 380.0
+  height: 18.0
+  text: '{{t1901}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_per_series
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 148.0
+  width: 380.0
+  height: 230.0
+  font_size: 10
+  bar_ticks: 5
+  unit: 'W'
+  decimals: 0
+  bar_series:
+  - tag: p19.house
+    label: '{{t1910}}'
+    color: '#22c55e'
+    min: 0
+    max: 8000
+  - tag: p19.grid
+    label: '{{t1911}}'
+    color: '#3b82f6'
+    min: -8000
+    max: 8000
+  - tag: p19.battery
+    label: '{{t1912}}'
+    color: '#a855f7'
+    min: -4000
+    max: 4000
+  - tag: p19.server
+    label: '{{t1913}}'
+    color: '#f97316'
+    min: 0
+    max: 250
+- id: c_p19_shared
+  type: text
+  x: 450.0
+  y: 126.0
+  width: 380.0
+  height: 18.0
+  text: '{{t1902}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_shared
+  type: bar_chart
+  bar_gap: 0.2
+  x: 450.0
+  y: 148.0
+  width: 380.0
+  height: 230.0
+  font_size: 10
+  bar_scale: shared
+  unit: 'W'
+  decimals: 0
+  bar_series:
+  - tag: p19.house
+    label: '{{t1910}}'
+    color: '#22c55e'
+    min: 0
+    max: 8000
+  - tag: p19.grid
+    label: '{{t1911}}'
+    color: '#3b82f6'
+    min: -8000
+    max: 8000
+  - tag: p19.battery
+    label: '{{t1912}}'
+    color: '#a855f7'
+    min: -4000
+    max: 4000
+  - tag: p19.server
+    label: '{{t1913}}'
+    color: '#f97316'
+    min: 0
+    max: 250
+- id: c_p19_exact
+  type: text
+  x: 860.0
+  y: 126.0
+  width: 380.0
+  height: 18.0
+  text: '{{t1903}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_exact
+  type: bar_chart
+  bar_gap: 0.2
+  x: 860.0
+  y: 148.0
+  width: 380.0
+  height: 230.0
+  font_size: 10
+  bar_scale: shared
+  min: 0
+  max: 130
+  bar_ticks: 5
+  decimals: 0
+  bar_series:
+  - tag: p19.a
+    label: '{{t1914}}'
+    color: '#06b6d4'
+    max: 100
+  - tag: p19.b
+    label: '{{t1915}}'
+    color: '#eab308'
+  - tag: p19.c
+    label: '{{t1916}}'
+    color: '#ec4899'
+- id: c_p19_lines
+  type: text
+  x: 40.0
+  y: 398.0
+  width: 280.0
+  height: 18.0
+  text: '{{t1904}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_lines
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 420.0
+  width: 280.0
+  height: 220.0
+  font_size: 10
+  bar_scale: shared
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p19.a
+    label: '{{t1914}}'
+    color: '#06b6d4'
+    max: 100
+  - tag: p19.b
+    label: '{{t1915}}'
+    color: '#eab308'
+  - tag: p19.c
+    label: '{{t1916}}'
+    color: '#ec4899'
+- id: c_p19_dashed
+  type: text
+  x: 345.0
+  y: 398.0
+  width: 280.0
+  height: 18.0
+  text: '{{t1905}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_dashed
+  type: bar_chart
+  axis_color: '#38bdf8'
+  grid_color: '#475569'
+  bar_gap: 0.2
+  x: 345.0
+  y: 420.0
+  width: 280.0
+  height: 220.0
+  font_size: 10
+  bar_scale: shared
+  grid_style: dashed
+  grid_line_width: 2
+  grid_major_every: 2
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p19.a
+    label: '{{t1914}}'
+    color: '#06b6d4'
+    max: 100
+  - tag: p19.b
+    label: '{{t1915}}'
+    color: '#eab308'
+  - tag: p19.c
+    label: '{{t1916}}'
+    color: '#ec4899'
+- id: c_p19_dots
+  type: text
+  x: 650.0
+  y: 398.0
+  width: 280.0
+  height: 18.0
+  text: '{{t1906}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_dots
+  type: bar_chart
+  bar_gap: 0.2
+  x: 650.0
+  y: 420.0
+  width: 280.0
+  height: 220.0
+  font_size: 10
+  bar_orientation: horizontal
+  bar_scale: shared
+  grid_style: dots
+  grid_major_every: 5
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p19.a
+    label: '{{t1914}}'
+    color: '#06b6d4'
+    max: 100
+  - tag: p19.b
+    label: '{{t1915}}'
+    color: '#eab308'
+  - tag: p19.c
+    label: '{{t1916}}'
+    color: '#ec4899'
+- id: c_p19_none
+  type: text
+  x: 955.0
+  y: 398.0
+  width: 285.0
+  height: 18.0
+  text: '{{t1907}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p19_none
+  type: bar_chart
+  bar_gap: 0.2
+  x: 955.0
+  y: 420.0
+  width: 285.0
+  height: 220.0
+  font_size: 10
+  bar_scale: shared
+  grid_style: none
+  zero_line: false
+  unit: '%'
+  decimals: 0
+  bar_series:
+  - tag: p19.a
+    label: '{{t1914}}'
+    color: '#06b6d4'
+    min: -50
+  - tag: p19.neg
+    label: '{{t1915}}'
+    color: '#eab308'
+  - tag: p19.c
+    label: '{{t1916}}'
+    color: '#ec4899'

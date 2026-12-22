@@ -1,0 +1,91 @@
+# What stays out of the public repository (soligolab/clearhmi).
+#
+# `git archive <tag>` skips every path marked `export-ignore`, and
+# `scripts/pubblica_repo_pubblico.sh` publishes exactly that archive. This is
+# the only list: the guard `scripts/check_export_pubblico.sh` reads the same
+# archive. Plan: docs/plans/2026-12-19-repository-pubblico-clearhmi.md.
+# A later line wins over an earlier one for the same path: that is how the
+# scripts kept public are listed after `/scripts/**`.
+
+# Working files of the maintainer and of Claude Code.
+/.claude                            export-ignore
+/CLAUDE.md                          export-ignore
+/STATUS.md                          export-ignore
+/REMOVED_DOC.md                     export-ignore
+/log                                export-ignore
+
+# The private changelog and CI. The public ones are in /pubblico/, which the
+# publish script copies into the root of the public repository.
+/CHANGELOG.md                       export-ignore
+/.gitlab-ci.yml                     export-ignore
+/pubblico                           export-ignore
+
+# Plans, rules, reports and the development documents.
+/docs/plans                         export-ignore
+/docs/archive                       export-ignore
+/docs/history                       export-ignore
+/docs/regole                        export-ignore
+/docs/rapporti                      export-ignore
+/docs/sicurezza                     export-ignore
+/docs/prestazioni                   export-ignore
+/docs/progetti                      export-ignore
+/docs/COLLAUDI_IN_SOSPESO.md        export-ignore
+/docs/CONTEXT.md                    export-ignore
+/docs/HOWTO.md                      export-ignore
+/docs/TEST_SETUPS.md                export-ignore
+/docs/CLAUDE_CODE_SETUP.md          export-ignore
+/docs/OPEN_QUESTIONS.md             export-ignore
+/docs/SWS_Project_Specification.md  export-ignore
+/docs/RELEASE_NOTES.md              export-ignore
+/docs/legale/LEGGIMI.md              export-ignore
+# A device manual by another author.
+/docs/2300.10.265-A5-RevG.pdf       export-ignore
+
+# The cloud server and the test benches.
+/deploy/vps                         export-ignore
+/examples/banchi-di-prova           export-ignore
+
+# Scripts: only build, packaging, start and the generators stay public.
+/scripts/**                         export-ignore
+/scripts/build_armv7.sh             -export-ignore
+/scripts/build_base.sh              -export-ignore
+/scripts/build_container.sh         -export-ignore
+/scripts/build_container_x86_64.sh  -export-ignore
+/scripts/build_containers_all.sh    -export-ignore
+/scripts/build_deploy.sh            -export-ignore
+/scripts/build_llx_plugin.sh        -export-ignore
+/scripts/check_llx_plugin.sh        -export-ignore
+/scripts/build_spa_if_needed.sh     -export-ignore
+/scripts/lib_build.sh               -export-ignore
+/scripts/versione.sh                -export-ignore
+/scripts/novita.py                  -export-ignore
+/scripts/registro.py                -export-ignore
+/scripts/package.sh                 -export-ignore
+/scripts/pacchetto_tiny_ty.sh       -export-ignore
+/scripts/base_from_image.py         -export-ignore
+/scripts/riepilogo_immagini.sh      -export-ignore
+/scripts/known_hosts_git.sh         -export-ignore
+/scripts/check_vendor_patches.sh    -export-ignore
+/scripts/yocto                   -export-ignore
+/scripts/yocto/**                   -export-ignore
+/scripts/start_runtime.sh           -export-ignore
+/scripts/start_editor.sh            -export-ignore
+/scripts/start_editor_develop.sh    -export-ignore
+/scripts/install_dev_prereqs.sh     -export-ignore
+/scripts/kiosk.sh                   -export-ignore
+/scripts/licenze_terze_parti.py     -export-ignore
+/scripts/gen_synoptic_schema.py     -export-ignore
+/scripts/gen-catalog.js             -export-ignore
+/scripts/fetch-image-catalog.sh     -export-ignore
+/scripts/genera_template_demo_slider.py -export-ignore
+/scripts/simboli                   -export-ignore
+/scripts/simboli/**                 -export-ignore
+/scripts/inverter                   -export-ignore
+/scripts/inverter/**                -export-ignore
+/scripts/demo-driver.py             -export-ignore
+/scripts/demo-sine.py               -export-ignore
+
+# Tests of scripts that stay private.
+/tests/python/test_manuale_controlla_sito.py export-ignore
+/tests/shell/licenze.sh             export-ignore
+/tests/shell/pota-incremental.sh    export-ignore

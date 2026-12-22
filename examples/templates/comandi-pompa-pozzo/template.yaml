@@ -1,0 +1,11 @@
+id: comandi-pompa-pozzo
+label:
+  en: Commands — well pump
+  it: Comandi — pompa del pozzo
+description:
+  en: 'Test bench of the commands: the button modes (toggle, momentary, increment, reset), the symbols that send commands
+    (switch, valve, push-button station) and the bindings, on the panel of a domestic well pump. Internal variables: you can
+    try it without a plant.'
+  it: 'Banco di prova dei comandi: le modalità del bottone (commuta, momentaneo, incremento, reset), i simboli che comandano
+    (interruttore, valvola, pulsantiera) e le assegnazioni, sul quadro della pompa di un pozzo domestico. Variabili interne:
+    si prova senza impianto.'

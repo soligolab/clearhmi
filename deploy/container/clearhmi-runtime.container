@@ -1,0 +1,328 @@
+# Quadlet unit per il runtime SWS in container podman (rootless).
+#
+# Installato da `install-container.sh` in
+#   ~/.config/containers/systemd/clearhmi-runtime.container
+# da cui systemd genera automaticamente `clearhmi-runtime.service`. Con podman >= 4.4
+# è il modo supportato per far gestire un container da systemd: non serve
+# `podman generate systemd`, e l'unit non va rigenerata quando cambia l'immagine.
+#
+# Perché serve: un container rootless NON riparte dopo un reboot nemmeno con
+# `--restart=unless-stopped` — quel flag vale solo finché il servizio utente di
+# podman è vivo. Serve `loginctl enable-linger` più un'unit utente, ed è quello
+# che l'installer configura.
+#
+# Comandi (come utente, senza sudo):
+#   systemctl --user status  clearhmi-runtime
+#   systemctl --user restart clearhmi-runtime
+#   journalctl --user -u clearhmi-runtime -f
+
+[Unit]
+# La versione del quadlet sta nella `Description` (02-10-2026): systemd la espone
+# come proprietà dell'unità, e il runtime la legge dal bus utente senza vedere
+# questo file. Si alza a OGNI cambio di questo file o del gemello del viewer
+# (stesso numero sui due: `scripts/check_quadlet.sh`). Un pannello con un numero
+# più basso di quello dell'immagine che gira mostra «configurazione del servizio
+# da aggiornare», e la si aggiorna dall'IDE o dal pannello — vedi
+# docs/plans/2026-10-02-quadlet-che-viaggia.md.
+Description=ClearHMI runtime (container podman) [quadlet 11]
+Documentation=file:///data/user/hmi-container/README
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+# Riferimento pubblico sul registry: chi copia questa unit a mano ottiene
+# l'immagine giusta senza doverla costruire. `install-container.sh` riscrive
+# comunque questa riga con ciò che ha effettivamente installato (--pull, --image
+# o --tag), quindi qui conta solo come default sensato.
+Image=ghcr.io/soligolab/clearhmi-runtime:latest-arm64
+ContainerName=clearhmi-runtime
+
+# ── Riaccendere l'IDE su questo dispositivo ─────────────────────────────────
+#
+# Dalla 2.4.0 l'immagine parte con `--no-admin`: sulla 7444 c'è solo la gestione
+# remota che l'editor chiama (deploy, pull, backup, utenti, datastore), e
+# **nessuna interfaccia**. L'IDE sul dispositivo è un caso particolare — messa in
+# servizio, assistenza — non il default.
+#
+# Per riaccenderlo: togliere il `#` dalla riga `Exec=` qui sotto (che è il CMD
+# dell'immagine **senza** `--no-admin`), poi
+#
+#     systemctl --user daemon-reload && systemctl --user restart clearhmi-runtime
+#
+# La riga sta qui già scritta di proposito: `Exec=` sovrascrive il CMD per
+# intero, quindi ricostruirla a memoria vuol dire sbagliarne un pezzo e ritrovarsi
+# un container che non parte — o che parte senza `--www` e serve una pagina bianca.
+# Ricomporla non è un lavoro da fare su un dispositivo in campo.
+#
+#Exec=--config /var/hmi/config --projects-root /var/hmi/projects --templates-root /var/hmi/templates --www /var/hmi/www --viewer-port 7443 --admin-port 7444
+
+# 7443 viewer operatori, 7444 IDE/admin. Porte > 1024: rootless le binda
+# senza privilegi.
+#
+# ATTENZIONE: queste due righe valgono solo in modalità bridge, che NON è più
+# il default. `install-container.sh` senza flag le commenta e mette
+# Network=host, perché sulla rete rootless di podman il multicast mDNS non esce
+# dal container e "Cerca runtime" nell'IDE non trova mai il dispositivo. Restano
+# qui, e non sostituite da Network=host, perché è l'installer a scegliere: con
+# `--bridge` il file viene copiato così com'è.
+PublishPort=7443:7443
+PublishPort=7444:7444
+
+# Bind mount su un percorso esplicito dell'host invece di volumi nominati:
+# i dati (progetti, config, historian) restano visibili e copiabili in
+# /data/user/hmi senza passare da `podman volume inspect`, e la partizione
+# /data è quella scrivibile sui device Pixsys — stessa collocazione del
+# percorso di installazione nativo.
+#
+# Funziona sotto rootless perché il container gira come root e in rootless
+# l'UID 0 del container è mappato sull'utente dell'host: i file creati
+# risultano di `user`, che è il proprietario di /data/user/hmi. (Con podman
+# rootful il mapping sarebbe diverso e i permessi andrebbero rivisti.)
+#
+# Qui stanno solo i DATI. La SPA non è più fra questi: dal 2026-07-30 è dentro
+# l'immagine, e montarci sopra una directory dell'host la nasconderebbe (con
+# l'effetto di una interfaccia vuota e nessun indizio del perché).
+Volume=/data/user/hmi/config:/var/hmi/config
+Volume=/data/user/hmi/projects:/var/hmi/projects
+Volume=/data/user/hmi/logs:/var/hmi/logs
+# L'archivio delle impronte del viewer LVGL, in SOLA LETTURA (quadlet 7,
+# 25-10-2026, decisione 4 del piano dei certificati): la vista Sicurezza →
+# Certificati lo mostra insieme agli altri, e un reset di fabbrica sa che c'è.
+# Lo scrive solo il viewer; la cartella la crea sempre l'installer, anche
+# senza LVGL — un Volume= su una cartella assente fermerebbe il runtime.
+Volume=/data/user/hmi/viewer:/var/hmi/viewer:ro
+Environment=SWS_VIEWER_DATA=/var/hmi/viewer
+
+# Il bus di sistema, in sola lettura sul socket: serve al runtime per dire al
+# launcher Pixsys quale immagine di accensione usare
+# (`net.pixsys.Config1.Launcher.SetBackgroundImage`), dal **container**.
+#
+# Prima quella chiamata la faceva uno script sull'host, svegliato da una
+# `.path` unit che guardava un file `trigger`: tre pezzi installati sul
+# dispositivo, che esistevano solo perché un container non parla col bus.
+# Vincolo del maintainer del 24-09-2026: «nell'host non puoi toccare nulla,
+# tutto deve essere fatto con chiamate dBus dal container».
+#
+# **Cosa apre**: il socket dà accesso a *tutto* il bus di sistema, non al solo
+# launcher — sul dispositivo è già `srw-rw-rw-`, quindi non concede niente che
+# un processo dell'utente non avesse, ma il container smette di essere isolato
+# da quel lato. Se un giorno serve stringere, la strada è un proxy che inoltri
+# la sola interfaccia del launcher.
+Volume=/run/dbus/system_bus_socket:/run/dbus/system_bus_socket:ro
+
+# Dove sta, **vista dall'host**, la cartella che il container conosce come
+# `/var/hmi/config`. Senza, il runtime direbbe al launcher un percorso che
+# sull'host non esiste: da dentro il container la mappatura non si deduce, e
+# un percorso sbagliato è peggio di nessuna chiamata (il launcher accetta e
+# poi non trova il file). Deve restare uguale al `Volume=` qui sopra.
+#
+# Sta in `[Container]` e non in `[Service]`: nella seconda finirebbe
+# nell'ambiente dell'unit systemd e **non** in quello del processo dentro il
+# container — provato sul WP630 il 24-09-2026, `printenv` nel container non la
+# vedeva e la chiamata al launcher non partiva, in silenzio.
+Environment=SWS_HOST_CONFIG_DIR=/data/user/hmi/config
+
+# L'uid dentro il container deve essere lo stesso di fuori, o il bus di
+# sistema rifiuta la connessione.
+#
+# D-Bus autentica con EXTERNAL: il client **dichiara** il proprio uid e il
+# kernel ne riporta un altro al server, che confronta i due. In un container
+# rootless senza questa riga il processo è `root` (uid 0) dentro e uid 1000
+# fuori, i due numeri non coincidono e il bus risponde:
+#
+#   D-Bus handshake failed: EXTERNAL rejected by the server
+#
+# Misurato sul WP630 il 24-09-2026. Con `keep-id` l'uid interno è quello
+# dell'utente che lancia il container e i due coincidono: il launcher accetta.
+# I file sui volumi restano di quell'utente, come prima — cambia il numero
+# dentro il container, non il proprietario sul disco.
+UserNS=keep-id
+
+# ── Le porte seriali (quadlet 2, 04-10-2026) ────────────────────────────────
+#
+# Modbus RTU apre una porta seriale, e un container vede solo i device che gli
+# si passano: fino al quadlet 1 nessuno, e al collaudo del 04-10-2026 (due
+# MCM260X su /dev/ttyCOM1 del TC620) non partiva un byte, senza un errore che
+# dicesse perché sul pannello.
+#
+# Le prese Pixsys con la forma `host:container`: sono collegamenti udev, e
+# podman 5.0.2 (TC620) li segue e crea nel container solo la destinazione
+# (`ttyS2`), non il nome che il progetto usa (`ttyCOM1`). Provato sul TC620 il
+# 04-10-2026: con `/dev/ttyCOM1:/dev/ttyCOM1` il nome c'è e la porta si apre.
+#
+# Il trattino iniziale: la porta si passa **se esiste**, altrimenti si salta
+# (lo fa il generatore quadlet; con `podman run --device` una porta mancante
+# farebbe fallire l'avvio). Così lo stesso file va bene su pannelli diversi:
+# i nomi delle prese Pixsys (`ttyCOMn`, collegamenti udev: sul TC620 `ttyCOM1`
+# = RS485-1 = `ttyS2`, `ttyCOM2` = `ttyS0`), le UART (`ttyS`, `ttymxc` degli
+# i.MX), gli adattatori USB. Un adattatore USB inserito **dopo** l'avvio del
+# servizio non si vede finché il servizio non riparte.
+AddDevice=-/dev/ttyCOM1:/dev/ttyCOM1
+AddDevice=-/dev/ttyCOM2:/dev/ttyCOM2
+AddDevice=-/dev/ttyCOM3:/dev/ttyCOM3
+AddDevice=-/dev/ttyCOM4:/dev/ttyCOM4
+AddDevice=-/dev/ttyS0
+AddDevice=-/dev/ttyS1
+AddDevice=-/dev/ttyS2
+AddDevice=-/dev/ttyS3
+AddDevice=-/dev/ttyS4
+AddDevice=-/dev/ttyS5
+AddDevice=-/dev/ttymxc0
+AddDevice=-/dev/ttymxc1
+AddDevice=-/dev/ttymxc2
+AddDevice=-/dev/ttymxc3
+AddDevice=-/dev/ttymxc4
+AddDevice=-/dev/ttyUSB0
+AddDevice=-/dev/ttyUSB1
+AddDevice=-/dev/ttyUSB2
+AddDevice=-/dev/ttyUSB3
+AddDevice=-/dev/ttyACM0
+AddDevice=-/dev/ttyACM1
+
+# Le porte sono `root:dialout` 0660, e `user` è in `dialout`. In un container
+# rootless con `keep-id` il gruppo supplementare si perde, e l'apertura fallisce
+# con «Permission denied» anche se il device c'è (provato il 04-10-2026 con
+# podman 5.7 e crun). `keep-groups` (solo crun, che è quello del pannello)
+# porta dentro i gruppi dell'utente.
+#
+# Come `PodmanArgs` e non `GroupAdd=`: la chiave `GroupAdd` i quadlet la
+# conoscono solo dalle versioni di podman più nuove, e il generatore del TC620
+# (podman 5.0.2) **rifiuta l'intero file** per una chiave sconosciuta —
+# «unsupported key 'GroupAdd'», e `clearhmi-runtime.service` non esiste più: il
+# pannello resta senza runtime (successo all'installazione della rc.22,
+# 04-10-2026). `PodmanArgs` c'è da podman 4.5 e passa l'opzione così com'è.
+PodmanArgs=--group-add keep-groups
+
+# ── Aggiornamento del runtime (27-09-2026) ──────────────────────────────────
+#
+# Piano docs/plans/2026-09-27-aggiornamento-runtime-e-bus-utente.md.
+#
+# `AutoUpdate=registry`: `podman auto-update` confronta l'immagine dietro il
+# tag di `Image=` con quella del registry e, se è cambiata, la scarica e
+# riavvia il servizio. Il tag è il **canale**: `latest-<arch>` (stabile) o
+# `rc-<arch>` (prova). Non parte da solo: il timer di podman resta spento, e
+# lo avvia il runtime quando un Admin lo chiede (o nella finestra scelta).
+# L'installer la commenta per un'immagine da archivio (`localhost/…`), che
+# non ha un registry da seguire.
+AutoUpdate=registry
+
+# ── Le etichette delle Novità non entrano nel container (22-10-2026) ─────────
+#
+# L'immagine porta 5 872 byte di etichette, e le tre grosse sono testo:
+# `novita.it`, `novita.en` e `changelog` da sole fanno 4 717 byte. Podman
+# scrive **tutte** le etichette del container dentro ogni evento che manda al
+# journal, e il controllo di salute ne produce due ogni 30 secondi
+# (`health_status` e `exec_died`). Misurato su una finestra vera: 29 664 byte
+# di journal per ciclo con le etichette, 8 652 senza — il **71 % in meno**.
+# Sul pannello del maintainer il journal era saturato dai messaggi di
+# aggiornamento al punto da non poterci più leggere altro.
+#
+# Svuotarle qui non toglie niente a nessuno: il controllo degli aggiornamenti
+# legge le etichette dal **registry**, dal config blob del manifest, non dal
+# container che gira (`aggiornamento.rs`, fn `etichette`) — e in tutto il
+# codice Rust non c'è una sola lettura di `podman inspect`.
+#
+# Si svuotano **per nome**, mai con un carattere jolly: `net.soligo.sws.progetto`
+# è l'etichetta con cui il gateway ritrova i container dei suoi progetti, e
+# quella va letta davvero (`gateway/podman.rs`).
+#
+# Provato il 22-10-2026 su podman 4.3.1: `--label chiave=` lascia la chiave e
+# svuota il valore, e non tocca le etichette vicine.
+Label=net.soligo.hmi.novita.it=
+Label=net.soligo.hmi.novita.en=
+Label=net.soligo.hmi.compat.it=
+Label=net.soligo.hmi.compat.en=
+Label=net.soligo.sws.novita.it=
+Label=net.soligo.sws.novita.en=
+Label=net.soligo.sws.compat.it=
+Label=net.soligo.sws.compat.en=
+Label=net.soligo.sws.changelog=
+Label=net.soligo.sws.compat=
+
+# `Notify=healthy`: il servizio risulta avviato solo quando l'HEALTHCHECK
+# passa. È ciò che rende sicuro l'aggiornamento: se la versione nuova non
+# diventa *healthy*, il riavvio fallisce e `podman auto-update` torna da solo
+# alla precedente. Esiste da podman 5: l'installer la toglie sui 4.x, che la
+# rifiuterebbero rendendo invalida l'intera unit.
+Notify=healthy
+
+# Il bus **utente** di systemd, per avviare `podman-auto-update.service` da
+# dentro il container (un container non può riavviare se stesso). Provato sul
+# TC620 il 27-09-2026: con `UserNS=keep-id` l'autenticazione passa, senza viene
+# rifiutata. Dà al runtime il comando delle unit dell'utente, non solo delle
+# nostre: scelta del maintainer, preferita al socket di podman, che darebbe il
+# controllo di tutti i container. L'installer adatta `1000` all'uid vero.
+Volume=/run/user/1000/bus:/run/user/1000/bus
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+
+# Il fuso del pannello, per la finestra dell'aggiornamento (Fase 2, 28-09-2026):
+# «domenica alle 3» sono le 3 del pannello, cambio d'ora compreso. Senza, il
+# container è in UTC anche su un pannello in ora italiana (misurato sul TC620).
+# Podman copia il fuso dell'host nel container: non si monta né si tocca niente.
+Timezone=local
+
+# Quale immagine sta girando: da dentro il container non si sa
+# (`/run/.containerenv` è vuoto in un container rootless). La riscrive
+# l'installer uguale a `Image=`; il runtime ne ricava il canale e se è
+# un'installazione da archivio.
+Environment=SWS_IMAGE=ghcr.io/soligolab/clearhmi-runtime:latest-arm64
+
+# ── Il tunnel verso il cloud (quadlet 4, 10-10-2026) ────────────────────────
+#
+# Un pannello in impianto sta dietro NAT: dal cloud non lo si raggiunge. Con
+# queste tre righe e' lui a chiamare il gateway, una volta, e a tenere aperta
+# quella chiamata; l'IDE nel cloud lo raggiunge su
+# `https://<gateway>/dev/<nome>/…` e da li' il deploy e' quello di sempre.
+#
+# **Tre `Environment=` e non argomenti in `Exec=`**, di proposito: `Exec=`
+# sovrascrive il CMD dell'immagine per intero, quindi aggiungerci qualcosa vuol
+# dire ricomporre a memoria tutta la riga di avvio su un pannello in campo — e
+# dimenticarsi `--www` significa una pagina bianca senza nessun indizio del
+# perche'. Le variabili si aggiungono senza toccare niente di quello che c'era.
+#
+# Le scrive `install-container.sh --tunnel … --tunnel-nome … --tunnel-token …`.
+# A mano: togliere i `#`, mettere i propri valori, poi
+#     systemctl --user daemon-reload && systemctl --user restart clearhmi-runtime
+#
+# **O tutte e tre o nessuna**: con una sola il runtime *non parte*, ed e'
+# voluto — un pannello che crede di essere raggiungibile e non lo e' si scopre
+# il giorno che serve, e quel giorno di solito si e' lontani.
+#
+# Il token sta qui e non in `Exec=` anche per un'altra ragione: la riga di
+# comando di un processo la legge chiunque sul pannello con un `ps`.
+#Environment=SWS_TUNNEL_URL=wss://tunnel.soligo.net/tunnel/v1
+#Environment=SWS_TUNNEL_NOME=il-nome-di-questo-pannello
+#Environment=SWS_TUNNEL_TOKEN=il-token-che-ti-ha-dato-chi-amministra
+
+[Service]
+Restart=always
+RestartSec=5
+# Quanto systemd aspetta che il container diventi *healthy* (quadlet 8,
+# 13-11-2026). Il predefinito, 90 s, non basta al primo avvio di un'immagine
+# nuova: sul TC620 il 12-11-2026 podman ha impiegato 63 s a preparare la rc.15
+# prima di creare il container (la prima volta che un'immagine si usa con
+# `UserNS=keep-id`; la stessa immagine riparte in 0,2 s), e il primo controllo
+# di salute arriva 30 s dopo l'avvio. 63 + 30 > 90: systemd ha fermato una
+# rc.15 sana da un secondo, e `podman auto-update` è tornato alla rc.13.
+# Succedeva a **ogni** aggiornamento di quel pannello.
+#
+# Un limite largo non rallenta niente quando va bene: il download avviene prima
+# del riavvio, e l'unità risulta avviata appena il controllo passa. Allunga solo
+# l'attesa prima di un ritorno indietro vero. Chiave di systemd, non di quadlet:
+# il generatore di podman 5.0.2 non la può rifiutare.
+TimeoutStartSec=600
+# Il runtime gestisce SIGTERM e chiude in ~1 s; 30 s è margine abbondante e
+# serve a non farlo mai finire in SIGKILL a metà di una scrittura su
+# project.yaml o sull'SQLite dell'historian.
+TimeoutStopSec=30
+
+[Install]
+# `default.target` (sessione utente) e non `desktop.target`: il runtime deve
+# girare **anche** mentre il pannello è in modalità configurazione Pixsys — la
+# schermata che si apre tenendo premuto STOP all'avvio. Impianto, storico e
+# allarmi non si fermano perché qualcuno sta sistemando la rete.
+#
+# È deliberato, non una svista rispetto alla commutazione dello schermo, che invece si
+# astiene dal toccare lo schermo in quella modalità: la configurazione riguarda
+# il *dispositivo*, non l'*applicazione*.
+WantedBy=default.target

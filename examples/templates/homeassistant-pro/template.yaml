@@ -1,0 +1,45 @@
+name: homeassistant-pro
+label:
+  en: HomeAssistant Pro — complete showcase
+  it: HomeAssistant Pro — Showcase completo
+description:
+  en: |
+    Showcase template for advanced HomeAssistant installations, with:
+    - Solarman photovoltaic inverter (2 PV strings, LiFePO4 battery, grid exchange)
+    - Electrical monitoring of many circuits (Sonoff/Shelly meters with V+A+W+Hz)
+    - Climate of 5 rooms with Zigbee (temperature + humidity)
+    - Complete perimeter security (14 door/window sensors, 5 motion, 3 perimeter)
+    - Write-back controls: outdoor lights (switch) + motorized shutters (cover)
+    - Permissions: you can use all commands without a login, except the light of the small gate (Operator) and the shutter of the garage (Supervisor)
+    - Types and faceplates: PV strings, rooms and meters are instances, drawn by reusable faceplates
+    - Person presence (person tracker)
+    - 9 derived Python tags (self-consumption, comfort index, energy balance, etc.)
+    - 13 alarms with dead-band (battery, voltage, frequency, security, climate)
+    - SQLite historian (365 days, 27 recorded quantities)
+    - Ready for 6 synoptic pages: Overview · PV · Battery/Grid · Climate · Loads · Security
+  it: |
+    Template di showcase per installazioni HomeAssistant avanzate con:
+    - Inverter fotovoltaico Solarman (2 stringhe PV, batteria LiFePO4, scambio rete)
+    - Monitoraggio elettrico multi-circuito (contatori Sonoff/Shelly con V+A+W+Hz)
+    - Clima 5 stanze Zigbee (temperatura + umidità)
+    - Sicurezza perimetrale completa (14 sensori porte/finestre, 5 motion, 3 perimetrali)
+    - Controlli write-back: luci esterne (switch) + tapparelle motorizzate (cover)
+    - Permessi: tutto si comanda senza accedere, tranne la luce del cancelletto (Operator) e la tapparella del garage (Supervisor)
+    - Tipi e faceplate: stringhe FV, stanze e contatori sono istanze, disegnate da faceplate riusabili
+    - Presenza persona (person tracker)
+    - 9 tag derivati Python (autoconsumo, comfort index, saldo energetico, ecc.)
+    - 13 allarmi con dead-band (batteria, tensione, frequenza, sicurezza, clima)
+    - SQLite historian (365 giorni, 27 grandezze registrate)
+    - Pronto per 6 pagine sinottiche: Panoramica · FV · Batteria/Rete · Clima · Carichi · Sicurezza
+tags_count: 86
+requires:
+- integration: solarman
+  description: Inverter Solarman (fotovoltaico + batteria)
+- integration: zigbee
+  description: Sensori Zigbee temperatura/umidità multi-stanza
+- integration: smart_meters
+  description: Contatori smart (Sonoff POWR316D o Shelly EM) per misura V+A+W
+- integration: cover
+  description: Tapparelle motorizzate compatibili HA (Shelly, Somfy, BTicino, ecc.)
+- integration: binary_sensor
+  description: Sensori contatto porte/finestre + sensori PIR/Zigbee

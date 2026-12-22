@@ -1,0 +1,364 @@
+# Phase B1 of the plan docs/archive/2026-12-01-assistente-pipe-e-foglie.md:
+# the thickness of pipe, line and polyline is a true pixel width, also in a
+# scaled faceplate. The faceplate `p1_strokes` (160 x 130) shows in seven
+# instances: no scale, fit smaller and larger, stretch, faceplate_zoom, fit with
+# a zoom that must have no effect, and the older `faceplate_scale: true`. The
+# ruler on the left draws the same objects on the page with the same numbers.
+# Every pipe, line and polyline must have the thickness of the ruler.
+#
+# Out of scope, on purpose:
+# - a pipe without `stroke_width` on the ports of two siblings: inside a
+#   faceplate neither engine joins a child to a sibling (the web passes the
+#   page objects as anchors, LVGL `render_faceplate` skips the anchor loop),
+#   so the rule «the port diameter follows the scale» cannot show here;
+# - the older styles `tube` and `wire`, and the 2.5D arrow under 6 px
+#   (`max(w, 6)`): this page tests the styles `flat` and `metallo` only.
+id: v_p1
+name: '{{t0001}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_intro
+  type: text
+  x: 30.0
+  y: 62.0
+  width: 1220.0
+  height: 40.0
+  text: '{{t0100}}'
+  font_size: 13.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+
+# ── Row 1: ruler, reference, fit smaller, fit larger, stretch ───────────────
+- id: c_ruler
+  type: text
+  x: 30.0
+  y: 110.0
+  width: 170.0
+  height: 36.0
+  text: '{{t0101}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+# The ruler: the children of `p1_strokes` moved by (30, 150), on the page.
+- id: r_box
+  type: rect
+  x: 30.0
+  y: 150.0
+  width: 160.0
+  height: 130.0
+  fill: '#1e293b'
+  stroke_width: 0.0
+- id: r_arrow
+  type: pipe
+  x: 44.0
+  y: 168.0
+  width: 114.0
+  height: 1.0
+  points:
+  - x: 44.0
+    y: 168.0
+  - x: 158.0
+    y: 168.0
+  pipe_style: flat
+  stroke: '#38bdf8'
+  stroke_width: 5.0
+  end_marker: arrow
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: r_metal
+  type: pipe
+  x: 46.0
+  y: 194.0
+  width: 128.0
+  height: 1.0
+  points:
+  - x: 46.0
+    y: 194.0
+  - x: 174.0
+    y: 194.0
+  pipe_style: metallo
+  stroke: '#94a3b8'
+  stroke_width: 12.0
+  start_marker: flange
+  end_marker: flange
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: r_flow
+  type: pipe
+  x: 44.0
+  y: 220.0
+  width: 132.0
+  height: 1.0
+  points:
+  - x: 44.0
+    y: 220.0
+  - x: 176.0
+    y: 220.0
+  pipe_style: flat
+  stroke: '#1d4ed8'
+  stroke_width: 10.0
+  pipe_flow: true
+  pipe_flow_tag: p1.flow
+  fill_color: '#e2e8f0'
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: r_line
+  type: line
+  x: 44.0
+  y: 242.0
+  x2: 176.0
+  y2: 242.0
+  stroke: '#f59e0b'
+  stroke_width: 4.0
+- id: r_poly
+  type: polyline
+  x: 44.0
+  y: 254.0
+  width: 132.0
+  height: 18.0
+  points:
+  - x: 44.0
+    y: 272.0
+  - x: 77.0
+    y: 254.0
+  - x: 110.0
+    y: 272.0
+  - x: 143.0
+    y: 254.0
+  - x: 176.0
+    y: 272.0
+  stroke: '#22c55e'
+  stroke_width: 6.0
+
+- id: c_ref
+  type: text
+  x: 210.0
+  y: 110.0
+  width: 160.0
+  height: 36.0
+  text: '{{t0103}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: fp_ref
+  type: faceplate
+  x: 210.0
+  y: 150.0
+  width: 160.0
+  height: 130.0
+  faceplate_id: p1_strokes
+  faceplate_params:
+    flow: p1.flow
+
+- id: c_fit_small
+  type: text
+  x: 390.0
+  y: 110.0
+  width: 140.0
+  height: 36.0
+  text: '{{t0104}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+# fit: 96 x 78 over 160 x 130 = 0.6.
+- id: fp_fit_small
+  type: faceplate
+  x: 390.0
+  y: 150.0
+  width: 96.0
+  height: 78.0
+  faceplate_id: p1_strokes
+  faceplate_scale: fit
+  faceplate_params:
+    flow: p1.flow
+
+- id: c_fit_large
+  type: text
+  x: 540.0
+  y: 110.0
+  width: 300.0
+  height: 36.0
+  text: '{{t0105}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+# fit: 300 x 195 over 160 x 130 = min(1.875, 1.5) = 1.5, so the content is
+# 240 x 195 with dx = 30. The frame below is the instance box: the two bands
+# of 30 px left and right show the centring (web and LVGL).
+- id: r_fit_large_frame
+  type: rect
+  x: 540.0
+  y: 150.0
+  width: 300.0
+  height: 195.0
+  fill: '#334155'
+  stroke_width: 0.0
+- id: fp_fit_large
+  type: faceplate
+  x: 540.0
+  y: 150.0
+  width: 300.0
+  height: 195.0
+  faceplate_id: p1_strokes
+  faceplate_scale: fit
+  faceplate_params:
+    flow: p1.flow
+
+- id: c_stretch
+  type: text
+  x: 860.0
+  y: 110.0
+  width: 330.0
+  height: 36.0
+  text: '{{t0106}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+# stretch: 320 x 130 over 160 x 130 = 2 in width, 1 in height.
+- id: fp_stretch
+  type: faceplate
+  x: 860.0
+  y: 150.0
+  width: 320.0
+  height: 130.0
+  faceplate_id: p1_strokes
+  faceplate_scale: stretch
+  faceplate_params:
+    flow: p1.flow
+
+# ── Row 2: zoom, fit with zoom, older `true` ─────────────────────────────────
+- id: c_zoom
+  type: text
+  x: 30.0
+  y: 362.0
+  width: 340.0
+  height: 34.0
+  text: '{{t0107}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+- id: fp_zoom
+  type: faceplate
+  x: 30.0
+  y: 400.0
+  width: 320.0
+  height: 260.0
+  faceplate_id: p1_strokes
+  faceplate_zoom: 2.0
+  faceplate_params:
+    flow: p1.flow
+
+- id: c_fit_zoom
+  type: text
+  x: 400.0
+  y: 362.0
+  width: 180.0
+  height: 34.0
+  text: '{{t0108}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+# `faceplate_zoom` has no effect when `faceplate_scale` is set: the box decides.
+- id: fp_fit_zoom
+  type: faceplate
+  x: 400.0
+  y: 400.0
+  width: 96.0
+  height: 78.0
+  faceplate_id: p1_strokes
+  faceplate_scale: fit
+  faceplate_zoom: 2.0
+  faceplate_params:
+    flow: p1.flow
+
+- id: c_legacy
+  type: text
+  x: 600.0
+  y: 362.0
+  width: 200.0
+  height: 34.0
+  text: '{{t0109}}'
+  font_size: 11.0
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: top
+# `true` of the projects saved before 25-11-2026 reads as "stretch": 80 x 130
+# over 160 x 130 = 0.5 in width, 1 in height.
+- id: fp_legacy
+  type: faceplate
+  x: 600.0
+  y: 400.0
+  width: 80.0
+  height: 130.0
+  faceplate_id: p1_strokes
+  faceplate_scale: true
+  faceplate_params:
+    flow: p1.flow
+
+# ── Notes: what to look at ──────────────────────────────────────────────────
+- id: c_widths
+  type: text
+  x: 830.0
+  y: 362.0
+  width: 420.0
+  height: 56.0
+  text: '{{t0102}}'
+  font_size: 12.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: c_ends
+  type: text
+  x: 830.0
+  y: 424.0
+  width: 420.0
+  height: 72.0
+  text: '{{t0112}}'
+  font_size: 12.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: c_flow
+  type: text
+  x: 830.0
+  y: 502.0
+  width: 420.0
+  height: 92.0
+  text: '{{t0110}}'
+  font_size: 12.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: v_flow
+  type: text
+  x: 830.0
+  y: 598.0
+  width: 420.0
+  height: 20.0
+  tag: p1.flow
+  format: '{{t0113}} {value:.0f}'
+  font_size: 12.0
+  color: '#38bdf8'
+  text_wrap: true
+  text_valign: top
+- id: c_ide
+  type: text
+  x: 830.0
+  y: 626.0
+  width: 420.0
+  height: 72.0
+  text: '{{t0111}}'
+  font_size: 12.0
+  color: '#fbbf24'
+  text_wrap: true
+  text_valign: top

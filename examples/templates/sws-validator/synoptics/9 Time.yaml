@@ -1,0 +1,232 @@
+# Navigation ▸ Panel time (04-12-2026): the times of the pages in the time of
+# the panel, on the two engines (plan
+# docs/plans/2026-12-01-datetime-in-ora-locale-nei-widget.md, 2.28.0-dev.23).
+#   A  two fixed instants, written by the script p9_time_sim:
+#      p9.winter = 2026-01-15 12:00:00 UTC, p9.summer = 2026-07-15 12:00:00 UTC.
+#      `{value:datetime}`, `date` and `time` use the time of the panel; the
+#      `_utc` forms stay in UTC. With the panel in Europe/Rome: 13:00:00 in
+#      winter, 14:00:00 in summer, 12:00:00 in UTC.
+#   B  the time of now: «Data e ora» (clock), the «time» column of a table and
+#      the axis of a trend, against the clock of the operating system.
+id: v_p9
+name: '{{t0009}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p9_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 56.0
+  text: '{{t0950}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: p9_zone_a
+  type: rect
+  x: 20.0
+  y: 124.0
+  width: 610.0
+  height: 612.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: p9_zone_b
+  type: rect
+  x: 650.0
+  y: 124.0
+  width: 610.0
+  height: 612.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+# ── A: two fixed instants ────────────────────────────────────────────────────
+- id: p9_title_a
+  type: text
+  x: 32.0
+  y: 128.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0951}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: c_p9_a
+  type: text
+  x: 32.0
+  y: 150.0
+  width: 586.0
+  height: 80.0
+  text: '{{t0959}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: r_p9_w_dt
+  type: text
+  x: 40.0
+  y: 244.0
+  width: 570.0
+  height: 32.0
+  tag: p9.winter
+  format: '{{t0952}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p9_w_utc
+  type: text
+  x: 40.0
+  y: 288.0
+  width: 570.0
+  height: 32.0
+  tag: p9.winter
+  format: '{{t0953}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p9_s_dt
+  type: text
+  x: 40.0
+  y: 332.0
+  width: 570.0
+  height: 32.0
+  tag: p9.summer
+  format: '{{t0954}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p9_s_utc
+  type: text
+  x: 40.0
+  y: 376.0
+  width: 570.0
+  height: 32.0
+  tag: p9.summer
+  format: '{{t0955}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p9_s_date
+  type: text
+  x: 40.0
+  y: 420.0
+  width: 570.0
+  height: 32.0
+  tag: p9.summer
+  format: '{{t0956}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p9_s_time
+  type: text
+  x: 40.0
+  y: 464.0
+  width: 570.0
+  height: 32.0
+  tag: p9.summer
+  format: '{{t0957}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: r_p9_s_time_utc
+  type: text
+  x: 40.0
+  y: 508.0
+  width: 570.0
+  height: 32.0
+  tag: p9.summer
+  format: '{{t0958}}'
+  font_size: 18.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+# ── B: the time of now ───────────────────────────────────────────────────────
+- id: p9_title_b
+  type: text
+  x: 662.0
+  y: 128.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0961}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: c_p9_b
+  type: text
+  x: 662.0
+  y: 150.0
+  width: 586.0
+  height: 80.0
+  text: '{{t0960}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: o_p9_clock
+  type: clock
+  x: 670.0
+  y: 240.0
+  width: 570.0
+  height: 48.0
+  font_size: 28.0
+  text_anchor: start
+  color: '#e2e8f0'
+  clock_formato: data_ora
+- id: o_p9_table
+  type: table
+  x: 670.0
+  y: 300.0
+  width: 570.0
+  height: 90.0
+  label: '{{t0962}}'
+  table_columns:
+  - label
+  - value
+  - time
+  table_rows:
+  - label: '{{t0963}}'
+    tag: p9.wave
+    format: '{value:.0f}'
+  - label: '{{t0964}}'
+    tag: p9.summer
+    format: '{value:time}'
+  font_size: 11
+- id: o_p9_trend
+  type: trend
+  x: 670.0
+  y: 404.0
+  width: 570.0
+  height: 320.0
+  window_s: 600.0
+  trend_tags:
+  - tag: p9.wave
+    label: '{{t0963}}'
+    color: '#0ea5e9'
+  font_size: 10

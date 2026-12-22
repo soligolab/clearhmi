@@ -1,0 +1,133 @@
+{
+  "_comment": "The measure markers of the expanded trend (plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phases T4 and T5). sws-editor canvas/trendMarkers.ts runs these cases; the panel will run them in Rust. `ops`: add {ts}, remove {n}, clear, choose {side, n}, limit {max}. `markers`: [n, ts] in the order they were made. `range`: [from_ms, to_ms] of the measures, or null.",
+  "max_markers": [
+    { "value": null, "max": 2 },
+    { "value": 0, "max": 2 },
+    { "value": -1, "max": 2 },
+    { "value": 1, "max": 2 },
+    { "value": 2, "max": 2 },
+    { "value": 3.4, "max": 3 },
+    { "value": 3.5, "max": 4 },
+    { "value": 6, "max": 6 },
+    { "value": 9, "max": 6 }
+  ],
+  "cases": [
+    {
+      "name": "two taps make the pair M1 to M2",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 5000 }],
+      "markers": [[1, 1000], [2, 5000]], "next": 3, "from": 1, "to": 2, "range": [1000, 5000]
+    },
+    {
+      "name": "a third tap with the default maximum drops M1, and the measures go from the earlier to the later",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 5000 }, { "op": "add", "ts": 3000 }],
+      "markers": [[2, 5000], [3, 3000]], "next": 4, "from": 2, "to": 3, "range": [3000, 5000]
+    },
+    {
+      "name": "with a maximum of six, the pair is the last two markers made",
+      "max": 6,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 }, { "op": "add", "ts": 4000 }],
+      "markers": [[1, 1000], [2, 2000], [3, 3000], [4, 4000]], "next": 5, "from": 3, "to": 4, "range": [3000, 4000]
+    },
+    {
+      "name": "the seventh marker drops the oldest",
+      "max": 6,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 }, { "op": "add", "ts": 4000 },
+        { "op": "add", "ts": 5000 }, { "op": "add", "ts": 6000 }, { "op": "add", "ts": 7000 }
+      ],
+      "markers": [[2, 2000], [3, 3000], [4, 4000], [5, 5000], [6, 6000], [7, 7000]], "next": 8, "from": 6, "to": 7, "range": [6000, 7000]
+    },
+    {
+      "name": "from a later marker to an earlier one, the measures still go from the earlier to the later",
+      "max": 3,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 },
+        { "op": "choose", "side": "from", "n": 3 }, { "op": "choose", "side": "to", "n": 1 }
+      ],
+      "markers": [[1, 1000], [2, 2000], [3, 3000]], "next": 4, "from": 3, "to": 1, "range": [1000, 3000]
+    },
+    {
+      "name": "removing a marker outside the pair keeps the pair",
+      "max": 3,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 },
+        { "op": "choose", "side": "from", "n": 1 }, { "op": "remove", "n": 2 }
+      ],
+      "markers": [[1, 1000], [3, 3000]], "next": 4, "from": 1, "to": 3, "range": [1000, 3000]
+    },
+    {
+      "name": "removing a marker of the pair goes back to the last two markers",
+      "max": 4,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 }, { "op": "add", "ts": 4000 },
+        { "op": "choose", "side": "from", "n": 1 }, { "op": "choose", "side": "to", "n": 2 }, { "op": "remove", "n": 1 }
+      ],
+      "markers": [[2, 2000], [3, 3000], [4, 4000]], "next": 5, "from": 3, "to": 4, "range": [3000, 4000]
+    },
+    {
+      "name": "one marker left: no pair, no measures",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "remove", "n": 2 }],
+      "markers": [[1, 1000]], "next": 3, "from": null, "to": null, "range": null
+    },
+    {
+      "name": "removing a marker that is not there changes nothing",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "remove", "n": 7 }],
+      "markers": [[1, 1000], [2, 2000]], "next": 3, "from": 1, "to": 2, "range": [1000, 2000]
+    },
+    {
+      "name": "clear removes all markers and the numbers start again at M1",
+      "max": 2,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 },
+        { "op": "clear" }, { "op": "add", "ts": 4000 }, { "op": "add", "ts": 6000 }
+      ],
+      "markers": [[1, 4000], [2, 6000]], "next": 3, "from": 1, "to": 2, "range": [4000, 6000]
+    },
+    {
+      "name": "the same marker as from and to gives no measures",
+      "max": 3,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 }, { "op": "choose", "side": "from", "n": 3 }],
+      "markers": [[1, 1000], [2, 2000], [3, 3000]], "next": 4, "from": 3, "to": 3, "range": null
+    },
+    {
+      "name": "a choice of a marker that is not there changes nothing",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "choose", "side": "from", "n": 9 }],
+      "markers": [[1, 1000], [2, 2000]], "next": 3, "from": 1, "to": 2, "range": [1000, 2000]
+    },
+    {
+      "name": "a smaller maximum drops the oldest markers, and the pair goes back to the last two",
+      "max": 6,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 }, { "op": "add", "ts": 4000 },
+        { "op": "choose", "side": "from", "n": 1 }, { "op": "choose", "side": "to", "n": 2 }, { "op": "limit", "max": 2 }
+      ],
+      "markers": [[3, 3000], [4, 4000]], "next": 5, "from": 3, "to": 4, "range": [3000, 4000]
+    },
+    {
+      "name": "a smaller maximum keeps the pair when both markers remain",
+      "max": 6,
+      "ops": [
+        { "op": "add", "ts": 1000 }, { "op": "add", "ts": 2000 }, { "op": "add", "ts": 3000 }, { "op": "add", "ts": 4000 },
+        { "op": "choose", "side": "from", "n": 2 }, { "op": "limit", "max": 3 }
+      ],
+      "markers": [[2, 2000], [3, 3000], [4, 4000]], "next": 5, "from": 2, "to": 4, "range": [2000, 4000]
+    },
+    {
+      "name": "two markers at the same instant give no measures",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000 }, { "op": "add", "ts": 1000 }],
+      "markers": [[1, 1000], [2, 1000]], "next": 3, "from": 1, "to": 2, "range": null
+    },
+    {
+      "name": "the instants of the measures are whole milliseconds",
+      "max": 2,
+      "ops": [{ "op": "add", "ts": 1000.4 }, { "op": "add", "ts": 2000.6 }],
+      "markers": [[1, 1000.4], [2, 2000.6]], "next": 3, "from": 1, "to": 2, "range": [1000, 2001]
+    }
+  ]
+}

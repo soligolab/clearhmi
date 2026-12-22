@@ -1,0 +1,252 @@
+# Charts ▸ Bar chart legend (12-12-2026, plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B5).
+# The legend under the chart, over it or at its right, in rows or in columns, with the values; a tap on an entry
+# in the viewer hides its bar, and a second tap shows it again.
+#   o_p21_right        eight series, the legend at the right in one column, with the values; shared scale;
+#   o_p21_top          the legend over the chart in three columns, in columns (down, then right);
+#   o_p21_auto         the legend under the chart, the columns that fit (bar_legend_columns: 0);
+#   o_p21_stacked      stacked, the legend at the right with the values: a hidden segment leaves the total;
+#   o_p21_horizontal   horizontal, the legend at the right.
+# The tags are constant, except p21.house (from 800 to 2400 W and back every 60 s).
+# The checks are in README.md, «Charts ▸ Bar chart legend».
+id: v_p21
+name: '{{t0021}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p21_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 50.0
+  text: '{{t2100}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: c_p21_right
+  type: text
+  x: 40.0
+  y: 116.0
+  width: 590.0
+  height: 18.0
+  text: '{{t2101}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p21_right
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 138.0
+  width: 590.0
+  height: 270.0
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  bar_show_legend: true
+  bar_scale: shared
+  bar_show_labels: false
+  bar_legend_position: right
+  bar_legend_values: true
+  bar_series:
+  - tag: p21.house
+    label: '{{t2110}}'
+    color: '#22c55e'
+  - tag: p21.server
+    label: '{{t2111}}'
+    color: '#3b82f6'
+  - tag: p21.car
+    label: '{{t2112}}'
+    color: '#a855f7'
+  - tag: p21.heatpump
+    label: '{{t2113}}'
+    color: '#f97316'
+  - tag: p21.fridge
+    label: '{{t2114}}'
+    color: '#06b6d4'
+  - tag: p21.kitchen
+    label: '{{t2115}}'
+    color: '#eab308'
+  - tag: p21.office
+    label: '{{t2116}}'
+    color: '#ec4899'
+  - tag: p21.lights
+    label: '{{t2117}}'
+    color: '#14b8a6'
+- id: c_p21_top
+  type: text
+  x: 650.0
+  y: 116.0
+  width: 590.0
+  height: 18.0
+  text: '{{t2102}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p21_top
+  type: bar_chart
+  bar_gap: 0.2
+  x: 650.0
+  y: 138.0
+  width: 590.0
+  height: 270.0
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  bar_show_legend: true
+  bar_scale: shared
+  bar_show_labels: false
+  bar_show_values: false
+  bar_legend_position: top
+  bar_legend_order: columns
+  bar_legend_columns: 3
+  bar_series:
+  - tag: p21.house
+    label: '{{t2110}}'
+    color: '#22c55e'
+  - tag: p21.server
+    label: '{{t2111}}'
+    color: '#3b82f6'
+  - tag: p21.car
+    label: '{{t2112}}'
+    color: '#a855f7'
+  - tag: p21.heatpump
+    label: '{{t2113}}'
+    color: '#f97316'
+  - tag: p21.fridge
+    label: '{{t2114}}'
+    color: '#06b6d4'
+  - tag: p21.kitchen
+    label: '{{t2115}}'
+    color: '#eab308'
+  - tag: p21.office
+    label: '{{t2116}}'
+    color: '#ec4899'
+  - tag: p21.lights
+    label: '{{t2117}}'
+    color: '#14b8a6'
+- id: c_p21_auto
+  type: text
+  x: 40.0
+  y: 428.0
+  width: 400.0
+  height: 18.0
+  text: '{{t2103}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p21_auto
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 450.0
+  width: 400.0
+  height: 270.0
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  bar_show_legend: true
+  bar_scale: shared
+  bar_show_labels: false
+  bar_show_values: false
+  bar_legend_columns: 0
+  bar_series:
+  - tag: p21.house
+    label: '{{t2110}}'
+    color: '#22c55e'
+  - tag: p21.server
+    label: '{{t2111}}'
+    color: '#3b82f6'
+  - tag: p21.car
+    label: '{{t2112}}'
+    color: '#a855f7'
+  - tag: p21.heatpump
+    label: '{{t2113}}'
+    color: '#f97316'
+  - tag: p21.fridge
+    label: '{{t2114}}'
+    color: '#06b6d4'
+  - tag: p21.kitchen
+    label: '{{t2115}}'
+    color: '#eab308'
+  - tag: p21.office
+    label: '{{t2116}}'
+    color: '#ec4899'
+  - tag: p21.lights
+    label: '{{t2117}}'
+    color: '#14b8a6'
+- id: c_p21_stacked
+  type: text
+  x: 470.0
+  y: 428.0
+  width: 360.0
+  height: 18.0
+  text: '{{t2104}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p21_stacked
+  type: bar_chart
+  bar_gap: 0.2
+  x: 470.0
+  y: 450.0
+  width: 360.0
+  height: 270.0
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  bar_show_legend: true
+  bar_mode: stacked
+  bar_scale: shared
+  bar_legend_position: right
+  bar_legend_values: true
+  bar_series:
+  - tag: p21.house
+    label: '{{t2110}}'
+    color: '#22c55e'
+  - tag: p21.server
+    label: '{{t2111}}'
+    color: '#3b82f6'
+  - tag: p21.heatpump
+    label: '{{t2113}}'
+    color: '#f97316'
+- id: c_p21_horizontal
+  type: text
+  x: 860.0
+  y: 428.0
+  width: 380.0
+  height: 18.0
+  text: '{{t2105}}'
+  font_size: 12.0
+  text_anchor: start
+  color: '#94a3b8'
+- id: o_p21_horizontal
+  type: bar_chart
+  bar_gap: 0.2
+  x: 860.0
+  y: 450.0
+  width: 380.0
+  height: 270.0
+  font_size: 10
+  unit: 'W'
+  decimals: 0
+  bar_show_legend: true
+  bar_orientation: horizontal
+  bar_scale: shared
+  bar_legend_position: right
+  bar_series:
+  - tag: p21.house
+    label: '{{t2110}}'
+    color: '#22c55e'
+  - tag: p21.server
+    label: '{{t2111}}'
+    color: '#3b82f6'
+  - tag: p21.heatpump
+    label: '{{t2113}}'
+    color: '#f97316'
+  - tag: p21.kitchen
+    label: '{{t2115}}'
+    color: '#eab308'

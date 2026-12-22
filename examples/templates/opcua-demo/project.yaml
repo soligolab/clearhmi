@@ -1,0 +1,221 @@
+meta:
+  name: opcua-demo
+  version: 0.1.0
+
+# ── Tag definitions ────────────────────────────────────────────────────────────
+# Mapping 1:1 con i 5 nodi del simulatore node-opcua "demo server" (node-opcua-server-example).
+# Se usi Prosys OPC UA Simulation Server, i NodeId equivalenti vivono sotto
+# ns=3 / ns=5 (la struttura cambia a ogni release): apri il browse modal
+# nell'editor (🔍 Sfoglia server) per recuperarli al volo.
+tags:
+  - id: sim.temperature
+    description: "Temperatura simulata (sinusoide attorno a 25 °C)"
+    data_type: float
+  - id: sim.pressure
+    description: "Pressione simulata (kPa)"
+    data_type: float
+  - id: sim.cycle_time
+    description: "Tempo ciclo macchina (s) — naming canonico Euromap 77"
+    data_type: float
+  - id: sim.machine_state
+    description: "Stato macchina (Stopped/Running/Fault) — naming canonico Euromap 77"
+    data_type: string
+  - id: sim.machine_ready
+    description: "Macchina pronta — bool"
+    data_type: bool
+
+# ── Sources ───────────────────────────────────────────────────────────────────
+# OPC-UA client. security_policy: None per la PoC; per Basic256Sha256 vedere
+# SETUP.md. ATTENZIONE (23-10-2026): con `None` il certificato del server NON
+# viene validato e il trust store della sorgente resta vuoto per sempre. Qui va
+# bene perche' e' un demo contro un simulatore locale; su un impianto no, e una
+# sorgente nuova creata dall'IDE parte infatti con Basic256Sha256.
+# docs/OPCUA_SETUP.md (richiede trust del cert SWS sul server al primo handshake).
+sources:
+  - kind: opcua_client
+    id: sim-opcua
+    endpoint_url: opc.tcp://localhost:4840
+    security_policy: None
+    auth:
+      kind: anonymous
+    subscription_interval_ms: 500
+    nodes:
+      - tag: sim.temperature
+        node_id: "ns=1;s=Temperature"
+        description: "Simulated temperature"
+      - tag: sim.pressure
+        node_id: "ns=1;s=Pressure"
+        description: "Simulated pressure"
+      - tag: sim.cycle_time
+        node_id: "ns=2;s=CycleTime"
+        description: "Euromap 77 — CycleTime"
+      - tag: sim.machine_state
+        node_id: "ns=2;s=MachineState"
+        description: "Euromap 77 — MachineState"
+      - tag: sim.machine_ready
+        node_id: "ns=2;s=MachineReady"
+        description: "Euromap 77 — MachineReady"
+
+# ── Alarms ────────────────────────────────────────────────────────────────────
+alarms:
+  - id: temp_high
+    tag: sim.temperature
+    levels:
+      - condition:
+          kind: above
+          threshold: 60.0
+        severity: Warning
+        message: '{{t0017}}'
+  - id: pressure_high
+    tag: sim.pressure
+    levels:
+      - condition:
+          kind: above
+          threshold: 8.0
+        severity: Critical
+        message: '{{t0018}}'
+functions: []
+
+languages:
+  default: it
+  langs: [it, en, es]
+  entries:
+    - key: t0002
+      values:
+        it: "Client OPC UA — 5 nodi sottoscritti via subscription_interval_ms=500"
+        en: "OPC UA client — 5 nodes subscribed via subscription_interval_ms=500"
+        es: "Cliente OPC UA — 5 nodos suscritos vía subscription_interval_ms=500"
+    - key: t0003
+      values:
+        it: "Tabella nodi"
+        en: "Node table"
+        es: "Tabla de nodos"
+    - key: t0004
+      values:
+        it: "Temperatura (°C)"
+        en: "Temperature (°C)"
+        es: "Temperatura (°C)"
+    - key: t0005
+      values:
+        it: "Pressione (kPa)"
+        en: "Pressure (kPa)"
+        es: "Presión (kPa)"
+    - key: t0006
+      values:
+        it: "Stato macchina (Euromap 77)"
+        en: "Machine state (Euromap 77)"
+        es: "Estado de la máquina (Euromap 77)"
+    - key: t0007
+      values:
+        it: "Pronto"
+        en: "Ready"
+        es: "Listo"
+    - key: t0008
+      values:
+        it: "Cycle Time"
+        en: "Cycle Time"
+        es: "Cycle Time"
+    - key: t0009
+      values:
+        it: "Trend live (temperatura · pressione)"
+        en: "Live trend (temperature · pressure)"
+        es: "Tendencia en vivo (temperatura · presión)"
+    - key: t0010
+      values:
+        it: "▸ Endpoint: opc.tcp://localhost:4840 — security_policy: None — vedere SETUP.md per Basic256Sha256"
+        en: "▸ Endpoint: opc.tcp://localhost:4840 — security_policy: None — see SETUP.md for Basic256Sha256"
+        es: "▸ Endpoint: opc.tcp://localhost:4840 — security_policy: None — ver SETUP.md para Basic256Sha256"
+    - key: t0012
+      values:
+        it: "Live"
+        en: "Live"
+        es: "En vivo"
+    - key: t0013
+      values:
+        it: "Mapping NodeId → Tag corrente (live)"
+        en: "NodeId → Tag mapping (live)"
+        es: "Mapeo NodeId → Tag (en vivo)"
+    - key: t0014
+      values:
+        it: "Suggerimento: in Configurazione → Protocolli → OPC-UA, premi 🤖 Rileva Euromap per importare automaticamente i nodi canonici Euromap 77/83."
+        en: "Tip: in Configuration → Protocols → OPC-UA, press 🤖 Detect Euromap to automatically import the canonical Euromap 77/83 nodes."
+        es: "Sugerencia: en Configuración → Protocolos → OPC-UA, pulsa 🤖 Detectar Euromap para importar automáticamente los nodos canónicos Euromap 77/83."
+    - key: t0015
+      values:
+        it: "Browse manuale: 🔍 Sfoglia server apre un tree lazy-load partendo da ObjectsFolder."
+        en: "Manual browse: 🔍 Browse server opens a lazy-load tree starting from ObjectsFolder."
+        es: "Exploración manual: 🔍 Explorar servidor abre un árbol lazy-load a partir de ObjectsFolder."
+    - key: t0016
+      values:
+        it: "▸ Per testare in locale: npx -y node-opcua-server  (oppure Prosys OPC UA Simulation Server)"
+        en: "▸ To test locally: npx -y node-opcua-server  (or Prosys OPC UA Simulation Server)"
+        es: "▸ Para probar en local: npx -y node-opcua-server  (o Prosys OPC UA Simulation Server)"
+    - key: t0017
+      values:
+        it: "Temperatura simulata sopra soglia (>60 °C)"
+        en: "Simulated temperature above threshold (>60 °C)"
+        es: "Temperatura simulada por encima del umbral (>60 °C)"
+    - key: t0018
+      values:
+        it: "Pressione simulata fuori range (>8 kPa)"
+        en: "Simulated pressure out of range (>8 kPa)"
+        es: "Presión simulada fuera de rango (>8 kPa)"
+    - key: t0019
+      values:
+        it: "NodeId → Tag ClearHMI"
+        en: "NodeId → ClearHMI tag"
+        es: "NodeId → Tag ClearHMI"
+    - key: t0020
+      values:
+        it: "ns=1;s=Temperature → sim.temperature"
+        en: "ns=1;s=Temperature → sim.temperature"
+        es: "ns=1;s=Temperature → sim.temperature"
+    - key: t0021
+      values:
+        it: "ns=1;s=Pressure → sim.pressure"
+        en: "ns=1;s=Pressure → sim.pressure"
+        es: "ns=1;s=Pressure → sim.pressure"
+    - key: t0022
+      values:
+        it: "ns=2;s=CycleTime → sim.cycle_time"
+        en: "ns=2;s=CycleTime → sim.cycle_time"
+        es: "ns=2;s=CycleTime → sim.cycle_time"
+    - key: t0023
+      values:
+        it: "ns=2;s=MachineState → sim.machine_state"
+        en: "ns=2;s=MachineState → sim.machine_state"
+        es: "ns=2;s=MachineState → sim.machine_state"
+    - key: t0024
+      values:
+        it: "ns=2;s=MachineReady → sim.machine_ready"
+        en: "ns=2;s=MachineReady → sim.machine_ready"
+        es: "ns=2;s=MachineReady → sim.machine_ready"
+    - key: t0026
+      values:
+        it: "string"
+        en: "string"
+        es: "string"
+    - key: t0027
+      values:
+        it: "bool"
+        en: "bool"
+        es: "bool"
+
+# ── Pagina iniziale ──────────────────────────────────────────────────────────
+#
+# Senza questa riga il viewer apre la **prima pagina in ordine alfabetico**, che
+# quasi mai è quella giusta: qui sarebbe "Live" solo per fortuna, e
+# cambierebbe al primo rinomino. Il viewer LVGL la usa dal 2026-08-28, quando
+# `--page` è diventato opzionale.
+#
+# Le due pagine nella cornice (04-11-2026, regola R6): `page_tree` mette Live per
+# prima anche nel navigatore del piede.
+page_layout:
+  size_mode: fixed
+  default_width: 1280.0
+  default_height: 800.0
+  home_page_id: opc_page1   # Live
+  page_tree:
+  - id: opc_page1
+  - id: opc_page2
+  cornice_predefinita: cornice

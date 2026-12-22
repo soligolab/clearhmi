@@ -1,0 +1,13 @@
+id: sws-validator
+label:
+  en: sws-validator
+  it: sws-validator
+description:
+  en: 'ClearHMI validator, not a customer example: a living test project with a page for each function of ClearHMI, kept aligned as
+    the product grows. Internal variables move by themselves, so it runs without a plant, in the browser and on an LVGL panel.
+    The footer has two rows: the groups at the bottom and, above them, the pages of the group that is lit. README.md gives
+    the expected result of every check.'
+  it: 'Validatore di ClearHMI, non un esempio per i clienti: un progetto di prova vivo, con una pagina per ogni funzione di ClearHMI,
+    tenuto allineato mentre il prodotto cresce. Le variabili interne si muovono da sole, quindi gira senza impianto, nel browser
+    e su un pannello LVGL. Il piede ha due righe: in basso i gruppi e, sopra, le pagine del gruppo acceso. README.md dà il
+    risultato atteso di ogni prova.'

@@ -1,0 +1,48 @@
+# One value in a frame, for page 6 «Pending checks» (v_p6). The page uses it
+# twice: on the computed tag p6.calc, to see a Bad value inside a faceplate
+# (the faceplate shows the worst quality of its tags, `faceplateQuality.ts`
+# and `effects.rs`), and as the popup of the button «Open the faceplate» on
+# p6.fast, whose value must keep moving inside the popup.
+id: p6_value
+label: Value in a frame
+width: 200
+height: 60
+params:
+- name: tag
+  type: tag
+  default: p6.fast
+objects:
+- id: frame
+  type: rect
+  x: 0
+  y: 0
+  width: 200
+  height: 60
+  fill: '#1e293b'
+  stroke: '#334155'
+  stroke_width: 1
+  corner_radius: 6
+- id: title
+  type: text
+  x: 10
+  y: 4
+  width: 180
+  height: 18
+  text: '{{t0690}}'
+  font_size: 12
+  color: '#94a3b8'
+  text_wrap: true
+  text_valign: middle
+- id: value
+  type: text
+  x: 10
+  y: 24
+  width: 180
+  height: 30
+  tag: '{tag}'
+  format: '{value:.2f}'
+  font_size: 20
+  font_weight: bold
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: middle

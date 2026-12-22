@@ -1,0 +1,64 @@
+id: tc620_rete
+name: '{{t0057}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+# Le due interfacce sono istanze del faceplate «interfaccia» (R8): nome, byte
+# al secondo ricevuti e trasmessi con il loro andamento breve.
+objects:
+- id: if_0
+  type: faceplate
+  faceplate_id: interfaccia
+  faceplate_params:
+    i: tc620.ethernet0
+    nome: '{{t0047}}'
+    colore_rx: '#38bdf8'
+    colore_tx: '#f59e0b'
+  x: 20.0
+  y: 104.0
+  width: 600.0
+  height: 200.0
+- id: if_1
+  type: faceplate
+  faceplate_id: interfaccia
+  faceplate_params:
+    i: tc620.ethernet1
+    nome: '{{t0051}}'
+    colore_rx: '#2dd4bf'
+    colore_tx: '#f472b6'
+  x: 650.0
+  y: 104.0
+  width: 600.0
+  height: 200.0
+- id: tr_t
+  type: text
+  x: 20.0
+  y: 332.0
+  width: 1240.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0052}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr_net
+  type: trend
+  x: 20.0
+  y: 356.0
+  width: 1240.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.ethernet0.rx_bps
+    label: '{{t0053}}'
+    color: '#38bdf8'
+  - tag: tc620.ethernet0.tx_bps
+    label: '{{t0054}}'
+    color: '#f59e0b'
+  - tag: tc620.ethernet1.rx_bps
+    label: '{{t0055}}'
+    color: '#2dd4bf'
+  - tag: tc620.ethernet1.tx_bps
+    label: '{{t0056}}'
+    color: '#f472b6'
+  font_size: 10

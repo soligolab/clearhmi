@@ -1,0 +1,11 @@
+id: s7-demo
+label:
+  en: Siemens S7 Demo
+  it: Siemens S7 Demo
+description:
+  en: 'Start template for a Siemens S7-1200/1500 PLC (or S7-300/400). It reads DB1: pump speed (REAL), valve state (BOOL),
+    temperature (REAL), pressure (INT). Write-back on speed and valve. Change the IP address in Protocols to point to your
+    PLC.'
+  it: 'Template di partenza per un PLC Siemens S7-1200/1500 (o S7-300/400). Legge DB1: velocità pompa (REAL), stato valvola
+    (BOOL), temperatura (REAL), pressione (INT). Write-back su velocità e valvola. Modificare l''IP in Protocolli per puntare
+    al proprio PLC.'

@@ -1,0 +1,237 @@
+{
+  "_perche": [
+    "I casi di parità dello stile di progetto degli oggetti: `hmi-core/src/object_style.rs` e",
+    "`editor/src/objectStyle.ts` devono dare lo stesso oggetto. La tabella degli stili è in",
+    "`editor/src/objectStyles.json`, una copia sola per i due motori.",
+    "Un caso: `style` (assente = progetto senza stile), `background` della pagina, `object`, `expected`.",
+    "`surface`: il tono dalla fascia (`tone_from_surface`). `objects` è la pagina composta, `expected` dà il",
+    "`bg_color` atteso per id (null = nessun riquadro). Lo legge `apply_page` in Rust e `surfaceTones` nell'editor."
+  ],
+  "tone": [
+    { "background": null, "dark": true },
+    { "background": "#0f172a", "dark": true },
+    { "background": "#f8fafc", "dark": false },
+    { "background": "#fff", "dark": false },
+    { "background": "#808080", "dark": true },
+    { "background": "linear-gradient(#fff, #000)", "dark": true }
+  ],
+  "surface": [
+    {
+      "name": "light page, clock on a dark band drawn before it: the dark member",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "fill": "#1e293b" },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "c": "#1e293b" }
+    },
+    {
+      "name": "light page, nothing under the clock: the light member",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "objects": [{ "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }],
+      "expected": { "c": "#e2e8f0" }
+    },
+    {
+      "name": "a rect with fill none, a gradient or a var() is not a surface: the next one down decides",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "fill": "#1e293b" },
+        { "type": "rect", "id": "light", "x": 1000, "y": 0, "width": 280, "height": 56, "fill": "#ffffff", "fill_gradient": "vertical" },
+        { "type": "rect", "id": "var", "x": 1000, "y": 0, "width": 280, "height": 56, "fill": "var(--x)" },
+        { "type": "rect", "id": "none", "x": 1000, "y": 0, "width": 280, "height": 56, "fill": "none" },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "c": "#1e293b" }
+    },
+    {
+      "name": "a dark rect drawn after the clock does not count",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 },
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "fill": "#1e293b" }
+      ],
+      "expected": { "c": "#e2e8f0" }
+    },
+    {
+      "name": "the order is the drawing order: a band later in the list with a lower z_index is under the clock",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 },
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "fill": "#1e293b", "z_index": -1 }
+      ],
+      "expected": { "c": "#1e293b" }
+    },
+    {
+      "name": "an old rect with its colour only in bg_color is a surface",
+      "style": "industrial",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "bg_color": "#1e293b" },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "c": "#1b2a41" }
+    },
+    {
+      "name": "a button without fill takes the fill of the style for the page tone, and that is the surface",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "button", "id": "b", "x": 1000, "y": 0, "width": 280, "height": 56 },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "c": "#1e293b" }
+    },
+    {
+      "name": "dark page, clock on a light panel: the light member",
+      "style": "home",
+      "background": "#0f172a",
+      "objects": [
+        { "type": "rect", "id": "panel", "x": 1000, "y": 0, "width": 280, "height": 56, "fill": "#ffffff" },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "c": "#ffffff" }
+    },
+    {
+      "name": "classic, light page, clock on a dark band: no box, as before the style",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "fill": "#1e293b" },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "c": null }
+    },
+    {
+      "name": "a clock with its own bg_color keeps it, and a second clock on it reads that box",
+      "style": "isa101",
+      "background": "#0f172a",
+      "objects": [
+        { "type": "clock", "id": "big", "x": 0, "y": 0, "width": 400, "height": 100, "bg_color": "#ffffff" },
+        { "type": "clock", "id": "c", "x": 100, "y": 30, "width": 200, "height": 36 }
+      ],
+      "expected": { "big": "#ffffff", "c": "#e2e8f0" }
+    },
+    {
+      "name": "a clock without a box is not a surface: the band under both decides",
+      "background": "#f8fafc",
+      "objects": [
+        { "type": "rect", "id": "band", "x": 0, "y": 0, "width": 1280, "height": 56, "fill": "#1e293b" },
+        { "type": "clock", "id": "big", "x": 1000, "y": 0, "width": 280, "height": 56 },
+        { "type": "clock", "id": "c", "x": 1060, "y": 10, "width": 200, "height": 36 }
+      ],
+      "expected": { "big": null, "c": null }
+    }
+  ],
+  "cases": [
+    {
+      "name": "no style: the object stays as it is",
+      "background": "#0f172a",
+      "object": { "type": "led", "id": "a" },
+      "expected": { "type": "led", "id": "a" }
+    },
+    {
+      "name": "an unknown style is classic",
+      "style": "nope",
+      "background": "#0f172a",
+      "object": { "type": "led", "id": "a" },
+      "expected": { "type": "led", "id": "a" }
+    },
+    {
+      "name": "isa101 on a dark page fills the absent fields",
+      "style": "isa101",
+      "background": "#0f172a",
+      "object": { "type": "led", "id": "a" },
+      "expected": { "type": "led", "id": "a", "on_color": "#e2e8f0", "off_color": "#334155" }
+    },
+    {
+      "name": "isa101 on a light page takes the light member of the pair",
+      "style": "isa101",
+      "background": "#f8fafc",
+      "object": { "type": "led", "id": "a" },
+      "expected": { "type": "led", "id": "a", "on_color": "#1e293b", "off_color": "#cbd5e1" }
+    },
+    {
+      "name": "the field of the object wins, a null field counts as absent",
+      "style": "isa101",
+      "background": "#0f172a",
+      "object": { "type": "led", "id": "a", "on_color": "#ff0000", "off_color": null },
+      "expected": { "type": "led", "id": "a", "on_color": "#ff0000", "off_color": "#334155" }
+    },
+    {
+      "name": "an old object with its colour in bg_color gets no fill from the style",
+      "style": "isa101",
+      "background": "#0f172a",
+      "object": { "type": "rect", "id": "a", "bg_color": "#123456", "stroke": "#000000" },
+      "expected": { "type": "rect", "id": "a", "bg_color": "#123456", "stroke": "#000000" }
+    },
+    {
+      "name": "a progress bar keeps its own track and still gets the fill of the style (bg_color is not an old fill here)",
+      "style": "home",
+      "background": "#0f172a",
+      "object": { "type": "progress_bar", "id": "p", "bg_color": "#000000" },
+      "expected": { "type": "progress_bar", "id": "p", "bg_color": "#000000", "fill": "#0d9488", "corner_radius": 12 }
+    },
+    {
+      "name": "a type without a table is not touched",
+      "style": "isa101",
+      "background": "#0f172a",
+      "object": { "type": "image", "id": "a" },
+      "expected": { "type": "image", "id": "a" }
+    },
+    {
+      "name": "the children of the grid cells, and of the sub-cells, get the style",
+      "style": "isa101",
+      "background": "#0f172a",
+      "object": {
+        "type": "grid",
+        "id": "g",
+        "grid_border_color": "#64748b",
+        "grid_cells": [
+          { "row": 0, "col": 0, "child": { "type": "led", "id": "c1" } },
+          {
+            "row": 0,
+            "col": 1,
+            "sub": {
+              "orientation": "rows",
+              "ratio": 0.5,
+              "a": { "child": { "type": "led", "id": "c2", "on_color": "#00ff00" } },
+              "b": { "sub": { "orientation": "cols", "ratio": 0.5, "a": { "child": { "type": "led", "id": "c3" } } } }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "type": "grid",
+        "id": "g",
+        "grid_border_color": "#64748b",
+        "grid_cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "child": { "type": "led", "id": "c1", "on_color": "#e2e8f0", "off_color": "#334155" }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "sub": {
+              "orientation": "rows",
+              "ratio": 0.5,
+              "a": { "child": { "type": "led", "id": "c2", "on_color": "#00ff00", "off_color": "#334155" } },
+              "b": {
+                "sub": {
+                  "orientation": "cols",
+                  "ratio": 0.5,
+                  "a": { "child": { "type": "led", "id": "c3", "on_color": "#e2e8f0", "off_color": "#334155" } }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

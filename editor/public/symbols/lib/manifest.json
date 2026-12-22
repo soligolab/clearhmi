@@ -1,0 +1,5944 @@
+{
+  "_comment": "Generato da scripts/simboli/genera.py — non modificare a mano.",
+  "version": "30e8eaad12b9",
+  "materials": {
+    "steel": "#9aa5af",
+    "steel-dark": "#4a545d",
+    "stainless": "#b4bec7",
+    "rubber": "#2a2d31",
+    "glass-dark": "#1d2a35",
+    "liquid": "#2b8fd6",
+    "dial": "#eef1f3",
+    "porcelain": "#8c4a2f",
+    "porcelain-shed": "#a0583a",
+    "label": "#d7dde2",
+    "signal-red": "#c8352e",
+    "safety-yellow": "#e3a51a",
+    "warning-yellow": "#e0a91b",
+    "gauge-green": "#3fae5a",
+    "lamp-green": "#3fb950",
+    "lamp-amber": "#e0a91b",
+    "lamp-red": "#d13c32",
+    "lamp-green-off": "#2f5a39",
+    "lamp-amber-off": "#6e5a2c",
+    "lamp-red-off": "#6b3a37",
+    "pv-cell": "#1f3a5f",
+    "pv-grid": "#7f9fc6",
+    "impeller": "#1d3f62",
+    "impeller-vane": "#9cc1e6",
+    "body-pump": "#2f6fa8",
+    "body-motor": "#5d6f7e",
+    "cabinet": "#c8cdd2",
+    "transformer": "#8a9196",
+    "bulk": "#b9a37e",
+    "body-boiler": "#a83a32",
+    "body-furnace": "#6b4a3a",
+    "flame": "#ff8c1a",
+    "flame-core": "#ffd34d",
+    "copper": "#b87333",
+    "charge": "#3fb950",
+    "instrument": "#4a7fb0",
+    "appliance": "#e2e6ea",
+    "wall": "#c9c2b6",
+    "glass": "#9cc7e3",
+    "gas": "#2e7d4f",
+    "wood": "#b98a55",
+    "cardboard": "#c49a63"
+  },
+  "symbols": [
+    {
+      "id": "lib:controls/emergency-stop-twist",
+      "file": "controls/emergency-stop-twist.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.emergency-stop-twist",
+      "viewBox": [
+        70,
+        70
+      ],
+      "body": "signal-red",
+      "materials": [
+        "safety-yellow",
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:controls/foot-switch",
+      "file": "controls/foot-switch.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.foot-switch",
+      "viewBox": [
+        110,
+        80
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "rubber",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "pedale",
+          "kind": "lever",
+          "cx": 88,
+          "cy": 50,
+          "open": -11,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/hold-to-run",
+      "file": "controls/hold-to-run.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.hold-to-run",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "gauge-green",
+        "lamp-green",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "premuto",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/joystick",
+      "file": "controls/joystick.svg",
+      "family": "controls",
+      "kind": "manopole",
+      "label": "symbols.lib.controls.joystick",
+      "viewBox": [
+        70,
+        80
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "leva",
+          "kind": "lever",
+          "cx": 35,
+          "cy": 54,
+          "open": -25,
+          "closed": 25,
+          "angoli": [
+            -25,
+            0,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/key-switch",
+      "file": "controls/key-switch.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.key-switch",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 30,
+          "open": 0,
+          "closed": 90
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/knife-switch",
+      "file": "controls/knife-switch.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.knife-switch",
+      "viewBox": [
+        110,
+        80
+      ],
+      "body": "rubber",
+      "materials": [
+        "copper",
+        "porcelain",
+        "porcelain-shed",
+        "rubber",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lama",
+          "kind": "lever",
+          "cx": 20,
+          "cy": 36,
+          "open": 0,
+          "closed": 22
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/knife-switch-3p",
+      "file": "controls/knife-switch-3p.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.knife-switch-3p",
+      "viewBox": [
+        120,
+        100
+      ],
+      "body": "rubber",
+      "materials": [
+        "copper",
+        "porcelain",
+        "porcelain-shed",
+        "rubber",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lame",
+          "kind": "lever",
+          "cx": 60,
+          "cy": 52,
+          "open": 0,
+          "closed": 26
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/lit-push-button",
+      "file": "controls/lit-push-button.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.lit-push-button",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "lamp-amber",
+        "lamp-amber-off",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/potentiometer",
+      "file": "controls/potentiometer.svg",
+      "family": "controls",
+      "kind": "manopole",
+      "label": "symbols.lib.controls.potentiometer",
+      "viewBox": [
+        70,
+        70
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "dial",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "indice",
+          "kind": "needle",
+          "cx": 35,
+          "cy": 35,
+          "a0": -135,
+          "a1": 135
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/pull-cord-stop",
+      "file": "controls/pull-cord-stop.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.pull-cord-stop",
+      "viewBox": [
+        60,
+        110
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "safety-yellow",
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "fune",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 50,
+          "open": 0,
+          "closed": 18
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/push-button",
+      "file": "controls/push-button.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.push-button",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "signal-red",
+      "materials": [
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:controls/push-button-twin",
+      "file": "controls/push-button-twin.svg",
+      "family": "controls",
+      "kind": "pulsanti",
+      "label": "symbols.lib.controls.push-button-twin",
+      "viewBox": [
+        60,
+        100
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "lamp-red-off",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "marcia",
+          "kind": "lamp"
+        },
+        {
+          "id": "arresto",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/rocker-switch",
+      "file": "controls/rocker-switch.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.rocker-switch",
+      "viewBox": [
+        70,
+        50
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "label",
+        "rubber",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "bilanciere",
+          "kind": "lever",
+          "cx": 35,
+          "cy": 25,
+          "open": -9,
+          "closed": 9
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/rotary-switch-5",
+      "file": "controls/rotary-switch-5.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.rotary-switch-5",
+      "viewBox": [
+        70,
+        70
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "manopola",
+          "kind": "lever",
+          "cx": 35,
+          "cy": 35,
+          "open": -60,
+          "closed": 60,
+          "angoli": [
+            -60,
+            -30,
+            0,
+            30,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/selector-3",
+      "file": "controls/selector-3.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.selector-3",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 30,
+          "open": -40,
+          "closed": 40,
+          "angoli": [
+            -40,
+            0,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib:controls/toggle-switch",
+      "file": "controls/toggle-switch.svg",
+      "family": "controls",
+      "kind": "interruttori",
+      "label": "symbols.lib.controls.toggle-switch",
+      "viewBox": [
+        60,
+        80
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 48,
+          "open": -26,
+          "closed": 26
+        }
+      ]
+    },
+    {
+      "id": "lib:process/agitator",
+      "file": "process/agitator.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.agitator",
+      "viewBox": [
+        60,
+        120
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 30,
+          "cy": 102,
+          "symmetry": 90
+        }
+      ],
+      "replaces": "agitator"
+    },
+    {
+      "id": "lib:process/air-cooled-condenser",
+      "file": "process/air-cooled-condenser.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.air-cooled-condenser",
+      "viewBox": [
+        160,
+        100
+      ],
+      "body": "steel",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor-1",
+          "kind": "rotor",
+          "cx": 50,
+          "cy": 64,
+          "symmetry": 90
+        },
+        {
+          "id": "rotor-2",
+          "kind": "rotor",
+          "cx": 110,
+          "cy": 64,
+          "symmetry": 90
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 160,
+          "y": 30.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/bag-filter",
+      "file": "process/bag-filter.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.bag-filter",
+      "viewBox": [
+        70,
+        130
+      ],
+      "body": "stainless",
+      "materials": [
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 70,
+          "y": 100.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/ball-valve",
+      "file": "process/ball-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.ball-valve",
+      "viewBox": [
+        60,
+        70
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 24,
+          "open": 0,
+          "closed": -90
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 50.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "valve"
+    },
+    {
+      "id": "lib:process/blind-flange",
+      "file": "process/blind-flange.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.blind-flange",
+      "viewBox": [
+        40,
+        40
+      ],
+      "body": "steel",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/boiler",
+      "file": "process/boiler.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.boiler",
+      "viewBox": [
+        120,
+        100
+      ],
+      "body": "body-boiler",
+      "materials": [
+        "body-boiler",
+        "glass-dark",
+        "label",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ],
+      "replaces": "boiler"
+    },
+    {
+      "id": "lib:process/butterfly-valve",
+      "file": "process/butterfly-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.butterfly-valve",
+      "viewBox": [
+        60,
+        70
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 24,
+          "open": 0,
+          "closed": -90
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 50.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/cartridge-filter",
+      "file": "process/cartridge-filter.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.cartridge-filter",
+      "viewBox": [
+        60,
+        120
+      ],
+      "body": "stainless",
+      "materials": [
+        "dial",
+        "signal-red",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "filter"
+    },
+    {
+      "id": "lib:process/centrifugal-pump",
+      "file": "process/centrifugal-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.centrifugal-pump",
+      "viewBox": [
+        80,
+        80
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "impeller",
+        "impeller-vane",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 40,
+          "cy": 50,
+          "symmetry": 60
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 50.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ],
+      "replaces": "pump"
+    },
+    {
+      "id": "lib:process/centrifuge",
+      "file": "process/centrifuge.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.centrifuge",
+      "viewBox": [
+        140,
+        90
+      ],
+      "body": "stainless",
+      "materials": [
+        "body-motor",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-right",
+          "x": 140,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/check-valve",
+      "file": "process/check-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.check-valve",
+      "viewBox": [
+        60,
+        50
+      ],
+      "body": "steel",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 30.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "check_valve"
+    },
+    {
+      "id": "lib:process/coil-exchanger",
+      "file": "process/coil-exchanger.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.coil-exchanger",
+      "viewBox": [
+        80,
+        140
+      ],
+      "body": "stainless",
+      "materials": [
+        "copper",
+        "glass-dark",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-right-2",
+          "x": 80,
+          "y": 110.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/column",
+      "file": "process/column.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.column",
+      "viewBox": [
+        60,
+        200
+      ],
+      "body": "stainless",
+      "materials": [
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-left-2",
+          "x": 0,
+          "y": 100.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-left-3",
+          "x": 0,
+          "y": 160.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 180.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "column"
+    },
+    {
+      "id": "lib:process/conical-tank",
+      "file": "process/conical-tank.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.conical-tank",
+      "viewBox": [
+        80,
+        160
+      ],
+      "body": "stainless",
+      "materials": [
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 32,
+          "y": 26,
+          "w": 16,
+          "h": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/cooling-tower",
+      "file": "process/cooling-tower.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.cooling-tower",
+      "viewBox": [
+        100,
+        120
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass",
+        "glass-dark",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 100,
+          "y": 110.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "cooling_tower"
+    },
+    {
+      "id": "lib:process/coriolis-flowmeter",
+      "file": "process/coriolis-flowmeter.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.coriolis-flowmeter",
+      "viewBox": [
+        100,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "instrument",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 100,
+          "y": 30.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/coupling",
+      "file": "process/coupling.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.coupling",
+      "viewBox": [
+        60,
+        30
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/cross",
+      "file": "process/cross.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.cross",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 30.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 30.0,
+          "y": 60,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/cyclone",
+      "file": "process/cyclone.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.cyclone",
+      "viewBox": [
+        70,
+        140
+      ],
+      "body": "stainless",
+      "materials": [
+        "stainless",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 35.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 35.0,
+          "y": 140,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "cyclone"
+    },
+    {
+      "id": "lib:process/diaphragm-pump",
+      "file": "process/diaphragm-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.diaphragm-pump",
+      "viewBox": [
+        90,
+        100
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 45.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 45.0,
+          "y": 100,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/dosing-pump",
+      "file": "process/dosing-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.dosing-pump",
+      "viewBox": [
+        70,
+        90
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "glass-dark",
+        "label",
+        "lamp-green",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/drum",
+      "file": "process/drum.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.drum",
+      "viewBox": [
+        50,
+        70
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/elbow-45",
+      "file": "process/elbow-45.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.elbow-45",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/elbow-90",
+      "file": "process/elbow-90.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.elbow-90",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 30.0,
+          "y": 60,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/flexible-hose",
+      "file": "process/flexible-hose.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.flexible-hose",
+      "viewBox": [
+        100,
+        30
+      ],
+      "body": "rubber",
+      "materials": [
+        "rubber",
+        "steel"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/float-switch",
+      "file": "process/float-switch.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.float-switch",
+      "viewBox": [
+        60,
+        110
+      ],
+      "body": "steel",
+      "materials": [
+        "lamp-green",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:process/furnace",
+      "file": "process/furnace.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.furnace",
+      "viewBox": [
+        100,
+        120
+      ],
+      "body": "body-furnace",
+      "materials": [
+        "body-furnace",
+        "flame",
+        "flame-core",
+        "glass-dark",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "flame",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 90.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 100,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-right-2",
+          "x": 100,
+          "y": 70.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "furnace"
+    },
+    {
+      "id": "lib:process/gas-cylinder",
+      "file": "process/gas-cylinder.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.gas-cylinder",
+      "viewBox": [
+        40,
+        110
+      ],
+      "body": "gas",
+      "materials": [
+        "gas",
+        "label",
+        "steel"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/gate-valve",
+      "file": "process/gate-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.gate-valve",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 70.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 70.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/gear-pump",
+      "file": "process/gear-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.gear-pump",
+      "viewBox": [
+        80,
+        70
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/globe-valve",
+      "file": "process/globe-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.globe-valve",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 70.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 70.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/handwheel-valve",
+      "file": "process/handwheel-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.handwheel-valve",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 70.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 70.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/hopper",
+      "file": "process/hopper.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.hopper",
+      "viewBox": [
+        100,
+        120
+      ],
+      "body": "steel",
+      "materials": [
+        "bulk",
+        "glass-dark",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 20,
+          "y": 12,
+          "w": 60,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "id": "lib:process/horizontal-tank",
+      "file": "process/horizontal-tank.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.horizontal-tank",
+      "viewBox": [
+        160,
+        80
+      ],
+      "body": "stainless",
+      "materials": [
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 57,
+          "y": 25,
+          "w": 46,
+          "h": 30
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 120.0,
+          "y": 80,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/ibc-tote",
+      "file": "process/ibc-tote.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.ibc-tote",
+      "viewBox": [
+        90,
+        110
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "liquid",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 12,
+          "y": 14,
+          "w": 66,
+          "h": 76
+        }
+      ]
+    },
+    {
+      "id": "lib:process/inline-pump",
+      "file": "process/inline-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.inline-pump",
+      "viewBox": [
+        60,
+        110
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-motor",
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 90.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 90.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/jacketed-reactor",
+      "file": "process/jacketed-reactor.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.jacketed-reactor",
+      "viewBox": [
+        100,
+        170
+      ],
+      "body": "stainless",
+      "materials": [
+        "body-motor",
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 35,
+          "y": 52,
+          "w": 30,
+          "h": 76
+        },
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 50,
+          "cy": 112,
+          "symmetry": 120
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 110.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 100,
+          "y": 140.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 50.0,
+          "y": 170,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "reactor"
+    },
+    {
+      "id": "lib:process/magnetic-flowmeter",
+      "file": "process/magnetic-flowmeter.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.magnetic-flowmeter",
+      "viewBox": [
+        80,
+        60
+      ],
+      "body": "instrument",
+      "materials": [
+        "glass-dark",
+        "instrument",
+        "lamp-green",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 50.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "flow_meter"
+    },
+    {
+      "id": "lib:process/mixing-tank",
+      "file": "process/mixing-tank.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.mixing-tank",
+      "viewBox": [
+        80,
+        160
+      ],
+      "body": "stainless",
+      "materials": [
+        "body-motor",
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 23,
+          "y": 50,
+          "w": 34,
+          "h": 82
+        },
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 40,
+          "cy": 118,
+          "symmetry": 120
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 140.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "mixer"
+    },
+    {
+      "id": "lib:process/motorized-valve",
+      "file": "process/motorized-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.motorized-valve",
+      "viewBox": [
+        60,
+        70
+      ],
+      "body": "steel",
+      "materials": [
+        "body-motor",
+        "glass-dark",
+        "lamp-green",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 50.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "valve_motorized"
+    },
+    {
+      "id": "lib:process/needle-valve",
+      "file": "process/needle-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.needle-valve",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/open-basin",
+      "file": "process/open-basin.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.open-basin",
+      "viewBox": [
+        140,
+        70
+      ],
+      "body": "wall",
+      "materials": [
+        "glass",
+        "glass-dark",
+        "liquid",
+        "steel",
+        "wall"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 18,
+          "y": 10,
+          "w": 104,
+          "h": 46
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 20.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 140,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/peristaltic-pump",
+      "file": "process/peristaltic-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.peristaltic-pump",
+      "viewBox": [
+        80,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 40,
+          "cy": 38,
+          "symmetry": 120
+        }
+      ]
+    },
+    {
+      "id": "lib:process/ph-analyzer",
+      "file": "process/ph-analyzer.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.ph-analyzer",
+      "viewBox": [
+        80,
+        110
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass",
+        "glass-dark",
+        "lamp-green",
+        "rubber",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/pipe-straight",
+      "file": "process/pipe-straight.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.pipe-straight",
+      "viewBox": [
+        60,
+        20
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 10.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 10.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/piston-pump",
+      "file": "process/piston-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.piston-pump",
+      "viewBox": [
+        110,
+        80
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 90.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/plate-exchanger",
+      "file": "process/plate-exchanger.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.plate-exchanger",
+      "viewBox": [
+        100,
+        120
+      ],
+      "body": "stainless",
+      "materials": [
+        "body-pump",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-left-2",
+          "x": 0,
+          "y": 90.0,
+          "side": "left",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/pneumatic-valve",
+      "file": "process/pneumatic-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.pneumatic-valve",
+      "viewBox": [
+        60,
+        80
+      ],
+      "body": "steel",
+      "materials": [
+        "body-pump",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 60.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 60.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "valve_pneumatic"
+    },
+    {
+      "id": "lib:process/pressure-gauge",
+      "file": "process/pressure-gauge.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.pressure-gauge",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "dial",
+        "gauge-green",
+        "signal-red",
+        "steel",
+        "warning-yellow"
+      ],
+      "parts": [
+        {
+          "id": "needle",
+          "kind": "needle",
+          "cx": 30,
+          "cy": 26,
+          "a0": -135,
+          "a1": 135
+        }
+      ],
+      "replaces": "pressure_indicator"
+    },
+    {
+      "id": "lib:process/pressure-reducing-valve",
+      "file": "process/pressure-reducing-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.pressure-reducing-valve",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "body-pump",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 70.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 70.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/pressure-transmitter",
+      "file": "process/pressure-transmitter.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.pressure-transmitter",
+      "viewBox": [
+        60,
+        100
+      ],
+      "body": "instrument",
+      "materials": [
+        "glass-dark",
+        "instrument",
+        "lamp-green",
+        "steel"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/radar-level-sensor",
+      "file": "process/radar-level-sensor.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.radar-level-sensor",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "instrument",
+      "materials": [
+        "glass-dark",
+        "instrument",
+        "steel"
+      ],
+      "parts": [],
+      "replaces": "level_sensor"
+    },
+    {
+      "id": "lib:process/reducer",
+      "file": "process/reducer.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.reducer",
+      "viewBox": [
+        60,
+        40
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 20.0,
+          "side": "left",
+          "d": 18
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 20.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/relief-valve",
+      "file": "process/relief-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.relief-valve",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "signal-red",
+      "materials": [
+        "signal-red",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 60.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 30.0,
+          "y": 90,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "relief_valve"
+    },
+    {
+      "id": "lib:process/rotameter",
+      "file": "process/rotameter.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.rotameter",
+      "viewBox": [
+        40,
+        130
+      ],
+      "body": "steel",
+      "materials": [
+        "glass",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:process/screw-pump",
+      "file": "process/screw-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.screw-pump",
+      "viewBox": [
+        140,
+        70
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-motor",
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 140,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/separator",
+      "file": "process/separator.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.separator",
+      "viewBox": [
+        160,
+        80
+      ],
+      "body": "stainless",
+      "materials": [
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 47,
+          "y": 27,
+          "w": 66,
+          "h": 28
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-top-2",
+          "x": 120.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 100.0,
+          "y": 80,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "separator"
+    },
+    {
+      "id": "lib:process/shell-tube-exchanger",
+      "file": "process/shell-tube-exchanger.svg",
+      "family": "process",
+      "kind": "heat-exchange",
+      "label": "symbols.lib.process.shell-tube-exchanger",
+      "viewBox": [
+        160,
+        80
+      ],
+      "body": "stainless",
+      "materials": [
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 20.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-top-2",
+          "x": 60.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 20.0,
+          "y": 80,
+          "side": "bottom",
+          "d": 10
+        },
+        {
+          "id": "n-bottom-2",
+          "x": 120.0,
+          "y": 80,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "heat_exchanger"
+    },
+    {
+      "id": "lib:process/silo",
+      "file": "process/silo.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.silo",
+      "viewBox": [
+        80,
+        160
+      ],
+      "body": "stainless",
+      "materials": [
+        "bulk",
+        "glass-dark",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 32,
+          "y": 32,
+          "w": 16,
+          "h": 60
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-bottom",
+          "x": 40,
+          "y": 150,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "silo"
+    },
+    {
+      "id": "lib:process/solenoid-valve",
+      "file": "process/solenoid-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.solenoid-valve",
+      "viewBox": [
+        60,
+        80
+      ],
+      "body": "steel",
+      "materials": [
+        "lamp-amber",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 60.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 60.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/submersible-pump",
+      "file": "process/submersible-pump.svg",
+      "family": "process",
+      "kind": "pumps",
+      "label": "symbols.lib.process.submersible-pump",
+      "viewBox": [
+        50,
+        120
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-motor",
+        "body-pump",
+        "rubber",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 25.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/tank-on-legs",
+      "file": "process/tank-on-legs.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.tank-on-legs",
+      "viewBox": [
+        80,
+        150
+      ],
+      "body": "stainless",
+      "materials": [
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 32,
+          "y": 28,
+          "w": 16,
+          "h": 62
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/tee",
+      "file": "process/tee.svg",
+      "family": "process",
+      "kind": "piping",
+      "label": "symbols.lib.process.tee",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 30.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 30.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 30.0,
+          "y": 60,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/thermometer",
+      "file": "process/thermometer.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.thermometer",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "dial",
+        "signal-red",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "needle",
+          "kind": "needle",
+          "cx": 30,
+          "cy": 24,
+          "a0": -135,
+          "a1": 135
+        }
+      ],
+      "replaces": "temperature_sensor"
+    },
+    {
+      "id": "lib:process/three-way-valve",
+      "file": "process/three-way-valve.svg",
+      "family": "process",
+      "kind": "valves",
+      "label": "symbols.lib.process.three-way-valve",
+      "viewBox": [
+        60,
+        80
+      ],
+      "body": "steel",
+      "materials": [
+        "signal-red",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 14,
+          "open": 0,
+          "closed": 180
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 40.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 30.0,
+          "y": 80,
+          "side": "bottom",
+          "d": 10
+        }
+      ],
+      "replaces": "valve_3way"
+    },
+    {
+      "id": "lib:process/turbine-flowmeter",
+      "file": "process/turbine-flowmeter.svg",
+      "family": "process",
+      "kind": "instruments",
+      "label": "symbols.lib.process.turbine-flowmeter",
+      "viewBox": [
+        80,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "instrument",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 50.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 50.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:process/vertical-tank",
+      "file": "process/vertical-tank.svg",
+      "family": "process",
+      "kind": "tanks",
+      "label": "symbols.lib.process.vertical-tank",
+      "viewBox": [
+        80,
+        160
+      ],
+      "body": "stainless",
+      "materials": [
+        "glass-dark",
+        "liquid",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 31,
+          "y": 40,
+          "w": 18,
+          "h": 80
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 130.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "tank"
+    },
+    {
+      "id": "lib:process/y-strainer",
+      "file": "process/y-strainer.svg",
+      "family": "process",
+      "kind": "filters",
+      "label": "symbols.lib.process.y-strainer",
+      "viewBox": [
+        80,
+        60
+      ],
+      "body": "steel",
+      "materials": [
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 20.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 80,
+          "y": 20.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "strainer"
+    },
+    {
+      "id": "lib:electrical/battery-rack",
+      "file": "electrical/battery-rack.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.battery-rack",
+      "viewBox": [
+        80,
+        120
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "appliance",
+        "charge",
+        "copper",
+        "glass-dark",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "level",
+          "kind": "level",
+          "x": 61,
+          "y": 12,
+          "w": 8,
+          "h": 88
+        }
+      ],
+      "replaces": "battery"
+    },
+    {
+      "id": "lib:electrical/circuit-breaker",
+      "file": "electrical/circuit-breaker.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.circuit-breaker",
+      "viewBox": [
+        50,
+        90
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "copper",
+        "rubber",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 25,
+          "cy": 46,
+          "open": 0,
+          "closed": 180
+        }
+      ],
+      "replaces": "breaker"
+    },
+    {
+      "id": "lib:electrical/dc-motor",
+      "file": "electrical/dc-motor.svg",
+      "family": "electrical",
+      "kind": "motors",
+      "label": "symbols.lib.electrical.dc-motor",
+      "viewBox": [
+        110,
+        70
+      ],
+      "body": "signal-red",
+      "materials": [
+        "label",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/distribution-board",
+      "file": "electrical/distribution-board.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.distribution-board",
+      "viewBox": [
+        90,
+        120
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "rubber",
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/electric-motor",
+      "file": "electrical/electric-motor.svg",
+      "family": "electrical",
+      "kind": "motors",
+      "label": "symbols.lib.electrical.electric-motor",
+      "viewBox": [
+        120,
+        60
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "label",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "replaces": "motor"
+    },
+    {
+      "id": "lib:electrical/electric-motor-front",
+      "file": "electrical/electric-motor-front.svg",
+      "family": "electrical",
+      "kind": "motors",
+      "label": "symbols.lib.electrical.electric-motor-front",
+      "viewBox": [
+        80,
+        90
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/electrical-cabinet",
+      "file": "electrical/electrical-cabinet.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.electrical-cabinet",
+      "viewBox": [
+        80,
+        120
+      ],
+      "body": "cabinet",
+      "materials": [
+        "cabinet",
+        "glass-dark",
+        "lamp-amber",
+        "lamp-amber-off",
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "lamp-red-off",
+        "signal-red",
+        "steel",
+        "steel-dark",
+        "warning-yellow"
+      ],
+      "parts": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-2",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-3",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/electrical-cabinet-open",
+      "file": "electrical/electrical-cabinet-open.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.electrical-cabinet-open",
+      "viewBox": [
+        120,
+        120
+      ],
+      "body": "cabinet",
+      "materials": [
+        "appliance",
+        "cabinet",
+        "rubber",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/energy-meter",
+      "file": "electrical/energy-meter.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.energy-meter",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "label",
+        "lamp-green",
+        "lamp-red",
+        "lamp-red-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/ev-charger",
+      "file": "electrical/ev-charger.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.ev-charger",
+      "viewBox": [
+        70,
+        120
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "rubber",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/gear-motor",
+      "file": "electrical/gear-motor.svg",
+      "family": "electrical",
+      "kind": "motors",
+      "label": "symbols.lib.electrical.gear-motor",
+      "viewBox": [
+        130,
+        70
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "label",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/generator-set",
+      "file": "electrical/generator-set.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.generator-set",
+      "viewBox": [
+        170,
+        100
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "safety-yellow",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/hmi-panel",
+      "file": "electrical/hmi-panel.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.hmi-panel",
+      "viewBox": [
+        110,
+        80
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "glass",
+        "glass-dark",
+        "lamp-green",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/mv-switchgear",
+      "file": "electrical/mv-switchgear.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.mv-switchgear",
+      "viewBox": [
+        110,
+        130
+      ],
+      "body": "cabinet",
+      "materials": [
+        "cabinet",
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "lamp-red-off",
+        "steel-dark",
+        "warning-yellow"
+      ],
+      "parts": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-2",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-3",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/plc",
+      "file": "electrical/plc.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.plc",
+      "viewBox": [
+        110,
+        80
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "lamp-red-off",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led-run",
+          "kind": "lamp"
+        },
+        {
+          "id": "led-err",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/push-button-station",
+      "file": "electrical/push-button-station.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.push-button-station",
+      "viewBox": [
+        50,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "label",
+        "lamp-green",
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/pv-inverter",
+      "file": "electrical/pv-inverter.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.pv-inverter",
+      "viewBox": [
+        70,
+        110
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/servo-motor",
+      "file": "electrical/servo-motor.svg",
+      "family": "electrical",
+      "kind": "motors",
+      "label": "symbols.lib.electrical.servo-motor",
+      "viewBox": [
+        110,
+        60
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/solar-panel",
+      "file": "electrical/solar-panel.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.solar-panel",
+      "viewBox": [
+        100,
+        80
+      ],
+      "body": "pv-cell",
+      "materials": [
+        "pv-cell",
+        "pv-grid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "replaces": "solar_panel"
+    },
+    {
+      "id": "lib:electrical/substation",
+      "file": "electrical/substation.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.substation",
+      "viewBox": [
+        150,
+        110
+      ],
+      "body": "transformer",
+      "materials": [
+        "porcelain",
+        "steel",
+        "steel-dark",
+        "transformer",
+        "wall",
+        "warning-yellow"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/transformer",
+      "file": "electrical/transformer.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.transformer",
+      "viewBox": [
+        100,
+        100
+      ],
+      "body": "transformer",
+      "materials": [
+        "porcelain",
+        "porcelain-shed",
+        "steel",
+        "steel-dark",
+        "transformer",
+        "warning-yellow"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/transmission-tower",
+      "file": "electrical/transmission-tower.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.transmission-tower",
+      "viewBox": [
+        80,
+        160
+      ],
+      "body": "steel",
+      "materials": [
+        "porcelain",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "replaces": "transmission_tower"
+    },
+    {
+      "id": "lib:electrical/ups",
+      "file": "electrical/ups.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.ups",
+      "viewBox": [
+        60,
+        110
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/utility-pole",
+      "file": "electrical/utility-pole.svg",
+      "family": "electrical",
+      "kind": "distribution",
+      "label": "symbols.lib.electrical.utility-pole",
+      "viewBox": [
+        70,
+        150
+      ],
+      "body": "porcelain-shed",
+      "materials": [
+        "porcelain",
+        "porcelain-shed",
+        "steel",
+        "steel-dark",
+        "transformer"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:electrical/vfd",
+      "file": "electrical/vfd.svg",
+      "family": "electrical",
+      "kind": "cabinets",
+      "label": "symbols.lib.electrical.vfd",
+      "viewBox": [
+        70,
+        110
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:electrical/wind-turbine",
+      "file": "electrical/wind-turbine.svg",
+      "family": "electrical",
+      "kind": "generation",
+      "label": "symbols.lib.electrical.wind-turbine",
+      "viewBox": [
+        100,
+        170
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "steel",
+        "wall"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 40,
+          "cy": 39,
+          "symmetry": 120
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/agv",
+      "file": "machines/agv.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.agv",
+      "viewBox": [
+        120,
+        70
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "lamp-green",
+        "lamp-green-off",
+        "rubber",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/air-receiver",
+      "file": "machines/air-receiver.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.air-receiver",
+      "viewBox": [
+        60,
+        150
+      ],
+      "body": "signal-red",
+      "materials": [
+        "dial",
+        "label",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-right",
+          "x": 60,
+          "y": 40.0,
+          "side": "right",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/axial-fan",
+      "file": "machines/axial-fan.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.axial-fan",
+      "viewBox": [
+        100,
+        100
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "glass-dark",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 50,
+          "cy": 48,
+          "symmetry": 72
+        }
+      ],
+      "replaces": "fan"
+    },
+    {
+      "id": "lib:machines/beacon",
+      "file": "machines/beacon.svg",
+      "family": "machines",
+      "kind": "signalling",
+      "label": "symbols.lib.machines.beacon",
+      "viewBox": [
+        50,
+        70
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "lamp-amber",
+        "lamp-amber-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/belt-conveyor",
+      "file": "machines/belt-conveyor.svg",
+      "family": "machines",
+      "kind": "conveyors",
+      "label": "symbols.lib.machines.belt-conveyor",
+      "viewBox": [
+        160,
+        60
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor-1",
+          "kind": "rotor",
+          "cx": 16,
+          "cy": 20,
+          "symmetry": 90
+        },
+        {
+          "id": "rotor-2",
+          "kind": "rotor",
+          "cx": 144,
+          "cy": 20,
+          "symmetry": 90
+        }
+      ],
+      "replaces": "conveyor"
+    },
+    {
+      "id": "lib:machines/blower",
+      "file": "machines/blower.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.blower",
+      "viewBox": [
+        100,
+        100
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "glass-dark",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 50,
+          "cy": 54,
+          "symmetry": 180
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 60.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ],
+      "replaces": "blower"
+    },
+    {
+      "id": "lib:machines/bucket-elevator",
+      "file": "machines/bucket-elevator.svg",
+      "family": "machines",
+      "kind": "conveyors",
+      "label": "symbols.lib.machines.bucket-elevator",
+      "viewBox": [
+        90,
+        170
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "glass-dark",
+        "safety-yellow",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 150.0,
+          "side": "left",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/centrifugal-fan",
+      "file": "machines/centrifugal-fan.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.centrifugal-fan",
+      "viewBox": [
+        100,
+        100
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "impeller",
+        "impeller-vane",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 50,
+          "cy": 56,
+          "symmetry": 45
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 70,
+          "y": 4,
+          "side": "top",
+          "d": 40
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/chain-conveyor",
+      "file": "machines/chain-conveyor.svg",
+      "family": "machines",
+      "kind": "conveyors",
+      "label": "symbols.lib.machines.chain-conveyor",
+      "viewBox": [
+        160,
+        60
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor-1",
+          "kind": "rotor",
+          "cx": 16,
+          "cy": 20,
+          "symmetry": 45
+        },
+        {
+          "id": "rotor-2",
+          "kind": "rotor",
+          "cx": 144,
+          "cy": 20,
+          "symmetry": 45
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/cnc-machine",
+      "file": "machines/cnc-machine.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.cnc-machine",
+      "viewBox": [
+        150,
+        110
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/curved-conveyor",
+      "file": "machines/curved-conveyor.svg",
+      "family": "machines",
+      "kind": "conveyors",
+      "label": "symbols.lib.machines.curved-conveyor",
+      "viewBox": [
+        120,
+        120
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "rubber"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/emergency-stop",
+      "file": "machines/emergency-stop.svg",
+      "family": "machines",
+      "kind": "signalling",
+      "label": "symbols.lib.machines.emergency-stop",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "safety-yellow",
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/encoder",
+      "file": "machines/encoder.svg",
+      "family": "machines",
+      "kind": "sensors",
+      "label": "symbols.lib.machines.encoder",
+      "viewBox": [
+        70,
+        70
+      ],
+      "body": "steel",
+      "materials": [
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 32,
+          "cy": 32,
+          "symmetry": 90
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/extruder",
+      "file": "machines/extruder.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.extruder",
+      "viewBox": [
+        170,
+        80
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "copper",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/forklift",
+      "file": "machines/forklift.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.forklift",
+      "viewBox": [
+        120,
+        100
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "rubber",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/hoist",
+      "file": "machines/hoist.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.hoist",
+      "viewBox": [
+        60,
+        130
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/inductive-sensor",
+      "file": "machines/inductive-sensor.svg",
+      "family": "machines",
+      "kind": "sensors",
+      "label": "symbols.lib.machines.inductive-sensor",
+      "viewBox": [
+        80,
+        30
+      ],
+      "body": "steel",
+      "materials": [
+        "lamp-amber",
+        "lamp-amber-off",
+        "rubber",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/industrial-robot",
+      "file": "machines/industrial-robot.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.industrial-robot",
+      "viewBox": [
+        110,
+        130
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/light-curtain",
+      "file": "machines/light-curtain.svg",
+      "family": "machines",
+      "kind": "sensors",
+      "label": "symbols.lib.machines.light-curtain",
+      "viewBox": [
+        60,
+        150
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "lamp-red-off",
+        "rubber",
+        "safety-yellow"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        },
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/limit-switch",
+      "file": "machines/limit-switch.svg",
+      "family": "machines",
+      "kind": "sensors",
+      "label": "symbols.lib.machines.limit-switch",
+      "viewBox": [
+        60,
+        100
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "rubber",
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lever",
+          "kind": "lever",
+          "cx": 30,
+          "cy": 32,
+          "open": 0,
+          "closed": 30
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/load-cell",
+      "file": "machines/load-cell.svg",
+      "family": "machines",
+      "kind": "sensors",
+      "label": "symbols.lib.machines.load-cell",
+      "viewBox": [
+        100,
+        40
+      ],
+      "body": "steel",
+      "materials": [
+        "glass-dark",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/mill",
+      "file": "machines/mill.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.mill",
+      "viewBox": [
+        110,
+        120
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-motor",
+        "body-pump",
+        "steel"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/overhead-crane",
+      "file": "machines/overhead-crane.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.overhead-crane",
+      "viewBox": [
+        160,
+        120
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "safety-yellow",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/pallet",
+      "file": "machines/pallet.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.pallet",
+      "viewBox": [
+        100,
+        30
+      ],
+      "body": "wood",
+      "materials": [
+        "wood"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/pallet-jack",
+      "file": "machines/pallet-jack.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.pallet-jack",
+      "viewBox": [
+        120,
+        90
+      ],
+      "body": "signal-red",
+      "materials": [
+        "rubber",
+        "signal-red",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/parcel",
+      "file": "machines/parcel.svg",
+      "family": "machines",
+      "kind": "handling",
+      "label": "symbols.lib.machines.parcel",
+      "viewBox": [
+        60,
+        50
+      ],
+      "body": "cardboard",
+      "materials": [
+        "appliance",
+        "cardboard",
+        "label"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/photoelectric-sensor",
+      "file": "machines/photoelectric-sensor.svg",
+      "family": "machines",
+      "kind": "sensors",
+      "label": "symbols.lib.machines.photoelectric-sensor",
+      "viewBox": [
+        60,
+        40
+      ],
+      "body": "safety-yellow",
+      "materials": [
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "rubber",
+        "safety-yellow",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/piston-compressor",
+      "file": "machines/piston-compressor.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.piston-compressor",
+      "viewBox": [
+        130,
+        100
+      ],
+      "body": "signal-red",
+      "materials": [
+        "body-motor",
+        "dial",
+        "safety-yellow",
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/press",
+      "file": "machines/press.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.press",
+      "viewBox": [
+        110,
+        150
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/roller-conveyor",
+      "file": "machines/roller-conveyor.svg",
+      "family": "machines",
+      "kind": "conveyors",
+      "label": "symbols.lib.machines.roller-conveyor",
+      "viewBox": [
+        160,
+        60
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/screw-compressor",
+      "file": "machines/screw-compressor.svg",
+      "family": "machines",
+      "kind": "machines",
+      "label": "symbols.lib.machines.screw-compressor",
+      "viewBox": [
+        140,
+        90
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-motor",
+        "body-pump",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 110.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        }
+      ],
+      "replaces": "compressor"
+    },
+    {
+      "id": "lib:machines/screw-conveyor",
+      "file": "machines/screw-conveyor.svg",
+      "family": "machines",
+      "kind": "conveyors",
+      "label": "symbols.lib.machines.screw-conveyor",
+      "viewBox": [
+        170,
+        70
+      ],
+      "body": "body-motor",
+      "materials": [
+        "body-motor",
+        "glass-dark",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-bottom",
+          "x": 140.0,
+          "y": 70,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:machines/siren",
+      "file": "machines/siren.svg",
+      "family": "machines",
+      "kind": "signalling",
+      "label": "symbols.lib.machines.siren",
+      "viewBox": [
+        70,
+        70
+      ],
+      "body": "signal-red",
+      "materials": [
+        "signal-red",
+        "steel-dark"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:machines/stack-light",
+      "file": "machines/stack-light.svg",
+      "family": "machines",
+      "kind": "signalling",
+      "label": "symbols.lib.machines.stack-light",
+      "viewBox": [
+        30,
+        100
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "lamp-amber",
+        "lamp-amber-off",
+        "lamp-green",
+        "lamp-green-off",
+        "lamp-red",
+        "lamp-red-off",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp-red",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-amber",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-green",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/ac-outdoor-unit",
+      "file": "building/ac-outdoor-unit.svg",
+      "family": "building",
+      "kind": "outdoor",
+      "label": "symbols.lib.building.ac-outdoor-unit",
+      "viewBox": [
+        120,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 44,
+          "cy": 46,
+          "symmetry": 120
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 104,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        },
+        {
+          "id": "n-right",
+          "x": 120,
+          "y": 59.0,
+          "side": "right",
+          "d": 6
+        },
+        {
+          "id": "n-right-2",
+          "x": 120,
+          "y": 73.0,
+          "side": "right",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/air-handling-unit",
+      "file": "building/air-handling-unit.svg",
+      "family": "building",
+      "kind": "hvac",
+      "label": "symbols.lib.building.air-handling-unit",
+      "viewBox": [
+        170,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "copper",
+        "glass",
+        "glass-dark",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 108,
+          "cy": 45,
+          "symmetry": 90
+        }
+      ]
+    },
+    {
+      "id": "lib:building/air-purifier",
+      "file": "building/air-purifier.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.air-purifier",
+      "viewBox": [
+        60,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/alarm-panel",
+      "file": "building/alarm-panel.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.alarm-panel",
+      "viewBox": [
+        70,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-red",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 35.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/ceiling-light",
+      "file": "building/ceiling-light.svg",
+      "family": "building",
+      "kind": "building",
+      "label": "symbols.lib.building.ceiling-light",
+      "viewBox": [
+        60,
+        70
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "flame-core",
+        "glass-dark",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "replaces": "home_lightning"
+    },
+    {
+      "id": "lib:building/chiller",
+      "file": "building/chiller.svg",
+      "family": "building",
+      "kind": "hvac",
+      "label": "symbols.lib.building.chiller",
+      "viewBox": [
+        160,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor-1",
+          "kind": "rotor",
+          "cx": 50,
+          "cy": 32,
+          "symmetry": 90
+        },
+        {
+          "id": "rotor-2",
+          "kind": "rotor",
+          "cx": 110,
+          "cy": 32,
+          "symmetry": 90
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 70.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-right",
+          "x": 160,
+          "y": 70.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "chiller"
+    },
+    {
+      "id": "lib:building/coffee-machine",
+      "file": "building/coffee-machine.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.coffee-machine",
+      "viewBox": [
+        70,
+        90
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "appliance",
+        "body-furnace",
+        "glass-dark",
+        "liquid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 35.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/cooker-hood",
+      "file": "building/cooker-hood.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.cooker-hood",
+      "viewBox": [
+        100,
+        90
+      ],
+      "body": "stainless",
+      "materials": [
+        "flame-core",
+        "stainless",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/dehumidifier",
+      "file": "building/dehumidifier.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.dehumidifier",
+      "viewBox": [
+        70,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass",
+        "glass-dark",
+        "liquid",
+        "rubber"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 35.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/dishwasher",
+      "file": "building/dishwasher.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.dishwasher",
+      "viewBox": [
+        80,
+        100
+      ],
+      "body": "stainless",
+      "materials": [
+        "glass-dark",
+        "liquid",
+        "rubber",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/door-sensor",
+      "file": "building/door-sensor.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.door-sensor",
+      "viewBox": [
+        70,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/fan-coil",
+      "file": "building/fan-coil.svg",
+      "family": "building",
+      "kind": "hvac",
+      "label": "symbols.lib.building.fan-coil",
+      "viewBox": [
+        120,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "led",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/fireplace",
+      "file": "building/fireplace.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.fireplace",
+      "viewBox": [
+        110,
+        100
+      ],
+      "body": "wall",
+      "materials": [
+        "flame",
+        "flame-core",
+        "steel-dark",
+        "wall",
+        "wood"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/flood-sensor",
+      "file": "building/flood-sensor.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.flood-sensor",
+      "viewBox": [
+        60,
+        50
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "copper",
+        "lamp-green",
+        "lamp-green-off",
+        "liquid"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/floor-lamp",
+      "file": "building/floor-lamp.svg",
+      "family": "building",
+      "kind": "smart-home",
+      "label": "symbols.lib.building.floor-lamp",
+      "viewBox": [
+        60,
+        130
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "flame-core",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/freezer",
+      "file": "building/freezer.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.freezer",
+      "viewBox": [
+        100,
+        80
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off",
+        "rubber",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/fridge",
+      "file": "building/fridge.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.fridge",
+      "viewBox": [
+        70,
+        130
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "liquid",
+        "rubber",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 35.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/front-door",
+      "file": "building/front-door.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.front-door",
+      "viewBox": [
+        80,
+        120
+      ],
+      "body": "wood",
+      "materials": [
+        "steel",
+        "steel-dark",
+        "wall",
+        "wood"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:building/garage-door",
+      "file": "building/garage-door.svg",
+      "family": "building",
+      "kind": "building",
+      "label": "symbols.lib.building.garage-door",
+      "viewBox": [
+        100,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "steel-dark",
+        "wall"
+      ],
+      "parts": [],
+      "replaces": "garage"
+    },
+    {
+      "id": "lib:building/garden-light",
+      "file": "building/garden-light.svg",
+      "family": "building",
+      "kind": "outdoor",
+      "label": "symbols.lib.building.garden-light",
+      "viewBox": [
+        50,
+        120
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "flame-core",
+        "glass-dark",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 25,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/heat-pump",
+      "file": "building/heat-pump.svg",
+      "family": "building",
+      "kind": "hvac",
+      "label": "symbols.lib.building.heat-pump",
+      "viewBox": [
+        120,
+        90
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 42,
+          "cy": 44,
+          "symmetry": 90
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-right",
+          "x": 120,
+          "y": 60.0,
+          "side": "right",
+          "d": 10
+        },
+        {
+          "id": "n-right-2",
+          "x": 120,
+          "y": 80.0,
+          "side": "right",
+          "d": 10
+        }
+      ],
+      "replaces": "heat_pump"
+    },
+    {
+      "id": "lib:building/house",
+      "file": "building/house.svg",
+      "family": "building",
+      "kind": "building",
+      "label": "symbols.lib.building.house",
+      "viewBox": [
+        100,
+        90
+      ],
+      "body": "wall",
+      "materials": [
+        "flame-core",
+        "glass-dark",
+        "porcelain",
+        "steel-dark",
+        "wall",
+        "wood"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 16,
+          "y": 70,
+          "side": "left",
+          "d": 8
+        },
+        {
+          "id": "n-top",
+          "x": 50,
+          "y": 4,
+          "side": "top",
+          "d": 8
+        },
+        {
+          "id": "n-right",
+          "x": 84,
+          "y": 70,
+          "side": "right",
+          "d": 8
+        },
+        {
+          "id": "n-bottom",
+          "x": 50,
+          "y": 90,
+          "side": "bottom",
+          "d": 8
+        }
+      ]
+    },
+    {
+      "id": "lib:building/induction-hob",
+      "file": "building/induction-hob.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.induction-hob",
+      "viewBox": [
+        120,
+        70
+      ],
+      "body": "glass-dark",
+      "materials": [
+        "glass-dark",
+        "lamp-red",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 60.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/microwave",
+      "file": "building/microwave.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.microwave",
+      "viewBox": [
+        100,
+        70
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "flame-core",
+        "glass-dark",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 50.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/motion-sensor",
+      "file": "building/motion-sensor.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.motion-sensor",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "dial",
+        "lamp-green",
+        "lamp-green-off"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/oven",
+      "file": "building/oven.svg",
+      "family": "building",
+      "kind": "kitchen",
+      "label": "symbols.lib.building.oven",
+      "viewBox": [
+        90,
+        80
+      ],
+      "body": "stainless",
+      "materials": [
+        "flame",
+        "glass-dark",
+        "stainless",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 45.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/pellet-stove",
+      "file": "building/pellet-stove.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.pellet-stove",
+      "viewBox": [
+        80,
+        110
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "flame",
+        "flame-core",
+        "glass-dark",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 64,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/pool-pump",
+      "file": "building/pool-pump.svg",
+      "family": "building",
+      "kind": "outdoor",
+      "label": "symbols.lib.building.pool-pump",
+      "viewBox": [
+        110,
+        70
+      ],
+      "body": "body-pump",
+      "materials": [
+        "body-pump",
+        "glass",
+        "liquid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 45.0,
+          "side": "left",
+          "d": 10
+        },
+        {
+          "id": "n-top",
+          "x": 45.0,
+          "y": 0,
+          "side": "top",
+          "d": 10
+        },
+        {
+          "id": "n-top-2",
+          "x": 90,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/radiator",
+      "file": "building/radiator.svg",
+      "family": "building",
+      "kind": "hvac",
+      "label": "symbols.lib.building.radiator",
+      "viewBox": [
+        120,
+        70
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "steel"
+      ],
+      "parts": []
+    },
+    {
+      "id": "lib:building/robot-vacuum",
+      "file": "building/robot-vacuum.svg",
+      "family": "building",
+      "kind": "smart-home",
+      "label": "symbols.lib.building.robot-vacuum",
+      "viewBox": [
+        80,
+        60
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "lamp-green",
+        "lamp-green-off",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/roller-shutter",
+      "file": "building/roller-shutter.svg",
+      "family": "building",
+      "kind": "building",
+      "label": "symbols.lib.building.roller-shutter",
+      "viewBox": [
+        80,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass",
+        "steel",
+        "wall"
+      ],
+      "parts": [],
+      "replaces": "roller_shade"
+    },
+    {
+      "id": "lib:building/security-camera",
+      "file": "building/security-camera.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.security-camera",
+      "viewBox": [
+        100,
+        70
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "pv-cell",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 86,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/sliding-gate",
+      "file": "building/sliding-gate.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.sliding-gate",
+      "viewBox": [
+        160,
+        90
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "lamp-amber",
+        "safety-yellow",
+        "steel",
+        "steel-dark",
+        "wall"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 150,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/smart-lock",
+      "file": "building/smart-lock.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.smart-lock",
+      "viewBox": [
+        50,
+        80
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "glass-dark",
+        "lamp-green",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/smart-plug",
+      "file": "building/smart-plug.svg",
+      "family": "building",
+      "kind": "smart-home",
+      "label": "symbols.lib.building.smart-plug",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/smoke-detector",
+      "file": "building/smoke-detector.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.smoke-detector",
+      "viewBox": [
+        80,
+        50
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-red",
+        "lamp-red-off"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/solar-thermal",
+      "file": "building/solar-thermal.svg",
+      "family": "building",
+      "kind": "outdoor",
+      "label": "symbols.lib.building.solar-thermal",
+      "viewBox": [
+        140,
+        90
+      ],
+      "body": "steel",
+      "materials": [
+        "copper",
+        "pv-cell",
+        "steel"
+      ],
+      "parts": [],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 22.0,
+          "side": "left",
+          "d": 8
+        },
+        {
+          "id": "n-right",
+          "x": 140,
+          "y": 70.0,
+          "side": "right",
+          "d": 8
+        }
+      ]
+    },
+    {
+      "id": "lib:building/speaker",
+      "file": "building/speaker.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.speaker",
+      "viewBox": [
+        60,
+        90
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "lamp-green",
+        "lamp-green-off",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/split-ac",
+      "file": "building/split-ac.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.split-ac",
+      "viewBox": [
+        140,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "liquid",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 130,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/sprinkler",
+      "file": "building/sprinkler.svg",
+      "family": "building",
+      "kind": "outdoor",
+      "label": "symbols.lib.building.sprinkler",
+      "viewBox": [
+        80,
+        80
+      ],
+      "body": "gas",
+      "materials": [
+        "gas",
+        "liquid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-bottom",
+          "x": 40.0,
+          "y": 80,
+          "side": "bottom",
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "lib:building/television",
+      "file": "building/television.svg",
+      "family": "building",
+      "kind": "living",
+      "label": "symbols.lib.building.television",
+      "viewBox": [
+        120,
+        90
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "glass-dark",
+        "lamp-red",
+        "pv-grid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 60.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/thermostat",
+      "file": "building/thermostat.svg",
+      "family": "building",
+      "kind": "hvac",
+      "label": "symbols.lib.building.thermostat",
+      "viewBox": [
+        60,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "flame",
+        "glass-dark",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "needle",
+          "kind": "needle",
+          "cx": 30,
+          "cy": 30,
+          "a0": -135,
+          "a1": 135
+        }
+      ]
+    },
+    {
+      "id": "lib:building/towel-radiator",
+      "file": "building/towel-radiator.svg",
+      "family": "building",
+      "kind": "laundry",
+      "label": "symbols.lib.building.towel-radiator",
+      "viewBox": [
+        70,
+        110
+      ],
+      "body": "stainless",
+      "materials": [
+        "lamp-green",
+        "lamp-green-off",
+        "stainless"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 60,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/tumble-dryer",
+      "file": "building/tumble-dryer.svg",
+      "family": "building",
+      "kind": "laundry",
+      "label": "symbols.lib.building.tumble-dryer",
+      "viewBox": [
+        80,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "liquid",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/video-intercom",
+      "file": "building/video-intercom.svg",
+      "family": "building",
+      "kind": "security",
+      "label": "symbols.lib.building.video-intercom",
+      "viewBox": [
+        60,
+        100
+      ],
+      "body": "steel-dark",
+      "materials": [
+        "glass-dark",
+        "pv-cell",
+        "pv-grid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 30.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/wall-switch",
+      "file": "building/wall-switch.svg",
+      "family": "building",
+      "kind": "smart-home",
+      "label": "symbols.lib.building.wall-switch",
+      "viewBox": [
+        50,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "bilanciere",
+          "kind": "lever",
+          "cx": 25,
+          "cy": 30,
+          "open": -7,
+          "closed": 7
+        },
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ]
+    },
+    {
+      "id": "lib:building/washing-machine",
+      "file": "building/washing-machine.svg",
+      "family": "building",
+      "kind": "laundry",
+      "label": "symbols.lib.building.washing-machine",
+      "viewBox": [
+        80,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "lamp-green",
+        "lamp-green-off",
+        "liquid",
+        "rubber",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp"
+        },
+        {
+          "id": "rotor",
+          "kind": "rotor",
+          "cx": 40,
+          "cy": 58,
+          "symmetry": 120
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 40.0,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/water-heater",
+      "file": "building/water-heater.svg",
+      "family": "building",
+      "kind": "laundry",
+      "label": "symbols.lib.building.water-heater",
+      "viewBox": [
+        70,
+        130
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "dial",
+        "lamp-green",
+        "lamp-green-off",
+        "steel"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 35,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        },
+        {
+          "id": "n-bottom",
+          "x": 20.0,
+          "y": 130,
+          "side": "bottom",
+          "d": 8
+        },
+        {
+          "id": "n-bottom-2",
+          "x": 50.0,
+          "y": 130,
+          "side": "bottom",
+          "d": 8
+        }
+      ]
+    },
+    {
+      "id": "lib:building/water-softener",
+      "file": "building/water-softener.svg",
+      "family": "building",
+      "kind": "laundry",
+      "label": "symbols.lib.building.water-softener",
+      "viewBox": [
+        70,
+        110
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass-dark",
+        "liquid",
+        "steel",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-left",
+          "x": 0,
+          "y": 24.0,
+          "side": "left",
+          "d": 8
+        },
+        {
+          "id": "n-top",
+          "x": 50,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        },
+        {
+          "id": "n-right",
+          "x": 70,
+          "y": 24.0,
+          "side": "right",
+          "d": 8
+        }
+      ]
+    },
+    {
+      "id": "lib:building/wifi-router",
+      "file": "building/wifi-router.svg",
+      "family": "building",
+      "kind": "smart-home",
+      "label": "symbols.lib.building.wifi-router",
+      "viewBox": [
+        90,
+        60
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "lamp-green",
+        "lamp-green-off",
+        "rubber",
+        "steel-dark"
+      ],
+      "parts": [
+        {
+          "id": "lamp-1",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-2",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-3",
+          "kind": "lamp"
+        },
+        {
+          "id": "lamp-4",
+          "kind": "lamp"
+        }
+      ],
+      "ports": [
+        {
+          "id": "n-top",
+          "x": 80,
+          "y": 0,
+          "side": "top",
+          "d": 6
+        }
+      ]
+    },
+    {
+      "id": "lib:building/window",
+      "file": "building/window.svg",
+      "family": "building",
+      "kind": "building",
+      "label": "symbols.lib.building.window",
+      "viewBox": [
+        80,
+        100
+      ],
+      "body": "appliance",
+      "materials": [
+        "appliance",
+        "glass",
+        "steel",
+        "steel-dark",
+        "wall"
+      ],
+      "parts": [],
+      "replaces": "window_open"
+    }
+  ]
+}

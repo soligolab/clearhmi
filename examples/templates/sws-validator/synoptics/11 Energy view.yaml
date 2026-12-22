@@ -1,0 +1,49 @@
+# Energy ▸ The object «Energy» (06-12-2026, plan
+# docs/plans/2026-11-01-gestione-energia.md, phase 2). Two `energy_view` on the
+# energy section of project.yaml: the house from the day, with all its parts;
+# the group v_room from the month, narrow and without the flow. Since
+# 2026-12-15 the LVGL panel draws the object too (plan
+# docs/plans/2026-12-15-energy-view-lvgl.md), without the flow.
+id: v_p11
+name: '{{t0011}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p11_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 56.0
+  text_wrap: true
+  text_valign: top
+  text: '{{t1100}}'
+  font_size: 12.0
+  color: '#e2e8f0'
+- id: o_p11_house
+  type: energy_view
+  x: 20.0
+  y: 124.0
+  width: 820.0
+  height: 590.0
+- id: c_p11_room
+  type: text
+  x: 860.0
+  y: 124.0
+  width: 400.0
+  height: 40.0
+  text_wrap: true
+  text_valign: top
+  text: '{{t1101}}'
+  font_size: 11.0
+  color: '#94a3b8'
+- id: o_p11_room
+  type: energy_view
+  x: 860.0
+  y: 170.0
+  width: 400.0
+  height: 544.0
+  energy_node: v_room
+  energy_period: month
+  energy_show_flow: false

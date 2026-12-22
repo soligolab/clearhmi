@@ -1,0 +1,13 @@
+id: homeassistant-demo
+label:
+  en: HomeAssistant Demo
+  it: HomeAssistant Demo
+description:
+  en: 'Demo of the ClearHMI ↔ HomeAssistant integration: sensors, binary_sensor, attributes, lights and switches (write bool),
+    input_number (numeric write), derived tags, alarms, an «ambiente» type with three instances and five faceplates. 3 pages
+    with the same frame: Overview, Control, History; you can use each command without a login. Source on homeassistant.local:8123,
+    token from the HA_TOKEN variable — read SETUP.md.'
+  it: 'Demo integrazione ClearHMI ↔ HomeAssistant: sensori, binary_sensor, attributi, luci/switch (write bool), input_number (write
+    numerico), tag derivati, allarmi, un tipo «ambiente» con tre istanze e cinque faceplate. 3 pagine con la stessa cornice:
+    Panoramica, Controllo, Storico; ogni comando si usa senza accedere. Sorgente su homeassistant.local:8123, token dalla
+    variabile HA_TOKEN — leggere SETUP.md.'

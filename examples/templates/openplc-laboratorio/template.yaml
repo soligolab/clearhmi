@@ -1,0 +1,15 @@
+id: openplc-laboratorio
+label:
+  en: OpenPLC — test plant
+  it: OpenPLC — impianto di prova
+description:
+  en: 'The project of the tutorial of the manual: a pump that fills a tank, read from OpenPLC Runtime v4 through Modbus TCP,
+    OPC UA and S7, with a sensor and the publication on MQTT, alarms, history and a window for the threshold. Permissions:
+    you can use Start / Stop without a login, the threshold needs the Supervisor (the tutorial, in chapters T10 and T11, starts
+    with the pump reserved to the Operator). Try it with the laboratory in examples/laboratorio/ (./laboratorio.sh avvia &&
+    ./laboratorio.sh carica).'
+  it: 'Il progetto del tutorial del manuale: una pompa che riempie un serbatoio, letta da OpenPLC Runtime v4 in Modbus TCP,
+    OPC UA e S7, con un sensore e la pubblicazione su MQTT, allarmi, storico e una finestra per la soglia. I permessi: Marcia
+    / Arresto si usa senza accedere, la soglia chiede il Supervisor (il tutorial, ai capitoli T10 e T11, parte invece con
+    la pompa riservata all''Operator). Si prova col laboratorio di examples/laboratorio/ (./laboratorio.sh avvia && ./laboratorio.sh
+    carica).'

@@ -1,0 +1,22 @@
+{
+  "id": "sws",
+  "name": "SWS — SCADA Web Studio",
+  "shortName": "SWS",
+  "logo": "logo.svg",
+  "logo_chiaro": "logo-chiaro.svg",
+  "favicon": "favicon.svg",
+  "colors": {
+    "bg": "#0f172a",
+    "surface": "#1e293b",
+    "surface2": "#334155",
+    "border": "#475569",
+    "text": "#e2e8f0",
+    "text2": "#cbd5e1",
+    "textMuted": "#94a3b8",
+    "primary": "#c2500f",
+    "primaryHover": "#b34708",
+    "onPrimary": "#ffffff",
+    "secondary": "#D9B200",
+    "accent": "#7EB5E1"
+  }
+}

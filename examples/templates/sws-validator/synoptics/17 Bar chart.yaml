@@ -1,0 +1,145 @@
+# Charts ▸ Bar chart (12-12-2026, plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B1).
+# One layout for the web and the LVGL panel (hmi-core bar_layout.rs and barChart/barLayout.ts):
+#   o_p17_font10       side by side, one scale for the three tanks (0..100 %), ticks, threshold, legend, Y title;
+#   o_p17_font14       the same chart with the font 14: the bands grow with the text;
+#   o_p17_stacked      stacked, one scale from 0 to 300, ticks, legend;
+#   o_p17_horizontal   horizontal, a scale per series (Grid and Battery go below zero): no ticks.
+# The tags move by themselves (generators). The checks are in README.md, «Charts ▸ Bar chart».
+id: v_p17
+name: '{{t0017}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p17_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 60.0
+  text: '{{t1700}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: o_p17_font10
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 130.0
+  width: 380.0
+  height: 300.0
+  font_size: 10
+  bar_ticks: 5
+  bar_show_legend: true
+  bar_y_label: '%'
+  warn_high: 80
+  decimals: 1
+  bar_series:
+  - tag: p17.tank_a
+    label: '{{t1701}}'
+    color: '#0ea5e9'
+    min: 0
+    max: 100
+  - tag: p17.tank_b
+    label: '{{t1702}}'
+    color: '#22c55e'
+    min: 0
+    max: 100
+  - tag: p17.tank_c
+    label: '{{t1703}}'
+    color: '#f59e0b'
+    min: 0
+    max: 100
+- id: o_p17_font14
+  type: bar_chart
+  bar_gap: 0.2
+  x: 450.0
+  y: 130.0
+  width: 380.0
+  height: 300.0
+  font_size: 14
+  bar_ticks: 5
+  bar_show_legend: true
+  bar_y_label: '%'
+  warn_high: 80
+  decimals: 1
+  bar_series:
+  - tag: p17.tank_a
+    label: '{{t1701}}'
+    color: '#0ea5e9'
+    min: 0
+    max: 100
+  - tag: p17.tank_b
+    label: '{{t1702}}'
+    color: '#22c55e'
+    min: 0
+    max: 100
+  - tag: p17.tank_c
+    label: '{{t1703}}'
+    color: '#f59e0b'
+    min: 0
+    max: 100
+- id: o_p17_stacked
+  type: bar_chart
+  bar_gap: 0.2
+  x: 860.0
+  y: 130.0
+  width: 380.0
+  height: 300.0
+  font_size: 10
+  bar_mode: stacked
+  bar_ticks: 4
+  bar_show_legend: true
+  max: 300
+  decimals: 0
+  bar_series:
+  - tag: p17.tank_a
+    label: '{{t1701}}'
+    color: '#0ea5e9'
+  - tag: p17.tank_b
+    label: '{{t1702}}'
+    color: '#22c55e'
+  - tag: p17.tank_c
+    label: '{{t1703}}'
+    color: '#f59e0b'
+- id: o_p17_horizontal
+  type: bar_chart
+  bar_gap: 0.2
+  x: 40.0
+  y: 460.0
+  width: 580.0
+  height: 220.0
+  font_size: 12
+  bar_orientation: horizontal
+  decimals: 0
+  unit: 'W'
+  bar_series:
+  - tag: p17.grid
+    label: '{{t1704}}'
+    color: '#a855f7'
+    min: -8000
+    max: 8000
+  - tag: p17.house
+    label: '{{t1705}}'
+    color: '#22c55e'
+    min: 0
+    max: 8000
+  - tag: p17.battery
+    label: '{{t1706}}'
+    color: '#06b6d4'
+    min: -4000
+    max: 4000
+- id: c_p17_note
+  type: text
+  x: 650.0
+  y: 460.0
+  width: 590.0
+  height: 220.0
+  text: '{{t1707}}'
+  font_size: 13.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#a3b2c9'

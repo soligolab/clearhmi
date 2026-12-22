@@ -1,0 +1,161 @@
+id: si_dett_temp
+name: '{{t0053}}'
+objects:
+- id: si_t_6
+  type: text
+  x: 32.4
+  y: 24.3
+  width: 810.0
+  height: 40.5
+  text: '{{t0053}}'
+  font_size: 27.0
+  font_weight: bold
+  text_anchor: start
+  color: '#e2e8f0'
+- id: si_tr_7
+  type: trend
+  x: 32.4
+  y: 81.0
+  width: 1015.2
+  height: 432.0
+  window_s: 3600.0
+  y_min: 20.0
+  y_max: 100.0
+  trend_tags:
+  - color: '#ef4444'
+    label: '{{t0039}}'
+    smooth: true
+    tag: host.temp_core_1
+  - color: '#f97316'
+    label: '{{t0043}}'
+    smooth: true
+    tag: host.temp_core_2
+  - color: '#eab308'
+    label: '{{t0044}}'
+    smooth: true
+    tag: host.temp_core_3
+  - color: '#84cc16'
+    label: '{{t0045}}'
+    smooth: true
+    tag: host.temp_core_4
+  - color: '#06b6d4'
+    label: '{{t0046}}'
+    smooth: true
+    tag: host.temp_core_5
+  font_size: 13.5
+- id: si_g_8
+  type: gauge
+  x: 32.4
+  y: 529.2
+  width: 194.4
+  height: 175.5
+  tag: host.temp_core_1
+  label: '{{t0039}}'
+  min: 20.0
+  max: 100.0
+  unit: °C
+  decimals: 1
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_start_angle: -135.0
+  gauge_end_angle: 135.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 27.0
+  label_font_size: 14.85
+  unit_font_size: 14.85
+- id: si_g_9
+  type: gauge
+  x: 237.6
+  y: 529.2
+  width: 194.4
+  height: 175.5
+  tag: host.temp_core_2
+  label: '{{t0043}}'
+  min: 20.0
+  max: 100.0
+  unit: °C
+  decimals: 1
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_start_angle: -135.0
+  gauge_end_angle: 135.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 27.0
+  label_font_size: 14.85
+  unit_font_size: 14.85
+- id: si_g_10
+  type: gauge
+  x: 442.8
+  y: 529.2
+  width: 194.4
+  height: 175.5
+  tag: host.temp_core_3
+  label: '{{t0044}}'
+  min: 20.0
+  max: 100.0
+  unit: °C
+  decimals: 1
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_start_angle: -135.0
+  gauge_end_angle: 135.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 27.0
+  label_font_size: 14.85
+  unit_font_size: 14.85
+- id: si_g_11
+  type: gauge
+  x: 648.0
+  y: 529.2
+  width: 194.4
+  height: 175.5
+  tag: host.temp_core_4
+  label: '{{t0045}}'
+  min: 20.0
+  max: 100.0
+  unit: °C
+  decimals: 1
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_start_angle: -135.0
+  gauge_end_angle: 135.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 27.0
+  label_font_size: 14.85
+  unit_font_size: 14.85
+- id: si_g_12
+  type: gauge
+  x: 853.2
+  y: 529.2
+  width: 194.4
+  height: 175.5
+  tag: host.temp_core_5
+  label: '{{t0046}}'
+  min: 20.0
+  max: 100.0
+  unit: °C
+  decimals: 1
+  warn_high: 70.0
+  alarm_high: 85.0
+  gauge_start_angle: -135.0
+  gauge_end_angle: 135.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 27.0
+  label_font_size: 14.85
+  unit_font_size: 14.85
+- id: si_b_13
+  type: button
+  x: 858.6
+  y: 726.3
+  width: 189.0
+  height: 59.4
+  label: '{{t0064}}'
+  font_size: 21.6
+  button_action:
+    type: close_popup
+background: '#0f172a'
+background_dark: '#0f172a'
+width: 1080.0
+height: 810.0
+finestra:
+  modale: true

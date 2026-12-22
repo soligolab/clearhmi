@@ -1,0 +1,115 @@
+id: si_dett_cpu
+name: '{{t0052}}'
+objects:
+- id: si_t_1
+  type: text
+  x: 32.4
+  y: 24.3
+  width: 810.0
+  height: 40.5
+  text: '{{t0057}}'
+  font_size: 27.0
+  font_weight: bold
+  text_anchor: start
+  color: '#e2e8f0'
+- id: si_tr_2
+  type: trend
+  x: 32.4
+  y: 81.0
+  width: 1015.2
+  height: 405.0
+  window_s: 600.0
+  y_min: 0.0
+  y_max: 100.0
+  trend_tags:
+  - color: '#22c55e'
+    label: '{{t0058}}'
+    smooth: true
+    tag: host.cpu.cpu0
+  - color: '#3b82f6'
+    label: '{{t0059}}'
+    smooth: true
+    tag: host.cpu.cpu1
+  - color: '#f59e0b'
+    label: '{{t0060}}'
+    smooth: true
+    tag: host.cpu.cpu2
+  - color: '#a855f7'
+    label: '{{t0061}}'
+    smooth: true
+    tag: host.cpu.cpu3
+  - color: '#06b6d4'
+    label: '{{t0062}}'
+    smooth: true
+    tag: host.cpu.cpu4
+  - color: '#f43f5e'
+    label: '{{t0063}}'
+    smooth: true
+    tag: host.cpu.cpu5
+  font_size: 13.5
+- id: si_bc_3
+  type: bar_chart
+  x: 32.4
+  y: 502.2
+  width: 756.0
+  height: 283.5
+  min: 0.0
+  max: 100.0
+  decimals: 0
+  warn_high: 70.0
+  alarm_high: 90.0
+  font_size: 13.5
+  bar_series:
+  - color: '#22c55e'
+    label: '0'
+    tag: host.cpu.cpu0
+  - color: '#3b82f6'
+    label: '1'
+    tag: host.cpu.cpu1
+  - color: '#f59e0b'
+    label: '2'
+    tag: host.cpu.cpu2
+  - color: '#a855f7'
+    label: '3'
+    tag: host.cpu.cpu3
+  - color: '#06b6d4'
+    label: '4'
+    tag: host.cpu.cpu4
+  - color: '#f43f5e'
+    label: '5'
+    tag: host.cpu.cpu5
+  bar_orientation: vertical
+  bar_show_values: true
+  bar_show_labels: true
+  bar_show_thresholds: true
+  bar_gap: 0.27
+- id: si_k_4
+  type: kpi_tile
+  x: 810.0
+  y: 502.2
+  width: 237.6
+  height: 135.0
+  tag: host.load_1min
+  label: '{{t0047}}'
+  unit: ''
+  decimals: 1
+  font_size: 35.1
+  label_font_size: 14.85
+  unit_font_size: 16.2
+  spark_window_s: 3600.0
+- id: si_b_5
+  type: button
+  x: 858.6
+  y: 726.3
+  width: 189.0
+  height: 59.4
+  label: '{{t0064}}'
+  font_size: 21.6
+  button_action:
+    type: close_popup
+background: '#0f172a'
+background_dark: '#0f172a'
+width: 1080.0
+height: 810.0
+finestra:
+  modale: true

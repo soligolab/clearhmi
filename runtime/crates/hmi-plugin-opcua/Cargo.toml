@@ -1,0 +1,18 @@
+[package]
+name    = "hmi-plugin-opcua"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace       = true
+tokio-util.workspace  = true
+async-opcua.workspace = true
+serde.workspace       = true
+tracing.workspace     = true
+anyhow.workspace      = true
+tempfile.workspace    = true
+hmi-core       = { path = "../hmi-core" }
+
+[dev-dependencies]
+serde_yaml.workspace = true

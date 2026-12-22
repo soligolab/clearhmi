@@ -1,0 +1,123 @@
+id: tc620_memoria
+name: '{{t0037}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+# I tre valori in MB sono istanze del faceplate «valore» (R8).
+objects:
+- id: g_ram
+  type: gauge
+  x: 20.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.ram_usata_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0002}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g_swap
+  type: gauge
+  x: 335.0
+  y: 104.0
+  width: 290.0
+  height: 210.0
+  tag: tc620.swap_usata_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0032}}'
+  unit: '%'
+  warn_high: 50.0
+  alarm_high: 80.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: mem_0
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0002}}'
+    tag: tc620.ram_usata_mb
+  x: 680.0
+  y: 114.0
+  width: 260.0
+  height: 54.0
+- id: mem_1
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0033}}'
+    tag: tc620.ram_disponibile_mb
+  x: 680.0
+  y: 180.0
+  width: 260.0
+  height: 54.0
+- id: mem_2
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0034}}'
+    tag: tc620.ram_totale_mb
+  x: 680.0
+  y: 246.0
+  width: 260.0
+  height: 54.0
+- id: mem_bar_t
+  type: text
+  x: 960.0
+  y: 114.0
+  width: 300.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0002}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: mem_bar
+  type: progress_bar
+  x: 960.0
+  y: 168.0
+  width: 300.0
+  height: 28.0
+  tag: tc620.ram_usata_pct
+  min: 0.0
+  max: 100.0
+  font_size: 11
+  label_font_size: 11
+- id: tr_t
+  type: text
+  x: 20.0
+  y: 332.0
+  width: 1240.0
+  height: 22.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0036}}'
+  font_size: 13.0
+  color: '#94a3b8'
+- id: tr_mem
+  type: trend
+  x: 20.0
+  y: 356.0
+  width: 1240.0
+  height: 370.0
+  window_s: 600.0
+  trend_tags:
+  - tag: tc620.ram_usata_pct
+    label: '{{t0002}}'
+    color: '#a78bfa'
+  - tag: tc620.swap_usata_pct
+    label: '{{t0032}}'
+    color: '#f59e0b'
+  font_size: 10

@@ -1,0 +1,161 @@
+# Pending checks ▸ Alarm inhibition (18-12-2026, plan
+# docs/plans/2026-12-17-assenza-prevista-e-code-inverter.md, phases P4 and P5).
+# An inhibition is ISA-18.2 «suppressed by design»: an active alarm returns to
+# normal with no acknowledgement, its history row closes as «Suppressed», and
+# the delays start again from zero at the end.
+#   p37.level      a ramp 0..100 in 180 s; above 60 both alarms are true
+#   p37.inhibit    the inhibit tag of both alarms, written by the button
+#   p37_high       above 60, no delay
+#   p37_delayed    above 60, on_delay_s 20, on p37.level_copy (derived: the
+#                  same value; the project wants one alarm per tag)
+#   p37.level_u8   derived, u8, level × 3: above 85 it saturates and is
+#                  Uncertain (the MQTT check of the README uses it)
+# Shelving (18-12-2026, decision 8, phase D4): the 🔇 of the list shelves an
+# alarm for 1 minute, the bell o_p37_bell for the hours it asks. A shelved
+# alarm is ISA-18.2 «shelved»: normal with no acknowledgement, still
+# evaluated, and at the end it fires again if the condition is still true.
+# The checks are in README.md, «Pending checks ▸ Alarm inhibition».
+id: v_p37
+name: '{{t0037}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p37_intro
+  type: text
+  x: 20.0
+  y: 66.0
+  width: 1240.0
+  height: 60.0
+  text: '{{t3700}}'
+  font_size: 13.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: top
+- id: r_p37_level
+  type: text
+  x: 20.0
+  y: 136.0
+  width: 300.0
+  height: 28.0
+  tag: p37.level
+  format: '{{t3701}}'
+  font_size: 18.0
+  color: '#e2e8f0'
+  text_anchor: start
+  text_valign: middle
+- id: r_p37_level_u8
+  type: text
+  x: 20.0
+  y: 170.0
+  width: 300.0
+  height: 22.0
+  tag: p37.level_u8
+  format: '{{t3702}}'
+  font_size: 13.0
+  color: '#cbd5e1'
+  text_anchor: start
+  text_valign: middle
+- id: o_p37_inhibit
+  type: button
+  x: 360.0
+  y: 136.0
+  width: 160.0
+  height: 44.0
+  label: '{{t3703}}'
+  tag: p37.inhibit
+  button_mode: toggle
+  font_size: 14
+- id: o_p37_inhibit_led
+  type: led
+  x: 536.0
+  y: 142.0
+  width: 32.0
+  height: 32.0
+  tag: p37.inhibit
+  off_color: '#334155'
+  font_size: 11
+- id: c_p37_inhibit_led
+  type: text
+  x: 578.0
+  y: 136.0
+  width: 500.0
+  height: 44.0
+  text: '{{t3704}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+- id: c_p37_viewer
+  type: text
+  x: 20.0
+  y: 206.0
+  width: 1240.0
+  height: 18.0
+  text: '{{t3705}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+- id: o_p37_viewer
+  type: alarm_viewer
+  x: 20.0
+  y: 228.0
+  width: 1240.0
+  height: 120.0
+  font_size: 12
+  alarm_viewer_max_rows: 3
+  alarm_viewer_id_prefix: p37_
+  alarm_viewer_show_shelve: true
+  alarm_shelve_minutes: 1
+- id: o_p37_bell
+  type: alarm_bell
+  x: 1090.0
+  y: 138.0
+  width: 170.0
+  height: 40.0
+  font_size: 12
+  alarm_bell_id_prefix: p37_
+  alarm_bell_show_shelve: true
+  alarm_bell_show_history: true
+  # Sound for p37_high only (Warning): check 15 of the README, «Silence»
+  # applies to one activation (review of D4, 18-12-2026).
+  alarm_bell_sound: true
+  alarm_bell_sound_severities:
+  - Warning
+- id: c_p37_hist_high
+  type: text
+  x: 20.0
+  y: 364.0
+  width: 615.0
+  height: 18.0
+  text: '{{t3706}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+- id: o_p37_hist_high
+  type: alarm_history
+  x: 20.0
+  y: 386.0
+  width: 615.0
+  height: 330.0
+  font_size: 11
+  alarm_history_id: p37_high
+- id: c_p37_hist_delayed
+  type: text
+  x: 645.0
+  y: 364.0
+  width: 615.0
+  height: 18.0
+  text: '{{t3707}}'
+  font_size: 12.0
+  color: '#94a3b8'
+  text_anchor: start
+- id: o_p37_hist_delayed
+  type: alarm_history
+  x: 645.0
+  y: 386.0
+  width: 615.0
+  height: 330.0
+  font_size: 11
+  alarm_history_id: p37_delayed

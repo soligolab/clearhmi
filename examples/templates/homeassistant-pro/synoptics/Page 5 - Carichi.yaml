@@ -1,0 +1,282 @@
+id: pro_p5
+name: '{{t0105}}'
+background: "#0f172a"
+width: 1280
+height: 800
+
+# Carichi: i numeri della casa in alto, i due contatori (istanze del faceplate
+# `contatore` sulle istanze cucina e pompacalore del tipo omonimo, ognuna col
+# suo quadrante della potenza), il trend.
+#
+# Il nome della pagina, la lingua e l'ora stanno nella testata della cornice,
+# il navigatore nel piede (cornici/navigazione.yaml).
+
+objects:
+
+# ══════════════════════════════════════════════════════════════════════════════
+# KPI ENERGETICI DELLA CASA
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro5_kpi_box
+  type: rect
+  x: 24
+  y: 72
+  width: 1232
+  height: 84
+  fill: '#1a1a2e'
+  stroke: '#312e81'
+  stroke_width: 1
+  rx: 6
+- id: pro5_kpi_potenza_lbl
+  type: text
+  x: 40
+  y: 80
+  width: 240
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0108}}'
+  font_size: 12
+  text_anchor: middle
+  color: '#64748b'
+- id: pro5_kpi_potenza
+  type: text
+  x: 40
+  y: 104
+  width: 240
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: energia.potenza_kw
+  format: '{value:.3f} kW'
+  font_size: 22
+  font_weight: bold
+  text_anchor: middle
+  color: '#a5b4fc'
+- id: pro5_kpi_costo_lbl
+  type: text
+  x: 280
+  y: 80
+  width: 240
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0109}}'
+  font_size: 12
+  text_anchor: middle
+  color: '#64748b'
+- id: pro5_kpi_costo
+  type: text
+  x: 280
+  y: 104
+  width: 240
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: energia.costo_ora_eur
+  format: '{value:.4f} €/h'
+  font_size: 22
+  font_weight: bold
+  text_anchor: middle
+  color: '#fbbf24'
+- id: pro5_kpi_saldo_lbl
+  type: text
+  x: 520
+  y: 80
+  width: 240
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0110}}'
+  font_size: 12
+  text_anchor: middle
+  color: '#64748b'
+- id: pro5_kpi_saldo
+  type: text
+  x: 520
+  y: 104
+  width: 240
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: energia.saldo_kw
+  format: '{value:+.3f} kW'
+  font_size: 22
+  font_weight: bold
+  text_anchor: middle
+  color: '#a3e635'
+- id: pro5_kpi_cons_oggi_lbl
+  type: text
+  x: 760
+  y: 80
+  width: 240
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0111}}'
+  font_size: 12
+  text_anchor: middle
+  color: '#64748b'
+- id: pro5_kpi_cons_oggi
+  type: text
+  x: 760
+  y: 104
+  width: 240
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: energia.consumo_oggi_kwh
+  format: '{value:.2f} kWh'
+  font_size: 22
+  font_weight: bold
+  text_anchor: middle
+  color: '#94a3b8'
+- id: pro5_kpi_tot_lbl
+  type: text
+  x: 1000
+  y: 80
+  width: 240
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0051}}'
+  font_size: 12
+  text_anchor: middle
+  color: '#64748b'
+- id: pro5_kpi_tot
+  type: text
+  x: 1000
+  y: 104
+  width: 240
+  height: 44
+  text_wrap: true
+  text_valign: middle
+  tag: energia.consumo_totale_kwh
+  format: '{value:.0f} kWh'
+  font_size: 22
+  font_weight: bold
+  text_anchor: middle
+  color: '#94a3b8'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# I DUE CONTATORI — istanze del faceplate `contatore`
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro5_cucina
+  type: faceplate
+  x: 24
+  y: 168
+  width: 608
+  height: 300
+  faceplate_id: contatore
+  faceplate_params:
+    p: cucina
+    titolo: '{{t0112}}'
+- id: pro5_pdc
+  type: faceplate
+  x: 648
+  y: 168
+  width: 608
+  height: 300
+  faceplate_id: contatore
+  faceplate_params:
+    p: pompacalore
+    titolo: '{{t0115}}'
+# Il quadrante della potenza, uno per carico: fondo scala, soglie e colore sono
+# del carico, e il faceplate non li può cambiare (faceplates/contatore.yaml).
+# Stanno sotto l'etichetta «Potenza» dell'istanza (x + 24, y + 62).
+- id: pro5_cuc_w_g
+  type: gauge
+  x: 48
+  y: 230
+  width: 240
+  height: 220
+  tag: cucina.potenza_w
+  min: 0
+  max: 3500
+  decimals: 0
+  unit: W
+  warn_high: 2800
+  alarm_high: 3200
+  fill: '#f59e0b'
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: pro5_pdc_w_g
+  type: gauge
+  x: 672
+  y: 230
+  width: 240
+  height: 220
+  tag: pompacalore.potenza_w
+  min: 0
+  max: 4000
+  decimals: 0
+  unit: W
+  warn_high: 3200
+  fill: '#38bdf8'
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: pro5_cuc_hz
+  type: text
+  x: 24
+  y: 472
+  width: 608
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  tag: rete.frequenza_cucina_hz
+  format: '{{t0180}}'
+  font_size: 13
+  color: '#94a3b8'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TREND POTENZE — il consumo della casa (kW) ha il suo asse
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro5_trend_lbl
+  type: text
+  x: 24
+  y: 500
+  width: 900
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0117}}'
+  font_size: 13
+  color: '#64748b'
+- id: pro5_leg_note
+  type: text
+  x: 956
+  y: 500
+  width: 300
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0104}}'
+  font_size: 12
+  text_anchor: end
+  color: '#475569'
+- id: pro5_trend
+  type: trend
+  x: 24
+  y: 524
+  width: 1232
+  height: 202
+  window_s: 3600
+  trend_tags:
+  - tag: cucina.potenza_w
+    label: '{{t0118}}'
+    color: '#f59e0b'
+  - tag: pompacalore.potenza_w
+    label: '{{t0119}}'
+    color: '#38bdf8'
+  - tag: energia.potenza_kw
+    label: '{{t0120}}'
+    color: '#a5b4fc'
+    own_scale: true
+  font_size: 10

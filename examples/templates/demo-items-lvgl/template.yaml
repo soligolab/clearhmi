@@ -1,0 +1,11 @@
+id: demo-items-lvgl
+label:
+  en: Demo Items - LVGL
+  it: Demo Items - LVGL
+description:
+  en: 'Test bench of the LVGL engine (sws-lvgl-viewer): one object for each type that LVGL draws — since 27-08-2026 all the
+    types of the palette —, on 4 pages of 1280x800 with the frame and a pop-up window. Twin of "Demo Items - Web": the same
+    ids and the same coordinates. Thus, when you open the same page on the two engines, each difference is a parity defect.'
+  it: 'Banco di prova del motore LVGL (sws-lvgl-viewer): un oggetto per ciascuno dei tipi che LVGL disegna — dal 27-08-2026
+    tutti quelli della palette —, su 4 pagine da 1280x800 con la cornice e una finestra pop-up. Gemello di "Demo Items - Web":
+    stessi id e stesse coordinate, quindi aprendo la stessa pagina sui due motori ogni differenza è un difetto di parità.'

@@ -1,0 +1,259 @@
+{
+  "_perche": [
+    "I due motori formattano il valore di un tag con la stessa stringa `format`.",
+    "Fino al 17-09-2026 davano risultati diversi, e tutti e due sbagliavano:",
+    "",
+    "  - il viewer LVGL restituiva il SOLO numero e buttava via il testo attorno:",
+    "    `{value:.1f} bar` dava «12.3» invece di «12.3 bar». Su un pannello",
+    "    d'impianto l'unità sparita non è un dettaglio estetico;",
+    "  - il web teneva il testo, ma solo quando la specifica combaciava con una",
+    "    regex stretta. `{value:+.2f} kW` non combaciava, e il risultato era il",
+    "    valore grezzo senza niente attorno — proprio il formato che",
+    "    `homeassistant-pro` usa quattordici volte per i saldi di potenza;",
+    "  - `{value}` nudo dentro una frase perdeva la frase, su entrambi.",
+    "",
+    "I casi stanno qui, in un posto solo, e li leggono entrambi i test:",
+    "editor/tests/formattazioneValori.test.ts e il modulo",
+    "`formattazione_valori_tests` di lvgl_render.rs.",
+    "",
+    "Dal 22-09-2026 la specifica conosce anche le DURATE e gli ISTANTI, che",
+    "prima non aveva: l'uptime di un dispositivo arrivava come 19339477 e non",
+    "c'era modo di leggerlo in ore e minuti. `hms`, `hm` e `dhms` prendono un",
+    "numero di SECONDI; `date`, `time` e `datetime` prendono i MILLISECONDI",
+    "dall'epoca (il tipo `datetime`). Fino alla 2.28.0-dev.22 li rendevano in UTC;",
+    "dalla dev.23 sono nell'ora del pannello, e `date_utc`, `time_utc`,",
+    "`datetime_utc` restano UTC (piano 2026-12-01-datetime-in-ora-locale-nei-widget).",
+    "Un caso nell'ora del pannello porta `fuso` (il web lo dà a Intl) e",
+    "`scostamento_min` (il viewer LVGL lo usa al posto della libc della macchina)."
+  ],
+  "casi": [
+    {
+      "nome": "nessun formato: il valore così com'è",
+      "valore": 12.345,
+      "format": null,
+      "atteso": "12.345"
+    },
+    {
+      "nome": "decimali fissi",
+      "valore": 12.345,
+      "format": "{value:.1f}",
+      "atteso": "12.3"
+    },
+    {
+      "nome": "zero decimali, arrotondati",
+      "valore": 12.7,
+      "format": "{value:.0f}",
+      "atteso": "13"
+    },
+    {
+      "nome": "il testo attorno al segnaposto resta — LVGL lo perdeva",
+      "valore": 12.345,
+      "format": "{value:.1f} bar",
+      "atteso": "12.3 bar"
+    },
+    {
+      "nome": "testo prima e dopo",
+      "valore": 4.2,
+      "format": "Pressione: {value:.2f} bar",
+      "atteso": "Pressione: 4.20 bar"
+    },
+    {
+      "nome": "unità attaccata, senza spazio",
+      "valore": 21.5,
+      "format": "{value:.1f}°C",
+      "atteso": "21.5°C"
+    },
+    {
+      "nome": "segno esplicito, positivo — il web non lo riconosceva",
+      "valore": 2.5,
+      "format": "{value:+.2f} kW",
+      "atteso": "+2.50 kW"
+    },
+    {
+      "nome": "segno esplicito, negativo",
+      "valore": -0.75,
+      "format": "{value:+.2f} kW",
+      "atteso": "-0.75 kW"
+    },
+    {
+      "nome": "segno esplicito, zero: resta positivo",
+      "valore": 0,
+      "format": "{value:+.1f}",
+      "atteso": "+0.0"
+    },
+    {
+      "nome": "percentuale: il valore è una frazione e va moltiplicato",
+      "valore": 0.456,
+      "format": "{value:.1%}",
+      "atteso": "45.6%"
+    },
+    {
+      "nome": "esponenziale",
+      "valore": 1234.5,
+      "format": "{value:.2e}",
+      "atteso": "1.23e+3"
+    },
+    {
+      "nome": "segnaposto nudo",
+      "valore": 7,
+      "format": "{value}",
+      "atteso": "7"
+    },
+    {
+      "nome": "segnaposto nudo dentro una frase: la frase resta",
+      "valore": 7,
+      "format": "Livello {value}",
+      "atteso": "Livello 7"
+    },
+    {
+      "nome": "formato senza segnaposto: non è un formato, è testo",
+      "valore": 3,
+      "format": "solo testo",
+      "atteso": "solo testo"
+    },
+    {
+      "nome": "il formato printf non è supportato, e si vede: resta com'è",
+      "valore": 3,
+      "format": "%.1f bar",
+      "atteso": "%.1f bar"
+    },
+    {
+      "nome": "intero con decimali richiesti",
+      "valore": 5,
+      "format": "{value:.2f}",
+      "atteso": "5.00"
+    },
+    {
+      "nome": "due segnaposti: si sostituiscono entrambi",
+      "valore": 1.5,
+      "format": "{value:.1f} di {value:.1f}",
+      "atteso": "1.5 di 1.5"
+    },
+    {
+      "nome": "durata hms: ore, minuti, secondi",
+      "valore": 72277,
+      "format": "{value:hms}",
+      "atteso": "20:04:37"
+    },
+    {
+      "nome": "durata hms: le ore non si azzerano a 24",
+      "valore": 19339477,
+      "format": "{value:hms}",
+      "atteso": "5372:04:37"
+    },
+    {
+      "nome": "durata hms: meno di un'ora",
+      "valore": 95,
+      "format": "{value:hms}",
+      "atteso": "0:01:35"
+    },
+    {
+      "nome": "durata hms: zero",
+      "valore": 0,
+      "format": "{value:hms}",
+      "atteso": "0:00:00"
+    },
+    {
+      "nome": "durata hms: i decimi si troncano, non si arrotondano",
+      "valore": 59.9,
+      "format": "{value:hms}",
+      "atteso": "0:00:59"
+    },
+    {
+      "nome": "durata hms: negativa",
+      "valore": -95,
+      "format": "{value:hms}",
+      "atteso": "-0:01:35"
+    },
+    {
+      "nome": "durata hm: senza i secondi",
+      "valore": 72277,
+      "format": "{value:hm}",
+      "atteso": "20:04"
+    },
+    {
+      "nome": "durata dhms: i giorni a parte",
+      "valore": 19339477,
+      "format": "{value:dhms}",
+      "atteso": "223d 20:04:37"
+    },
+    {
+      "nome": "durata dhms: sotto il giorno i giorni non compaiono",
+      "valore": 72277,
+      "format": "{value:dhms}",
+      "atteso": "20:04:37"
+    },
+    {
+      "nome": "durata dhms: un giorno esatto",
+      "valore": 86400,
+      "format": "{value:dhms}",
+      "atteso": "1d 00:00:00"
+    },
+    {
+      "nome": "durata: il testo attorno resta",
+      "valore": 72277,
+      "format": "Acceso da {value:dhms}",
+      "atteso": "Acceso da 20:04:37"
+    },
+    {
+      "nome": "istante UTC date: la data UTC",
+      "valore": 1790075079000,
+      "format": "{value:date_utc}",
+      "atteso": "2026-09-22"
+    },
+    {
+      "nome": "istante UTC time: l'ora UTC",
+      "valore": 1790075079000,
+      "format": "{value:time_utc}",
+      "atteso": "11:04:39"
+    },
+    {
+      "nome": "istante UTC datetime: data e ora",
+      "valore": 1790075079000,
+      "format": "{value:datetime_utc}",
+      "atteso": "2026-09-22 11:04:39"
+    },
+    {
+      "nome": "istante UTC: l'epoca",
+      "valore": 0,
+      "format": "{value:datetime_utc}",
+      "atteso": "1970-01-01 00:00:00"
+    },
+    {
+      "nome": "istante UTC: prima dell'epoca",
+      "valore": -86400000,
+      "format": "{value:date_utc}",
+      "atteso": "1969-12-31"
+    },
+    {
+      "nome": "istante UTC: il testo attorno resta",
+      "valore": 1790075079000,
+      "format": "Ultimo dato: {value:time_utc}",
+      "atteso": "Ultimo dato: 11:04:39"
+    },
+    {
+      "nome": "ora del pannello: datetime d'inverno (Europe/Rome, +1)",
+      "valore": 1796124896000,
+      "format": "{value:datetime}",
+      "atteso": "2026-12-01 12:34:56",
+      "fuso": "Europe/Rome",
+      "scostamento_min": 60
+    },
+    {
+      "nome": "ora del pannello: time d'estate (Europe/Rome, +2)",
+      "valore": 1790075079000,
+      "format": "{value:time}",
+      "atteso": "13:04:39",
+      "fuso": "Europe/Rome",
+      "scostamento_min": 120
+    },
+    {
+      "nome": "ora del pannello: date che passa la mezzanotte",
+      "valore": 1798759800000,
+      "format": "Oggi {value:date}",
+      "atteso": "Oggi 2027-01-01",
+      "fuso": "Europe/Rome",
+      "scostamento_min": 60
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# Rust
+/runtime/target/
+*.rs.bk
+Cargo.lock.bak
+
+# Node / pnpm
+editor/node_modules/
+editor/dist/
+editor/dist-types/
+editor/.pnpm-store/
+editor/.vite/
+
+# Playwright artefacts (test runs)
+editor/test-results/
+editor/playwright-report/
+editor/.playwright/
+
+# Secrets and certificates
+*.pem
+*.key
+*.crt
+*.p12
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.log
+sbom.cdx.json
+/dist/
+
+# Local dev runtime/editor state (start_runtime.sh → .run/, start_editor.sh → .run-editor/)
+/.run/
+/.run-*/
+/.run-editor/
+/.run-editor-*/
+REMOVED_DOC.md
+
+# Build del container x86_64 dentro l'immagine builder (vedi scripts/build_container_x86_64.sh)
+/runtime/target-container-x86_64/
+/.cargo-container-x86_64/
+
+# Build del container aarch64 generico, emulato QEMU (vedi
+# scripts/build_container_aarch64_generic.sh) — di norma root-owned, essendo
+# l'unico percorso container che richiede sudo (podman rootless non regge
+# l'emulazione QEMU su questo host, vedi docs/DEPLOY_CONTAINER_AARCH64.md).
+/runtime/target-container-aarch64-generic/
+/.cargo-container-aarch64-generic/
+# Q53: cross-build aarch64 da x86_64 (build_container.sh, builder Ubuntu multiarch)
+/runtime/target-container-aarch64-cross/
+/.cargo-container-aarch64-cross/
+/runtime/crates/hmi-lvgl-viewer/target-container-aarch64-cross/
+/runtime/target-container-armv7-cross/
+/.cargo-container-armv7-cross/
+/runtime/crates/hmi-lvgl-viewer/target-container-armv7-cross/
+/runtime/crates/hmi-lvgl-viewer/target-container-aarch64-generic/
+.scratch-check*/
+
+# SBOM CycloneDX generati da `cargo cyclonedx` (CI e prove locali): uno per crate
+runtime/crates/*/sbom.json
+
+# log di diagnosi lasciati nel repo durante una sessione, non contenuto del progetto
+sws-logs-*.jsonl
+
+# Python compilato (script in scripts/)
+__pycache__/
+
+# La cartella di lavoro della sessione (regola del maintainer, 22-10-2026): le
+# istantanee, i confronti e qualunque file da guardare stanno QUI e non in
+# /tmp, perche' il maintainer lavora in remoto e /tmp della macchina di
+# sviluppo non lo vede. Ignorata: e' materiale di una sessione, non del
+# progetto — quello che merita di restare va in docs/.
+/tmp/
+/.claude/worktrees/

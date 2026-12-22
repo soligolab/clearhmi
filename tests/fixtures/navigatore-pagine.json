@@ -1,0 +1,250 @@
+{
+  "_nota": "Casi condivisi fra editor/src/pageNavigator.ts e hmi-core/src/page_tree.rs (voci_navigatore): chi vede quali voci, in che ordine e con che etichetta nel navigatore di pagine. Se web e LVGL divergessero, lo stesso progetto mostrerebbe due menù diversi.",
+  "pagine": [
+    {"id":"home","name":"Home"},
+    {"id":"imp","name":"Impianto"},
+    {"id":"p1","name":"Pompa 1"},
+    {"id":"p2","name":"Pompa 2"},
+    {"id":"al","name":"{{t_al}}"},
+    {"id":"imp2","name":"Impianto 2"}
+  ],
+  "albero": [{"id":"home"},{"id":"imp","children":[{"id":"p1"},{"id":"p2"}]},{"id":"al"}],
+  "tabella": {
+    "default": "it", "langs": ["it","en"],
+    "entries": [
+      {"key":"t_al","values":{"it":"Allarmi","en":"Alarms"}},
+      {"key":"t_home","values":{"it":"Inizio","en":"Start"}}
+    ]
+  },
+  "casi": [
+    { "nome": "tutte le pagine, nell'ordine dell'albero; imp2 non nominata va in coda",
+      "corrente": "p1", "lang": "it", "cfg": {"source":"all"},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"p1","label":"Pompa 1","attiva":true,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "il nome della pagina è un token: si traduce",
+      "corrente": "home", "lang": "en", "cfg": {"source":"roots"},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":true,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"al","label":"Alarms","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "figli di un nodo scelto; il percorso lo precede",
+      "corrente": "home", "lang": "it", "cfg": {"source":"children_of","node":"imp","breadcrumb":true},
+      "atteso": [
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":true},
+        {"id":"p1","label":"Pompa 1","attiva":false,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "figli di un nodo che non esiste: niente",
+      "corrente": "home", "lang": "it", "cfg": {"source":"children_of","node":"zzz"},
+      "atteso": [] },
+    { "nome": "figli della pagina corrente: da un nodo con figli mostra i figli",
+      "corrente": "imp", "lang": "it", "cfg": {"source":"children_of_current"},
+      "atteso": [
+        {"id":"p1","label":"Pompa 1","attiva":false,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "figli della pagina corrente: da una foglia mostra le sorelle",
+      "corrente": "p1", "lang": "it", "cfg": {"source":"children_of_current"},
+      "atteso": [
+        {"id":"p1","label":"Pompa 1","attiva":true,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "da una foglia in radice le sorelle sono le radici",
+      "corrente": "home", "lang": "it", "cfg": {"source":"children_of_current"},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":true,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "percorso (briciole) dalla foglia: il genitore in testa",
+      "corrente": "p1", "lang": "it", "cfg": {"source":"children_of_current","breadcrumb":true},
+      "atteso": [
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":true},
+        {"id":"p1","label":"Pompa 1","attiva":true,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "percorso dal nodo: include il nodo stesso",
+      "corrente": "imp", "lang": "it", "cfg": {"source":"children_of_current","breadcrumb":true},
+      "atteso": [
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":true},
+        {"id":"p1","label":"Pompa 1","attiva":false,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "il percorso con «tutte» o «radici» non si applica; il gruppo della pagina corrente resta acceso",
+      "corrente": "p1", "lang": "it", "cfg": {"source":"roots","breadcrumb":true},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "una pagina esclusa da questo navigatore",
+      "corrente": "home", "lang": "it",
+      "cfg": {"source":"all","items":[{"page_id":"al","hidden":true},{"page_id":"p2","hidden":true}]},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":true,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"p1","label":"Pompa 1","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "etichetta sovrascritta, anche con un token",
+      "corrente": "home", "lang": "en",
+      "cfg": {"source":"roots","items":[{"page_id":"home","label":"{{t_home}}"},{"page_id":"imp","label":"Plant"}]},
+      "atteso": [
+        {"id":"home","label":"Start","attiva":true,"percorso":false},
+        {"id":"imp","label":"Plant","attiva":false,"percorso":false},
+        {"id":"al","label":"Alarms","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "posizione sovrascritta: N-esima fra le voci visibili, le altre restano in ordine",
+      "corrente": "home", "lang": "it",
+      "cfg": {"source":"roots","items":[{"page_id":"al","order":1},{"page_id":"home","order":3}]},
+      "atteso": [
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"home","label":"Home","attiva":true,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "posizione oltre la fine: in coda; voci di pagine che non esistono: ignorate",
+      "corrente": "home", "lang": "it",
+      "cfg": {"source":"roots","items":[{"page_id":"home","order":99},{"page_id":"zzz","label":"boh","order":1}]},
+      "atteso": [
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false},
+        {"id":"home","label":"Home","attiva":true,"percorso":false}
+      ] },
+    { "nome": "etichetta vuota = nome della pagina",
+      "corrente": "home", "lang": "it",
+      "cfg": {"source":"roots","items":[{"page_id":"imp","label":"  "}]},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":true,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "pulsante in più per entrare in un sotto-menù: al suo posto, acceso sulle pagine sorelle della destinazione",
+      "corrente": "p2", "lang": "it",
+      "cfg": {"source":"roots","links":[{"page_id":"p1","label":"Pompe","order":2}]},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false},
+        {"id":"p1","label":"Pompe","attiva":true,"percorso":false,"extra":true},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "pulsante in più per uscire verso una pagina di primo livello: in fondo, spento fuori da quella pagina",
+      "corrente": "p1", "lang": "it",
+      "cfg": {"source":"children_of","node":"imp","links":[{"page_id":"home","label":"← Home"}]},
+      "atteso": [
+        {"id":"p1","label":"Pompa 1","attiva":true,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false},
+        {"id":"home","label":"← Home","attiva":false,"percorso":false,"extra":true}
+      ] },
+    { "nome": "pulsante in più sulla sua pagina: acceso; senza etichetta prende il nome della pagina",
+      "corrente": "home", "lang": "it",
+      "cfg": {"source":"children_of","node":"imp","links":[{"page_id":"home","label":"  "}]},
+      "atteso": [
+        {"id":"p1","label":"Pompa 1","attiva":false,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false},
+        {"id":"home","label":"Home","attiva":true,"percorso":false,"extra":true}
+      ] },
+    { "nome": "pulsanti in più: verso una pagina che non c'è, ignorato; stessa posizione, l'ordine scritto; etichetta tradotta; anche verso una pagina già fra le voci",
+      "corrente": "al", "lang": "en",
+      "cfg": {"source":"roots","links":[{"page_id":"zzz","label":"boh","order":1},{"page_id":"al","label":"{{t_home}}","order":1},{"page_id":"imp","order":1}]},
+      "atteso": [
+        {"id":"al","label":"Start","attiva":true,"percorso":false,"extra":true},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false,"extra":true},
+        {"id":"home","label":"Home","attiva":false,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false},
+        {"id":"al","label":"Alarms","attiva":true,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "radici da una sottopagina: il gruppo che la contiene è acceso",
+      "corrente": "p2", "lang": "it", "cfg": {"source":"roots"},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "tutte, con la pagina corrente esclusa: si accende il genitore più vicino",
+      "corrente": "p1", "lang": "it",
+      "cfg": {"source":"all","items":[{"page_id":"p1","hidden":true}]},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false}
+      ] },
+    { "nome": "livelli: su una sottopagina, la riga 1 accende il gruppo e la riga 2 ha le sue pagine",
+      "corrente": "p1", "lang": "it",
+      "cfg": {"source":"levels","lines":2},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false,"linea":0},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false,"linea":0},
+        {"id":"p1","label":"Pompa 1","attiva":true,"percorso":false,"linea":1},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false,"linea":1}
+      ] },
+    { "nome": "livelli: sul gruppo stesso, la riga 2 ha i figli e nessuno acceso",
+      "corrente": "imp", "lang": "it",
+      "cfg": {"source":"levels","lines":2},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false,"linea":0},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false,"linea":0},
+        {"id":"p1","label":"Pompa 1","attiva":false,"percorso":false,"linea":1},
+        {"id":"p2","label":"Pompa 2","attiva":false,"percorso":false,"linea":1}
+      ] },
+    { "nome": "livelli: una pagina principale senza figli lascia vuota la riga 2",
+      "corrente": "home", "lang": "it",
+      "cfg": {"source":"levels","lines":2},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":true,"percorso":false,"linea":0},
+        {"id":"imp","label":"Impianto","attiva":false,"percorso":false,"linea":0},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false,"linea":0}
+      ] },
+    { "nome": "livelli: con una riga sola, solo le pagine principali",
+      "corrente": "p1", "lang": "it",
+      "cfg": {"source":"levels","lines":1},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false,"linea":0},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false,"linea":0}
+      ] },
+    { "nome": "livelli: una pagina nascosta resta nascosta in ogni riga",
+      "corrente": "p2", "lang": "it",
+      "cfg": {"source":"levels","lines":2,"items":[{"page_id":"p1","hidden":true}]},
+      "atteso": [
+        {"id":"home","label":"Home","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp","label":"Impianto","attiva":true,"percorso":false,"linea":0},
+        {"id":"al","label":"Allarmi","attiva":false,"percorso":false,"linea":0},
+        {"id":"imp2","label":"Impianto 2","attiva":false,"percorso":false,"linea":0},
+        {"id":"p2","label":"Pompa 2","attiva":true,"percorso":false,"linea":1}
+      ] },
+    {"nome": "drill: una pagina in cima senza figlie mostra le pagine in cima, lei accesa, senza «indietro»", "corrente": "home", "lang": "it", "cfg": {"source": "drill", "home": "home"}, "atteso": [{"id": "home", "label": "Home", "attiva": true, "percorso": false}, {"id": "imp", "label": "Impianto", "attiva": false, "percorso": false}, {"id": "al", "label": "Allarmi", "attiva": false, "percorso": false}, {"id": "imp2", "label": "Impianto 2", "attiva": false, "percorso": false}]},
+    {"nome": "drill: un gruppo in cima mostra le figlie, nessuna accesa; «indietro» apre la pagina iniziale", "corrente": "imp", "lang": "it", "cfg": {"source": "drill", "home": "al"}, "atteso": [{"id": "al", "label": "‹ Indietro", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": false, "percorso": false}, {"id": "p2", "label": "Pompa 2", "attiva": false, "percorso": false}]},
+    {"nome": "drill: senza pagina iniziale, «indietro» di un gruppo in cima apre la prima pagina in cima senza figlie", "corrente": "imp", "lang": "it", "cfg": {"source": "drill"}, "atteso": [{"id": "home", "label": "‹ Indietro", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": false, "percorso": false}, {"id": "p2", "label": "Pompa 2", "attiva": false, "percorso": false}]},
+    {"nome": "drill: una pagina iniziale con figlie non vale per «indietro»", "corrente": "imp", "lang": "it", "cfg": {"source": "drill", "home": "imp"}, "atteso": [{"id": "home", "label": "‹ Indietro", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": false, "percorso": false}, {"id": "p2", "label": "Pompa 2", "attiva": false, "percorso": false}]},
+    {"nome": "drill: una foglia mostra le sorelle, lei accesa; «indietro» apre il gruppo", "corrente": "p1", "lang": "it", "cfg": {"source": "drill", "home": "home"}, "atteso": [{"id": "imp", "label": "‹ Indietro", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": true, "percorso": false}, {"id": "p2", "label": "Pompa 2", "attiva": false, "percorso": false}]},
+    {"nome": "senza nav_source vale drill, e «indietro» è nella lingua dei contenuti", "corrente": "p2", "lang": "en", "cfg": {}, "atteso": [{"id": "imp", "label": "‹ Back", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": false, "percorso": false}, {"id": "p2", "label": "Pompa 2", "attiva": true, "percorso": false}]},
+    {"nome": "un nav_source sconosciuto vale drill", "corrente": "al", "lang": "en", "cfg": {"source": "zzz"}, "atteso": [{"id": "home", "label": "Home", "attiva": false, "percorso": false}, {"id": "imp", "label": "Impianto", "attiva": false, "percorso": false}, {"id": "al", "label": "Alarms", "attiva": true, "percorso": false}, {"id": "imp2", "label": "Impianto 2", "attiva": false, "percorso": false}]},
+    {"nome": "drill: nav_back_label si traduce, i link valgono su ogni livello, le briciole no", "corrente": "p1", "lang": "en", "cfg": {"source": "drill", "breadcrumb": true, "back_label": "{{t_home}}", "links": [{"page_id": "al", "label": "!"}]}, "atteso": [{"id": "imp", "label": "Start", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": true, "percorso": false}, {"id": "p2", "label": "Pompa 2", "attiva": false, "percorso": false}, {"id": "al", "label": "!", "attiva": false, "percorso": false, "extra": true}]},
+    {"nome": "drill: una pagina nascosta da nav_items non compare", "corrente": "p1", "lang": "it", "cfg": {"source": "drill", "items": [{"page_id": "p2", "hidden": true}]}, "atteso": [{"id": "imp", "label": "‹ Indietro", "attiva": false, "percorso": false, "indietro": true}, {"id": "p1", "label": "Pompa 1", "attiva": true, "percorso": false}]}
+  ]
+}

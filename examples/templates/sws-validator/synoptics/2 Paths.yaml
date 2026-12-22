@@ -1,0 +1,517 @@
+# Pipes ▸ Points and segments (v_p2) of sws-validator: editing paths on the canvas
+# (phase B2 of docs/archive/2026-12-01-assistente-pipe-e-foglie.md).
+# Row 1: the four routings. Row 2: a `dritto` oblique segment, a pipe with
+# exactly two points, a closed polyline and a motion path. Row 3: pipes joined
+# to the ports of builtin symbols (both ends, one end, and a straight pipe).
+# The editing is in the IDE only; at run time the page must look the same on
+# the web and on the LVGL panel (the panel does not draw `bezier`).
+id: v_p2
+name: '{{t0002}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: f_r1_1
+  type: rect
+  x: 20.0
+  y: 104.0
+  width: 295.0
+  height: 206.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r2_1
+  type: rect
+  x: 20.0
+  y: 318.0
+  width: 295.0
+  height: 200.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r1_2
+  type: rect
+  x: 335.0
+  y: 104.0
+  width: 295.0
+  height: 206.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r2_2
+  type: rect
+  x: 335.0
+  y: 318.0
+  width: 295.0
+  height: 200.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r1_3
+  type: rect
+  x: 650.0
+  y: 104.0
+  width: 295.0
+  height: 206.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r2_3
+  type: rect
+  x: 650.0
+  y: 318.0
+  width: 295.0
+  height: 200.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r1_4
+  type: rect
+  x: 965.0
+  y: 104.0
+  width: 295.0
+  height: 206.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r2_4
+  type: rect
+  x: 965.0
+  y: 318.0
+  width: 295.0
+  height: 200.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: f_r3
+  type: rect
+  x: 20.0
+  y: 526.0
+  width: 1240.0
+  height: 212.0
+  fill: '#131d33'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: c_intro
+  type: text
+  x: 20.0
+  y: 60.0
+  width: 1240.0
+  height: 40.0
+  text: '{{t0200}}'
+  font_size: 12.0
+  color: '#e2e8f0'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: c_straight
+  type: text
+  x: 30.0
+  y: 106.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0201}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_straight
+  type: pipe
+  x: 40.0
+  y: 170.0
+  width: 255.0
+  height: 115.0
+  points:
+  - x: 40.0
+    y: 285.0
+  - x: 110.0
+    y: 175.0
+  - x: 200.0
+    y: 270.0
+  - x: 295.0
+    y: 170.0
+  routing: straight
+  stroke: '#38bdf8'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_ortho
+  type: text
+  x: 345.0
+  y: 106.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0202}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_ortho
+  type: pipe
+  x: 355.0
+  y: 175.0
+  width: 255.0
+  height: 115.0
+  points:
+  - x: 355.0
+    y: 175.0
+  - x: 480.0
+    y: 290.0
+  - x: 610.0
+    y: 175.0
+  routing: orthogonal
+  stroke: '#a3e635'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_diag
+  type: text
+  x: 660.0
+  y: 106.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0203}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_diag
+  type: pipe
+  x: 670.0
+  y: 180.0
+  width: 255.0
+  height: 110.0
+  points:
+  - x: 670.0
+    y: 290.0
+  - x: 820.0
+    y: 180.0
+  - x: 925.0
+    y: 250.0
+  routing: diagonal
+  stroke: '#f472b6'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_bezier
+  type: text
+  x: 975.0
+  y: 106.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0204}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_bezier
+  type: pipe
+  x: 985.0
+  y: 170.0
+  width: 255.0
+  height: 120.0
+  points:
+  - x: 985.0
+    y: 285.0
+  - x: 1060.0
+    y: 170.0
+  - x: 1160.0
+    y: 290.0
+  - x: 1240.0
+    y: 175.0
+  routing: bezier
+  stroke: '#c084fc'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_dritto
+  type: text
+  x: 30.0
+  y: 320.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0205}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_dritto
+  type: pipe
+  x: 40.0
+  y: 385.0
+  width: 255.0
+  height: 115.0
+  points:
+  - x: 40.0
+    y: 500.0
+  - x: 110.0
+    y: 500.0
+  - x: 200.0
+    y: 385.0
+    dritto: true
+  - x: 295.0
+    y: 385.0
+  routing: orthogonal
+  stroke: '#fbbf24'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_two
+  type: text
+  x: 345.0
+  y: 320.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0206}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_two
+  type: pipe
+  x: 360.0
+  y: 390.0
+  width: 245.0
+  height: 105.0
+  points:
+  - x: 360.0
+    y: 495.0
+  - x: 605.0
+    y: 390.0
+  routing: straight
+  stroke: '#2dd4bf'
+  stroke_width: 6.0
+  end_marker: arrow
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: c_poly
+  type: text
+  x: 660.0
+  y: 320.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0207}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_poly
+  type: polyline
+  x: 675.0
+  y: 385.0
+  width: 245.0
+  height: 115.0
+  points:
+  - x: 675.0
+    y: 500.0
+  - x: 797.0
+    y: 385.0
+  - x: 920.0
+    y: 500.0
+  closed: true
+  fill: '#172554'
+  stroke: '#60a5fa'
+  stroke_width: 4.0
+- id: c_motion
+  type: text
+  x: 975.0
+  y: 320.0
+  width: 275.0
+  height: 58.0
+  text: '{{t0208}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: o_motion
+  type: ellipse
+  x: 978.0
+  y: 488.0
+  width: 24.0
+  height: 24.0
+  fill: '#f59e0b'
+  stroke: '#fde68a'
+  stroke_width: 2.0
+  motion_tag: p2.motion
+  motion_min: 0.0
+  motion_max: 100.0
+  motion_path:
+  - x: 990.0
+    y: 500.0
+  - x: 1112.0
+    y: 385.0
+  - x: 1235.0
+    y: 500.0
+- id: c_joined
+  type: text
+  x: 30.0
+  y: 530.0
+  width: 540.0
+  height: 58.0
+  text: '{{t0209}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: c_half
+  type: text
+  x: 590.0
+  y: 530.0
+  width: 290.0
+  height: 58.0
+  text: '{{t0210}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+- id: c_side
+  type: text
+  x: 900.0
+  y: 530.0
+  width: 350.0
+  height: 58.0
+  text: '{{t0211}}'
+  font_size: 11.0
+  color: '#cbd5e1'
+  text_wrap: true
+  text_valign: middle
+  text_anchor: start
+# 72 x 144 (0.9 of the viewBox 80 x 160): the nozzle n-right is d 9, near
+# enough to the 10 px pipe for `auto` to put a flange (the limit is 15 %).
+# Up to 04-12-2026 the tank was 64 x 128 (0.8, nozzle d 8): `auto` put a
+# reducer on the tank.
+- id: o_tank
+  type: symbol
+  x: 40.0
+  y: 590.0
+  width: 72.0
+  height: 144.0
+  symbol_id: lib:process/vertical-tank
+  fill_level_tag: p2.level
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: o_valve
+  type: symbol
+  x: 300.0
+  y: 620.0
+  width: 60.0
+  height: 70.0
+  symbol_id: lib:process/ball-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: o_pump
+  type: symbol
+  x: 520.0
+  y: 650.0
+  width: 80.0
+  height: 80.0
+  symbol_id: lib:process/centrifugal-pump
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: o_valve2
+  type: symbol
+  x: 1180.0
+  y: 650.0
+  width: 60.0
+  height: 70.0
+  symbol_id: lib:process/ball-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: o_tank_valve
+  type: pipe
+  x: 112.0
+  y: 670.0
+  width: 188.0
+  height: 37.0
+  points:
+  - x: 112.0
+    y: 707.0
+  - x: 200.0
+    y: 707.0
+  - x: 200.0
+    y: 670.0
+  - x: 300.0
+    y: 670.0
+  from_obj_id: o_tank
+  from_port: n-right
+  to_obj_id: o_valve
+  to_port: n-left
+  routing: orthogonal
+  pipe_style: metallo
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_valve_pump
+  type: pipe
+  x: 360.0
+  y: 670.0
+  width: 160.0
+  height: 30.0
+  from_obj_id: o_valve
+  from_port: n-right
+  to_obj_id: o_pump
+  to_port: n-left
+  routing: orthogonal
+  pipe_style: metallo
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_pump_out
+  type: pipe
+  x: 570.0
+  y: 610.0
+  width: 290.0
+  height: 40.0
+  points:
+  - x: 570.0
+    y: 650.0
+  - x: 860.0
+    y: 610.0
+  from_obj_id: o_pump
+  from_port: n-top
+  end_marker: arrow
+  routing: orthogonal
+  pipe_style: metallo
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_side
+  type: pipe
+  x: 930.0
+  y: 620.0
+  width: 250.0
+  height: 80.0
+  points:
+  - x: 1180.0
+    y: 700.0
+  - x: 1060.0
+    y: 620.0
+  - x: 930.0
+    y: 700.0
+  from_obj_id: o_valve2
+  from_port: n-left
+  end_marker: arrow
+  routing: straight
+  pipe_style: metallo
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12

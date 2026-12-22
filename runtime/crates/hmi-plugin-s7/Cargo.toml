@@ -1,0 +1,17 @@
+[package]
+name    = "hmi-plugin-s7"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace   = true
+tracing.workspace = true
+anyhow.workspace  = true
+tokio-util.workspace = true
+s7 = "0.1.9"
+byteorder.workspace = true
+hmi-core = { path = "../hmi-core" }
+
+[dev-dependencies]
+serde_yaml.workspace = true

@@ -1,0 +1,232 @@
+id: demo_p4
+name: '{{t0007}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_banner
+  type: text
+  x: 30.0
+  y: 74.0
+  width: 290.0
+  height: 18.0
+  text: "{{t0012}}"
+  font_size: 12.0
+  color: '#94a3b8'
+- id: o_banner
+  type: alarm_banner
+  x: 30.0
+  y: 96.0
+  width: 1220.0
+  height: 48.0
+  font_size: 13
+- id: c_viewer
+  type: text
+  x: 30.0
+  y: 160.0
+  width: 290.0
+  height: 18.0
+  text: "{{t0013}}"
+  font_size: 12.0
+  color: '#94a3b8'
+- id: o_viewer
+  type: alarm_viewer
+  x: 30.0
+  y: 182.0
+  width: 600.0
+  height: 250.0
+  alarm_viewer_max_rows: 6.0
+  alarm_viewer_show_ack: true
+  font_size: 11
+- id: c_history
+  type: text
+  x: 650.0
+  y: 160.0
+  width: 290.0
+  height: 18.0
+  text: "{{t0014}}"
+  font_size: 12.0
+  color: '#94a3b8'
+- id: o_history
+  type: alarm_history
+  x: 650.0
+  y: 182.0
+  width: 600.0
+  height: 250.0
+  alarm_viewer_max_rows: 6.0
+  font_size: 11
+- id: c_faceplate
+  type: text
+  x: 30.0
+  y: 452.0
+  width: 290.0
+  height: 18.0
+  text: "{{t0015}}"
+  font_size: 12.0
+  color: '#94a3b8'
+- id: o_faceplate
+  type: faceplate
+  x: 30.0
+  y: 474.0
+  width: 140.0
+  height: 80.0
+  faceplate_id: motor_basic
+  faceplate_params:
+    tag_prefix: demo.sim.motor
+    label: "{{t0016}}"
+- id: c_recipe
+  type: text
+  x: 650.0
+  y: 452.0
+  width: 290.0
+  height: 18.0
+  text: "{{t0017}}"
+  font_size: 12.0
+  color: '#94a3b8'
+- id: o_recipe
+  type: recipe_panel
+  x: 650.0
+  y: 474.0
+  width: 600.0
+  height: 250.0
+  font_size: 11
+- id: c_wrap
+  type: text
+  x: 30.0
+  y: 590.0
+  width: 210.0
+  height: 16.0
+  text: "{{t0018}}"
+  font_size: 11.0
+  color: '#94a3b8'
+- id: o_wrap
+  type: text
+  x: 30.0
+  y: 612.0
+  width: 190.0
+  height: 80.0
+  text: "{{t0019}}"
+  text_wrap: true
+  text_valign: middle
+  text_anchor: middle
+  line_height: 1.35
+  font_size: 13.0
+  color: '#e2e8f0'
+- id: c_motion
+  type: text
+  x: 250.0
+  y: 470.0
+  width: 380.0
+  height: 16.0
+  text: "{{t0020}}"
+  font_size: 11.0
+  color: '#94a3b8'
+- id: o_motion_path
+  type: pipe
+  x: 260.0
+  y: 505.0
+  width: 340.0
+  height: 55.0
+  points:
+  - x: 260.0
+    y: 560.0
+  - x: 430.0
+    y: 505.0
+  - x: 600.0
+    y: 560.0
+  stroke: '#334155'
+  stroke_width: 2.0
+  routing: straight
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: o_motion
+  type: ellipse
+  x: 250.0
+  y: 550.0
+  width: 20.0
+  height: 20.0
+  fill: '#f59e0b'
+  stroke: '#fbbf24'
+  stroke_width: 2.0
+  motion_tag: demo.sim.ramp
+  motion_min: 0.0
+  motion_max: 100.0
+  motion_path:
+  - x: 260.0
+    y: 560.0
+  - x: 430.0
+    y: 505.0
+  - x: 600.0
+    y: 560.0
+# Un faceplate del progetto accanto a quello di sistema (04-11-2026, R8): due
+# istanze di `riquadro_valore`, e la seconda non dà il colore, quindi prende il
+# predefinito. È la prova di parità dei parametri: tag, formato e colori sono
+# tutti campi sostituiti, sul web e sul pannello.
+- id: c_fp_progetto
+  type: text
+  x: 250.0
+  y: 590.0
+  width: 380.0
+  height: 16.0
+  text: "{{t0111}}"
+  font_size: 11.0
+  color: '#94a3b8'
+- id: o_fp_pressione
+  type: faceplate
+  x: 250.0
+  y: 612.0
+  width: 180.0
+  height: 110.0
+  faceplate_id: riquadro_valore
+  faceplate_params:
+    etichetta: "{{t0045}}"
+    tag: demo.sim.pressure
+    formato: '{value:.1f} bar'
+    colore: '#f87171'
+- id: o_fp_portata
+  type: faceplate
+  x: 450.0
+  y: 612.0
+  width: 180.0
+  height: 80.0
+  faceplate_id: riquadro_valore
+  faceplate_scale: fit
+  faceplate_params:
+    etichetta: "{{t0063}}"
+    tag: demo.sim.flow
+    formato: '{value:.1f} l/m'
+- id: c_fp_linea
+  type: text
+  x: 30.0
+  y: 694.0
+  width: 210.0
+  height: 14.0
+  text: "{{t0112}}"
+  font_size: 10.0
+  color: '#94a3b8'
+- id: o_fp_linea
+  type: faceplate
+  x: 30.0
+  y: 708.0
+  width: 150.0
+  height: 30.0
+  faceplate_id: linea_tubo
+  faceplate_scale: fit
+- id: o_fp_ramo
+  type: pipe
+  x: 105.0
+  y: 708.0
+  width: 130.0
+  height: 15.0
+  from_obj_id: o_fp_linea/tubo
+  from_port: at:0.5
+  pipe_style: metallo
+  points:
+  - x: 105.0
+    y: 723.0
+  - x: 235.0
+    y: 708.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12

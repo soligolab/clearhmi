@@ -1,0 +1,187 @@
+# One pump of the page «Structured variables» (v_p5), phases C1-C3 of the
+# plan docs/archive/2026-12-01-assistente-pipe-e-foglie.md.
+#
+# `p` is an instance of the type `p5_pump`. The faceplate shows the leaves
+# (flow, pressure, and the nested leaves motor.current and motor.temp), a
+# toggle button on `command` and a setpoint on `setpoint`. The write role of
+# each command comes from the tag, never from the faceplate: the same
+# faceplate shows a lock on one pump and no lock on another (phase C3).
+# `hint` is the caption that says what to look at for this pump.
+id: p5_pump
+label: Pump with leaves
+width: 400
+height: 300
+params:
+- name: p
+  type: istanza
+  type_ref: p5_pump
+  default: p5_pump1
+  required: true
+- name: name
+  type: string
+  default: '{{t0507}}'
+- name: hint
+  type: string
+  default: '{{t0510}}'
+objects:
+- id: bg
+  type: rect
+  x: 0
+  y: 0
+  width: 400
+  height: 300
+  fill: '#1e293b'
+  stroke: '#334155'
+  stroke_width: 1
+  corner_radius: 8
+- id: title
+  type: text
+  x: 12
+  y: 4
+  width: 340
+  height: 32
+  text_wrap: true
+  text_valign: middle
+  text: '{name}'
+  font_size: 17
+  font_weight: bold
+  color: '#e2e8f0'
+- id: running
+  type: led
+  x: 364
+  y: 8
+  width: 24
+  height: 24
+  tag: '{p}.command'
+  off_color: '#475569'
+- id: lbl_flow
+  type: text
+  x: 12
+  y: 40
+  width: 190
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0501}}'
+  font_size: 14
+  color: '#94a3b8'
+- id: val_flow
+  type: text
+  x: 210
+  y: 40
+  width: 178
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  tag: '{p}.flow'
+  format: '{value:.1f} l/min'
+  font_size: 15
+  font_weight: bold
+  color: '#38bdf8'
+- id: lbl_pressure
+  type: text
+  x: 12
+  y: 66
+  width: 190
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0502}}'
+  font_size: 14
+  color: '#94a3b8'
+- id: val_pressure
+  type: text
+  x: 210
+  y: 66
+  width: 178
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  tag: '{p}.pressure'
+  format: '{value:.2f} bar'
+  font_size: 15
+  font_weight: bold
+  color: '#a78bfa'
+- id: lbl_current
+  type: text
+  x: 12
+  y: 92
+  width: 190
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0503}}'
+  font_size: 14
+  color: '#94a3b8'
+- id: val_current
+  type: text
+  x: 210
+  y: 92
+  width: 178
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  tag: '{p}.motor.current'
+  format: '{value:.1f} A'
+  font_size: 15
+  font_weight: bold
+  color: '#fbbf24'
+- id: lbl_temp
+  type: text
+  x: 12
+  y: 118
+  width: 190
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0504}}'
+  font_size: 14
+  color: '#94a3b8'
+- id: val_temp
+  type: text
+  x: 210
+  y: 118
+  width: 178
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  tag: '{p}.motor.temp'
+  format: '{value:.1f} °C'
+  font_size: 15
+  font_weight: bold
+  color: '#f87171'
+# The command: a toggle on a bool leaf. Its lock (with users and without a
+# login) follows `member_write_roles` of the instance, then the member, then
+# the root, then Operator.
+- id: cmd
+  type: button
+  x: 12
+  y: 152
+  width: 180
+  height: 44
+  label: '{{t0505}}'
+  tag: '{p}.command'
+  button_mode: toggle
+  fill: '#2563eb'
+  color: '#eff6ff'
+- id: sp
+  type: setpoint
+  x: 204
+  y: 150
+  width: 184
+  height: 48
+  label: '{{t0506}}'
+  tag: '{p}.setpoint'
+  min: 0
+  max: 100
+  step: 5
+- id: hint
+  type: text
+  x: 12
+  y: 206
+  width: 376
+  height: 88
+  text_wrap: true
+  text: '{hint}'
+  font_size: 12
+  color: '#cbd5e1'

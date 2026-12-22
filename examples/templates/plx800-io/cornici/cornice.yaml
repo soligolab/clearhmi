@@ -1,0 +1,55 @@
+id: cornice
+nome: Cornice
+larghezza: 1920.0
+altezza: 1080.0
+testata:
+  altezza: 75.6
+  sfondo: '#1e293b'
+piede:
+  altezza: 0.0
+oggetti:
+- id: titolo
+  type: text
+  x: 128.4
+  y: 0.0
+  width: 945.0
+  height: 75.6
+  text_wrap: true
+  text_valign: middle
+  text: '{{pagina.nome}}'
+  font_size: 27.0
+  text_anchor: start
+  color: '#e2e8f0'
+- id: data_ora
+  type: clock
+  x: 879.0
+  y: 9.45
+  width: 270.0
+  height: 48.6
+  font_size: 24.3
+  text_anchor: end
+  color: '#e2e8f0'
+  clock_formato: data_ora
+- id: nav
+  type: page_navigator
+  x: 1170.0
+  y: 12.15
+  width: 729.0
+  height: 51.3
+  nav_orientation: horizontal
+  nav_fill: true
+  nav_gap: 5.4
+  nav_source: roots
+  nav_items:
+  - hidden: true
+    page_id: si_dett_cpu
+  - hidden: true
+    page_id: si_dett_temp
+  - hidden: true
+    page_id: si_dett_mem
+  - hidden: true
+    page_id: si_dett_rete
+  - hidden: true
+    page_id: si_dett_disp
+  corner_radius: 10.8
+  font_size: 18.9

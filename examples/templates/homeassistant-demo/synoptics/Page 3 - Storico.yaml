@@ -1,0 +1,372 @@
+id: ha_page3
+name: "{{t0080}}"
+background: "#0f172a"
+width: 1280
+height: 800
+
+objects:
+
+# ── Sottotitolo, la prima riga dell'area libera sotto la testata ─────────────
+# Fino al 10-11-2026 stava in testata accanto al nome della pagina: da quel
+# giorno le fasce sono riservate alla cornice (R6).
+- id: ha3_sub
+  type: text
+  x: 40
+  y: 60
+  width: 1200
+  height: 24
+  text: "{{t0048}}"
+  font_size: 14
+  text_wrap: true
+  text_valign: middle
+  color: "#64748b"
+
+# ── TAG DERIVATI — RIEPILOGO ──────────────────────────────────────────────────
+# Tre righe con tre formati diversi: restano oggetti della pagina, non un
+# faceplate (dentro un faceplate il formato non è un parametro).
+- id: ha3_deriv_box
+  type: rect
+  x: 40
+  y: 88
+  width: 1200
+  height: 150
+  fill: "#1e293b"
+  stroke: "#7c3aed"
+  stroke_width: 1
+  rx: 6
+
+- id: ha3_deriv_hdr
+  type: text
+  x: 56
+  y: 96
+  width: 1168
+  height: 26
+  text: "{{t0050}}"
+  font_size: 15
+  font_weight: bold
+  text_anchor: middle
+  text_wrap: true
+  text_valign: middle
+  color: "#a78bfa"
+
+# Costo orario
+- id: ha3_costo_lbl
+  type: text
+  x: 60
+  y: 128
+  width: 330
+  height: 30
+  text: "{{t0051}}"
+  font_size: 15
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_costo_val
+  type: text
+  x: 400
+  y: 128
+  width: 210
+  height: 30
+  tag: energia.costo_ora_eur
+  format: "{value:.4f} €"
+  font_size: 18
+  font_weight: bold
+  text_wrap: true
+  text_valign: middle
+  color: "#a3e635"
+
+- id: ha3_costo_expr
+  type: text
+  x: 620
+  y: 128
+  width: 600
+  height: 30
+  text: "{{t0052}}"
+  font_size: 13
+  text_wrap: true
+  text_valign: middle
+  color: "#64748b"
+
+# Delta termico
+- id: ha3_delta_lbl
+  type: text
+  x: 60
+  y: 162
+  width: 330
+  height: 30
+  text: "{{t0053}}"
+  font_size: 15
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_delta_val
+  type: text
+  x: 400
+  y: 162
+  width: 210
+  height: 30
+  tag: clima.delta_interno_esterno
+  format: "{value:+.1f}°C"
+  font_size: 18
+  font_weight: bold
+  text_wrap: true
+  text_valign: middle
+  color: "#38bdf8"
+
+- id: ha3_delta_expr
+  type: text
+  x: 620
+  y: 162
+  width: 600
+  height: 30
+  text: "{{t0054}}"
+  font_size: 13
+  text_wrap: true
+  text_valign: middle
+  color: "#64748b"
+
+# Indice comfort
+- id: ha3_comf_lbl
+  type: text
+  x: 60
+  y: 196
+  width: 330
+  height: 30
+  text: "{{t0055}}"
+  font_size: 15
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_comf_val
+  type: text
+  x: 400
+  y: 196
+  width: 210
+  height: 30
+  tag: clima.comfort_soggiorno
+  format: "{value:.0f} / 100"
+  font_size: 18
+  font_weight: bold
+  text_wrap: true
+  text_valign: middle
+  color: "#4ade80"
+
+- id: ha3_comf_expr
+  type: text
+  x: 620
+  y: 196
+  width: 600
+  height: 30
+  text: "{{t0056}}"
+  font_size: 13
+  text_wrap: true
+  text_valign: middle
+  color: "#64748b"
+
+# ── VALORI LIVE ───────────────────────────────────────────────────────────────
+- id: ha3_live_hdr
+  type: text
+  x: 40
+  y: 250
+  width: 1200
+  height: 26
+  text: "{{t0057}}"
+  font_size: 15
+  font_weight: bold
+  text_anchor: middle
+  text_wrap: true
+  text_valign: middle
+  color: "#64748b"
+
+# Le due temperature: istanze del faceplate «temperatura_storico».
+- id: ha3_ti
+  type: faceplate
+  faceplate_id: temperatura_storico
+  faceplate_params:
+    stanza: sala
+    titolo: "{{t0058}}"
+  x: 40
+  y: 284
+  width: 380
+  height: 160
+
+- id: ha3_te
+  type: faceplate
+  faceplate_id: temperatura_storico
+  faceplate_params:
+    stanza: esterno
+    titolo: "{{t0060}}"
+  x: 450
+  y: 284
+  width: 380
+  height: 160
+
+# Energia: stesso disegno, ma è una variabile piatta con la sua scala.
+- id: ha3_en_box
+  type: rect
+  x: 860
+  y: 284
+  width: 380
+  height: 160
+  fill: "#1e293b"
+  stroke: "#f59e0b"
+  stroke_width: 1
+  rx: 6
+
+- id: ha3_en_lbl
+  type: text
+  x: 876
+  y: 294
+  width: 348
+  height: 24
+  text: "{{t0061}}"
+  font_size: 14
+  font_weight: bold
+  text_anchor: middle
+  text_wrap: true
+  text_valign: middle
+  color: "#f59e0b"
+
+- id: ha3_en_val
+  type: text
+  x: 876
+  y: 324
+  width: 348
+  height: 50
+  tag: energia.potenza_w
+  format: "{value:.2f} kW"
+  font_size: 34
+  font_weight: bold
+  text_anchor: middle
+  text_wrap: true
+  text_valign: middle
+  color: "#fbbf24"
+
+- id: ha3_en_prog
+  type: progress_bar
+  x: 890
+  y: 382
+  width: 320
+  height: 20
+  tag: energia.potenza_w
+  min: 0
+  max: 5
+  fill: "#f59e0b"
+  bg_color: "#2d1f00"
+  font_size: 11
+  label_font_size: 11
+
+- id: ha3_en_hint
+  type: text
+  x: 876
+  y: 410
+  width: 348
+  height: 24
+  text: "{{t0059}}"
+  font_size: 12
+  text_anchor: middle
+  text_wrap: true
+  text_valign: middle
+  color: "#64748b"
+
+# ── INFO STORICO ──────────────────────────────────────────────────────────────
+- id: ha3_info_box
+  type: rect
+  x: 40
+  y: 456
+  width: 1200
+  height: 274
+  fill: "#1e293b"
+  stroke: "#334155"
+  stroke_width: 1
+  rx: 6
+
+- id: ha3_info_hdr
+  type: text
+  x: 56
+  y: 466
+  width: 1168
+  height: 28
+  text: "{{t0062}}"
+  font_size: 15
+  font_weight: bold
+  text_anchor: middle
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_info1
+  type: text
+  x: 60
+  y: 504
+  width: 1160
+  height: 28
+  text: "{{t0063}}"
+  font_size: 14
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_info2
+  type: text
+  x: 60
+  y: 536
+  width: 1160
+  height: 28
+  text: "{{t0064}}"
+  font_size: 14
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_info3
+  type: text
+  x: 60
+  y: 568
+  width: 1160
+  height: 28
+  text: "{{t0065}}"
+  font_size: 14
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_info4
+  type: text
+  x: 60
+  y: 600
+  width: 1160
+  height: 28
+  text: "{{t0066}}"
+  font_size: 14
+  text_wrap: true
+  text_valign: middle
+  color: "#94a3b8"
+
+- id: ha3_info5
+  type: text
+  x: 60
+  y: 648
+  width: 1160
+  height: 28
+  text: "{{t0067}}"
+  font_size: 14
+  text_wrap: true
+  text_valign: middle
+  color: "#a78bfa"
+
+- id: ha3_info6
+  type: text
+  x: 60
+  y: 680
+  width: 1160
+  height: 28
+  text: "{{t0068}}"
+  font_size: 14
+  font_weight: bold
+  text_wrap: true
+  text_valign: middle
+  color: "#8b5cf6"

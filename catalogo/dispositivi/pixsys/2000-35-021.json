@@ -1,0 +1,765 @@
+{
+  "id": "pixsys/2000-35-021",
+  "versione": 1,
+  "marca": "Pixsys",
+  "modello": "2000.35.021",
+  "famiglia": "Energy meter",
+  "descrizione": {
+    "it": "Analizzatore di rete monofase AC/DC TRMS, fino a 50 A e 800 V AC / 1000 V DC, RS485 Modbus RTU: tensione, corrente, potenze, cos φ, frequenza, THD, energia bidirezionale. Indirizzo, baud e parità si impostano con la messa in servizio della scheda del dispositivo (dip switch, manuale 2300.35.219 §7.1)",
+    "en": "Single-phase AC/DC TRMS power meter, up to 50 A and 800 V AC / 1000 V DC, RS485 Modbus RTU: voltage, current, powers, cos φ, frequency, THD, bidirectional energy. Address, baud rate and parity are set with the commissioning of the device card (dip switches, manual 2300.35.219 §7.1)"
+  },
+  "immagine": "2000-35-021.jpg",
+  "modbus": {
+    "trasporto": "rtu",
+    "ordine": "cdab",
+    "timeout_ms": 1000,
+    "seriale": {
+      "baud_rate": 9600,
+      "parity": "N",
+      "data_bits": 8,
+      "stop_bits": 1
+    },
+    "messa_in_servizio": {
+      "registri": {
+        "indirizzo": "indirizzo_modbus",
+        "baud": "baudrate",
+        "parita": "parita"
+      },
+      "codifica_baud": {
+        "0": 1200,
+        "1": 2400,
+        "2": 4800,
+        "3": 9600,
+        "4": 19200,
+        "5": 38400,
+        "6": 57600,
+        "7": 115200
+      },
+      "codifica_parita": {
+        "0": {
+          "parity": "N"
+        },
+        "1": {
+          "parity": "O"
+        },
+        "2": {
+          "parity": "E"
+        }
+      },
+      "salva": [
+        {
+          "registro": "comando",
+          "valore": 49600
+        }
+      ],
+      "effetto": "riaccensione",
+      "identita": {
+        "registro": "id_macchina",
+        "valore": 7
+      },
+      "modi": [
+        {
+          "id": "dip_1_0",
+          "unit_id": 1,
+          "seriale": {
+            "baud_rate": 9600,
+            "parity": "N",
+            "data_bits": 8,
+            "stop_bits": 1
+          },
+          "prima": {
+            "it": "Spegni il modulo, metti i dip a 1-0 e riaccendilo",
+            "en": "Switch off the module, set the dips to 1-0 and switch it on again"
+          },
+          "dip": [1, 0]
+        },
+        {
+          "id": "dip_1_1",
+          "unit_id": 1,
+          "seriale": {
+            "baud_rate": 38400,
+            "parity": "N",
+            "data_bits": 8,
+            "stop_bits": 1
+          },
+          "prima": {
+            "it": "Spegni il modulo, metti i dip a 1-1 e riaccendilo",
+            "en": "Switch off the module, set the dips to 1-1 and switch it on again"
+          },
+          "dip": [1, 1]
+        },
+        {
+          "id": "attuali"
+        }
+      ],
+      "dopo": {
+        "it": "Spegni il modulo, metti i dip a 0-0 e riaccendilo",
+        "en": "Switch off the module, set the dips to 0-0 and switch it on again"
+      },
+      "dip_dopo": [0, 0],
+      "dip_nomi": ["Addr", "Baud"]
+    }
+  },
+  "registri": [
+    {
+      "nome": "id_macchina",
+      "indirizzo": 0,
+      "accesso": "r",
+      "gruppo": "diagnostica",
+      "descrizione": {
+        "it": "Identificativo del modello (7)",
+        "en": "Machine ID (7)"
+      }
+    },
+    {
+      "nome": "versione_firmware",
+      "indirizzo": 1,
+      "accesso": "r",
+      "gruppo": "diagnostica",
+      "descrizione": {
+        "it": "Versione del firmware",
+        "en": "Firmware version"
+      }
+    },
+    {
+      "nome": "stato",
+      "indirizzo": 71,
+      "accesso": "r",
+      "gruppo": "diagnostica",
+      "descrizione": {
+        "it": "Stato ed errori dello strumento",
+        "en": "Device status and errors"
+      },
+      "bit": [
+        {
+          "bit": 0,
+          "nome": "errore_impostazioni_flash",
+          "descrizione": {
+            "it": "Errore delle impostazioni in flash",
+            "en": "Flash settings error"
+          }
+        },
+        {
+          "bit": 1,
+          "nome": "errore_taratura_flash",
+          "descrizione": {
+            "it": "Errore della taratura in flash",
+            "en": "Flash calibration error"
+          }
+        },
+        {
+          "bit": 2,
+          "nome": "tensione_fuori_scala_alta",
+          "descrizione": {
+            "it": "Tensione oltre il campo di misura",
+            "en": "Voltage over range"
+          }
+        },
+        {
+          "bit": 3,
+          "nome": "tensione_fuori_scala_bassa",
+          "descrizione": {
+            "it": "Tensione sotto il campo di misura",
+            "en": "Voltage under range"
+          }
+        },
+        {
+          "bit": 6,
+          "nome": "passaggio_per_zero",
+          "descrizione": {
+            "it": "Passaggio per lo zero rilevato",
+            "en": "Zero crossing detected"
+          }
+        },
+        {
+          "bit": 10,
+          "nome": "errore_salvataggio_energia",
+          "descrizione": {
+            "it": "Errore nel salvataggio dell'energia",
+            "en": "Energy storing error"
+          }
+        },
+        {
+          "bit": 11,
+          "nome": "errore_inizializzazione_energia",
+          "descrizione": {
+            "it": "Errore nell'inizializzazione dell'energia",
+            "en": "Energy initialization error"
+          }
+        },
+        {
+          "bit": 13,
+          "nome": "corrente_fuori_scala_alta",
+          "descrizione": {
+            "it": "Corrente oltre il campo di misura",
+            "en": "Current over range"
+          }
+        },
+        {
+          "bit": 14,
+          "nome": "corrente_fuori_scala_bassa",
+          "descrizione": {
+            "it": "Corrente sotto il campo di misura",
+            "en": "Current under range"
+          }
+        }
+      ]
+    },
+    {
+      "nome": "tensione",
+      "indirizzo": 72,
+      "formato": "f32",
+      "unita": "V",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Tensione RMS",
+        "en": "RMS voltage"
+      }
+    },
+    {
+      "nome": "corrente",
+      "indirizzo": 74,
+      "formato": "f32",
+      "scala": 0.001,
+      "unita": "A",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Corrente RMS (il registro è in mA)",
+        "en": "RMS current (the register is in mA)"
+      }
+    },
+    {
+      "nome": "potenza_attiva",
+      "indirizzo": 76,
+      "formato": "f32",
+      "unita": "W",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Potenza attiva",
+        "en": "Active power"
+      }
+    },
+    {
+      "nome": "potenza_reattiva",
+      "indirizzo": 78,
+      "formato": "f32",
+      "unita": "var",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Potenza reattiva",
+        "en": "Reactive power"
+      }
+    },
+    {
+      "nome": "potenza_apparente",
+      "indirizzo": 80,
+      "formato": "f32",
+      "unita": "VA",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Potenza apparente",
+        "en": "Apparent power"
+      }
+    },
+    {
+      "nome": "cos_phi",
+      "indirizzo": 82,
+      "formato": "f32",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Fattore di potenza (cos φ)",
+        "en": "Power factor (cos φ)"
+      }
+    },
+    {
+      "nome": "frequenza",
+      "indirizzo": 84,
+      "formato": "f32",
+      "unita": "Hz",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Frequenza",
+        "en": "Frequency"
+      }
+    },
+    {
+      "nome": "thd",
+      "indirizzo": 86,
+      "formato": "f32",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Distorsione armonica totale (THD)",
+        "en": "Total harmonic distortion (THD)"
+      }
+    },
+    {
+      "nome": "energia_totale",
+      "indirizzo": 88,
+      "formato": "f32",
+      "unita": "kWh",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Energia totale (bidirezionale)",
+        "en": "Total energy (bidirectional)"
+      }
+    },
+    {
+      "nome": "energia_positiva",
+      "indirizzo": 90,
+      "formato": "f32",
+      "unita": "kWh",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Energia solo positiva",
+        "en": "Positive energy only"
+      }
+    },
+    {
+      "nome": "energia_negativa",
+      "indirizzo": 92,
+      "formato": "f32",
+      "unita": "kWh",
+      "accesso": "r",
+      "gruppo": "processo",
+      "descrizione": {
+        "it": "Energia solo negativa",
+        "en": "Negative energy only"
+      }
+    },
+    {
+      "nome": "picco_tensione",
+      "indirizzo": 94,
+      "formato": "f32",
+      "unita": "V",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Picco istantaneo di tensione (si azzera scrivendo)",
+        "en": "Instantaneous voltage peak (written to reset)"
+      }
+    },
+    {
+      "nome": "picco_corrente",
+      "indirizzo": 96,
+      "formato": "f32",
+      "scala": 0.001,
+      "unita": "A",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Picco istantaneo di corrente (il registro è in mA) (si azzera scrivendo)",
+        "en": "Instantaneous current peak (the register is in mA) (written to reset)"
+      }
+    },
+    {
+      "nome": "tensione_max",
+      "indirizzo": 98,
+      "formato": "f32",
+      "unita": "V",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Tensione RMS massima (si azzera scrivendo)",
+        "en": "Max RMS voltage (written to reset)"
+      }
+    },
+    {
+      "nome": "tensione_min",
+      "indirizzo": 100,
+      "formato": "f32",
+      "unita": "V",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Tensione RMS minima (si azzera scrivendo)",
+        "en": "Min RMS voltage (written to reset)"
+      }
+    },
+    {
+      "nome": "corrente_max",
+      "indirizzo": 102,
+      "formato": "f32",
+      "scala": 0.001,
+      "unita": "A",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Corrente RMS massima (registro in mA) (si azzera scrivendo)",
+        "en": "Max RMS current (register in mA) (written to reset)"
+      }
+    },
+    {
+      "nome": "corrente_min",
+      "indirizzo": 104,
+      "formato": "f32",
+      "scala": 0.001,
+      "unita": "A",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Corrente RMS minima (registro in mA) (si azzera scrivendo)",
+        "en": "Min RMS current (register in mA) (written to reset)"
+      }
+    },
+    {
+      "nome": "potenza_attiva_max",
+      "indirizzo": 106,
+      "formato": "f32",
+      "unita": "W",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Potenza attiva massima (si azzera scrivendo)",
+        "en": "Max active power (written to reset)"
+      }
+    },
+    {
+      "nome": "potenza_attiva_min",
+      "indirizzo": 108,
+      "formato": "f32",
+      "unita": "W",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Potenza attiva minima (si azzera scrivendo)",
+        "en": "Min active power (written to reset)"
+      }
+    },
+    {
+      "nome": "potenza_reattiva_max",
+      "indirizzo": 110,
+      "formato": "f32",
+      "unita": "var",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Potenza reattiva massima (si azzera scrivendo)",
+        "en": "Max reactive power (written to reset)"
+      }
+    },
+    {
+      "nome": "potenza_reattiva_min",
+      "indirizzo": 112,
+      "formato": "f32",
+      "unita": "var",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Potenza reattiva minima (si azzera scrivendo)",
+        "en": "Min reactive power (written to reset)"
+      }
+    },
+    {
+      "nome": "potenza_apparente_max",
+      "indirizzo": 114,
+      "formato": "f32",
+      "unita": "VA",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Potenza apparente massima (si azzera scrivendo)",
+        "en": "Max apparent power (written to reset)"
+      }
+    },
+    {
+      "nome": "potenza_apparente_min",
+      "indirizzo": 116,
+      "formato": "f32",
+      "unita": "VA",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Potenza apparente minima (si azzera scrivendo)",
+        "en": "Min apparent power (written to reset)"
+      }
+    },
+    {
+      "nome": "cos_phi_max",
+      "indirizzo": 118,
+      "formato": "f32",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Cos φ massimo (si azzera scrivendo)",
+        "en": "Max cos φ (written to reset)"
+      }
+    },
+    {
+      "nome": "cos_phi_min",
+      "indirizzo": 120,
+      "formato": "f32",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Cos φ minimo (si azzera scrivendo)",
+        "en": "Min cos φ (written to reset)"
+      }
+    },
+    {
+      "nome": "frequenza_max",
+      "indirizzo": 122,
+      "formato": "f32",
+      "unita": "Hz",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Frequenza massima (si azzera scrivendo)",
+        "en": "Max frequency (written to reset)"
+      }
+    },
+    {
+      "nome": "frequenza_min",
+      "indirizzo": 124,
+      "formato": "f32",
+      "unita": "Hz",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Frequenza minima (si azzera scrivendo)",
+        "en": "Min frequency (written to reset)"
+      }
+    },
+    {
+      "nome": "thd_max",
+      "indirizzo": 126,
+      "formato": "f32",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "THD massima (si azzera scrivendo)",
+        "en": "Max THD (written to reset)"
+      }
+    },
+    {
+      "nome": "thd_min",
+      "indirizzo": 128,
+      "formato": "f32",
+      "accesso": "rw",
+      "gruppo": "minimi_massimi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "THD minima (si azzera scrivendo)",
+        "en": "Min THD (written to reset)"
+      }
+    },
+    {
+      "nome": "indirizzo_modbus",
+      "indirizzo": 2,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Indirizzo Modbus, usato con i dip a 00",
+        "en": "Modbus address, used with the dips at 00"
+      },
+      "setup": false
+    },
+    {
+      "nome": "ritardo_risposta",
+      "indirizzo": 3,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Ritardo della risposta, in caratteri (0..1000)",
+        "en": "Answer delay, in characters (0..1000)"
+      }
+    },
+    {
+      "nome": "baudrate",
+      "indirizzo": 4,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Velocità della seriale, usata con i dip a 00",
+        "en": "Serial baud rate, used with the dips at 00"
+      },
+      "valori": {
+        "0": {
+          "it": "1200",
+          "en": "1200"
+        },
+        "1": {
+          "it": "2400",
+          "en": "2400"
+        },
+        "2": {
+          "it": "4800",
+          "en": "4800"
+        },
+        "3": {
+          "it": "9600",
+          "en": "9600"
+        },
+        "4": {
+          "it": "19200",
+          "en": "19200"
+        },
+        "5": {
+          "it": "38400",
+          "en": "38400"
+        },
+        "6": {
+          "it": "57600",
+          "en": "57600"
+        },
+        "7": {
+          "it": "115200",
+          "en": "115200"
+        }
+      },
+      "setup": false
+    },
+    {
+      "nome": "parita",
+      "indirizzo": 5,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Parità della seriale",
+        "en": "Serial parity"
+      },
+      "valori": {
+        "0": {
+          "it": "Nessuna",
+          "en": "None"
+        },
+        "1": {
+          "it": "Dispari",
+          "en": "Odd"
+        },
+        "2": {
+          "it": "Pari",
+          "en": "Even"
+        }
+      },
+      "setup": false
+    },
+    {
+      "nome": "filtro_dc",
+      "indirizzo": 6,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Filtro DC: decimi di secondo per il calcolo RMS in DC",
+        "en": "DC filter: tenths of second for the RMS calculation in DC"
+      }
+    },
+    {
+      "nome": "flag_misura",
+      "indirizzo": 7,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Opzioni di misura: bit 0 = misura DC con segno, bit 1 = salvataggio dell'energia in flash, bit 2 = frequenza sul canale di corrente",
+        "en": "Measurement options: bit 0 = signed DC measurement, bit 1 = energy storing in flash, bit 2 = frequency on the current channel"
+      }
+    },
+    {
+      "nome": "rapporto_tv",
+      "indirizzo": 8,
+      "formato": "f32",
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Rapporto del trasformatore di tensione (TV)",
+        "en": "Voltage transformer ratio (VT)"
+      },
+      "setup": false
+    },
+    {
+      "nome": "rapporto_ta",
+      "indirizzo": 10,
+      "formato": "f32",
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Rapporto del trasformatore di corrente (TA)",
+        "en": "Current transformer ratio (CT)"
+      },
+      "setup": false
+    },
+    {
+      "nome": "cicli_misura_ac",
+      "indirizzo": 13,
+      "accesso": "rw",
+      "gruppo": "configurazione",
+      "descrizione": {
+        "it": "Passaggi per lo zero per la misura RMS in AC (1..65535)",
+        "en": "Zero crossings for the AC RMS measurement (1..65535)"
+      }
+    },
+    {
+      "nome": "comando",
+      "indirizzo": 251,
+      "accesso": "rw",
+      "gruppo": "comandi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Comando: salva in flash, reset, carica l'energia (con comando_aux)",
+        "en": "Command: save to flash, reset, load the energy (with comando_aux)"
+      },
+      "valori": {
+        "49600": {
+          "it": "Salva le impostazioni in flash (0xC1C0)",
+          "en": "Save the settings to flash (0xC1C0)"
+        },
+        "49568": {
+          "it": "Reset (0xC1A0)",
+          "en": "Reset (0xC1A0)"
+        },
+        "47802": {
+          "it": "Carica l'energia totale da comando_aux (0xBABA)",
+          "en": "Load the total energy from comando_aux (0xBABA)"
+        },
+        "47803": {
+          "it": "Carica l'energia positiva da comando_aux (0xBABB)",
+          "en": "Load the positive energy from comando_aux (0xBABB)"
+        },
+        "47804": {
+          "it": "Carica l'energia negativa da comando_aux (0xBABC)",
+          "en": "Load the negative energy from comando_aux (0xBABC)"
+        }
+      },
+      "setup": false
+    },
+    {
+      "nome": "comando_aux",
+      "indirizzo": 252,
+      "formato": "f32",
+      "unita": "kWh",
+      "accesso": "rw",
+      "gruppo": "comandi",
+      "predefinito": false,
+      "descrizione": {
+        "it": "Valore di energia da caricare con il comando",
+        "en": "Energy value to load with the command"
+      }
+    }
+  ]
+}

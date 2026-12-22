@@ -1,0 +1,695 @@
+id: pro_p1
+name: '{{t0001}}'
+background: "#0f172a"
+width: 1280
+height: 800
+
+# Panoramica: energia in alto, poi clima, sicurezza, presenza e luci.
+# Le righe che si ripetono sono istanze di faceplate (faceplates/): `stanza` per
+# le cinque stanze, `spia` e `spia_allarme` per porte, finestre, rilevatori,
+# luci e tapparelle. Qui si guarda soltanto: i comandi stanno in Sicurezza.
+#
+# Il nome della pagina, la lingua, data e ora stanno nella testata della
+# cornice (cornici/navigazione.yaml), il navigatore nel piede: il contenuto sta
+# fra y 72 e y 726, fra le due fasce (56 e 738).
+
+objects:
+
+# ══════════════════════════════════════════════════════════════════════════════
+# FLUSSO ENERGIA — quattro riquadri KPI col loro andamento dell'ultima ora
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro1_fv
+  type: kpi_tile
+  x: 24
+  y: 72
+  width: 296
+  height: 112
+  label: '{{t0010}}'
+  tag: pv.potenza_totale_kw
+  unit: kW
+  format: '{value:.2f}'
+  font_size: 30
+  label_font_size: 12
+  color: '#4ade80'
+  bg_color: '#052e16'
+  spark_color: '#22c55e'
+  unit_font_size: 12
+  spark_window_s: 3600
+- id: pro1_fv_oggi
+  type: text
+  x: 24
+  y: 188
+  width: 296
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  tag: pv.produzione_oggi_kwh
+  format: '{{t0168}}'
+  font_size: 13
+  text_anchor: middle
+  color: '#16a34a'
+- id: pro1_batt
+  type: kpi_tile
+  x: 336
+  y: 72
+  width: 296
+  height: 112
+  label: '{{t0011}}'
+  tag: batteria.percentuale
+  unit: '%'
+  format: '{value:.0f}'
+  font_size: 30
+  label_font_size: 12
+  color: '#fbbf24'
+  bg_color: '#1c1405'
+  spark_color: '#f59e0b'
+  warn_low: 15
+  alarm_low: 5
+  unit_font_size: 12
+  spark_window_s: 3600
+- id: pro1_batt_kw
+  type: text
+  x: 336
+  y: 188
+  width: 296
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  tag: batteria.potenza_kw
+  format: '{value:+.2f} kW'
+  font_size: 13
+  text_anchor: middle
+  color: '#f59e0b'
+- id: pro1_casa
+  type: kpi_tile
+  x: 648
+  y: 72
+  width: 296
+  height: 112
+  label: '{{t0012}}'
+  tag: energia.potenza_kw
+  unit: kW
+  format: '{value:.2f}'
+  font_size: 30
+  label_font_size: 12
+  color: '#a5b4fc'
+  bg_color: '#1e1b4b'
+  spark_color: '#818cf8'
+  unit_font_size: 12
+  spark_window_s: 3600
+- id: pro1_casa_cost
+  type: text
+  x: 648
+  y: 188
+  width: 296
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  tag: energia.costo_ora_eur
+  format: '{value:.4f} €/h'
+  font_size: 13
+  text_anchor: middle
+  color: '#a78bfa'
+- id: pro1_rete
+  type: kpi_tile
+  x: 960
+  y: 72
+  width: 296
+  height: 112
+  label: '{{t0013}}'
+  tag: rete.potenza_kw
+  unit: kW
+  format: '{value:+.2f}'
+  font_size: 30
+  label_font_size: 12
+  color: '#cbd5e1'
+  bg_color: '#1c1917'
+  spark_color: '#94a3b8'
+  unit_font_size: 12
+  spark_window_s: 3600
+- id: pro1_saldo
+  type: text
+  x: 960
+  y: 188
+  width: 296
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  tag: energia.saldo_kw
+  format: '{{t0169}}'
+  font_size: 13
+  text_anchor: middle
+  color: '#94a3b8'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# CLIMA — cinque istanze del faceplate `stanza`, poi media e comfort
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro1_clima_box
+  type: rect
+  x: 24
+  y: 220
+  width: 416
+  height: 438
+  fill: '#0c1a2e'
+  stroke: '#1e3a5f'
+  stroke_width: 1
+  rx: 6
+- id: pro1_clima_hdr
+  type: text
+  x: 40
+  y: 228
+  width: 384
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0014}}'
+  font_size: 14
+  font_weight: bold
+  color: '#38bdf8'
+- id: pro1_st_sala
+  type: faceplate
+  x: 40
+  y: 262
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: sala
+    nome: '{{t0018}}'
+- id: pro1_st_studio
+  type: faceplate
+  x: 40
+  y: 310
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: studio
+    nome: '{{t0019}}'
+- id: pro1_st_lavanderia
+  type: faceplate
+  x: 40
+  y: 358
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: lavanderia
+    nome: '{{t0020}}'
+- id: pro1_st_bagno
+  type: faceplate
+  x: 40
+  y: 406
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: bagno
+    nome: '{{t0021}}'
+- id: pro1_st_tecnico
+  type: faceplate
+  x: 40
+  y: 454
+  width: 384
+  height: 40
+  faceplate_id: stanza
+  faceplate_params:
+    p: tecnico
+    nome: '{{t0022}}'
+- id: pro1_div
+  type: line
+  x: 40
+  y: 508
+  x2: 424
+  y2: 508
+  stroke: '#1e3a5f'
+  stroke_width: 1
+- id: pro1_media_lbl
+  type: text
+  x: 40
+  y: 514
+  width: 130
+  height: 34
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0023}}'
+  font_size: 15
+  font_weight: bold
+  color: '#64748b'
+- id: pro1_media_val
+  type: text
+  x: 170
+  y: 514
+  width: 100
+  height: 34
+  text_wrap: true
+  text_valign: middle
+  tag: clima.temp_media
+  format: '{value:.1f}°C'
+  font_size: 19
+  font_weight: bold
+  text_anchor: middle
+  color: '#38bdf8'
+- id: pro1_pressione_lbl
+  type: text
+  x: 40
+  y: 550
+  width: 230
+  height: 34
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0095}}'
+  font_size: 14
+  color: '#64748b'
+- id: pro1_pressione
+  type: text
+  x: 270
+  y: 550
+  width: 154
+  height: 34
+  text_wrap: true
+  text_valign: middle
+  tag: clima.pressione_hpa
+  format: '{value:.0f} hPa'
+  font_size: 15
+  font_weight: bold
+  text_anchor: end
+  color: '#94a3b8'
+- id: pro1_ci_lbl
+  type: text
+  x: 40
+  y: 586
+  width: 230
+  height: 34
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0096}}'
+  font_size: 14
+  color: '#64748b'
+- id: pro1_ci_val
+  type: text
+  x: 270
+  y: 586
+  width: 154
+  height: 34
+  text_wrap: true
+  text_valign: middle
+  tag: clima.comfort_soggiorno
+  format: ★ {value:.0f}/100
+  font_size: 17
+  font_weight: bold
+  text_anchor: end
+  color: '#a3e635'
+- id: pro1_ci_note
+  type: text
+  x: 40
+  y: 624
+  width: 384
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0097}}'
+  font_size: 12
+  color: '#475569'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SICUREZZA — porte e finestre con `spia` (ambra = aperta), rilevatori con
+# `spia_allarme` (rosso = attivo). Il dettaglio completo è nella pagina Sicurezza.
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro1_sec_box
+  type: rect
+  x: 456
+  y: 220
+  width: 488
+  height: 438
+  fill: '#0c1017'
+  stroke: '#1e293b'
+  stroke_width: 1
+  rx: 6
+- id: pro1_sec_hdr
+  type: text
+  x: 472
+  y: 228
+  width: 456
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0024}}'
+  font_size: 14
+  font_weight: bold
+  color: '#94a3b8'
+- id: pro1_porte_hdr
+  type: text
+  x: 472
+  y: 258
+  width: 220
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0125}}'
+  font_size: 12
+  font_weight: bold
+  color: '#f59e0b'
+- id: pro1_fin_hdr
+  type: text
+  x: 708
+  y: 258
+  width: 220
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0129}}'
+  font_size: 12
+  font_weight: bold
+  color: '#f59e0b'
+- id: pro1_s_garage
+  type: faceplate
+  x: 472
+  y: 284
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: garage.aperto
+    nome: '{{t0025}}'
+- id: pro1_s_porta
+  type: faceplate
+  x: 472
+  y: 318
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: porta.principale
+    nome: '{{t0026}}'
+- id: pro1_s_studio
+  type: faceplate
+  x: 472
+  y: 352
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: porta.studio
+    nome: '{{t0027}}'
+- id: pro1_fw_sg_sx
+  type: faceplate
+  x: 708
+  y: 284
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.soggiorno_sx
+    nome: '{{t0028}}'
+- id: pro1_fw_sg_dx
+  type: faceplate
+  x: 708
+  y: 318
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.soggiorno_dx
+    nome: '{{t0029}}'
+- id: pro1_fw_cuc_sx
+  type: faceplate
+  x: 708
+  y: 352
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.cucina_sx
+    nome: '{{t0030}}'
+- id: pro1_fw_cuc_dx
+  type: faceplate
+  x: 708
+  y: 386
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.cucina_dx
+    nome: '{{t0031}}'
+- id: pro1_fw_lav
+  type: faceplate
+  x: 708
+  y: 420
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.lavanderia
+    nome: '{{t0020}}'
+- id: pro1_fw_bagno
+  type: faceplate
+  x: 708
+  y: 454
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.bagno
+    nome: '{{t0021}}'
+- id: pro1_peri_hdr
+  type: text
+  x: 472
+  y: 492
+  width: 456
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0130}}'
+  font_size: 12
+  font_weight: bold
+  color: '#ef4444'
+- id: pro1_mov_ne
+  type: faceplate
+  x: 472
+  y: 516
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: perimetro.nordest
+    nome: '{{t0131}}'
+- id: pro1_mov_no
+  type: faceplate
+  x: 472
+  y: 550
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: perimetro.nordovest
+    nome: '{{t0132}}'
+- id: pro1_mov_o
+  type: faceplate
+  x: 472
+  y: 584
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: perimetro.ovest
+    nome: '{{t0133}}'
+- id: pro1_mov_ingr
+  type: faceplate
+  x: 708
+  y: 516
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: ingresso.movimento
+    nome: '{{t0134}}'
+- id: pro1_mov_ext
+  type: faceplate
+  x: 708
+  y: 550
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: esterno.movimento
+    nome: '{{t0135}}'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# PRESENZA & LUCI — chi è in casa, il sole, lo stato di luci e tapparelle
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro1_pres_box
+  type: rect
+  x: 960
+  y: 220
+  width: 296
+  height: 438
+  fill: '#0c1017'
+  stroke: '#1e293b'
+  stroke_width: 1
+  rx: 6
+- id: pro1_pres_hdr
+  type: text
+  x: 976
+  y: 228
+  width: 264
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0036}}'
+  font_size: 14
+  font_weight: bold
+  color: '#94a3b8'
+- id: pro1_presenza
+  type: state_lamp
+  x: 976
+  y: 262
+  width: 264
+  height: 24
+  tag: presenza.in_casa
+  text_list_entries:
+  - value: true
+    label: '{{t0177}}'
+    color: '#22c55e'
+  - value: false
+    label: '{{t0178}}'
+    color: '#64748b'
+  font_size: 13
+- id: pro1_sole
+  type: text
+  x: 976
+  y: 294
+  width: 264
+  height: 26
+  text_wrap: true
+  text_valign: middle
+  tag: sole.elevazione
+  format: '{{t0179}}'
+  font_size: 14
+  color: '#fbbf24'
+- id: pro1_luci_hdr
+  type: text
+  x: 976
+  y: 334
+  width: 264
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0039}}'
+  font_size: 12
+  font_weight: bold
+  color: '#fbbf24'
+- id: pro1_lc
+  type: faceplate
+  x: 976
+  y: 358
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: luce.cancelletto
+    nome: '{{t0040}}'
+- id: pro1_lv
+  type: faceplate
+  x: 976
+  y: 390
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: luce.viale
+    nome: '{{t0041}}'
+- id: pro1_ls
+  type: faceplate
+  x: 976
+  y: 422
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: luce.strada
+    nome: '{{t0042}}'
+- id: pro1_tapp_hdr
+  type: text
+  x: 976
+  y: 460
+  width: 264
+  height: 20
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0043}}'
+  font_size: 12
+  font_weight: bold
+  color: '#38bdf8'
+- id: pro1_tsg_sx
+  type: faceplate
+  x: 976
+  y: 484
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: tapparella.soggiorno_sx
+    nome: '{{t0028}}'
+- id: pro1_tsg_dx
+  type: faceplate
+  x: 976
+  y: 516
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: tapparella.soggiorno_dx
+    nome: '{{t0029}}'
+- id: pro1_tb
+  type: faceplate
+  x: 976
+  y: 548
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: tapparella.bagno
+    nome: '{{t0021}}'
+- id: pro1_tg
+  type: faceplate
+  x: 976
+  y: 580
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: tapparella.garage
+    nome: '{{t0025}}'
+- id: pro1_ctrl_link
+  type: navbutton
+  x: 976
+  y: 618
+  width: 264
+  height: 32
+  label: '{{t0044}}'
+  target_page: pro_p6
+  fill: '#172554'
+  locked: true
+  font_size: 13
+
+# La fascia allarmi sotto i tre riquadri, sopra il piede della cornice: copre
+# il contenuto quando c'è un allarme (è un overlay), mai la navigazione — B13
+# del piano di stabilizzazione. La campanella le sta accanto: prima era in alto,
+# dove adesso c'è la testata della cornice.
+- id: pro1_alarm_bell
+  type: alarm_bell
+  x: 24
+  y: 678
+  width: 168
+  height: 40
+  alarm_bell_show_history: true
+  alarm_bell_show_shelve: true
+  font_size: 12
+- id: pro1_alarm_banner
+  type: alarm_banner
+  x: 208
+  y: 670
+  width: 1048
+  height: 56
+  font_size: 13

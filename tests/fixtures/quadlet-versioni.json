@@ -1,0 +1,13 @@
+{
+  "_perche": "Hash dei quadlet per numero di versione: scripts/check_quadlet.sh. Si rigenera con --aggiorna DOPO aver alzato il numero.",
+  "quadlet": {
+    "deploy/container/clearhmi-runtime.container": {
+      "versione": 11,
+      "sha256": "4ee40cabc8cd965c50061c6e8b6aaf086c886a55e7873c91a44f2b148adb0057"
+    },
+    "deploy/container/clearhmi-lvgl-viewer.container": {
+      "versione": 11,
+      "sha256": "3ec2947931b11beb133cfc593f0a13d242311192173e66c375301180ad44158f"
+    }
+  }
+}

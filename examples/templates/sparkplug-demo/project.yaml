@@ -1,0 +1,170 @@
+meta:
+  name: "Sparkplug B Demo"
+  version: "0.1.0"
+  description: "Progetto dimostrativo per sorgenti IIoT Sparkplug B via MQTT. Configurare host, porta e group_id. ClearHMI decodifica payload protobuf NBIRTH/NDATA/DBIRTH/DDATA automaticamente."
+
+sources:
+  - kind: mqtt
+    id: spb-broker
+    host: "localhost"
+    port: 1883
+    client_id: "sws-scada-host"
+    topics: []
+    sparkplug:
+      group_id: "plant-a"
+      host_id: "SWS-SCADA"
+      metrics:
+        - metric_name: "Pump/Speed"
+          tag: pump.speed
+          writable: true
+        - metric_name: "Pump/Running"
+          tag: pump.running
+          writable: true
+        - metric_name: "Temperature/Inlet"
+          tag: temp.inlet
+          writable: false
+        - metric_name: "Temperature/Outlet"
+          tag: temp.outlet
+          writable: false
+        - metric_name: "Flow/TotalCubicMeters"
+          tag: flow.total
+          writable: false
+
+tags:
+  # I due tag scritti dai comandi della Panoramica: si usano col ruolo Viewer
+  # (regola R7 dei template, 04-11-2026), senza accedere.
+  - id: pump.speed
+    data_type: float
+    description: "Velocità pompa (rpm)"
+    history: true
+    write_min_role: Viewer
+  - id: pump.running
+    data_type: bool
+    description: "Pompa in marcia"
+    history: true
+    write_min_role: Viewer
+  - id: temp.inlet
+    data_type: float
+    description: "Temperatura ingresso (°C)"
+    history: true
+  - id: temp.outlet
+    data_type: float
+    description: "Temperatura uscita (°C)"
+    history: true
+  - id: flow.total
+    data_type: float
+    description: "Portata totale (m³)"
+    history: false
+  - id: temp.delta
+    data_type: float
+    description: "Delta temperatura (°C)"
+    expression: "tags['temp.outlet'] - tags['temp.inlet']"
+    history: false
+
+alarms:
+  - id: alm-pump-overtemp
+    tag: temp.outlet
+    levels:
+      - condition:
+          kind: above
+          threshold: 80.0
+        severity: Critical
+        message: "{{t0001}}"
+  - id: alm-pump-stopped
+    tag: pump.running
+    levels:
+      - condition:
+            # `bool_false`, non `equal`: quest'ultima non esiste fra le condizioni
+            # riconosciute (above, below, bool_equals, bool_true, bool_false, and,
+            # or, not), e faceva rifiutare l'INTERO progetto al caricamento — non
+            # solo l'allarme. Trovato dal test che carica i template col parser vero.
+            kind: bool_false
+        severity: Warning
+        message: "{{t0002}}"
+
+# NOTA: qui c'era una pagina scritta dentro `project.yaml`, sotto una chiave
+# `synoptics:` che il runtime **non legge**: le pagine le prende dai file in
+# `synoptics/*.yaml`. Era quindi contenuto morto — modificabile, invisibile,
+# e ingannevole per chi ci avesse messo mano. Rimossa il 2026-08-28, quando
+# al template è stata aggiunta una vera pagina di partenza.
+
+# La pagina sola, e la sua cornice (04-11-2026, regola R6): testata col nome
+# della pagina e l'ora, niente piede.
+page_layout:
+  size_mode: fixed
+  default_width: 1280.0
+  default_height: 800.0
+  home_page_id: spb_page1
+  page_tree:
+  - id: spb_page1
+  cornice_predefinita: cornice
+
+languages:
+  default: it
+  langs: [it, en, es]
+  entries:
+    - key: t0001
+      values:
+        it: "Temperatura uscita eccessiva — pompa surriscaldata"
+        en: "Outlet temperature too high — pump overheating"
+        es: "Temperatura de salida excesiva — bomba sobrecalentada"
+    - key: t0002
+      values:
+        it: "Pompa ferma durante produzione"
+        en: "Pump stopped during production"
+        es: "Bomba parada durante la producción"
+    - key: t0003
+      values:
+        it: "Sparkplug B — MQTT IIoT"
+        en: "Sparkplug B — MQTT IIoT"
+        es: "Sparkplug B — MQTT IIoT"
+    - key: t0004
+      values:
+        it: "Pagina di partenza: i tag del template sono già collegati. Disegna qui il tuo impianto."
+        en: "Starting page: the template tags are already bound. Draw your plant here."
+        es: "Página de partida: los tags de la plantilla ya están vinculados. Dibuja aquí tu instalación."
+    - key: t0005
+      values:
+        it: "Velocità pompa (rpm)"
+        en: "Pump speed (rpm)"
+        es: "Velocidad bomba (rpm)"
+    - key: t0006
+      values:
+        it: "Pompa in marcia"
+        en: "Pump running"
+        es: "Bomba en marcha"
+    - key: t0007
+      values:
+        it: "Temperatura ingresso (°C)"
+        en: "Inlet temperature (°C)"
+        es: "Temperatura de entrada (°C)"
+    - key: t0008
+      values:
+        it: "Temperatura uscita (°C)"
+        en: "Outlet temperature (°C)"
+        es: "Temperatura de salida (°C)"
+    - key: t0009
+      values:
+        it: "Portata totale (m³)"
+        en: "Total flow (m³)"
+        es: "Caudal total (m³)"
+    - key: t0010
+      values:
+        it: "Delta temperatura (°C)"
+        en: "Temperature delta (°C)"
+        es: "Delta de temperatura (°C)"
+    - key: t0011
+      values:
+        it: "COMANDI (write-back via Sparkplug B)"
+        en: "COMMANDS (write-back via Sparkplug B)"
+        es: "COMANDOS (escritura vía Sparkplug B)"
+    - key: t0012
+      values:
+        it: "Comando velocità pompa"
+        en: "Pump speed command"
+        es: "Comando velocidad bomba"
+    - key: t0013
+      values:
+        it: "Panoramica"
+        en: "Overview"
+        es: "Resumen"

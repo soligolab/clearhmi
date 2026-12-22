@@ -1,0 +1,9 @@
+id: host-monitor
+label:
+  en: Host Monitor
+  it: Host Monitor
+description:
+  en: The resources of the device (CPU, RAM, temperature, disk, load, name, serial number), read from the «host» source and
+    shown with indicators and trends. Change the disk mount and the name of the thermal zone for your device.
+  it: Le risorse del dispositivo (CPU, RAM, temperatura, disco, carico, nome, seriale) lette dalla sorgente «host» e mostrate
+    con indicatori e trend. Adattare il mount del disco e il nome della zona termica al proprio dispositivo.

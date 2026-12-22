@@ -1,0 +1,96 @@
+# Phase B1 of the plan docs/archive/2026-12-01-assistente-pipe-e-foglie.md:
+# the thickness of a pipe, a line and a polyline is a true pixel width, also
+# when the instance is scaled (`fit`, `stretch`, `faceplate_zoom`). The page
+# «1 Thickness» shows this definition in seven instances, next to a ruler with
+# the same objects drawn on the page. Every object declares `stroke_width`.
+# No text in here: the captions stay on the page.
+id: p1_strokes
+label: Stroke widths
+width: 160
+height: 130
+params:
+- name: flow
+  type: tag
+  required: true
+objects:
+# The definition box: it shows where the content sits in the instance box
+# (centred in `fit`). No border: the border of a rect is not part of B1.
+- id: box
+  type: rect
+  x: 0
+  y: 0
+  width: 160
+  height: 130
+  fill: '#1e293b'
+  stroke_width: 0
+# A flat pipe with an arrow: the arrow size derives from the thickness.
+- id: arrow
+  type: pipe
+  x: 14
+  y: 18
+  points:
+  - x: 14
+    y: 18
+  - x: 128
+    y: 18
+  pipe_style: flat
+  stroke: '#38bdf8'
+  stroke_width: 5
+  end_marker: arrow
+# A 2.5D pipe with flanges on the two ends.
+- id: metal
+  type: pipe
+  x: 16
+  y: 44
+  points:
+  - x: 16
+    y: 44
+  - x: 144
+    y: 44
+  pipe_style: metallo
+  stroke: '#94a3b8'
+  stroke_width: 12
+  start_marker: flange
+  end_marker: flange
+# A flat pipe with the animated flow; the tag changes sign every 4 s, so the
+# flow reverses in all the instances at the same time.
+- id: flow
+  type: pipe
+  x: 14
+  y: 70
+  points:
+  - x: 14
+    y: 70
+  - x: 146
+    y: 70
+  pipe_style: flat
+  stroke: '#1d4ed8'
+  stroke_width: 10
+  pipe_flow: true
+  pipe_flow_tag: '{flow}'
+  fill_color: '#e2e8f0'
+- id: line
+  type: line
+  x: 14
+  y: 92
+  x2: 146
+  y2: 92
+  stroke: '#f59e0b'
+  stroke_width: 4
+- id: poly
+  type: polyline
+  x: 14
+  y: 104
+  points:
+  - x: 14
+    y: 122
+  - x: 47
+    y: 104
+  - x: 80
+    y: 122
+  - x: 113
+    y: 104
+  - x: 146
+    y: 122
+  stroke: '#22c55e'
+  stroke_width: 6

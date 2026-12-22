@@ -1,0 +1,110 @@
+[package]
+name    = "hmi-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+# The public repository, read by `security_txt.rs` through CARGO_PKG_REPOSITORY.
+repository.workspace = true
+
+[dependencies]
+ldap3.workspace = true
+tokio.workspace        = true
+zbus.workspace         = true
+tokio-util.workspace   = true
+tokio-stream.workspace = true
+futures-util.workspace = true
+axum.workspace         = true
+tower-http.workspace   = true
+serde.workspace        = true
+serde_json.workspace   = true
+serde_path_to_error.workspace = true
+serde_yaml.workspace   = true
+# A new plant identity (`meta.plant_id`, 27-11-2026).
+uuid.workspace         = true
+tracing.workspace      = true
+anyhow.workspace       = true
+# Il client di podman del gateway (gateway/podman.rs): HTTP/1.1 a mano su un
+# socket unix, perche' reqwest i socket unix non li fa.
+hyper.workspace          = true
+hyper-util.workspace     = true
+http-body-util.workspace = true
+bytes.workspace          = true
+# Project import/export uses an in-memory ZIP. We write uncompressed
+# (`CompressionMethod::Stored`), but we must read Deflate too: a ZIP made by
+# hand (file manager, `zip`, Windows) is Deflate, and without the codec the
+# import said «Compression method not supported» (30-10-2026). xz / zstd /
+# bzip2 stay out: no archiver uses them by default.
+zip = { version = "9", default-features = false, features = ["deflate"] }
+hmi-core          = { path = "../hmi-core" }
+hmi-historian     = { path = "../hmi-historian" }
+hmi-pyscript      = { path = "../hmi-pyscript" }
+hmi-auth          = { path = "../hmi-auth" }
+hmi-audit         = { path = "../hmi-audit" }
+hmi-plugin-modbus         = { path = "../hmi-plugin-modbus" }
+hmi-plugin-mqtt           = { path = "../hmi-plugin-mqtt" }
+hmi-plugin-opcua          = { path = "../hmi-plugin-opcua" }
+hmi-plugin-homeassistant  = { path = "../hmi-plugin-homeassistant" }
+hmi-plugin-s7             = { path = "../hmi-plugin-s7" }
+hmi-plugin-enip           = { path = "../hmi-plugin-enip" }
+hmi-plugin-host           = { path = "../hmi-plugin-host" }
+hmi-plugin-plx800         = { path = "../hmi-plugin-plx800" }
+hmi-plugin-logiclab = { path = "../hmi-plugin-logiclab" }
+hmi-plugin-http-probe = { path = "../hmi-plugin-http-probe" }
+hmi-plugin-ssh-exec = { path = "../hmi-plugin-ssh-exec" }
+reqwest.workspace         = true
+mdns-sd.workspace         = true
+if-addrs.workspace        = true
+# Email notifications (SMTP) — pure-Rust TLS via rustls, no OpenSSL
+lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "builder"] }
+sysinfo           = { workspace = true }
+sha2              = { workspace = true }
+# T-51 «gli occhi»: il banco di prova dell'istantanea vive in una directory
+# temporanea, quindi `tempfile` serve a runtime e non solo ai test.
+tempfile          = "3"
+# Il viewer LVGL salva PPM e non PNG di proposito — nessun encoder nel binario
+# che finisce sull'ARM, 21 KB in tutto. Il modello però accetta PNG, e questo
+# lato non gira sul dispositivo con quel vincolo.
+png               = "0.17"
+# The logo of a report goes into the PDF as deflated pixels (15-12-2026). Not a
+# new crate in the tree: `png` and `zip` already bring it.
+flate2            = "1"
+# L'immagine va al modello come blocco base64. La 0.22 e' gia' nell'albero
+# (tirata da altre dipendenze), quindi dichiararla non aggiunge una copia.
+base64            = "0.22"
+# Page backgrounds served at the size the panel draws them (plan
+# docs/archive/2026-11-14-sfondi-alla-misura.md): decode, scale and crop once
+# on the runtime instead of at every first visit on the panel. JPEG and PNG only.
+image             = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# Firma delle richieste di Twilio (P4, 26-10-2026): HMAC-SHA1. Già nel lock
+# (li compilano hmi-audit e altre dipendenze), nessun crate nuovo.
+hmac              = "0.12"
+sha1              = "0.10"
+# La vista dei certificati (25-10-2026): soggetto, nomi e validità. È già nel
+# lock (lo porta async-opcua-crypto): nessun crate nuovo da compilare.
+x509-cert         = "0.2"
+rcgen.workspace              = true
+rustls.workspace             = true
+tokio-rustls.workspace       = true
+rustls-pemfile.workspace     = true
+tokio-tungstenite.workspace  = true
+# Prometheus exposition for /metrics. The recorder is installed once at
+# router-build time; emitting metrics elsewhere goes through the `metrics`
+# facade against the global recorder.
+metrics                      = { workspace = true }
+metrics-exporter-prometheus  = { workspace = true }
+time                         = { workspace = true }
+# La finestra dell'aggiornamento (28-09-2026) è nell'ora **locale del pannello**,
+# cambio d'ora compreso: `time` non sa leggere il fuso di sistema in modo sicuro
+# in un processo multithread, `chrono::Local` sì (legge /etc/localtime, che il
+# quadlet riempie con `Timezone=local`). Era già nel Cargo.lock, tirato da altri.
+chrono                       = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+# Utenti dell'installazione (chi apre l'IDE), distinti da quelli del progetto.
+hmi-identita                 = { path = "../hmi-identita" }
+yamux = "0.14"
+percent-encoding = "2.3.2"
+# The energy of the plant: its own database (energy.db, 05-12-2026).
+rusqlite.workspace = true
+
+[dev-dependencies]
+# The paused clock of the audit rows of the tag socket (`ws_audit.rs`).
+tokio = { workspace = true, features = ["test-util"] }

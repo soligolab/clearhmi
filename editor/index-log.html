@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%PRODUCT_NAME% — Log</title>
+    <style>
+      /* Font emoji servito dal runtime: il Chromium del pannello (Yocto Pixsys)
+         non ne ha nessuno e disegna `[]`. Stesso Noto Emoji monocromo che usa
+         il viewer LVGL, quindi i due motori mostrano gli stessi glifi. Sta in
+         coda a ogni stack `font-family` dell'app: si usa solo per i caratteri
+         che nessun altro font ha (unicode-range limita comunque il download). */
+      @font-face {
+        font-family: "HMI Emoji";
+        src: url("/fonts/NotoEmoji-Regular.ttf") format("truetype");
+        unicode-range: U+2600-27BF, U+2B50, U+1F000-1FAFF;
+        font-display: swap;
+      }
+      /* Deliberatamente minimale: la tabella dei token di colore NON si copia
+         qui. `applyBranding()`/`applyAppearance()` le scrivono comunque come
+         proprietà inline su :root al boot, e in `index.html` e
+         `index-admin.html` quel blocco porta già un «keep in sync» — una terza
+         copia si disallineerebbe alla prima modifica del tema. Il prezzo è un
+         lampo di scuro prima che il JS parta, su una finestra di servizio. */
+      html, body { height: 100%; margin: 0; overflow: hidden; }
+      /* The controls take the typeface of the page around them (10-12-2026):
+         by default the browser gives buttons, fields and lists its own font,
+         and the IDE typeface (src/ui/fontIde.ts) stopped at their border. */
+      button, input, select, textarea { font-family: inherit; }
+      body {
+        background: var(--brand-bg, #0f172a);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif, "HMI Emoji";
+      }
+      #root { height: 100%; }
+      /* Niente gesture del browser sul trascinamento (27-10-2026): con
+         `overflow: hidden` ogni trascinamento è overscroll, e Chromium lo
+         legge come «pagina precedente». Il perché per esteso, e il motivo per
+         cui non si passa da un parametro di Chromium, sta in `index.html`,
+         insieme al riquadro del tocco. */
+      html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+      input[type="range"] { touch-action: none; }
+    </style>
+    <script src="/avvio-tema.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/log-main.tsx"></script>
+  </body>
+</html>

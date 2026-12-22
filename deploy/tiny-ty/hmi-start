@@ -1,0 +1,102 @@
+#!/bin/sh
+#
+# Starts SWS on a Tiny TY, and from then on SWS is in charge.
+#
+# Pixsys' tyx_panelcontrol runs at boot and launches its "External program"
+# (Startup → External program, `external_path` in
+# /data/tyx_panelcontrol/data/startup.ini): this file, /opt/hmi/bin/hmi-start.
+# It comes as `systemd-run --unit=tyx-panelcontrol-external` with
+# Restart=no, as root and without arguments.
+#
+# Until here tyx_panelcontrol is the device's setup, usable at power-on. Once
+# SWS is up it goes: UPS, beep, light and the rest belong to SWS and its
+# control panel (maintainer, 16-11-2026: «txy_control è disponibile fino
+# all'avvio di SWS e posso usarlo in fase di accensione, poi è SWS che
+# comanda»). It comes back at the next boot.
+#
+# A touch at power-on opens the setup instead (`tyx_panelcontrol gui`), and
+# then Pixsys launches no external program: clearhmi-setup-watch.service runs this
+# file. The setup stays open after a logout, so waiting for it to close is not
+# enough (maintainer, 08-12-2026). While someone is logged in, SWS waits. With
+# nobody logged in, SWS takes over after 30 s without a touch.
+#
+# The two services are started, not run here: they keep their user, their
+# restart and their journal, and outlive this short unit. install.sh runs this
+# too, to start SWS right after an install.
+
+set -u
+
+PANELCONTROL='^/data/tyx_panelcontrol/tyx_panelcontrol'
+
+AUDIT=${HMI_SETUP_AUDIT:-${SWS_SETUP_AUDIT:-/data/tyx_panelcontrol/data/tyx_panelcontrol.audit}}
+IDLE=${HMI_SETUP_IDLE:-${SWS_SETUP_IDLE:-30}}
+INPUTS=${HMI_SETUP_INPUTS:-${SWS_SETUP_INPUTS:-/dev/input/event*}}
+STEP=5
+
+# True only if the setup's own register says that nobody is logged in: the last
+# successful startup, login or logout is not a login. Tab separated, the event
+# is field 5 and the result field 7. A register that cannot be read, or that
+# says nothing, counts as "someone is there".
+nobody_logged_in() {
+    [ -r "$AUDIT" ] || return 1
+    last=$(awk -F '\t' '$7 == "ok" && ($5 == "startup" || $5 == "login" || $5 == "logout") { e = $5 }
+        END { print e }' "$AUDIT")
+    [ "$last" = startup ] || [ "$last" = logout ]
+}
+
+# Listens to every input device for STEP seconds: true if one of them spoke.
+# An input device refuses a read smaller than one event: hence 64 bytes.
+touched() {
+    n=$(timeout "$STEP" sh -c 'for d in '"$INPUTS"'; do dd if="$d" bs=64 count=1 & done; wait' 2>/dev/null | wc -c)
+    [ "$n" -gt 0 ]
+}
+
+# The setup is never closed under the user's finger.
+quiet=0
+while pgrep -f "$PANELCONTROL gui" >/dev/null 2>&1; do
+    if ! nobody_logged_in; then
+        quiet=0
+        sleep "$STEP"
+    elif touched; then
+        quiet=0
+    else
+        quiet=$((quiet + STEP))
+        if [ "$quiet" -ge "$IDLE" ]; then
+            echo "hmi-start: nobody in the setup for $IDLE s, ClearHMI takes over"
+            break
+        fi
+    fi
+done
+
+# The runtime first, and the viewer only when it answers: started together, the
+# viewer said "the panel is restarting", started again, and the last picture of
+# the setup showed between the two (seen on a TY570, 08-12-2026). Meanwhile the
+# setup stays on the screen.
+systemctl start clearhmi-runtime.service
+
+runtime_answers() {
+    curl -sf -m 2 http://127.0.0.1:7443/health >/dev/null 2>&1 \
+        || curl -skf -m 2 https://127.0.0.1:7443/health >/dev/null 2>&1
+}
+i=0
+while [ "$i" -lt 30 ] && ! runtime_answers; do
+    sleep 1
+    i=$((i + 1))
+done
+
+# Matched on the executable path: the process renames itself. TERM first, so
+# that it can release the screen, the touch and the UPS pin on its own.
+if pgrep -f "$PANELCONTROL" >/dev/null 2>&1; then
+    echo "hmi-start: stopping tyx_panelcontrol, ClearHMI takes over"
+    pkill -TERM -f "$PANELCONTROL" || true
+    i=0
+    while pgrep -f "$PANELCONTROL" >/dev/null 2>&1 && [ "$i" -lt 10 ]; do
+        sleep 1
+        i=$((i + 1))
+    done
+    pkill -KILL -f "$PANELCONTROL" 2>/dev/null || true
+fi
+
+# After the setup is gone: one picture, then the pages.
+systemctl start clearhmi-lvgl-viewer.service
+exit 0

@@ -1,0 +1,11 @@
+id: grid-playground
+label:
+  en: Grid Playground
+  it: Grid Playground
+description:
+  en: 'Showcase of the grid layout S-23: a 4×4 grid with merged cells (rowspan/colspan), nested sub-cells up to 4 levels,
+    a mix of rect/ellipse/text/gauge/led/symbol/button/slider as children of cells, editor rulers, groups and lock. No external
+    sources — in-memory tags drive all of it.'
+  it: 'Showcase del grid layout S-23: griglia 4×4 con merge (rowspan/colspan), sub-cell nidificate fino a 4 livelli, mix di
+    rect/ellipse/text/gauge/led/symbol/button/slider come figli di cella, righelli editor + gruppi + lock. Niente sorgenti
+    esterne — tutto pilotato da tag in-memory.'

@@ -1,0 +1,594 @@
+{
+  "_comment": "The finger and the mouse on the trend (plan 2026-12-10-grafici-trend-e-barre, T1). Read by editor/src/canvas/trendGesture.ts (tests/trendGesture.test.ts) and hmi-core/src/trend_gesture.rs. Each case: the context (base + overrides; `fingerMarginPx` absent = 10 px), the events, the effects of each event, the final phase. The view stack (T2): `views` starts each case from the live view and applies one op per step, at its `now`; after each step, the range, live and the number of zooms. `panDelta`: pixels to milliseconds. `buttonSide`: the side of the buttons, `pct` absent = 10. `plotTop`: where the plot starts (`top`) and where the legend sits (`legendY`), with or without the row of buttons at the top; `legend` = more than one tag, `font` = the body of the axis text. With buttons the plot starts under them, so «⬇ CSV» and ⤢ never cover the top number of the axis.",
+  "base": {
+    "plot": { "x": 40, "y": 10, "w": 400, "h": 200 },
+    "legend": [{ "rect": { "x": 44, "y": 12, "w": 60, "h": 14 }, "index": 0 }],
+    "buttons": [],
+    "pinX": null,
+    "markerXs": [],
+    "markersMode": false,
+    "zoomed": false,
+    "panEnabled": false
+  },
+  "cases": [
+    {
+      "name": "a tap pins the values window",
+      "events": [
+        { "type": "down", "x": 200, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 201, "y": 100, "t": 120 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 200 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 200 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a tap far from the pinned line moves it",
+      "context": { "pinX": 300 },
+      "events": [
+        { "type": "down", "x": 150, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 150, "y": 100, "t": 100 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 150 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 150 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a tap on the pinned line closes it",
+      "context": { "pinX": 300 },
+      "events": [
+        { "type": "down", "x": 306, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 306, "y": 100, "t": 80 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 306 }],
+        [{ "type": "readEnd" }, { "type": "unpin" }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "the finger margin of the context closes the window from farther",
+      "context": { "pinX": 300, "fingerMarginPx": 28 },
+      "events": [
+        { "type": "down", "x": 325, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 325, "y": 100, "t": 80 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 325 }],
+        [{ "type": "readEnd" }, { "type": "unpin" }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "without a finger margin in the context the margin is 10 px",
+      "context": { "pinX": 300 },
+      "events": [
+        { "type": "down", "x": 325, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 325, "y": 100, "t": 80 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 325 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 325 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "the mouse keeps 10 px around the line with a finger margin",
+      "context": { "pinX": 300, "fingerMarginPx": 28 },
+      "events": [
+        { "type": "down", "x": 315, "y": 100, "t": 0, "kind": "mouse" },
+        { "type": "up", "x": 315, "y": 100, "t": 80 }
+      ],
+      "effects": [
+        [],
+        [{ "type": "pin", "x": 315 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a tap on the legend toggles the trace",
+      "events": [
+        { "type": "down", "x": 50, "y": 18, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 50, "y": 18, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 50 }],
+        [{ "type": "readEnd" }, { "type": "legend", "index": 0 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a tap outside the plot does nothing",
+      "events": [
+        { "type": "down", "x": 20, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 20, "y": 100, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 20 }],
+        [{ "type": "readEnd" }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a drag reads, and the window stays where the finger lifts",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 130, "y": 100, "t": 50 },
+        { "type": "move", "x": 180, "y": 105, "t": 90 },
+        { "type": "up", "x": 180, "y": 105, "t": 120 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "read", "x": 130 }],
+        [{ "type": "read", "x": 180 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 180 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a drag that ends past the plot pins at its edge",
+      "events": [
+        { "type": "down", "x": 400, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 470, "y": 100, "t": 40 },
+        { "type": "up", "x": 470, "y": 100, "t": 80 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 400 }],
+        [{ "type": "read", "x": 470 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 440 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "an up away from the last move is a drag too",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 150, "y": 100, "t": 50 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 150 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "hold still, then drag: a zoom in time only",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "tick", "t": 500 },
+        { "type": "move", "x": 200, "y": 104, "t": 700 },
+        { "type": "up", "x": 200, "y": 104, "t": 800 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "selectBox", "x0": 100, "y0": 100, "x1": 100, "y1": 100, "withY": false }],
+        [{ "type": "selectBox", "x0": 100, "y0": 100, "x1": 200, "y1": 104, "withY": false }],
+        [{ "type": "selectEnd" }, { "type": "zoom", "x0": 100, "y0": 100, "x1": 200, "y1": 104, "withY": false }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "hold still, then drag a tall box: a zoom with Y",
+      "events": [
+        { "type": "down", "x": 100, "y": 60, "t": 0, "kind": "finger" },
+        { "type": "tick", "t": 520 },
+        { "type": "move", "x": 200, "y": 160, "t": 700 },
+        { "type": "up", "x": 200, "y": 160, "t": 800 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "selectBox", "x0": 100, "y0": 60, "x1": 100, "y1": 60, "withY": false }],
+        [{ "type": "selectBox", "x0": 100, "y0": 60, "x1": 200, "y1": 160, "withY": true }],
+        [{ "type": "selectEnd" }, { "type": "zoom", "x0": 100, "y0": 60, "x1": 200, "y1": 160, "withY": true }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a finger zoom box lower than a quarter of the plot is in time only",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "tick", "t": 500 },
+        { "type": "move", "x": 220, "y": 140, "t": 700 },
+        { "type": "up", "x": 220, "y": 140, "t": 800 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "selectBox", "x0": 100, "y0": 100, "x1": 100, "y1": 100, "withY": false }],
+        [{ "type": "selectBox", "x0": 100, "y0": 100, "x1": 220, "y1": 140, "withY": false }],
+        [{ "type": "selectEnd" }, { "type": "zoom", "x0": 100, "y0": 100, "x1": 220, "y1": 140, "withY": false }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a mouse box within the drag threshold in height is in time only",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "mouse" },
+        { "type": "move", "x": 220, "y": 106, "t": 100 },
+        { "type": "up", "x": 220, "y": 106, "t": 200 }
+      ],
+      "effects": [
+        [],
+        [{ "type": "selectBox", "x0": 100, "y0": 100, "x1": 220, "y1": 106, "withY": false }],
+        [{ "type": "selectEnd" }, { "type": "zoom", "x0": 100, "y0": 100, "x1": 220, "y1": 106, "withY": false }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a long press without a drag is a tap",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "tick", "t": 600 },
+        { "type": "up", "x": 102, "y": 100, "t": 900 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "selectBox", "x0": 100, "y0": 100, "x1": 100, "y1": 100, "withY": false }],
+        [{ "type": "selectEnd" }, { "type": "pin", "x": 100 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a move before the hold keeps it a reading",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 120, "y": 100, "t": 100 },
+        { "type": "tick", "t": 600 },
+        { "type": "move", "x": 121, "y": 100, "t": 700 },
+        { "type": "up", "x": 121, "y": 100, "t": 750 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "read", "x": 120 }],
+        [],
+        [{ "type": "read", "x": 121 }],
+        [{ "type": "readEnd" }, { "type": "pin", "x": 121 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "the hold is seen on a small move too",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 103, "y": 100, "t": 200 },
+        { "type": "move", "x": 104, "y": 101, "t": 550 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "read", "x": 103 }],
+        [{ "type": "readEnd" }, { "type": "selectBox", "x0": 100, "y0": 100, "x1": 104, "y1": 101, "withY": false }]
+      ],
+      "final": "selecting"
+    },
+    {
+      "name": "the mouse drag selects a zoom at once",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "mouse" },
+        { "type": "move", "x": 105, "y": 100, "t": 10 },
+        { "type": "move", "x": 150, "y": 120, "t": 20 },
+        { "type": "up", "x": 150, "y": 120, "t": 30 }
+      ],
+      "effects": [
+        [],
+        [],
+        [{ "type": "selectBox", "x0": 100, "y0": 100, "x1": 150, "y1": 120, "withY": true }],
+        [{ "type": "selectEnd" }, { "type": "zoom", "x0": 100, "y0": 100, "x1": 150, "y1": 120, "withY": true }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a mouse click pins the values window",
+      "events": [
+        { "type": "down", "x": 200, "y": 100, "t": 0, "kind": "mouse" },
+        { "type": "up", "x": 200, "y": 100, "t": 50 }
+      ],
+      "effects": [
+        [],
+        [{ "type": "pin", "x": 200 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a cancel ends the reading and pins nothing",
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 130, "y": 100, "t": 30 },
+        { "type": "cancel" }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "read", "x": 130 }],
+        [{ "type": "readEnd" }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "markers mode: a tap adds a marker",
+      "context": { "markersMode": true },
+      "events": [
+        { "type": "down", "x": 200, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 200, "y": 100, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 200 }],
+        [{ "type": "readEnd" }, { "type": "marker", "x": 200 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "markers mode: a tap on a marker removes the nearest one",
+      "context": { "markersMode": true, "markerXs": [150, 260, 268] },
+      "events": [
+        { "type": "down", "x": 265, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 265, "y": 100, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 265 }],
+        [{ "type": "readEnd" }, { "type": "markerRemove", "index": 2 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "markers mode: the finger margin of the context finds the marker",
+      "context": { "markersMode": true, "markerXs": [150, 260], "fingerMarginPx": 28 },
+      "events": [
+        { "type": "down", "x": 280, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 280, "y": 100, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 280 }],
+        [{ "type": "readEnd" }, { "type": "markerRemove", "index": 1 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "markers mode: a drag reads, and a marker stays where the finger lifts",
+      "context": { "markersMode": true },
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 150, "y": 100, "t": 30 },
+        { "type": "up", "x": 150, "y": 100, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "read", "x": 150 }],
+        [{ "type": "readEnd" }, { "type": "marker", "x": 150 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "markers mode: a tap that moves 12 px still adds a marker",
+      "context": { "markersMode": true },
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 112, "y": 104, "t": 80 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "marker", "x": 112 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "markers mode: a tap that moves 12 px on a marker removes it",
+      "context": { "markersMode": true, "markerXs": [60, 118], "fingerMarginPx": 30 },
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 112, "y": 100, "t": 80 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "markerRemove", "index": 1 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a tap on the entry of a long legend opens the list of the traces",
+      "context": { "legend": [], "legendMenu": { "x": 40, "y": 4, "w": 90, "h": 28 } },
+      "events": [
+        { "type": "down", "x": 60, "y": 20, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 60, "y": 20, "t": 50 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 60 }],
+        [{ "type": "readEnd" }, { "type": "legendMenu" }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a drawn button takes the tap, with the finger margin",
+      "context": { "buttons": [{ "rect": { "x": 420, "y": 12, "w": 16, "h": 14 }, "id": 2 }] },
+      "events": [
+        { "type": "down", "x": 432, "y": 34, "t": 0, "kind": "finger" },
+        { "type": "up", "x": 432, "y": 34, "t": 60 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 432 }],
+        [{ "type": "readEnd" }, { "type": "button", "id": 2 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "with a zoom and pan on, a finger drag pans",
+      "context": { "zoomed": true, "panEnabled": true },
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "finger" },
+        { "type": "move", "x": 160, "y": 100, "t": 30 },
+        { "type": "move", "x": 140, "y": 100, "t": 40 },
+        { "type": "up", "x": 140, "y": 100, "t": 50 }
+      ],
+      "effects": [
+        [{ "type": "read", "x": 100 }],
+        [{ "type": "readEnd" }, { "type": "panPreview", "dx": 60 }],
+        [{ "type": "panPreview", "dx": 40 }],
+        [{ "type": "panCommit", "dx": 40 }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "with a zoom, the mouse with Shift draws a zoom box",
+      "context": { "zoomed": true, "panEnabled": true },
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "mouse", "shift": true },
+        { "type": "move", "x": 150, "y": 100, "t": 20 },
+        { "type": "up", "x": 150, "y": 100, "t": 30 }
+      ],
+      "effects": [
+        [],
+        [{ "type": "selectBox", "x0": 100, "y0": 100, "x1": 150, "y1": 100, "withY": false }],
+        [{ "type": "selectEnd" }, { "type": "zoom", "x0": 100, "y0": 100, "x1": 150, "y1": 100, "withY": false }]
+      ],
+      "final": "idle"
+    },
+    {
+      "name": "a cancel during a pan undoes it",
+      "context": { "zoomed": true, "panEnabled": true },
+      "events": [
+        { "type": "down", "x": 100, "y": 100, "t": 0, "kind": "mouse" },
+        { "type": "move", "x": 130, "y": 100, "t": 20 },
+        { "type": "cancel" }
+      ],
+      "effects": [
+        [],
+        [{ "type": "panPreview", "dx": 30 }],
+        [{ "type": "panCancel" }]
+      ],
+      "final": "idle"
+    }
+  ],
+  "views": {
+    "windowMs": 600000,
+    "cases": [
+      {
+        "name": "two zooms and two backs, then a back with nothing to undo",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 999500000, "toMs": 999700000 } },
+            "range": { "fromMs": 999500000, "toMs": 999700000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 999550000, "toMs": 999600000, "yLo": 1.5, "yHi": 4 } },
+            "range": { "fromMs": 999550000, "toMs": 999600000, "yLo": 1.5, "yHi": 4 }, "live": false, "zooms": 2 },
+          { "now": 1000000000, "op": { "op": "zoomBack" },
+            "range": { "fromMs": 999500000, "toMs": 999700000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "zoomBack" },
+            "range": { "fromMs": 999400000, "toMs": 1000000000 }, "live": true, "zooms": 0 },
+          { "now": 1000000000, "op": { "op": "zoomBack" },
+            "range": { "fromMs": 999400000, "toMs": 1000000000 }, "live": true, "zooms": 0 }
+        ]
+      },
+      {
+        "name": "back, back, forward, forward: live again",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "stepBack", "stepMs": 150000 },
+            "range": { "fromMs": 999250000, "toMs": 999850000 }, "live": false, "zooms": 0 },
+          { "now": 1000001000, "op": { "op": "stepBack", "stepMs": 150000 },
+            "range": { "fromMs": 999101000, "toMs": 999701000 }, "live": false, "zooms": 0 },
+          { "now": 1000002000, "op": { "op": "stepForward", "stepMs": 150000 },
+            "range": { "fromMs": 999252000, "toMs": 999852000 }, "live": false, "zooms": 0 },
+          { "now": 1000003000, "op": { "op": "stepForward", "stepMs": 150000 },
+            "range": { "fromMs": 999403000, "toMs": 1000003000 }, "live": true, "zooms": 0 },
+          { "now": 1000003000, "op": { "op": "stepForward", "stepMs": 150000 },
+            "range": { "fromMs": 999403000, "toMs": 1000003000 }, "live": true, "zooms": 0 }
+        ]
+      },
+      {
+        "name": "back, zoom, reset: the present, without the back step",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "stepBack", "stepMs": 150000 },
+            "range": { "fromMs": 999250000, "toMs": 999850000 }, "live": false, "zooms": 0 },
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 999300000, "toMs": 999400000 } },
+            "range": { "fromMs": 999300000, "toMs": 999400000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "stepBack", "stepMs": 150000 },
+            "range": { "fromMs": 999300000, "toMs": 999400000 }, "live": false, "zooms": 1 },
+          { "now": 1000005000, "op": { "op": "reset" },
+            "range": { "fromMs": 999405000, "toMs": 1000005000 }, "live": true, "zooms": 0 }
+        ]
+      },
+      {
+        "name": "a drag moves the top zoom, never past now",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 999000000, "toMs": 999100000 } },
+            "range": { "fromMs": 999000000, "toMs": 999100000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "pan", "deltaMs": -50000 },
+            "range": { "fromMs": 998950000, "toMs": 999050000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "pan", "deltaMs": 2000000 },
+            "range": { "fromMs": 999900000, "toMs": 1000000000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "pan", "deltaMs": 1 },
+            "range": { "fromMs": 999900000, "toMs": 1000000000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "pan", "deltaMs": -1 },
+            "range": { "fromMs": 999899999, "toMs": 999999999 }, "live": false, "zooms": 1 }
+        ]
+      },
+      {
+        "name": "a drag without a zoom does nothing",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "pan", "deltaMs": -50000 },
+            "range": { "fromMs": 999400000, "toMs": 1000000000 }, "live": true, "zooms": 0 }
+        ]
+      },
+      {
+        "name": "a fixed range: back and forward do nothing, a back comes to it",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "fixed", "fromMs": 990000000, "toMs": 995000000 },
+            "range": { "fromMs": 990000000, "toMs": 995000000 }, "live": false, "zooms": 0 },
+          { "now": 1000000000, "op": { "op": "stepBack", "stepMs": 150000 },
+            "range": { "fromMs": 990000000, "toMs": 995000000 }, "live": false, "zooms": 0 },
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 991000000, "toMs": 992000000 } },
+            "range": { "fromMs": 991000000, "toMs": 992000000 }, "live": false, "zooms": 1 },
+          { "now": 1000000000, "op": { "op": "zoomBack" },
+            "range": { "fromMs": 990000000, "toMs": 995000000 }, "live": false, "zooms": 0 },
+          { "now": 1000000000, "op": { "op": "reset" },
+            "range": { "fromMs": 999400000, "toMs": 1000000000 }, "live": true, "zooms": 0 }
+        ]
+      },
+      {
+        "name": "a moved base keeps its range when the time goes on",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "stepBack", "stepMs": 60000 },
+            "range": { "fromMs": 999340000, "toMs": 999940000 }, "live": false, "zooms": 0 },
+          { "now": 1000030000, "op": { "op": "zoomBack" },
+            "range": { "fromMs": 999340000, "toMs": 999940000 }, "live": false, "zooms": 0 }
+        ]
+      },
+      {
+        "name": "an empty or reversed zoom is ignored",
+        "steps": [
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 999500000, "toMs": 999500000 } },
+            "range": { "fromMs": 999400000, "toMs": 1000000000 }, "live": true, "zooms": 0 },
+          { "now": 1000000000, "op": { "op": "zoom", "range": { "fromMs": 999600000, "toMs": 999500000 } },
+            "range": { "fromMs": 999400000, "toMs": 1000000000 }, "live": true, "zooms": 0 }
+        ]
+      }
+    ]
+  },
+  "panDelta": [
+    { "dx": 100, "plotW": 400, "spanMs": 600000, "deltaMs": -150000 },
+    { "dx": -37, "plotW": 333, "spanMs": 600000, "deltaMs": 66666 },
+    { "dx": 1, "plotW": 3, "spanMs": 1000, "deltaMs": -333 },
+    { "dx": 5, "plotW": 0, "spanMs": 600000, "deltaMs": 0 }
+  ],
+  "buttonSide": [
+    { "w": 244, "h": 190, "side": 28 },
+    { "w": 320, "h": 190, "side": 28 },
+    { "w": 1024, "h": 600, "side": 48 },
+    { "w": 400, "h": 300, "pct": 12, "side": 36 },
+    { "w": 400, "h": 300, "pct": 0, "side": 30 },
+    { "w": 1000, "h": 560, "pct": 7, "side": 39 }
+  ],
+  "plotTop": [
+    { "legend": false, "buttons": false, "side": 28, "font": 10, "top": 6, "legendY": -2 },
+    { "legend": true, "buttons": false, "side": 28, "font": 10, "top": 20, "legendY": 12 },
+    { "legend": false, "buttons": true, "side": 28, "font": 10, "top": 39, "legendY": 18 },
+    { "legend": true, "buttons": true, "side": 28, "font": 10, "top": 39, "legendY": 18 },
+    { "legend": true, "buttons": true, "side": 48, "font": 10, "top": 59, "legendY": 28 },
+    { "legend": false, "buttons": true, "side": 36, "font": 15, "top": 50, "legendY": 22 }
+  ],
+  "legendFits": [
+    { "widths": [], "available": 0, "fits": true },
+    { "widths": [40], "available": 52, "fits": true },
+    { "widths": [40], "available": 51, "fits": false },
+    { "widths": [40, 30, 50], "available": 180, "fits": true },
+    { "widths": [40, 30, 50], "available": 179, "fits": false },
+    { "widths": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], "available": 700, "fits": false }
+  ]
+}

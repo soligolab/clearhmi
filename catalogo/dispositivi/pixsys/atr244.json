@@ -1,0 +1,27 @@
+{
+  "id": "pixsys/atr244",
+  "versione": 1,
+  "marca": "Pixsys",
+  "modello": "ATR244",
+  "famiglia": "Regolatori ATR",
+  "descrizione": {
+    "it": "Regolatore PID 48x48 mm",
+    "en": "PID controller 48x48 mm"
+  },
+  "immagine": "atr244.jpg",
+  "modbus": {
+    "trasporto": "rtu",
+    "ordine": "cdab",
+    "timeout_ms": 1000,
+    "seriale": {
+      "baud_rate": 19200,
+      "parity": "N",
+      "data_bits": 8,
+      "stop_bits": 1
+    }
+  },
+  "includi": [
+    "pixsys/_comuni",
+    "pixsys/_atr"
+  ]
+}

@@ -1,0 +1,969 @@
+# Pipes: branches (phase B4, points 1-5, of the plan
+# docs/archive/2026-12-01-assistente-pipe-e-foglie.md).
+#
+# A branch is a pipe with an end on another pipe: `from_obj_id` (or
+# `to_obj_id`) is that pipe, and the port is `at:<t>`, the fraction of its
+# length. The first written point of a branch is only a hint: both engines
+# put the end on the main pipe and keep the other points.
+#
+# Four zones and two captions of IDE checks:
+#   A  a straight main pipe, seven branches: the end piece of each style
+#      (metallo flange, pvc union, none on cavo, segnale and flat, none with
+#      start_marker: none) and the diameter (2.5D styles only);
+#   B  an orthogonal main pipe with flow, a branch with its own flow, a branch
+#      on the vertical segment, a pipe that ENDS on the main pipe (to_obj_id);
+#   C  two moving main pipes, one moved by a geometry binding (y) and one by
+#      a motion_tag, each with branches: on the panel ANCORE_TUBO in
+#      lvgl_render.rs follows a chain whose objects have a geometry binding or
+#      a motion_tag. Under them a static chain of nine branches shows the
+#      depth limit (PROFONDITA_MASSIMA = 8);
+#   D  branches on the pipe inside the faceplate `p4_line`
+#      (`<instance>/pipe`): fit, stretch, zoom and an unscaled instance.
+# No cycle here: the validator refuses it. The IDE caption says how to try it.
+id: v_p4
+name: '{{t0004}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+
+# ── Zone frames ──────────────────────────────────────────────────────────────
+- id: p4_zone_a
+  type: rect
+  x: 20.0
+  y: 62.0
+  width: 610.0
+  height: 256.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: p4_zone_b
+  type: rect
+  x: 650.0
+  y: 62.0
+  width: 610.0
+  height: 256.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: p4_zone_c
+  type: rect
+  x: 20.0
+  y: 324.0
+  width: 610.0
+  height: 338.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: p4_zone_d
+  type: rect
+  x: 650.0
+  y: 324.0
+  width: 610.0
+  height: 338.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+
+# ── A: straight main pipe ───────────────────────────────────────────────────
+# Length 530 px from x 60: 10 % at x 113, 25 % at 192.5, 40 % at 272,
+# 50 % at 325, 60 % at 378, 75 % at 457.5, 90 % at 537.
+- id: p4_title_a
+  type: text
+  x: 32.0
+  y: 68.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0400}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p4_cap_a
+  type: text
+  x: 32.0
+  y: 90.0
+  width: 586.0
+  height: 64.0
+  text: '{{t0401}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: p4_main_a
+  type: pipe
+  x: 60.0
+  y: 240.0
+  width: 530.0
+  height: 0.0
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 60.0
+    y: 240.0
+  - x: 590.0
+    y: 240.0
+  stroke: '#475569'
+  stroke_width: 16.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# flat WITHOUT stroke_width: the legacy drawing keeps 8 px, it does not take
+# the diameter of the main pipe (that rule is for the 2.5D styles).
+- id: p4_br_a10
+  type: pipe
+  x: 113.0
+  y: 240.0
+  width: 0.0
+  height: 65.0
+  from_obj_id: p4_main_a
+  from_port: at:0.1
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 113.0
+    y: 240.0
+  - x: 113.0
+    y: 305.0
+  stroke: '#38bdf8'
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# metallo, orthogonal, up: a flange at the joint.
+- id: p4_br_a25
+  type: pipe
+  x: 130.0
+  y: 170.0
+  width: 62.5
+  height: 70.0
+  from_obj_id: p4_main_a
+  from_port: at:0.25
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 192.5
+    y: 240.0
+  - x: 130.0
+    y: 170.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# pvc, straight, up: the union of pvc at the joint.
+- id: p4_br_a40
+  type: pipe
+  x: 272.0
+  y: 172.0
+  width: 0.0
+  height: 68.0
+  from_obj_id: p4_main_a
+  from_port: at:0.4
+  routing: straight
+  pipe_style: pvc
+  points:
+  - x: 272.0
+    y: 240.0
+  - x: 272.0
+    y: 172.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# cavo, straight, down: no end piece at the joint.
+- id: p4_br_a50
+  type: pipe
+  x: 325.0
+  y: 240.0
+  width: 0.0
+  height: 65.0
+  from_obj_id: p4_main_a
+  from_port: at:0.5
+  routing: straight
+  pipe_style: cavo
+  points:
+  - x: 325.0
+    y: 240.0
+  - x: 325.0
+    y: 305.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# metallo with start_marker: none: an explicit marker wins over `auto`, so
+# no flange at the joint.
+- id: p4_br_a60
+  type: pipe
+  x: 378.0
+  y: 172.0
+  width: 0.0
+  height: 68.0
+  from_obj_id: p4_main_a
+  from_port: at:0.6
+  routing: straight
+  pipe_style: metallo
+  start_marker: none
+  points:
+  - x: 378.0
+    y: 240.0
+  - x: 378.0
+    y: 172.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# segnale, orthogonal, up then right: no end piece at the joint.
+- id: p4_br_a75
+  type: pipe
+  x: 457.5
+  y: 172.0
+  width: 82.5
+  height: 68.0
+  from_obj_id: p4_main_a
+  from_port: at:0.75
+  routing: orthogonal
+  pipe_style: segnale
+  points:
+  - x: 457.5
+    y: 240.0
+  - x: 540.0
+    y: 172.0
+  stroke: '#94a3b8'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# metallo WITHOUT stroke_width: it takes the 16 px of p4_main_a.
+- id: p4_br_a90
+  type: pipe
+  x: 537.0
+  y: 240.0
+  width: 0.0
+  height: 65.0
+  from_obj_id: p4_main_a
+  from_port: at:0.9
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 537.0
+    y: 240.0
+  - x: 537.0
+    y: 305.0
+  stroke: '#475569'
+  state_alarm_color: '#ef4444'
+  font_size: 12
+
+# ── B: orthogonal main pipe with flow ───────────────────────────────────────
+# Path: (680,180) → (940,180) → (940,300) → (1230,300), 670 px.
+# 25 % at (847.5,180); 50 % at (940,255), on the vertical segment;
+# 75 % at (1062.5,300); 90 % at (1163,300).
+- id: p4_title_b
+  type: text
+  x: 662.0
+  y: 68.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0402}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p4_cap_b
+  type: text
+  x: 662.0
+  y: 90.0
+  width: 586.0
+  height: 46.0
+  text: '{{t0403}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: p4_main_b
+  type: pipe
+  x: 680.0
+  y: 180.0
+  width: 550.0
+  height: 120.0
+  routing: orthogonal
+  pipe_style: metallo
+  pipe_flow: true
+  fill_color: '#7dd3fc'
+  points:
+  - x: 680.0
+    y: 180.0
+  - x: 940.0
+    y: 300.0
+  - x: 1230.0
+    y: 300.0
+  stroke: '#475569'
+  stroke_width: 14.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# No pipe_flow: the flow of p4_main_b does not pass here.
+- id: p4_br_b25
+  type: pipe
+  x: 760.0
+  y: 150.0
+  width: 87.5
+  height: 30.0
+  from_obj_id: p4_main_b
+  from_port: at:0.25
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 847.5
+    y: 180.0
+  - x: 760.0
+    y: 150.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# Its own flow. It leaves the vertical segment to the left.
+- id: p4_br_b50
+  type: pipe
+  x: 760.0
+  y: 255.0
+  width: 180.0
+  height: 45.0
+  from_obj_id: p4_main_b
+  from_port: at:0.5
+  routing: orthogonal
+  pipe_style: metallo
+  pipe_flow: true
+  fill_color: '#7dd3fc'
+  points:
+  - x: 940.0
+    y: 255.0
+  - x: 760.0
+    y: 300.0
+  stroke: '#475569'
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_b75
+  type: pipe
+  x: 1062.5
+  y: 200.0
+  width: 137.5
+  height: 100.0
+  from_obj_id: p4_main_b
+  from_port: at:0.75
+  routing: orthogonal
+  pipe_style: cavo
+  points:
+  - x: 1062.5
+    y: 300.0
+  - x: 1200.0
+    y: 200.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# The other end: this pipe ENDS on p4_main_b (to_obj_id), and arrives
+# perpendicular from above, with the flange of metallo.
+- id: p4_br_b90
+  type: pipe
+  x: 1163.0
+  y: 150.0
+  width: 77.0
+  height: 150.0
+  to_obj_id: p4_main_b
+  to_port: at:0.9
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 1240.0
+    y: 150.0
+  - x: 1163.0
+    y: 300.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+
+# ── C: moving main pipes, and the depth limit ───────────────────────────────
+# Left: p4_mover goes from y 425 to 495 with p4.lift (binding on y). p4_main_c
+# joins its right side to the left side of p4_fixed. The chain: p4_br_c1 on
+# p4_main_c, p4_br_c2 on p4_br_c1, p4_br_c3 on p4_br_c2.
+# Right: p4_ball moves on its motion_path from y 430 to 500 with p4.slide
+# (motion_tag). p4_main_m joins its right side to the left side of p4_anchor_m,
+# and p4_br_m1 hangs on it.
+# The first written points are where the ends are with both at the top.
+- id: p4_title_c
+  type: text
+  x: 32.0
+  y: 330.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0404}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p4_cap_c
+  type: text
+  x: 32.0
+  y: 352.0
+  width: 586.0
+  height: 64.0
+  text: '{{t0405}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: p4_mover
+  type: rect
+  x: 40.0
+  y: 425.0
+  width: 50.0
+  height: 30.0
+  fill: '#334155'
+  stroke: '#38bdf8'
+  stroke_width: 2.0
+  corner_radius: 4.0
+  bindings:
+    y:
+      tag: p4.lift
+      in_min: 0
+      in_max: 100
+      out_min: 425
+      out_max: 495
+- id: p4_fixed
+  type: rect
+  x: 270.0
+  y: 480.0
+  width: 50.0
+  height: 30.0
+  fill: '#334155'
+  stroke: '#64748b'
+  stroke_width: 2.0
+  corner_radius: 4.0
+- id: p4_main_c
+  type: pipe
+  x: 90.0
+  y: 440.0
+  width: 180.0
+  height: 55.0
+  from_obj_id: p4_mover
+  from_port: right
+  to_obj_id: p4_fixed
+  to_port: left
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 90.0
+    y: 440.0
+  - x: 270.0
+    y: 495.0
+  stroke: '#475569'
+  stroke_width: 12.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_c1
+  type: pipe
+  x: 126.0
+  y: 440.0
+  width: 74.0
+  height: 170.0
+  from_obj_id: p4_main_c
+  from_port: at:0.15
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 126.0
+    y: 440.0
+  - x: 200.0
+    y: 610.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_c2
+  type: pipe
+  x: 126.0
+  y: 525.0
+  width: 184.0
+  height: 35.0
+  from_obj_id: p4_br_c1
+  from_port: at:0.4
+  routing: orthogonal
+  pipe_style: cavo
+  points:
+  - x: 126.0
+    y: 525.0
+  - x: 310.0
+    y: 560.0
+  stroke: '#475569'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_c3
+  type: pipe
+  x: 218.0
+  y: 560.0
+  width: 72.0
+  height: 85.0
+  from_obj_id: p4_br_c2
+  from_port: at:0.5
+  routing: orthogonal
+  pipe_style: segnale
+  points:
+  - x: 218.0
+    y: 560.0
+  - x: 290.0
+    y: 645.0
+  stroke: '#94a3b8'
+  stroke_width: 4.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_ball
+  type: ellipse
+  x: 350.0
+  y: 420.0
+  width: 20.0
+  height: 20.0
+  fill: '#f59e0b'
+  stroke: '#fde68a'
+  stroke_width: 2.0
+  motion_tag: p4.slide
+  motion_min: 0.0
+  motion_max: 100.0
+  motion_path:
+  - x: 360.0
+    y: 430.0
+  - x: 360.0
+    y: 500.0
+- id: p4_anchor_m
+  type: rect
+  x: 560.0
+  y: 470.0
+  width: 50.0
+  height: 30.0
+  fill: '#334155'
+  stroke: '#64748b'
+  stroke_width: 2.0
+  corner_radius: 4.0
+- id: p4_main_m
+  type: pipe
+  x: 370.0
+  y: 430.0
+  width: 190.0
+  height: 55.0
+  from_obj_id: p4_ball
+  from_port: right
+  to_obj_id: p4_anchor_m
+  to_port: left
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 370.0
+    y: 430.0
+  - x: 560.0
+    y: 485.0
+  stroke: '#475569'
+  stroke_width: 12.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_m1
+  type: pipe
+  x: 406.0
+  y: 430.0
+  width: 74.0
+  height: 130.0
+  from_obj_id: p4_main_m
+  from_port: at:0.15
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 406.0
+    y: 430.0
+  - x: 480.0
+    y: 560.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# The depth limit. p4_br_s1 is on p4_star_base at 15 %; each next branch is on
+# the START of the one before (at:0), so in theory all nine start at (389,590).
+# A branch drawn alone computes its chain again, and past PROFONDITA_MASSIMA
+# (8) the end is not followed: for p4_br_s9 the chain reaches p4_br_s1 at
+# depth 8, and that end falls back to the centre of the box of p4_star_base,
+# (480,590). So s1..s8 start at the common point and s9 (amber) at the centre,
+# on both engines (sulTubo in tubazioni.ts, percorso_tubo_a in lvgl_render.rs).
+- id: p4_star_base
+  type: pipe
+  x: 350.0
+  y: 590.0
+  width: 260.0
+  height: 0.0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 350.0
+    y: 590.0
+  - x: 610.0
+    y: 590.0
+  stroke: '#64748b'
+  stroke_width: 6.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s1
+  type: pipe
+  x: 350.0
+  y: 590.0
+  width: 39.0
+  height: 60.0
+  from_obj_id: p4_star_base
+  from_port: at:0.15
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 350.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s2
+  type: pipe
+  x: 372.0
+  y: 590.0
+  width: 17.0
+  height: 60.0
+  from_obj_id: p4_br_s1
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 372.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s3
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 5.0
+  height: 60.0
+  from_obj_id: p4_br_s2
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 394.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s4
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 27.0
+  height: 60.0
+  from_obj_id: p4_br_s3
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 416.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s5
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 49.0
+  height: 60.0
+  from_obj_id: p4_br_s4
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 438.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s6
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 71.0
+  height: 60.0
+  from_obj_id: p4_br_s5
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 460.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s7
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 93.0
+  height: 60.0
+  from_obj_id: p4_br_s6
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 482.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s8
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 115.0
+  height: 60.0
+  from_obj_id: p4_br_s7
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 504.0
+    y: 650.0
+  stroke: '#38bdf8'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_br_s9
+  type: pipe
+  x: 389.0
+  y: 590.0
+  width: 201.0
+  height: 60.0
+  from_obj_id: p4_br_s8
+  from_port: at:0
+  routing: straight
+  pipe_style: flat
+  points:
+  - x: 389.0
+    y: 590.0
+  - x: 590.0
+    y: 650.0
+  stroke: '#f59e0b'
+  stroke_width: 3.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+
+# ── D: branches on the pipe inside a faceplate ──────────────────────────────
+# `p4_line` is 240 × 70 with a pipe (0,14) → (140,14) → (140,44) → (240,44);
+# `at:` is a fraction of the pipe as drawn.
+# fit in 180 × 80: 0.75×, centred (dy 13.75); 75 % on the last segment, at
+#   (799.375,462.75).
+# stretch in 360 × 70: 1.5× wide, 1× high (390 px drawn); 55 % falls on the
+#   vertical segment, at (880,518.5): the branch leaves to the right.
+# zoom 1.25: 85 % on the last segment, at (919.375,627). The branch has no
+#   stroke_width, so it takes the diameter of the pipe as drawn: 10 px, since
+#   the pipe keeps its true pixel width under zoom (phase B1).
+# unscaled (no faceplate_scale, zoom 1): 25 % on the first segment, at
+#   (1072.5,600). This branch ENDS on the child (to_obj_id).
+- id: p4_title_d
+  type: text
+  x: 662.0
+  y: 330.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0406}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p4_cap_d
+  type: text
+  x: 662.0
+  y: 352.0
+  width: 586.0
+  height: 64.0
+  text: '{{t0407}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: p4_fp_fit
+  type: faceplate
+  x: 670.0
+  y: 416.0
+  width: 180.0
+  height: 80.0
+  faceplate_id: p4_line
+  faceplate_scale: fit
+  faceplate_params:
+    label: '{{t0410}}'
+- id: p4_br_fit
+  type: pipe
+  x: 799.375
+  y: 462.75
+  width: 180.625
+  height: 32.25
+  from_obj_id: p4_fp_fit/pipe
+  from_port: at:0.75
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 799.375
+    y: 462.75
+  - x: 980.0
+    y: 495.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_fp_stretch
+  type: faceplate
+  x: 670.0
+  y: 500.0
+  width: 360.0
+  height: 70.0
+  faceplate_id: p4_line
+  faceplate_scale: stretch
+  faceplate_params:
+    label: '{{t0411}}'
+- id: p4_br_stretch
+  type: pipe
+  x: 880.0
+  y: 518.5
+  width: 360.0
+  height: 0.0
+  from_obj_id: p4_fp_stretch/pipe
+  from_port: at:0.55
+  routing: orthogonal
+  pipe_style: cavo
+  points:
+  - x: 880.0
+    y: 518.5
+  - x: 1240.0
+    y: 518.5
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_fp_zoom
+  type: faceplate
+  x: 670.0
+  y: 572.0
+  width: 300.0
+  height: 87.5
+  faceplate_id: p4_line
+  faceplate_zoom: 1.25
+  faceplate_params:
+    label: '{{t0412}}'
+- id: p4_br_zoom
+  type: pipe
+  x: 919.375
+  y: 590.0
+  width: 70.625
+  height: 37.0
+  from_obj_id: p4_fp_zoom/pipe
+  from_port: at:0.85
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 919.375
+    y: 627.0
+  - x: 990.0
+    y: 590.0
+  stroke: '#475569'
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p4_fp_plain
+  type: faceplate
+  x: 1005.0
+  y: 586.0
+  width: 240.0
+  height: 70.0
+  faceplate_id: p4_line
+  faceplate_params:
+    label: '{{t0413}}'
+- id: p4_br_plain
+  type: pipe
+  x: 1072.5
+  y: 540.0
+  width: 0.0
+  height: 60.0
+  to_obj_id: p4_fp_plain/pipe
+  to_port: at:0.25
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 1072.5
+    y: 540.0
+  - x: 1072.5
+    y: 600.0
+  stroke: '#475569'
+  stroke_width: 8.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+
+# ── IDE checks ──────────────────────────────────────────────────────────────
+- id: p4_ide_1
+  type: text
+  x: 20.0
+  y: 668.0
+  width: 610.0
+  height: 72.0
+  text: '{{t0408}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#fbbf24'
+- id: p4_ide_2
+  type: text
+  x: 650.0
+  y: 668.0
+  width: 610.0
+  height: 72.0
+  text: '{{t0409}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#fbbf24'

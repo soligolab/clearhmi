@@ -1,0 +1,168 @@
+# Phone ▸ The operator on a phone (10-12-2026, plan
+# docs/plans/2026-12-10-fase-2c-implementazione.md, area 2). Open this page in
+# the web viewer with a width under 600 px: the viewer puts the operator frame
+# around it. «In this page» lists the values and the commands of these objects:
+#   values    o_p14_flow (gauge), o_p14_press (text), o_p14_temp (progress bar);
+#   commands  o_p14_start, o_p14_stop (buttons), o_p14_sp (setpoint),
+#             o_p14_mode (radio);
+#   alarms    p14_press_high (Critical, above 25 bar) and p14_temp_high
+#             (Warning, above 72 °C), from the generators of the two tags;
+#   trend     o_p14_trend: p14.flow and p14.pressure, with history.
+id: v_p14
+name: '{{t0014}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p14_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 72.0
+  text: '{{t1400}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: o_p14_flow
+  name: '{{t1401}}'
+  type: gauge
+  x: 40.0
+  y: 150.0
+  width: 250.0
+  height: 190.0
+  tag: p14.flow
+  min: 0.0
+  max: 60.0
+  label: '{{t1401}}'
+  unit: l/s
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_sp_color: '#f59e0b'
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: o_p14_press
+  name: '{{t1402}}'
+  type: text
+  x: 320.0
+  y: 170.0
+  width: 280.0
+  height: 40.0
+  tag: p14.pressure
+  format: '{{t1414}}'
+  font_size: 20.0
+  text_anchor: start
+  color: '#e2e8f0'
+- id: o_p14_temp
+  name: '{{t1403}}'
+  type: progress_bar
+  x: 320.0
+  y: 240.0
+  width: 280.0
+  height: 28.0
+  tag: p14.temp
+  min: 50.0
+  max: 80.0
+  unit: °C
+  fill: '#f59e0b'
+  bg_color: '#334155'
+  font_size: 12
+  label_font_size: 11
+- id: o_p14_start
+  name: '{{t1404}}'
+  type: button
+  x: 660.0
+  y: 150.0
+  width: 180.0
+  height: 48.0
+  label: '{{t1405}}'
+  fill: '#2563eb'
+  tag: p14.run
+  button_mode: write
+  write_value: true
+  font_size: 16
+- id: o_p14_stop
+  name: '{{t1404}}'
+  type: button
+  x: 860.0
+  y: 150.0
+  width: 180.0
+  height: 48.0
+  label: '{{t1406}}'
+  fill: '#475569'
+  tag: p14.run
+  button_mode: write
+  write_value: false
+  font_size: 16
+- id: o_p14_run_led
+  type: led
+  x: 1060.0
+  y: 158.0
+  width: 32.0
+  height: 32.0
+  tag: p14.run
+  off_color: '#334155'
+  font_size: 11
+- id: o_p14_sp
+  name: '{{t1407}}'
+  type: setpoint
+  x: 660.0
+  y: 220.0
+  width: 380.0
+  height: 48.0
+  label: '{{t1407}}'
+  tag: p14.setpoint
+  min: 0.0
+  max: 60.0
+  step: 1.0
+  fill: '#3b82f6'
+  font_size: 12
+  label_font_size: 11
+  button_font_size: 12
+- id: o_p14_mode
+  name: '{{t1408}}'
+  type: radio
+  x: 660.0
+  y: 290.0
+  width: 380.0
+  height: 96.0
+  tag: p14.mode
+  options:
+  - label: '{{t1411}}'
+    value: 0
+  - label: '{{t1412}}'
+    value: 1
+  - label: '{{t1413}}'
+    value: 2
+  font_size: 13
+  label_font_size: 11
+- id: o_p14_trend
+  type: trend
+  x: 40.0
+  y: 410.0
+  width: 1000.0
+  height: 250.0
+  window_s: 600.0
+  trend_tags:
+  - tag: p14.flow
+    label: '{{t1401}}'
+    color: '#0ea5e9'
+  - tag: p14.pressure
+    label: '{{t1402}}'
+    color: '#f59e0b'
+  font_size: 10
+- id: c_p14_note
+  type: text
+  x: 40.0
+  y: 676.0
+  width: 1200.0
+  height: 50.0
+  text: '{{t1409}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#a3b2c9'

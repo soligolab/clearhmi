@@ -1,0 +1,877 @@
+# Pipes: connections and fittings (04-12-2026). Every pipe here has its ends
+# on the nozzles of library symbols, on a different pipe (a branch), or on a
+# free end with an explicit end piece. Two zones:
+#   A  the end piece that `auto` puts on a nozzle, one row for each 2.5D
+#      style: two check valves (60 x 50, nozzle d 10) and a pipe between
+#      them. `auto` gives the end piece of the style, or a reducer when the
+#      body (d x the width of the style) and the nozzle differ by more than
+#      15 %. So the rows of coibentato (1.35) and cavo (0.55) set a
+#      stroke_width that makes the body 10 px: 7.5 and 18. The last row has
+#      a 16 px pipe on a 10 px nozzle: a reducer at each end.
+#   B  a small plant: tank, valve, pump, filter, second tank, gear pump, a
+#      tee (a piping symbol with three nozzles) and a valve back to the first
+#      tank. One pipe sets a different end piece on each side
+#      (start_marker / end_marker), one branch joins a pipe with `at:0.6`
+#      (its union stays on the side of the host pipe, not on its axis: fix of
+#      03-12-2026), and two free ends close with a flange.
+# The symbols keep the size of their viewBox, so each nozzle is d 10.
+id: v_p7
+name: '{{t0007}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: c_p7_intro
+  type: text
+  x: 20.0
+  y: 62.0
+  width: 1240.0
+  height: 56.0
+  text: '{{t0700}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#e2e8f0'
+- id: p7_zone_a
+  type: rect
+  x: 20.0
+  y: 124.0
+  width: 610.0
+  height: 612.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: p7_zone_b
+  type: rect
+  x: 650.0
+  y: 124.0
+  width: 610.0
+  height: 612.0
+  fill: '#111a2e'
+  stroke: '#1e293b'
+  stroke_width: 1.0
+  corner_radius: 6.0
+
+# ── A: the end piece of `auto` on a nozzle, one row for each style ──────────
+- id: p7_title_a
+  type: text
+  x: 32.0
+  y: 128.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0701}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cap_a
+  type: text
+  x: 32.0
+  y: 150.0
+  width: 586.0
+  height: 44.0
+  text: '{{t0702}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: p7_lab_metal
+  type: text
+  x: 32.0
+  y: 206.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0710}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_metal_l
+  type: symbol
+  x: 160.0
+  y: 200.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_metal_r
+  type: symbol
+  x: 540.0
+  y: 200.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_metal
+  type: pipe
+  x: 220.0
+  y: 230.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_metal_l
+  from_port: n-right
+  to_obj_id: p7_cv_metal_r
+  to_port: n-left
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 220.0
+    y: 230.0
+  - x: 540.0
+    y: 230.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_inox
+  type: text
+  x: 32.0
+  y: 264.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0711}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_inox_l
+  type: symbol
+  x: 160.0
+  y: 258.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_inox_r
+  type: symbol
+  x: 540.0
+  y: 258.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_inox
+  type: pipe
+  x: 220.0
+  y: 288.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_inox_l
+  from_port: n-right
+  to_obj_id: p7_cv_inox_r
+  to_port: n-left
+  routing: straight
+  pipe_style: inox
+  points:
+  - x: 220.0
+    y: 288.0
+  - x: 540.0
+    y: 288.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_insul
+  type: text
+  x: 32.0
+  y: 322.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0712}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_insul_l
+  type: symbol
+  x: 160.0
+  y: 316.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_insul_r
+  type: symbol
+  x: 540.0
+  y: 316.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_insul
+  type: pipe
+  x: 220.0
+  y: 346.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_insul_l
+  from_port: n-right
+  to_obj_id: p7_cv_insul_r
+  to_port: n-left
+  routing: straight
+  pipe_style: coibentato
+  points:
+  - x: 220.0
+    y: 346.0
+  - x: 540.0
+    y: 346.0
+  stroke_width: 7.5
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_pvc
+  type: text
+  x: 32.0
+  y: 380.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0713}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_pvc_l
+  type: symbol
+  x: 160.0
+  y: 374.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_pvc_r
+  type: symbol
+  x: 540.0
+  y: 374.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_pvc
+  type: pipe
+  x: 220.0
+  y: 404.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_pvc_l
+  from_port: n-right
+  to_obj_id: p7_cv_pvc_r
+  to_port: n-left
+  routing: straight
+  pipe_style: pvc
+  points:
+  - x: 220.0
+    y: 404.0
+  - x: 540.0
+    y: 404.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_hose
+  type: text
+  x: 32.0
+  y: 438.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0714}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_hose_l
+  type: symbol
+  x: 160.0
+  y: 432.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_hose_r
+  type: symbol
+  x: 540.0
+  y: 432.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_hose
+  type: pipe
+  x: 220.0
+  y: 462.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_hose_l
+  from_port: n-right
+  to_obj_id: p7_cv_hose_r
+  to_port: n-left
+  routing: straight
+  pipe_style: flessibile
+  points:
+  - x: 220.0
+    y: 462.0
+  - x: 540.0
+    y: 462.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_duct
+  type: text
+  x: 32.0
+  y: 496.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0715}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_duct_l
+  type: symbol
+  x: 160.0
+  y: 490.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_duct_r
+  type: symbol
+  x: 540.0
+  y: 490.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_duct
+  type: pipe
+  x: 220.0
+  y: 520.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_duct_l
+  from_port: n-right
+  to_obj_id: p7_cv_duct_r
+  to_port: n-left
+  routing: straight
+  pipe_style: canale
+  points:
+  - x: 220.0
+    y: 520.0
+  - x: 540.0
+    y: 520.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_cable
+  type: text
+  x: 32.0
+  y: 554.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0716}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_cable_l
+  type: symbol
+  x: 160.0
+  y: 548.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_cable_r
+  type: symbol
+  x: 540.0
+  y: 548.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_cable
+  type: pipe
+  x: 220.0
+  y: 578.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_cable_l
+  from_port: n-right
+  to_obj_id: p7_cv_cable_r
+  to_port: n-left
+  routing: straight
+  pipe_style: cavo
+  points:
+  - x: 220.0
+    y: 578.0
+  - x: 540.0
+    y: 578.0
+  stroke_width: 18.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_signal
+  type: text
+  x: 32.0
+  y: 612.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0717}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_signal_l
+  type: symbol
+  x: 160.0
+  y: 606.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_signal_r
+  type: symbol
+  x: 540.0
+  y: 606.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_signal
+  type: pipe
+  x: 220.0
+  y: 636.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_signal_l
+  from_port: n-right
+  to_obj_id: p7_cv_signal_r
+  to_port: n-left
+  routing: straight
+  pipe_style: segnale
+  points:
+  - x: 220.0
+    y: 636.0
+  - x: 540.0
+    y: 636.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_lab_reducer
+  type: text
+  x: 32.0
+  y: 670.0
+  width: 124.0
+  height: 40.0
+  text: '{{t0718}}'
+  font_size: 12.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cv_reducer_l
+  type: symbol
+  x: 160.0
+  y: 664.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_cv_reducer_r
+  type: symbol
+  x: 540.0
+  y: 664.0
+  width: 60.0
+  height: 50.0
+  symbol_id: lib:process/check-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_row_reducer
+  type: pipe
+  x: 220.0
+  y: 694.0
+  width: 320.0
+  height: 0.0
+  from_obj_id: p7_cv_reducer_l
+  from_port: n-right
+  to_obj_id: p7_cv_reducer_r
+  to_port: n-left
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 220.0
+    y: 694.0
+  - x: 540.0
+    y: 694.0
+  stroke_width: 16.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+
+# ── B: a small plant ────────────────────────────────────────────────────────
+- id: p7_title_b
+  type: text
+  x: 662.0
+  y: 128.0
+  width: 586.0
+  height: 20.0
+  text: '{{t0703}}'
+  font_size: 13.0
+  font_weight: bold
+  text_anchor: start
+  text_wrap: true
+  text_valign: middle
+  color: '#e2e8f0'
+- id: p7_cap_b
+  type: text
+  x: 662.0
+  y: 150.0
+  width: 586.0
+  height: 62.0
+  text: '{{t0704}}'
+  font_size: 11.0
+  text_anchor: start
+  text_wrap: true
+  text_valign: top
+  color: '#94a3b8'
+- id: p7_tank1
+  type: symbol
+  x: 690.0
+  y: 260.0
+  width: 80.0
+  height: 160.0
+  symbol_id: lib:process/vertical-tank
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_valve1
+  type: symbol
+  x: 820.0
+  y: 340.0
+  width: 60.0
+  height: 70.0
+  symbol_id: lib:process/ball-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_pump1
+  type: symbol
+  x: 940.0
+  y: 340.0
+  width: 80.0
+  height: 80.0
+  symbol_id: lib:process/centrifugal-pump
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_filter
+  type: symbol
+  x: 1050.0
+  y: 230.0
+  width: 60.0
+  height: 120.0
+  symbol_id: lib:process/cartridge-filter
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_valve2
+  type: symbol
+  x: 1100.0
+  y: 392.0
+  width: 60.0
+  height: 70.0
+  symbol_id: lib:process/ball-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_tank2
+  type: symbol
+  x: 1080.0
+  y: 540.0
+  width: 160.0
+  height: 80.0
+  symbol_id: lib:process/horizontal-tank
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_pump2
+  type: symbol
+  x: 1040.0
+  y: 620.0
+  width: 80.0
+  height: 70.0
+  symbol_id: lib:process/gear-pump
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_tee
+  type: symbol
+  x: 920.0
+  y: 630.0
+  width: 60.0
+  height: 60.0
+  symbol_id: lib:process/tee
+  label_font_size: 11
+  symbol_spin_s: 2
+- id: p7_valve3
+  type: symbol
+  x: 800.0
+  y: 610.0
+  width: 60.0
+  height: 70.0
+  symbol_id: lib:process/ball-valve
+  label_font_size: 11
+  symbol_spin_s: 2
+# metallo, `auto` at the two ends: a flange on the tank and on the valve.
+- id: p7_b1
+  type: pipe
+  x: 770.0
+  y: 390.0
+  width: 50.0
+  height: 0.0
+  from_obj_id: p7_tank1
+  from_port: n-right
+  to_obj_id: p7_valve1
+  to_port: n-left
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 770.0
+    y: 390.0
+  - x: 820.0
+    y: 390.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# A different end piece on each side: a union on the valve, a weld on the pump.
+- id: p7_b2
+  type: pipe
+  x: 880.0
+  y: 390.0
+  width: 60.0
+  height: 0.0
+  from_obj_id: p7_valve1
+  from_port: n-right
+  to_obj_id: p7_pump1
+  to_port: n-left
+  routing: straight
+  pipe_style: metallo
+  start_marker: union
+  end_marker: welded
+  points:
+  - x: 880.0
+    y: 390.0
+  - x: 940.0
+    y: 390.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# 16 px on two nozzles of 10 px: `auto` puts a reducer at each end.
+- id: p7_b3
+  type: pipe
+  x: 980.0
+  y: 270.0
+  width: 70.0
+  height: 70.0
+  from_obj_id: p7_pump1
+  from_port: n-top
+  to_obj_id: p7_filter
+  to_port: n-left
+  routing: orthogonal
+  pipe_style: metallo
+  points:
+  - x: 980.0
+    y: 340.0
+  - x: 980.0
+    y: 270.0
+  - x: 1050.0
+    y: 270.0
+  stroke_width: 16.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# inox: a weld at the two ends. Length 110 + 230 + 90 + 40 = 470 px;
+# 60 % is at (1220,442), on the vertical segment.
+- id: p7_b4
+  type: pipe
+  x: 1110.0
+  y: 270.0
+  width: 110.0
+  height: 270.0
+  from_obj_id: p7_filter
+  from_port: n-right
+  to_obj_id: p7_tank2
+  to_port: n-top
+  routing: orthogonal
+  pipe_style: inox
+  points:
+  - x: 1110.0
+    y: 270.0
+  - x: 1220.0
+    y: 270.0
+  - x: 1220.0
+    y: 500.0
+  - x: 1130.0
+    y: 500.0
+  - x: 1130.0
+    y: 540.0
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# A branch: it starts on p7_b4 at 60 % and ends on the nozzle of the valve.
+# The union of the joint is on the side of p7_b4, out of its body; a second
+# union on the valve.
+- id: p7_b5
+  type: pipe
+  x: 1160.0
+  y: 442.0
+  width: 60.0
+  height: 0.0
+  from_obj_id: p7_b4
+  from_port: at:0.6
+  to_obj_id: p7_valve2
+  to_port: n-right
+  routing: straight
+  pipe_style: pvc
+  points:
+  - x: 1220.0
+    y: 442.0
+  - x: 1160.0
+    y: 442.0
+  stroke_width: 10.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# A free end: `auto` puts nothing there, so the pipe asks a flange (end_marker).
+- id: p7_b6
+  type: pipe
+  x: 1020.0
+  y: 442.0
+  width: 80.0
+  height: 58.0
+  from_obj_id: p7_valve2
+  from_port: n-left
+  routing: orthogonal
+  pipe_style: metallo
+  end_marker: flange
+  points:
+  - x: 1100.0
+    y: 442.0
+  - x: 1020.0
+    y: 442.0
+  - x: 1020.0
+    y: 500.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# flessibile: a quick coupling at the two ends.
+- id: p7_b7
+  type: pipe
+  x: 1120.0
+  y: 620.0
+  width: 80.0
+  height: 40.0
+  from_obj_id: p7_tank2
+  from_port: n-bottom
+  to_obj_id: p7_pump2
+  to_port: n-right
+  routing: orthogonal
+  pipe_style: flessibile
+  points:
+  - x: 1200.0
+    y: 620.0
+  - x: 1200.0
+    y: 660.0
+  - x: 1120.0
+    y: 660.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_b8
+  type: pipe
+  x: 980.0
+  y: 660.0
+  width: 60.0
+  height: 0.0
+  from_obj_id: p7_pump2
+  from_port: n-left
+  to_obj_id: p7_tee
+  to_port: n-right
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 1040.0
+    y: 660.0
+  - x: 980.0
+    y: 660.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+- id: p7_b9
+  type: pipe
+  x: 860.0
+  y: 660.0
+  width: 60.0
+  height: 0.0
+  from_obj_id: p7_tee
+  from_port: n-left
+  to_obj_id: p7_valve3
+  to_port: n-right
+  routing: straight
+  pipe_style: metallo
+  points:
+  - x: 920.0
+    y: 660.0
+  - x: 860.0
+    y: 660.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# The third nozzle of the tee: a short drain closed with a flange.
+- id: p7_b10
+  type: pipe
+  x: 950.0
+  y: 690.0
+  width: 0.0
+  height: 38.0
+  from_obj_id: p7_tee
+  from_port: n-bottom
+  routing: straight
+  pipe_style: metallo
+  end_marker: flange
+  points:
+  - x: 950.0
+    y: 690.0
+  - x: 950.0
+    y: 728.0
+  state_alarm_color: '#ef4444'
+  font_size: 12
+# coibentato, 7.5 px (body 10 px): a flange on the valve and on the top of the tank.
+- id: p7_b11
+  type: pipe
+  x: 670.0
+  y: 220.0
+  width: 130.0
+  height: 440.0
+  from_obj_id: p7_valve3
+  from_port: n-left
+  to_obj_id: p7_tank1
+  to_port: n-top
+  routing: orthogonal
+  pipe_style: coibentato
+  points:
+  - x: 800.0
+    y: 660.0
+  - x: 670.0
+    y: 660.0
+  - x: 670.0
+    y: 220.0
+  - x: 730.0
+    y: 220.0
+  - x: 730.0
+    y: 260.0
+  stroke_width: 7.5
+  state_alarm_color: '#ef4444'
+  font_size: 12

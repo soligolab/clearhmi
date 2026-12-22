@@ -1,0 +1,566 @@
+{
+ "_comment": "The round numbers of an axis (plan docs/plans/2026-12-10-grafici-trend-e-barre.md, phase B3). sws-editor canvas/niceTicks.ts and hmi-core nice_ticks.rs give the same result: `steps` are [rough, step, decimals] of niceStep (1, 2, 2.5 or 5 × 10ⁿ); `cases` are the inputs of niceAxis and the axis it gives. Regenerate the steps and the axes with HMI_RIGENERA_NICE_TICKS=1 pnpm exec vitest run tests/niceTicks.test.ts, and look at the diff.",
+ "steps": [
+  [
+   1,
+   1,
+   0
+  ],
+  [
+   1.2,
+   2,
+   0
+  ],
+  [
+   2,
+   2,
+   0
+  ],
+  [
+   2.01,
+   2.5,
+   1
+  ],
+  [
+   2.3,
+   2.5,
+   1
+  ],
+  [
+   0.25,
+   0.25,
+   2
+  ],
+  [
+   4000,
+   5000,
+   0
+  ],
+  [
+   33.333333333333336,
+   50,
+   0
+  ],
+  [
+   0.3,
+   0.5,
+   1
+  ],
+  [
+   0.07,
+   0.1,
+   1
+  ],
+  [
+   0.012,
+   0.02,
+   2
+  ],
+  [
+   7,
+   10,
+   0
+  ],
+  [
+   25,
+   25,
+   0
+  ],
+  [
+   1e-7,
+   1.0000000000000002e-7,
+   7
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   -3,
+   1,
+   0
+  ]
+ ],
+ "cases": [
+  {
+   "name": "0..100, 5 ticks, both ends rounded",
+   "input": {
+    "lo": 0,
+    "hi": 100,
+    "count": 5,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 100,
+    "step": 25,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 25,
+      "text": "25"
+     },
+     {
+      "value": 50,
+      "text": "50"
+     },
+     {
+      "value": 75,
+      "text": "75"
+     },
+     {
+      "value": 100,
+      "text": "100"
+     }
+    ]
+   }
+  },
+  {
+   "name": "0..100, 3 ticks",
+   "input": {
+    "lo": 0,
+    "hi": 100,
+    "count": 3,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 100,
+    "step": 50,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 50,
+      "text": "50"
+     },
+     {
+      "value": 100,
+      "text": "100"
+     }
+    ]
+   }
+  },
+  {
+   "name": "from the values 0..73, 5 ticks: the top goes to 80",
+   "input": {
+    "lo": 0,
+    "hi": 73,
+    "count": 5,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 80,
+    "step": 20,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 20,
+      "text": "20"
+     },
+     {
+      "value": 40,
+      "text": "40"
+     },
+     {
+      "value": 60,
+      "text": "60"
+     },
+     {
+      "value": 80,
+      "text": "80"
+     }
+    ]
+   }
+  },
+  {
+   "name": "explicit -8000..8000, 5 ticks: the ends stay, the ticks are round",
+   "input": {
+    "lo": -8000,
+    "hi": 8000,
+    "count": 5,
+    "roundLo": false,
+    "roundHi": false
+   },
+   "axis": {
+    "lo": -8000,
+    "hi": 8000,
+    "step": 5000,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": -5000,
+      "text": "-5000"
+     },
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 5000,
+      "text": "5000"
+     }
+    ]
+   }
+  },
+  {
+   "name": "explicit 0..300, 4 ticks",
+   "input": {
+    "lo": 0,
+    "hi": 300,
+    "count": 4,
+    "roundLo": false,
+    "roundHi": false
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 300,
+    "step": 100,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 100,
+      "text": "100"
+     },
+     {
+      "value": 200,
+      "text": "200"
+     },
+     {
+      "value": 300,
+      "text": "300"
+     }
+    ]
+   }
+  },
+  {
+   "name": "union -4000..8000, 6 ticks, rounded",
+   "input": {
+    "lo": -4000,
+    "hi": 8000,
+    "count": 6,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": -5000,
+    "hi": 10000,
+    "step": 2500,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": -5000,
+      "text": "-5000"
+     },
+     {
+      "value": -2500,
+      "text": "-2500"
+     },
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 2500,
+      "text": "2500"
+     },
+     {
+      "value": 5000,
+      "text": "5000"
+     },
+     {
+      "value": 7500,
+      "text": "7500"
+     },
+     {
+      "value": 10000,
+      "text": "10000"
+     }
+    ]
+   }
+  },
+  {
+   "name": "small values 0..0.73, 4 ticks: one decimal",
+   "input": {
+    "lo": 0,
+    "hi": 0.73,
+    "count": 4,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 0.75,
+    "step": 0.25,
+    "decimals": 2,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0.00"
+     },
+     {
+      "value": 0.25,
+      "text": "0.25"
+     },
+     {
+      "value": 0.5,
+      "text": "0.50"
+     },
+     {
+      "value": 0.75,
+      "text": "0.75"
+     }
+    ]
+   }
+  },
+  {
+   "name": "0.1..0.35, 6 ticks: steps of 0.05, two decimals",
+   "input": {
+    "lo": 0.1,
+    "hi": 0.35,
+    "count": 6,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0.1,
+    "hi": 0.35000000000000003,
+    "step": 0.05,
+    "decimals": 2,
+    "ticks": [
+     {
+      "value": 0.1,
+      "text": "0.10"
+     },
+     {
+      "value": 0.15000000000000002,
+      "text": "0.15"
+     },
+     {
+      "value": 0.2,
+      "text": "0.20"
+     },
+     {
+      "value": 0.25,
+      "text": "0.25"
+     },
+     {
+      "value": 0.30000000000000004,
+      "text": "0.30"
+     },
+     {
+      "value": 0.35000000000000003,
+      "text": "0.35"
+     }
+    ]
+   }
+  },
+  {
+   "name": "all zero: the scale becomes 0..1",
+   "input": {
+    "lo": 0,
+    "hi": 0,
+    "count": 5,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 1,
+    "step": 0.25,
+    "decimals": 2,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0.00"
+     },
+     {
+      "value": 0.25,
+      "text": "0.25"
+     },
+     {
+      "value": 0.5,
+      "text": "0.50"
+     },
+     {
+      "value": 0.75,
+      "text": "0.75"
+     },
+     {
+      "value": 1,
+      "text": "1.00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "explicit min 20, top from the values 87",
+   "input": {
+    "lo": 20,
+    "hi": 87,
+    "count": 5,
+    "roundLo": false,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 20,
+    "hi": 100,
+    "step": 20,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 20,
+      "text": "20"
+     },
+     {
+      "value": 40,
+      "text": "40"
+     },
+     {
+      "value": 60,
+      "text": "60"
+     },
+     {
+      "value": 80,
+      "text": "80"
+     },
+     {
+      "value": 100,
+      "text": "100"
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative only -730..0",
+   "input": {
+    "lo": -730,
+    "hi": 0,
+    "count": 4,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": -750,
+    "hi": 0,
+    "step": 250,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": -750,
+      "text": "-750"
+     },
+     {
+      "value": -500,
+      "text": "-500"
+     },
+     {
+      "value": -250,
+      "text": "-250"
+     },
+     {
+      "value": 0,
+      "text": "0"
+     }
+    ]
+   }
+  },
+  {
+   "name": "count below 2 counts as 2",
+   "input": {
+    "lo": 0,
+    "hi": 100,
+    "count": 1,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 100,
+    "step": 100,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 100,
+      "text": "100"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a large span 0..2.5e6",
+   "input": {
+    "lo": 0,
+    "hi": 2500000,
+    "count": 5,
+    "roundLo": true,
+    "roundHi": true
+   },
+   "axis": {
+    "lo": 0,
+    "hi": 3000000,
+    "step": 1000000,
+    "decimals": 0,
+    "ticks": [
+     {
+      "value": 0,
+      "text": "0"
+     },
+     {
+      "value": 1000000,
+      "text": "1000000"
+     },
+     {
+      "value": 2000000,
+      "text": "2000000"
+     },
+     {
+      "value": 3000000,
+      "text": "3000000"
+     }
+    ]
+   }
+  },
+  {
+   "name": "explicit 1..9: one round tick only",
+   "input": {
+    "lo": 1,
+    "hi": 9,
+    "count": 2,
+    "roundLo": false,
+    "roundHi": false
+   },
+   "axis": {
+    "lo": 1,
+    "hi": 9,
+    "step": 10,
+    "decimals": 0,
+    "ticks": []
+   }
+  }
+ ]
+}

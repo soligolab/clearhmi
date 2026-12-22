@@ -1,0 +1,184 @@
+# Structured variables (phases C1, C2 and C3 of the plan
+# docs/archive/2026-12-01-assistente-pipe-e-foglie.md).
+#
+# Three instances of the type `p5_pump` (with the nested type `p5_motor`):
+#   p5_pump1  history on;  member_history turns `pressure` off and
+#             `motor.temp` on; member_write_roles opens `command` to Viewer
+#             and closes `setpoint` to Admin.
+#   p5_pump2  history off; member_history turns on only `flow` and
+#             `valve[1]`; no write roles: `command` stays at Operator.
+#   p5_pump3  the reference: no maps; the root asks Supervisor, so
+#             `command` asks Supervisor and `setpoint` (member: Viewer) not.
+# The global script `p5_pumps_sim` moves the leaves (a generator applies only
+# to a flat tag). The two trends show which leaves the historian records:
+# after a page reload only those have a line from the past.
+# The boxes at the bottom say what to try in the IDE (Tags tab).
+# Order of the test: the trends and the locks first, with the maps as they
+# come from the template; then the IDE; the CSV import last, on a second
+# project (the import writes to the server at once).
+id: v_p5
+name: '{{t0005}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+objects:
+- id: p5_intro
+  type: text
+  x: 20.0
+  y: 60.0
+  width: 1240.0
+  height: 40.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0500}}'
+  font_size: 13.0
+  color: '#e2e8f0'
+# ── The three pumps (faceplate p5_pump, rule R8) ────────────────────────────
+- id: p5_fp_pump1
+  type: faceplate
+  x: 20.0
+  y: 104.0
+  width: 400.0
+  height: 300.0
+  faceplate_id: p5_pump
+  faceplate_params:
+    p: p5_pump1
+    name: '{{t0507}}'
+    hint: '{{t0510}}'
+- id: p5_fp_pump2
+  type: faceplate
+  x: 440.0
+  y: 104.0
+  width: 400.0
+  height: 300.0
+  faceplate_id: p5_pump
+  faceplate_params:
+    p: p5_pump2
+    name: '{{t0508}}'
+    hint: '{{t0511}}'
+- id: p5_fp_pump3
+  type: faceplate
+  x: 860.0
+  y: 104.0
+  width: 400.0
+  height: 300.0
+  faceplate_id: p5_pump
+  faceplate_params:
+    p: p5_pump3
+    name: '{{t0509}}'
+    hint: '{{t0512}}'
+# ── History per leaf (phase C2) ─────────────────────────────────────────────
+# Flow and motor temperature share a range (about 20-80), pressure and motor
+# current another (about 2-8): two trends, so no line is flat.
+- id: p5_cap_trend_flow
+  type: text
+  x: 20.0
+  y: 410.0
+  width: 610.0
+  height: 36.0
+  text_wrap: true
+  text: '{{t0520}}'
+  font_size: 12.0
+  color: '#94a3b8'
+- id: p5_trend_flow
+  type: trend
+  x: 20.0
+  y: 448.0
+  width: 610.0
+  height: 172.0
+  window_s: 300.0
+  trend_tags:
+  - tag: p5_pump1.flow
+    label: '{{t0522}}'
+    color: '#38bdf8'
+  - tag: p5_pump2.flow
+    label: '{{t0523}}'
+    color: '#22c55e'
+  - tag: p5_pump3.flow
+    label: '{{t0524}}'
+    color: '#f59e0b'
+  - tag: p5_pump1.motor.temp
+    label: '{{t0525}}'
+    color: '#f87171'
+  - tag: p5_pump3.motor.temp
+    label: '{{t0526}}'
+    color: '#e879f9'
+  font_size: 10
+- id: p5_cap_trend_press
+  type: text
+  x: 650.0
+  y: 410.0
+  width: 610.0
+  height: 36.0
+  text_wrap: true
+  text: '{{t0521}}'
+  font_size: 12.0
+  color: '#94a3b8'
+- id: p5_trend_press
+  type: trend
+  x: 650.0
+  y: 448.0
+  width: 610.0
+  height: 172.0
+  window_s: 300.0
+  trend_tags:
+  - tag: p5_pump1.pressure
+    label: '{{t0527}}'
+    color: '#38bdf8'
+  - tag: p5_pump2.pressure
+    label: '{{t0528}}'
+    color: '#22c55e'
+  - tag: p5_pump3.pressure
+    label: '{{t0529}}'
+    color: '#f59e0b'
+  - tag: p5_pump1.motor.current
+    label: '{{t0530}}'
+    color: '#f87171'
+  - tag: p5_pump2.motor.current
+    label: '{{t0531}}'
+    color: '#e879f9'
+  - tag: p5_pump3.motor.current
+    label: '{{t0532}}'
+    color: '#a3e635'
+  font_size: 10
+# ── What to try in the IDE (phases C1, C2, C3) ──────────────────────────────
+- id: p5_ide_box
+  type: rect
+  x: 20.0
+  y: 626.0
+  width: 1240.0
+  height: 110.0
+  fill: '#111827'
+  stroke: '#334155'
+  stroke_width: 1.0
+  corner_radius: 6.0
+- id: p5_ide_c1
+  type: text
+  x: 30.0
+  y: 630.0
+  width: 400.0
+  height: 102.0
+  text_wrap: true
+  text: '{{t0540}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+- id: p5_ide_c2
+  type: text
+  x: 440.0
+  y: 630.0
+  width: 400.0
+  height: 102.0
+  text_wrap: true
+  text: '{{t0541}}'
+  font_size: 12.0
+  color: '#cbd5e1'
+- id: p5_ide_c3
+  type: text
+  x: 850.0
+  y: 630.0
+  width: 400.0
+  height: 102.0
+  text_wrap: true
+  text: '{{t0542}}'
+  font_size: 12.0
+  color: '#cbd5e1'

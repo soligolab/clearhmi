@@ -1,0 +1,159 @@
+id: host_page1
+name: '{{t0006}}'
+width: 1280.0
+height: 800.0
+background: '#0f172a'
+# Il titolo e l'ora stanno nella cornice (cornici/cornice.yaml, R6). I gruppi
+# che si ripetono sono faceplate (R8): «valore» per le quattro risorse in
+# testo, «andamento» per i due trend.
+objects:
+- id: nota
+  type: text
+  x: 24.0
+  y: 66.0
+  width: 1232.0
+  height: 24.0
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0007}}'
+  font_size: 12.0
+  color: '#94a3b8'
+- id: id0
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0008}}'
+    tag: host.hostname
+  x: 24.0
+  y: 100.0
+  width: 290.0
+  height: 52.0
+- id: id1
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0009}}'
+    tag: host.serial
+  x: 334.0
+  y: 100.0
+  width: 290.0
+  height: 52.0
+- id: id2
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0010}}'
+    tag: host.model
+  x: 644.0
+  y: 100.0
+  width: 290.0
+  height: 52.0
+- id: id3
+  type: faceplate
+  faceplate_id: valore
+  faceplate_params:
+    etichetta: '{{t0005}}'
+    tag: host.load1
+    formato: '{value:.2f}'
+  x: 954.0
+  y: 100.0
+  width: 290.0
+  height: 52.0
+- id: g0
+  type: gauge
+  x: 24.0
+  y: 170.0
+  width: 290.0
+  height: 200.0
+  tag: host.cpu_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0001}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g1
+  type: gauge
+  x: 334.0
+  y: 170.0
+  width: 290.0
+  height: 200.0
+  tag: host.mem_used_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0002}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g2
+  type: gauge
+  x: 644.0
+  y: 170.0
+  width: 290.0
+  height: 200.0
+  tag: host.temp_cpu
+  min: 0.0
+  max: 100.0
+  label: '{{t0003}}'
+  unit: °C
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: g3
+  type: gauge
+  x: 954.0
+  y: 170.0
+  width: 290.0
+  height: 200.0
+  tag: host.disk_data_pct
+  min: 0.0
+  max: 100.0
+  label: '{{t0004}}'
+  unit: '%'
+  warn_high: 70.0
+  alarm_high: 90.0
+  gauge_sp_color: '#f59e0b'
+  font_size: 20
+  label_font_size: 11
+  unit_font_size: 11
+  gauge_start_angle: -135
+  gauge_end_angle: 135
+- id: tr1
+  type: faceplate
+  faceplate_id: andamento
+  faceplate_params:
+    titolo: '{{t0011}}'
+    tag: host.cpu_pct
+    colore: '#f59e0b'
+  x: 24.0
+  y: 390.0
+  width: 610.0
+  height: 390.0
+- id: tr2
+  type: faceplate
+  faceplate_id: andamento
+  faceplate_params:
+    titolo: '{{t0012}}'
+    tag: host.temp_cpu
+    colore: '#ef4444'
+  x: 646.0
+  y: 390.0
+  width: 610.0
+  height: 390.0

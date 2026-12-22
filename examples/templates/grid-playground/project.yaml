@@ -1,0 +1,204 @@
+meta:
+  name: grid-playground
+  version: 0.1.0
+
+# Tag in-memory: nessuna sorgente, scrivibili via API o dai bottoni del template.
+# Quelli che i comandi delle pagine scrivono hanno soglia Viewer (R7): chi apre
+# il template lo prova senza accedere.
+tags:
+  - id: counter
+    description: "Contatore demo 0-100 (bottoni ▲/▼ della griglia, preset della pagina Controlli)"
+    data_type: float
+    write_min_role: Viewer
+  - id: pump.running
+    description: "Flag demo pompa ON/OFF"
+    data_type: bool
+    write_min_role: Viewer
+  - id: demo.value
+    description: "Valore numerico generico 0-100"
+    data_type: float
+    write_min_role: Viewer
+  - id: demo.opacity
+    description: "Opacità (0..1) per binding"
+    data_type: float
+    write_min_role: Viewer
+  - id: demo.fill_color
+    description: "Colore CSS (#RRGGBB) per binding"
+    data_type: string
+    write_min_role: Viewer
+  - id: demo.label
+    description: "Etichetta dinamica"
+    data_type: string
+
+sources: []
+
+alarms:
+  - id: counter_high
+    tag: counter
+    levels:
+      - condition:
+          kind: above
+          threshold: 80.0
+        severity: Warning
+        message: '{{t0028}}'
+
+languages:
+  default: it
+  langs: [it, en, es]
+  entries:
+    - key: t0028
+      values:
+        it: "Contatore sopra soglia (>80)"
+        en: "Counter above threshold (>80)"
+        es: "Contador por encima del umbral (>80)"
+    - key: t0030
+      values:
+        it: "Griglia 4×4"
+        en: "Grid 4×4"
+        es: "Cuadrícula 4×4"
+    - key: t0031
+      values:
+        it: "Controlli"
+        en: "Controls"
+        es: "Controles"
+    - key: t0002
+      values:
+        it: "Griglia 4×4 con celle unite e sotto-celle annidate fino a 4 livelli. Figli di cella: rect, ellipse, text, gauge, led, symbol, button, slider, trend e barra."
+        en: "4×4 grid with merged cells and sub-cells nested up to 4 levels. Cell children: rect, ellipse, text, gauge, led, symbol, button, slider, trend and bar."
+        es: "Cuadrícula 4×4 con celdas combinadas y subceldas anidadas hasta 4 niveles. Hijos de celda: rect, ellipse, text, gauge, led, symbol, button, slider, trend y barra."
+    - key: t0032
+      values:
+        it: "La barra qui sotto è un oggetto di pagina, fuori dalla griglia: il cursore della cella in basso a destra la porta da quasi trasparente a piena."
+        en: "The bar below is a page object, outside the grid: the slider in the bottom-right cell takes it from almost transparent to solid."
+        es: "La barra de abajo es un objeto de página, fuera de la cuadrícula: el cursor de la celda inferior derecha la lleva de casi transparente a opaca."
+    - key: t0004
+      values:
+        it: "L3"
+        en: "L3"
+        es: "L3"
+    - key: t0005
+      values:
+        it: "Contatore"
+        en: "Counter"
+        es: "Contador"
+    - key: t0006
+      values:
+        it: "Contatore ▲ +1"
+        en: "Counter ▲ +1"
+        es: "Contador ▲ +1"
+    - key: t0007
+      values:
+        it: "Contatore ▼ −1"
+        en: "Counter ▼ −1"
+        es: "Contador ▼ −1"
+    - key: t0008
+      values:
+        it: "Commuta pompa"
+        en: "Toggle pump"
+        es: "Conmutar bomba"
+    - key: t0009
+      values:
+        it: "SOPRA"
+        en: "TOP"
+        es: "ARRIBA"
+    - key: t0010
+      values:
+        it: "A.A"
+        en: "A.A"
+        es: "A.A"
+    - key: t0011
+      values:
+        it: "A.B"
+        en: "A.B"
+        es: "A.B"
+    - key: t0012
+      values:
+        it: "solo se ON"
+        en: "ON only"
+        es: "solo si ON"
+    - key: t0013
+      values:
+        it: "sempre"
+        en: "always"
+        es: "siempre"
+    - key: t0016
+      values:
+        it: "demo.fill_color (pilota il rect in cella (1,3) della pagina Griglia):"
+        en: "demo.fill_color (drives the rect in cell (1,3) of the Grid page):"
+        es: "demo.fill_color (controla el rect de la celda (1,3) de la página Cuadrícula):"
+    - key: t0017
+      values:
+        it: "● Rosso"
+        en: "● Red"
+        es: "● Rojo"
+    - key: t0018
+      values:
+        it: "● Verde"
+        en: "● Green"
+        es: "● Verde"
+    - key: t0019
+      values:
+        it: "● Blu"
+        en: "● Blue"
+        es: "● Azul"
+    - key: t0020
+      values:
+        it: "● Arancio"
+        en: "● Orange"
+        es: "● Naranja"
+    - key: t0021
+      values:
+        it: "● Viola"
+        en: "● Purple"
+        es: "● Morado"
+    - key: t0022
+      values:
+        it: "Anteprima colore:"
+        en: "Color preview:"
+        es: "Vista previa del color:"
+    - key: t0023
+      values:
+        it: "Preset del contatore (sopra 80 scatta l'allarme):"
+        en: "Counter presets (above 80 the alarm trips):"
+        es: "Valores fijos del contador (por encima de 80 salta la alarma):"
+    - key: t0024
+      values:
+        it: "counter = 50"
+        en: "counter = 50"
+        es: "counter = 50"
+    - key: t0025
+      values:
+        it: "counter = 95"
+        en: "counter = 95"
+        es: "counter = 95"
+    - key: t0026
+      values:
+        it: "Demo S-27 UX: nell'editor prova il drag&drop nell'albero (pannello sinistro), il tasto destro sulle righe (menù contestuale), righelli e guide (pulsante in alto a sinistra del foglio)."
+        en: "S-27 UX demo: in the editor try drag&drop in the tree (left panel), right-click on rows (context menu), rulers and guides (button at the top left of the sheet)."
+        es: "Demo UX S-27: en el editor prueba arrastrar y soltar en el árbol (panel izquierdo), clic derecho en las filas (menú contextual), reglas y guías (botón arriba a la izquierda de la hoja)."
+    - key: t0027
+      values:
+        it: "Demo grid S-23: clicca una cella, poi 'Dividi orizzontalmente/verticalmente' nel pannello destra (split locale). Shift+click su altre celle per merge."
+        en: "Grid demo S-23: click a cell, then 'Split horizontally/vertically' in the right panel (local split). Shift+click other cells to merge."
+        es: "Demo grid S-23: haz clic en una celda y luego 'Dividir horizontalmente/verticalmente' en el panel derecho (división local). Mayús+clic en otras celdas para fusionar."
+    - key: t0029
+      values:
+        it: "counter = {value:.0f}"
+        en: "counter = {value:.0f}"
+        es: "counter = {value:.0f}"
+
+# ── Pagina iniziale ──────────────────────────────────────────────────────────
+#
+# Senza questa riga il viewer apre la **prima pagina in ordine alfabetico**, che
+# quasi mai è quella giusta: qui sarebbe "Griglia 4×4" solo per fortuna, e
+# cambierebbe al primo rinomino. Il viewer LVGL la usa dal 2026-08-28, quando
+# `--page` è diventato opzionale.
+page_layout:
+  size_mode: fixed
+  home_page_id: gp_page1   # Griglia 4×4
+  # L'ordine dei bottoni del navigatore nel piede della cornice.
+  page_tree:
+  - id: gp_page1
+  - id: gp_page2
+  # R6: la cornice di tutte e due le pagine — `cornici/cornice.yaml`.
+  cornice_predefinita: cornice

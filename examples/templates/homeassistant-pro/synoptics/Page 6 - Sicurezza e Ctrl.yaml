@@ -1,0 +1,468 @@
+id: pro_p6
+name: '{{t0121}}'
+background: "#0f172a"
+width: 1280
+height: 800
+
+# Sicurezza e controllo: i sensori a sinistra, i comandi a destra. È la vetrina
+# dei permessi (regola R7, eccezione dichiarata in check_templates.sh): quasi
+# tutti i comandi si usano col ruolo Viewer, due no apposta — la luce del
+# cancelletto chiede Operator, la tapparella del garage Supervisor. Il ruolo
+# sta sul tag (`write_min_role` in project.yaml) e la pagina lo scrive accanto.
+#
+# Il nome della pagina, la lingua e l'ora stanno nella testata della cornice,
+# il navigatore nel piede (cornici/navigazione.yaml).
+
+objects:
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SENSORI SICUREZZA — `spia` per porte e finestre, `spia_allarme` per i rilevatori
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro6_sec_box
+  type: rect
+  x: 24
+  y: 72
+  width: 600
+  height: 654
+  fill: '#0c1017'
+  stroke: '#1e293b'
+  stroke_width: 1
+  rx: 6
+- id: pro6_sec_hdr
+  type: text
+  x: 40
+  y: 80
+  width: 568
+  height: 28
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0124}}'
+  font_size: 15
+  font_weight: bold
+  color: '#94a3b8'
+- id: pro6_porte_hdr
+  type: text
+  x: 40
+  y: 114
+  width: 270
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0125}}'
+  font_size: 13
+  font_weight: bold
+  color: '#f59e0b'
+- id: pro6_garage
+  type: faceplate
+  x: 40
+  y: 140
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: garage.aperto
+    nome: '{{t0126}}'
+- id: pro6_porta
+  type: faceplate
+  x: 40
+  y: 176
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: porta.principale
+    nome: '{{t0127}}'
+- id: pro6_studio
+  type: faceplate
+  x: 40
+  y: 212
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: porta.studio
+    nome: '{{t0128}}'
+- id: pro6_fin_hdr
+  type: text
+  x: 330
+  y: 114
+  width: 270
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0129}}'
+  font_size: 13
+  font_weight: bold
+  color: '#f59e0b'
+- id: pro6_fw_sg_sx
+  type: faceplate
+  x: 330
+  y: 140
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.soggiorno_sx
+    nome: '{{t0028}}'
+- id: pro6_fw_sg_dx
+  type: faceplate
+  x: 330
+  y: 176
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.soggiorno_dx
+    nome: '{{t0029}}'
+- id: pro6_fw_cuc_sx
+  type: faceplate
+  x: 330
+  y: 212
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.cucina_sx
+    nome: '{{t0030}}'
+- id: pro6_fw_cuc_dx
+  type: faceplate
+  x: 330
+  y: 248
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.cucina_dx
+    nome: '{{t0031}}'
+- id: pro6_fw_lav
+  type: faceplate
+  x: 330
+  y: 284
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.lavanderia
+    nome: '{{t0020}}'
+- id: pro6_fw_bagno
+  type: faceplate
+  x: 330
+  y: 320
+  width: 220
+  height: 30
+  faceplate_id: spia
+  faceplate_params:
+    p: finestra.bagno
+    nome: '{{t0021}}'
+- id: pro6_peri_hdr
+  type: text
+  x: 40
+  y: 368
+  width: 568
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0130}}'
+  font_size: 13
+  font_weight: bold
+  color: '#ef4444'
+- id: pro6_pe_ne
+  type: faceplate
+  x: 40
+  y: 394
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: perimetro.nordest
+    nome: '{{t0131}}'
+- id: pro6_pe_no
+  type: faceplate
+  x: 40
+  y: 430
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: perimetro.nordovest
+    nome: '{{t0132}}'
+- id: pro6_pe_o
+  type: faceplate
+  x: 40
+  y: 466
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: perimetro.ovest
+    nome: '{{t0133}}'
+- id: pro6_piaz
+  type: faceplate
+  x: 40
+  y: 502
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: piazzale.movimento
+    nome: '{{t0138}}'
+- id: pro6_mov_ingr
+  type: faceplate
+  x: 330
+  y: 394
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: ingresso.movimento
+    nome: '{{t0134}}'
+- id: pro6_mov_ext
+  type: faceplate
+  x: 330
+  y: 430
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: esterno.movimento
+    nome: '{{t0135}}'
+- id: pro6_pers_ext
+  type: faceplate
+  x: 330
+  y: 466
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: esterno.persona
+    nome: '{{t0136}}'
+- id: pro6_veic
+  type: faceplate
+  x: 330
+  y: 502
+  width: 220
+  height: 30
+  faceplate_id: spia_allarme
+  faceplate_params:
+    p: esterno.veicolo
+    nome: '{{t0137}}'
+- id: pro6_pres_hdr
+  type: text
+  x: 40
+  y: 552
+  width: 568
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0181}}'
+  font_size: 13
+  font_weight: bold
+  color: '#22c55e'
+- id: pro6_presenza
+  type: state_lamp
+  x: 40
+  y: 584
+  width: 280
+  height: 26
+  tag: presenza.in_casa
+  text_list_entries:
+  - value: true
+    label: '{{t0177}}'
+    color: '#22c55e'
+  - value: false
+    label: '{{t0178}}'
+    color: '#64748b'
+  font_size: 13
+- id: pro6_sole
+  type: text
+  x: 40
+  y: 620
+  width: 568
+  height: 30
+  text_wrap: true
+  text_valign: middle
+  tag: sole.elevazione
+  format: '{{t0179}}'
+  font_size: 16
+  color: '#fbbf24'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# LUCI ESTERNE — istanze del faceplate `luce`, un pulsante che accende e spegne
+# Il cancelletto chiede Operator (luce.cancelletto, write_min_role): elevato apposta.
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro6_luci_box
+  type: rect
+  x: 640
+  y: 72
+  width: 616
+  height: 250
+  fill: '#1c1100'
+  stroke: '#92400e'
+  stroke_width: 1
+  rx: 6
+- id: pro6_luci_hdr
+  type: text
+  x: 656
+  y: 80
+  width: 584
+  height: 28
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0140}}'
+  font_size: 15
+  font_weight: bold
+  color: '#f59e0b'
+- id: pro6_lc
+  type: faceplate
+  x: 656
+  y: 116
+  width: 420
+  height: 44
+  faceplate_id: luce
+  faceplate_params:
+    p: luce.cancelletto
+    nome: '{{t0040}}'
+- id: pro6_lv
+  type: faceplate
+  x: 656
+  y: 168
+  width: 420
+  height: 44
+  faceplate_id: luce
+  faceplate_params:
+    p: luce.viale
+    nome: '{{t0041}}'
+- id: pro6_ls
+  type: faceplate
+  x: 656
+  y: 220
+  width: 420
+  height: 44
+  faceplate_id: luce
+  faceplate_params:
+    p: luce.strada
+    nome: '{{t0042}}'
+- id: pro6_luci_note
+  type: text
+  x: 656
+  y: 284
+  width: 584
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0143}}'
+  font_size: 12
+  color: '#78716c'
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TAPPARELLE — istanze del faceplate `tapparella`, SU e GIÙ
+# Il garage chiede Supervisor (tapparella.garage, write_min_role): elevato apposta.
+# ══════════════════════════════════════════════════════════════════════════════
+- id: pro6_tapp_box
+  type: rect
+  x: 640
+  y: 338
+  width: 616
+  height: 388
+  fill: '#0c1a2e'
+  stroke: '#1e3a5f'
+  stroke_width: 1
+  rx: 6
+- id: pro6_tapp_hdr
+  type: text
+  x: 656
+  y: 346
+  width: 584
+  height: 28
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0144}}'
+  font_size: 15
+  font_weight: bold
+  color: '#38bdf8'
+- id: pro6_t_sg_sx
+  type: faceplate
+  x: 656
+  y: 384
+  width: 432
+  height: 44
+  faceplate_id: tapparella
+  faceplate_params:
+    p: tapparella.soggiorno_sx
+    nome: '{{t0028}}'
+- id: pro6_t_sg_dx
+  type: faceplate
+  x: 656
+  y: 436
+  width: 432
+  height: 44
+  faceplate_id: tapparella
+  faceplate_params:
+    p: tapparella.soggiorno_dx
+    nome: '{{t0029}}'
+- id: pro6_t_bagno
+  type: faceplate
+  x: 656
+  y: 488
+  width: 432
+  height: 44
+  faceplate_id: tapparella
+  faceplate_params:
+    p: tapparella.bagno
+    nome: '{{t0021}}'
+- id: pro6_t_gar
+  type: faceplate
+  x: 656
+  y: 540
+  width: 432
+  height: 44
+  faceplate_id: tapparella
+  faceplate_params:
+    p: tapparella.garage
+    nome: '{{t0025}}'
+- id: pro6_tapp_note1
+  type: text
+  x: 656
+  y: 606
+  width: 584
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0151}}'
+  font_size: 12
+  color: '#64748b'
+- id: pro6_tapp_note2
+  type: text
+  x: 656
+  y: 630
+  width: 584
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0152}}'
+  font_size: 12
+  color: '#64748b'
+- id: pro6_tapp_note3
+  type: text
+  x: 656
+  y: 654
+  width: 584
+  height: 22
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0153}}'
+  font_size: 12
+  color: '#64748b'
+# Chi può usare i comandi: prima era la riga sotto il titolo della pagina, che
+# adesso sta nella testata della cornice. Ambra come le due etichette del ruolo.
+- id: pro6_ruoli_note
+  type: text
+  x: 656
+  y: 690
+  width: 584
+  height: 24
+  text_wrap: true
+  text_valign: middle
+  text: '{{t0182}}'
+  font_size: 12
+  color: '#fbbf24'

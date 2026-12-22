@@ -1,0 +1,39 @@
+[package]
+name    = "hmi-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "clearhmi-runtime"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace              = true
+axum.workspace               = true
+tower.workspace              = true
+tracing.workspace            = true
+tracing-subscriber.workspace = true
+serde_json.workspace         = true
+rustls.workspace             = true
+tokio-rustls.workspace       = true
+rustls-pemfile.workspace     = true
+hyper.workspace              = true
+hyper-util.workspace         = true
+clap.workspace               = true
+anyhow.workspace             = true
+time.workspace               = true
+reqwest.workspace            = true
+mdns-sd.workspace            = true
+# Bump the global Prometheus counter on alarm transitions. The recorder
+# is installed by hmi-web::metrics; this crate only emits.
+metrics.workspace            = true
+
+hmi-core      = { path = "../hmi-core" }
+hmi-web       = { path = "../hmi-web" }
+hmi-identita = { path = "../hmi-identita" }
+uuid.workspace = true
+hmi-auth      = { path = "../hmi-auth" }
+hmi-historian = { path = "../hmi-historian" }
+hmi-audit     = { path = "../hmi-audit" }
+hmi-pyscript  = { path = "../hmi-pyscript" }
